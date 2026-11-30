@@ -43,6 +43,8 @@ struct TerrainGenerator {
 
   Result elevate();
 
+  Result grow_mountains();
+
   Result init_forest_plan();
 
   Result temperature_pass();

@@ -185,6 +185,7 @@ bool TerrainGenerator::coin() const {
 valid_or<string> TerrainGenerator::full() {
   rand_.reseed( setup_.elevation.seed );
   GOOD_OR_RETURN( elevate() );
+  GOOD_OR_RETURN( grow_mountains() );
 
   GOOD_OR_RETURN( init_forest_plan() );
 
@@ -272,7 +273,7 @@ valid_or<string> TerrainGenerator::temperature_pass() {
 
 valid_or<string> TerrainGenerator::elevate() {
   double const kProbMountains =
-      std::max( density_ * scale_ * .01 - .017, 0.0 );
+      std::max( density_ * scale_ * .01 - .017, 0.0 ) / 3.0;
   // This hill probability really matters because even though any
   // hill placed in this pass will get removed in the rainfall
   // passes, the presence of a hill at this point will affect how
@@ -290,6 +291,53 @@ valid_or<string> TerrainGenerator::elevate() {
     else if( d < kProbMountains + kProbHills )
       s.overlay = e_land_overlay::hills;
   } );
+  return valid;
+}
+
+valid_or<string> TerrainGenerator::grow_mountains() {
+  set<point> can_grow;
+  auto const pick = [&] {
+    CHECK( !can_grow.empty() );
+    auto it = can_grow.begin();
+    for( int const _ :
+         iota( 0, uniform( 0, can_grow.size() - 1 ) ) )
+      ++it;
+    return *it;
+  };
+  auto const update_can_grow = [&]( point const p ) {
+    MapSquare const& square = m_[p];
+    if( square.overlay.has_value() ) can_grow.erase( p );
+    if( square.overlay == e_land_overlay::mountains )
+      on_surrounding_cardinal(
+          m_, p,
+          [&]( point const p, MapSquare const& adjacent,
+               e_cardinal_direction const ) {
+            if( adjacent.surface == e_surface::water ) return;
+            if( adjacent.overlay.has_value() ) return;
+            can_grow.insert( p );
+          } );
+  };
+  int initial_mountains = 0;
+  on_all( [&]( point const p, MapSquare& square ) {
+    update_can_grow( p );
+    if( square.overlay == e_land_overlay::mountains )
+      ++initial_mountains;
+  } );
+
+  double const lm_step = ( density_ - kDensityM ) / .07 + 1.0;
+  double const lf_step = ( scale_ - kScaleM ) / 3.0 + 1.0;
+  double const mult    = ( lm_step * 1.0 + lf_step * 0.5 ) * .75;
+  int const limit      = rounded( initial_mountains * mult );
+
+  for( int const _ : iota( 0, limit ) ) {
+    if( can_grow.empty() ) break;
+    point const p = pick();
+    can_grow.erase( p );
+    MapSquare& square = m_[p];
+    CHECK( !square.overlay.has_value() );
+    square.overlay = e_land_overlay::mountains;
+    update_can_grow( p );
+  }
   return valid;
 }
 
