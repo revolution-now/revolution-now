@@ -153,19 +153,14 @@ valid_or<string> generate_land_perlin(
     auto const& perlin_settings =
         surface_generator.perlin_settings;
     matrix<PerlinGenTile> surface;
+
     auto const ok =
         TIMED_CALL( land_gen_perlin, perlin_settings,
                     surface_generator.target_density.fraction,
-                    surface_generator.perlin_settings.elevation,
                     setup.size, surface );
     if( !ok ) return base::to_str( ok.error() );
-    for( point const p : rect_iterator( surface.rect() ) ) {
+    for( point const p : rect_iterator( surface.rect() ) )
       real_terrain.map[p].surface = surface[p].surface;
-      if( surface[p].has_hills )
-        real_terrain.map[p].overlay = e_land_overlay::hills;
-      if( surface[p].has_mountains )
-        real_terrain.map[p].overlay = e_land_overlay::mountains;
-    }
   }
 
   // Inland lake generator.

@@ -1,196 +1,196 @@
 {
   "savs": 10000,
   "tiles": 39200000,
-  "land": 950.9628,
-  "land_arctic_row": 57.3299,
-  "land_ocean_adjacent": 751.3182,
-  "land_ocean_adjacent_cardinal": 596.3317,
-  "land_non_mounds": 764.6391,
+  "land": 949.7104,
+  "land_arctic_row": 57.2845,
+  "land_ocean_adjacent": 754.6974,
+  "land_ocean_adjacent_cardinal": 600.9554,
+  "land_non_mounds": 784.5274,
   "count": {
-    "mountains": 71.7369,
-    "hills": 57.2569,
-    "clearing": 51.4534
+    "mountains": 55.8787,
+    "hills": 52.0198,
+    "clearing": 43.3487
   },
-  "count_forest": 713.1857,
+  "count_forest": 741.1787,
   "stddev": {
-    "mountains": 15.908339900504982,
-    "hills": 10.688671685013068,
-    "clearing": 20.078785531998687
+    "mountains": 11.875933071131707,
+    "hills": 10.462275467602646,
+    "clearing": 15.777417669251202
   },
   "density": {
-    "mountains": 0.07543607384011236,
-    "hills": 0.060209400409774176,
-    "clearing": 0.054106638030425584
+    "mountains": 0.05883762039459608,
+    "hills": 0.05477438174837298,
+    "clearing": 0.04564412477740583
   },
-  "forest_density_non_mounds": 0.9327089080325607,
-  "count_hills_plus_land_rivers": 572569,
-  "density_hills_plus_land_rivers": 0.060209400409774176,
+  "forest_density_non_mounds": 0.944745460770395,
+  "count_hills_plus_land_rivers": 1492519,
+  "density_hills_plus_land_rivers": 0.15715517067097506,
   "count_arctic_rows": {
     "mountains": 0,
     "hills": 0,
-    "clearing": 57.3299
+    "clearing": 56.8852
   },
   "num_ranges": {
-    "mountains": 44.3825,
-    "hills": 49.6196,
-    "clearing": 29.8001
+    "mountains": 47.1026,
+    "hills": 45.3159,
+    "clearing": 33.4961
   },
   "num_ranges_1": {
-    "mountains": 31.5812,
-    "hills": 43.5046,
-    "clearing": 20.2569
+    "mountains": 40.3468,
+    "hills": 39.7345,
+    "clearing": 28.1743
   },
   "num_ranges_1_per_land": {
-    "mountains": 0.03320971125263785,
-    "hills": 0.045747951444578064,
-    "clearing": 0.021301464158219437
+    "mountains": 0.04248326647786525,
+    "hills": 0.041838543623403515,
+    "clearing": 0.029666201402027397
   },
   "num_ranges_per_land": {
-    "mountains": 0.046671121099584545,
-    "hills": 0.05217827658453096,
-    "clearing": 0.031336767326755575
+    "mountains": 0.049596803404490464,
+    "hills": 0.04771549305977907,
+    "clearing": 0.03526980435299013
   },
   "count_range_centers": {
-    "mountains": 44.3825,
-    "hills": 49.6196,
-    "clearing": 29.8001
+    "mountains": 47.1026,
+    "hills": 45.3159,
+    "clearing": 33.4961
   },
   "density_range_centers": {
-    "mountains": 0.046671121099584545,
-    "hills": 0.05217827658453096,
-    "clearing": 0.031336767326755575
+    "mountains": 0.049596803404490464,
+    "hills": 0.04771549305977907,
+    "clearing": 0.03526980435299013
   },
   "count_ocean_adjacent": {
-    "mountains": 59.1028,
-    "hills": 48.2054,
-    "clearing": 35.8103
+    "mountains": 48.4939,
+    "hills": 43.2477,
+    "clearing": 23.3377
   },
   "count_ocean_adjacent_cardinal": {
-    "mountains": 45.1808,
-    "hills": 38.1601,
-    "clearing": 23.0711
+    "mountains": 37.7725,
+    "hills": 33.7704,
+    "clearing": 19.7843
   },
   "density_ocean_adjacent": {
-    "mountains": 0.07866547090167654,
-    "hills": 0.0641610971223644,
-    "clearing": 0.047663293661726815
+    "mountains": 0.06425608462411557,
+    "hills": 0.05730468927016311,
+    "clearing": 0.030923254803845886
   },
   "density_ocean_adjacent_cardinal": {
-    "mountains": 0.0757645451348637,
-    "hills": 0.06399139941747185,
-    "clearing": 0.0386883675645618
+    "mountains": 0.06285408201673535,
+    "hills": 0.056194519593300934,
+    "clearing": 0.03292141147246534
   },
   "count_large_range": {
-    "mountains": 12.8673,
-    "hills": 0.3385,
-    "clearing": 11.1284
+    "mountains": 0.6487,
+    "hills": 0.1953,
+    "clearing": 3.8309
   },
   "count_large_range_ocean_adjacent": {
-    "mountains": 9.5308,
-    "hills": 0.2352,
-    "clearing": 6.5729
+    "mountains": 0.5112,
+    "hills": 0.1223,
+    "clearing": 3.0901
   },
   "count_large_range_ocean_adjacent_cardinal": {
-    "mountains": 6.5651,
-    "hills": 0.1538,
-    "clearing": 3.9738
+    "mountains": 0.3409,
+    "hills": 0.0742,
+    "clearing": 2.4442
   },
   "density_large_range": {
-    "mountains": 0.013530813192692712,
-    "hills": 0.00035595503840949404,
-    "clearing": 0.011702245345454101
+    "mountains": 0.0006830503277630739,
+    "hills": 0.00020564163559754636,
+    "clearing": 0.004033755974452844
   },
   "density_large_range_ocean_adjacent": {
-    "mountains": 0.012685437408544076,
-    "hills": 0.0003130497837001686,
-    "clearing": 0.008748490320080094
+    "mountains": 0.0006773575740422586,
+    "hills": 0.00016205170443147149,
+    "clearing": 0.004094488731510139
   },
   "density_large_range_ocean_adjacent_cardinal": {
-    "mountains": 0.011009141388928343,
-    "hills": 0.00025791015302389594,
-    "clearing": 0.006663741001861883
+    "mountains": 0.0005672633942552142,
+    "hills": 0.00012347006117259285,
+    "clearing": 0.004067190343909049
   },
-  "count_mountains_adjacent_to_hills": 11.5939,
-  "count_hills_adjacent_to_mountains": 10.9876,
+  "count_mountains_adjacent_to_hills": 12.1684,
+  "count_hills_adjacent_to_mountains": 12.2352,
   "land_with_biome": {
-    "savannah": 1002040,
-    "grassland": 1199007,
-    "tundra": 757538,
-    "plains": 2382309,
-    "prairie": 1979250,
-    "desert": 770546,
-    "swamp": 448330,
-    "marsh": 365209,
-    "arctic": 32100
+    "savannah": 870728,
+    "grassland": 1485262,
+    "tundra": 473771,
+    "plains": 2014251,
+    "prairie": 2325767,
+    "desert": 618776,
+    "swamp": 575846,
+    "marsh": 527686,
+    "arctic": 32172
   },
   "count_with_biome": {
     "mountains": {
-      "savannah": 72781,
-      "grassland": 70739,
-      "tundra": 54206,
-      "plains": 227106,
-      "prairie": 152580,
-      "desert": 77815,
-      "swamp": 25072,
-      "marsh": 37070,
+      "savannah": 34125,
+      "grassland": 57533,
+      "tundra": 17080,
+      "plains": 181655,
+      "prairie": 143471,
+      "desert": 41728,
+      "swamp": 29154,
+      "marsh": 54041,
       "arctic": 0
     },
     "hills": {
-      "savannah": 34390,
-      "grassland": 30385,
-      "tundra": 53988,
-      "plains": 242930,
-      "prairie": 118562,
-      "desert": 30924,
-      "swamp": 32776,
-      "marsh": 28614,
+      "savannah": 32630,
+      "grassland": 37433,
+      "tundra": 30363,
+      "plains": 199437,
+      "prairie": 126523,
+      "desert": 23492,
+      "swamp": 32909,
+      "marsh": 37411,
       "arctic": 0
     },
     "clearing": {
-      "savannah": 64751,
-      "grassland": 39081,
-      "tundra": 79098,
-      "plains": 148283,
-      "prairie": 91917,
-      "desert": 46927,
-      "swamp": 7604,
-      "marsh": 4773,
-      "arctic": 32100
+      "savannah": 33511,
+      "grassland": 33247,
+      "tundra": 98106,
+      "plains": 122916,
+      "prairie": 75984,
+      "desert": 19871,
+      "swamp": 11893,
+      "marsh": 8609,
+      "arctic": 29350
     }
   },
   "density_on_biome": {
     "mountains": {
-      "savannah": 0.07263282902878129,
-      "grassland": 0.05899798750132401,
-      "tundra": 0.07155548632543846,
-      "plains": 0.09533020275707307,
-      "prairie": 0.07708980674497916,
-      "desert": 0.10098683271342658,
-      "swamp": 0.055923092364999,
-      "marsh": 0.10150352264046067,
+      "savannah": 0.03919134333569151,
+      "grassland": 0.038735926725385825,
+      "tundra": 0.036051172401856596,
+      "plains": 0.0901848875835236,
+      "prairie": 0.06168760671210831,
+      "desert": 0.0674363582297956,
+      "swamp": 0.05062811932356915,
+      "marsh": 0.10241128246722482,
       "arctic": 0
     },
     "hills": {
-      "savannah": 0.03431998722605884,
-      "grassland": 0.02534180367587512,
-      "tundra": 0.07126771198276523,
-      "plains": 0.10197249811002687,
-      "prairie": 0.05990248831628142,
-      "desert": 0.04013258131247194,
-      "swamp": 0.07310686324805389,
-      "marsh": 0.07834965731950747,
+      "savannah": 0.03747438924669931,
+      "grassland": 0.025202960824420202,
+      "tundra": 0.06408792433475244,
+      "plains": 0.09901298298970684,
+      "prairie": 0.054400548292240794,
+      "desert": 0.037965273378411574,
+      "swamp": 0.05714895996499064,
+      "marsh": 0.0708963284983873,
       "arctic": 0
     },
     "clearing": {
-      "savannah": 0.0646191768791665,
-      "grassland": 0.03259447192551836,
-      "tundra": 0.10441456402187085,
-      "plains": 0.06224339495842059,
-      "prairie": 0.04644031830238727,
-      "desert": 0.06090097151889699,
-      "swamp": 0.01696072089755314,
-      "marsh": 0.013069228852520064,
-      "arctic": 1
+      "savannah": 0.03848618627171746,
+      "grassland": 0.02238460285121413,
+      "tundra": 0.20707472597520743,
+      "plains": 0.06102317933564387,
+      "prairie": 0.03267051256639208,
+      "desert": 0.0321133980632733,
+      "swamp": 0.020653091277876377,
+      "marsh": 0.016314626501366343,
+      "arctic": 0.912283973641676
     }
   }
 }
