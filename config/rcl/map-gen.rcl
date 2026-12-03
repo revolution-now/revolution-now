@@ -324,7 +324,7 @@ terrain_generation {
     # How often does the river turn vs. remain straight. OG has
     # this at around 60%.  Must be in [0,1].
     turning_frequency.probability: 0.60
-    # Likely hood that a river will get a component converted to
+    # Likelyhood that a river will get a component converted to
     # major river. Can be in [0,infinity]. A value of 1.0 corre-
     # sponds to the OG.
     major_strength.value: 1.0

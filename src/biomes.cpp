@@ -736,7 +736,7 @@ valid_or<string> TerrainGenerator::rivers_pass(
     if( ssize( river ) < params.min_length ) continue;
     // The config validator should ensure that min_length is at
     // least 2, thus river should not be empty.
-    CHECK( !river.empty() );
+    CHECK_GE( ssize( river ), 2 );
     // No rivers on arctic rows.
     if( on_arctic( river.back() ) ) continue;
     ++rivers;
@@ -753,9 +753,38 @@ valid_or<string> TerrainGenerator::rivers_pass(
                                    scale_linear() *
                                    params.major_length.value;
       int const len_major = uniform_from_1_to( max_len_major );
-      auto const trail    = rv::reverse | rv::take( len_major );
-      for( point const p : trail( river ) )
-        m_[p].river = e_river::major;
+      // Also checked above.
+      CHECK_GE( ssize( river ), 2 );
+      // The OG starts on the last tile before the join and walks
+      // in a random direction along the river converting it to
+      // major.
+      point p_maj = river[river.size() - 2];
+      for( int const _ : iota( 0, len_major ) ) {
+        CHECK( m_[p_maj].river.has_value() );
+        m_[p_maj].river = e_river::major;
+        maybe<e_cardinal_direction> curr_d;
+        // NOTE: this point is subtle, but it is actually impor-
+        // tant that we iterate the cardinal directions here in
+        // the same order that we did above when searching for a
+        // joining point, since it noticeably affects the ratio
+        // of major rivers on water tiles. This is because we are
+        // starting on the tile just before the joining one, and
+        // so we look at the neighbors in the same order as we
+        // did when searching for a join, thus it reinforces that
+        // the join (e.g. a water tile) will get a major river.
+        // If we choose differently here then the fraction of
+        // water tiles that get a major river goes down by 20%
+        // relative to the OG.
+        on_cardinal( p_maj,
+                     [&]( point const, MapSquare const& adjacent,
+                          e_cardinal_direction const d ) {
+                       if( curr_d.has_value() ) return;
+                       if( adjacent.river == e_river::minor )
+                         curr_d = d;
+                     } );
+        if( !curr_d.has_value() ) break;
+        p_maj = p_maj.moved( *curr_d );
+      }
     }
     CHECK( m_.exists( river.front() ) );
     on_20( river.front(), [&]( point const, MapSquare& square ) {

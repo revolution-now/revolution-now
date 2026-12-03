@@ -89,6 +89,11 @@ struct TerrainGenerator {
     on_surrounding_20( m_, p, fn );
   }
 
+  template<typename F>
+  void on_cardinal( gfx::point const p, F&& fn ) {
+    on_surrounding_cardinal( m_, p, fn );
+  }
+
   [[nodiscard]] double scale_h() const;
   [[nodiscard]] double scale_w() const;
   [[nodiscard]] double scale_area() const;
