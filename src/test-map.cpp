@@ -639,24 +639,24 @@ void generate_single_map_key( IEngine& engine, SS& ss,
 
   static auto constexpr kModes = {
     // clang-format off
-        tuple{ M::small,    F::archipelago, T::temperate, C::normal },
-        tuple{ M::small,    F::normal,      T::temperate, C::normal },
-        tuple{ M::small,    F::continents,  T::temperate, C::normal },
-        tuple{ M::moderate, F::archipelago, T::temperate, C::normal },
-        tuple{ M::moderate, F::normal,      T::temperate, C::normal },
-        tuple{ M::moderate, F::continents,  T::temperate, C::normal },
-        tuple{ M::large,    F::archipelago, T::temperate, C::normal },
-        tuple{ M::large,    F::normal,      T::temperate, C::normal },
-        tuple{ M::large,    F::continents,  T::temperate, C::normal },
-        tuple{ M::large,    F::continents,  T::cool,      C::arid   },
-        tuple{ M::large,    F::continents,  T::temperate, C::arid   },
-        tuple{ M::large,    F::continents,  T::warm,      C::arid   },
-        tuple{ M::large,    F::continents,  T::cool,      C::normal },
-        tuple{ M::large,    F::continents,  T::temperate, C::normal },
-        tuple{ M::large,    F::continents,  T::warm,      C::normal },
-        tuple{ M::large,    F::continents,  T::cool,      C::wet    },
-        tuple{ M::large,    F::continents,  T::temperate, C::wet    },
-        tuple{ M::large,    F::continents,  T::warm,      C::wet    },
+    tuple{ M::small,    F::archipelago, T::temperate, C::normal },
+    tuple{ M::small,    F::normal,      T::temperate, C::normal },
+    tuple{ M::small,    F::continents,  T::temperate, C::normal },
+    tuple{ M::moderate, F::archipelago, T::temperate, C::normal },
+    tuple{ M::moderate, F::normal,      T::temperate, C::normal },
+    tuple{ M::moderate, F::continents,  T::temperate, C::normal },
+    tuple{ M::large,    F::archipelago, T::temperate, C::normal },
+    tuple{ M::large,    F::normal,      T::temperate, C::normal },
+    tuple{ M::large,    F::continents,  T::temperate, C::normal },
+    tuple{ M::large,    F::continents,  T::cool,      C::arid   },
+    tuple{ M::large,    F::continents,  T::temperate, C::arid   },
+    tuple{ M::large,    F::continents,  T::warm,      C::arid   },
+    tuple{ M::large,    F::continents,  T::cool,      C::normal },
+    tuple{ M::large,    F::continents,  T::temperate, C::normal },
+    tuple{ M::large,    F::continents,  T::warm,      C::normal },
+    tuple{ M::large,    F::continents,  T::cool,      C::wet    },
+    tuple{ M::large,    F::continents,  T::temperate, C::wet    },
+    tuple{ M::large,    F::continents,  T::warm,      C::wet    },
     // clang-format on
   };
 
@@ -747,11 +747,11 @@ void testing_map_gen_stats( IEngine& engine ) {
   base::e_log_level const old_level = base::global_log_level();
   set_global_log_level( base::e_log_level::error );
   SCOPE_EXIT { set_global_log_level( old_level ); };
-  // testing_map_gen_land_density_stats( engine );
-  // testing_map_gen_biome_density_stats( engine );
-  // testing_map_gen_lake_stats( engine );
+  testing_map_gen_land_density_stats( engine );
+  testing_map_gen_lake_stats( engine );
+  testing_map_gen_biome_density_stats( engine );
+  testing_map_gen_formation_stats( engine );
   testing_map_gen_river_stats( engine );
-  // testing_map_gen_formation_stats( engine );
 }
 
 void drop_large_og_map( IEngine& engine ) {
