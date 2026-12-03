@@ -2170,6 +2170,11 @@ struct LandDensityStatsCollector : IMapStatsCollector {
 ** LakeFrequencyStatsCollector
 *****************************************************************/
 struct LakeFrequencyStatsCollector : IMapStatsCollector {
+  LakeFrequencyStatsCollector( string const& mode )
+    : mode_( mode ) {
+    CHECK( !mode_.empty() );
+  }
+
   void collect( MapMatrix const& m ) override {
     CHECK( map_sz_ == size{} or map_sz_ == m.size() );
     map_sz_ = m.size();
@@ -2223,15 +2228,23 @@ struct LakeFrequencyStatsCollector : IMapStatsCollector {
     double const total_inland_water_tiles_per_map =
         double( total_inland_water_tiles_ ) / total_maps_;
 
-    fmt::println( "total_maps:                       {}",
-                  total_maps_ );
-    fmt::println( "total_inland_water_tiles_per_map: {:.1f}",
-                  total_inland_water_tiles_per_map );
-    fmt::println( "metric:                           {:.3f}",
-                  metric );
+    cdr::table o;
+    o["total_maps"] = total_maps_;
+    o["total_inland_water_tiles_per_map"] =
+        total_inland_water_tiles_per_map;
+    o["metric"] = metric;
+
+    string const out_filename = format(
+        "tools/auto-measure/auto-map-gen/lakes/generated/"
+        "{}.lakes.json",
+        mode_ );
+    ofstream out( out_filename );
+    CHECK( out.good(), "failed to open file {}", out_filename );
+    out << rcl::emit_json( o );
   }
 
  private:
+  string const mode_;
   size map_sz_                            = {};
   int total_maps_                         = 0;
   int total_land_                         = 0;
@@ -2267,8 +2280,8 @@ create_land_density_stats_collector( string const& stem ) {
 }
 
 unique_ptr<IMapStatsCollector>
-create_lake_frequency_stats_collector() {
-  return make_unique<LakeFrequencyStatsCollector>();
+create_lake_frequency_stats_collector( string const& mode ) {
+  return make_unique<LakeFrequencyStatsCollector>( mode );
 }
 
 } // namespace rn

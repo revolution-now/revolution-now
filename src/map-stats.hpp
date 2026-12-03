@@ -36,6 +36,6 @@ std::unique_ptr<IMapStatsCollector>
 create_land_density_stats_collector( std::string const& stem );
 
 std::unique_ptr<IMapStatsCollector>
-create_lake_frequency_stats_collector();
+create_lake_frequency_stats_collector( std::string const& mode );
 
 } // namespace rn

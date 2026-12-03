@@ -481,7 +481,7 @@ void generate_single_map_key( IEngine& engine, SS& ss,
 
 [[maybe_unused]] void testing_map_gen_lake_stats(
     IEngine& engine ) {
-  int constexpr kNumSamples = 2000;
+  int constexpr kNumSamples = 10000;
 
   auto const generate =
       [&]( SS& ss, ClassicGameSetupParamsCustom const& custom ) {
@@ -506,9 +506,13 @@ void generate_single_map_key( IEngine& engine, SS& ss,
     ths.emplace_back( [mode, &generate] {
       auto const& [land_mass, land_form] = mode;
       string const name( mode_name( land_mass, land_form ) );
-      auto const stats = create_lake_frequency_stats_collector();
+      auto const stats =
+          create_lake_frequency_stats_collector( name );
       fmt::println( "generating for {}...", name );
+      fmt::print( "\033[?25l" );
       for( int i = 0; i < kNumSamples; ++i ) {
+        fmt::print( "  #{} ({:.3}%)          \r", i + 1,
+                    i * 100.0 / kNumSamples );
         SS ss;
         generate( ss, { .land_mass   = land_mass,
                         .land_form   = land_form,

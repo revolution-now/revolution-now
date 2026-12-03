@@ -49,16 +49,16 @@ collect() {
 # run biomes new
 
 # land density.
-# run landmmmm -density
-# run landtmmm -density
-# run landbmmm -density
-# run landmtmm -density
-# run landmbmm -density
-# run landttmm -density
-# run landbbmm -density
-# run landtbmm -density
-# run landbtmm -density
-# run landnew  -density
+# run land-density mmmm
+# run land-density tmmm
+# run land-density bmmm
+# run land-density mtmm
+# run land-density mbmm
+# run land-density ttmm
+# run land-density bbmm
+# run land-density tbmm
+# run land-density btmm
+# run land-density new
 
 # lakes.
 # run lakes ttmm
