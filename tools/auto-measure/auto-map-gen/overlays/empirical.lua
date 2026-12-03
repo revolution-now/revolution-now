@@ -8,7 +8,6 @@ local Q = require( 'lib.query' )
 local json = require( 'moon.json' )
 local plot = require( 'moon.plot' )
 local tbl = require( 'moon.tbl' )
-local time = require( 'moon.time' )
 
 -----------------------------------------------------------------
 -- Aliases.
@@ -19,7 +18,6 @@ local max = math.max
 local log = math.log
 local floor = math.floor
 local deep_copy = assert( tbl.deep_copy )
-local timeit = assert( time.timeit )
 
 -----------------------------------------------------------------
 -- Helpers.
@@ -27,10 +25,6 @@ local timeit = assert( time.timeit )
 local function printfln( ... ) print( string.format( ... ) ) end
 
 local PLOTS_DIR = 'overlays/empirical'
-local WETNESS_PLOTS_DIR = 'wetness/empirical'
-
-local CLEARING_TO_WETNESS_BASE = 0.7
-local CLEARING_TO_WETNESS_SCALE = 1.0 - CLEARING_TO_WETNESS_BASE
 
 local BIOME_ORDERING = {
   'savannah', --
@@ -1414,138 +1408,6 @@ local function finished( mode )
                            PLOTS_DIR, mode, type )
       plot.line_graph_to_file( path, csv_data, opts )
     end
-  end
-
-  do
-    local opts = {
-      title=format( 'Wetness by Row (empirical) (%s) [%d]', mode,
-                    D.savs ),
-      x_label='Y (row)',
-      y_label='Wetness',
-      x_range='1:70',
-      y_range='0:1',
-    }
-
-    local csv_data = { header={ 'y', 'wetness' }, rows={} }
-
-    for y = 2, 69 do
-      local row = { y, 0 }
-      assert( D.count_by_row.clearing[y] <=
-                  D.land_non_mound_by_row[y] )
-      local wetness = 1.0 -
-                          (D.count_by_row.clearing[y] /
-                              D.land_non_mound_by_row[y])
-      row[2] = max( wetness - CLEARING_TO_WETNESS_BASE, 0 ) /
-                   CLEARING_TO_WETNESS_SCALE
-      insert( csv_data.rows, row )
-    end
-
-    local path = format( '%s/%s.wetness.rows.gnuplot',
-                         WETNESS_PLOTS_DIR, mode )
-    plot.line_graph_to_file( path, csv_data, opts )
-  end
-
-  do
-    local opts = {
-      title=format( 'Wetness by Column (empirical) (%s) [%d]',
-                    mode, D.savs ),
-      x_label='X (column)',
-      y_label='Wetness',
-      x_range='1:56',
-      y_range='0:1',
-    }
-
-    local csv_data = { header={ 'x', 'wetness' }, rows={} }
-
-    for x = 1, 56 do
-      local row = { x, 0 }
-      assert( D.count_by_col.clearing[x] <=
-                  D.land_non_mound_by_col[x] )
-      local wetness = 1.0 -
-                          (D.count_by_col.clearing[x] /
-                              D.land_non_mound_by_col[x])
-      row[2] = max( wetness - CLEARING_TO_WETNESS_BASE, 0 ) /
-                   CLEARING_TO_WETNESS_SCALE
-      insert( csv_data.rows, row )
-    end
-
-    local path = format( '%s/%s.wetness.cols.gnuplot',
-                         WETNESS_PLOTS_DIR, mode )
-    plot.line_graph_to_file( path, csv_data, opts )
-  end
-
-  do
-    local opts = {
-      title=format(
-          'Wetness on Biome by Row (empirical) (%s) [%d]', mode,
-          D.savs ),
-      x_label='Y', --
-      y_label='Wetness', --
-      x_range='1:70', --
-      y_range='0:1.0', --
-    }
-    local csv_data = { header={ 'y' }, rows={} }
-    for _, biome in ipairs( BIOME_ORDERING ) do
-      insert( csv_data.header, biome )
-    end
-    for y = 1, 70 do
-      local row = { y }
-      for _, biome in ipairs( BIOME_ORDERING ) do
-        local land_count =
-            D.land_non_mound_with_biome_by_row[y][biome]
-        if land_count > 0 then
-          local val = 1.0 -
-                          (D.count_with_biome_by_row['clearing'][y][biome] /
-                              land_count)
-          val = max( val - CLEARING_TO_WETNESS_BASE, 0 ) /
-                    CLEARING_TO_WETNESS_SCALE
-          insert( row, val )
-        else
-          insert( row, 0 )
-        end
-      end
-      insert( csv_data.rows, row )
-    end
-    local path = format( '%s/%s.biome.wetness.rows.gnuplot',
-                         WETNESS_PLOTS_DIR, mode )
-    plot.line_graph_to_file( path, csv_data, opts )
-  end
-
-  do
-    local opts = {
-      title=format(
-          'Wetness on Biome by Column (empirical) (%s) [%d]',
-          mode, D.savs ),
-      x_label='X', --
-      y_label='Wetness', --
-      x_range='1:56', --
-      y_range='0:1.0', --
-    }
-    local csv_data = { header={ 'x' }, rows={} }
-    for _, biome in ipairs( BIOME_ORDERING ) do
-      insert( csv_data.header, biome )
-    end
-    for x = 1, 56 do
-      local row = { x }
-      for _, biome in ipairs( BIOME_ORDERING ) do
-        local land_count =
-            D.land_non_mound_with_biome_by_col[x][biome]
-        if land_count > 0 then
-          local val = 1.0 -
-                          (D.count_with_biome_by_col['clearing'][x][biome] /
-                              land_count)
-          val = max( val - CLEARING_TO_WETNESS_BASE, 0 ) /
-                    CLEARING_TO_WETNESS_SCALE
-          insert( row, val )
-        else
-          insert( row, 0 )
-        end
-      end
-      insert( csv_data.rows, row )
-    end
-    local path = format( '%s/%s.biome.wetness.cols.gnuplot',
-                         WETNESS_PLOTS_DIR, mode )
-    plot.line_graph_to_file( path, csv_data, opts )
   end
 end
 
