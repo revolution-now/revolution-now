@@ -65,7 +65,10 @@
 // C++ standard library
 #include <fstream>
 #include <iostream>
+#include <ranges>
 #include <thread>
+
+namespace rv = ::std::ranges::views;
 
 namespace rn {
 
@@ -323,7 +326,7 @@ void generate_single_map_key( IEngine& engine, SS& ss,
 *****************************************************************/
 [[maybe_unused]] void testing_map_gen_biome_density_stats(
     IEngine& engine ) {
-  int constexpr kNumSamples = 10000;
+  int constexpr kNumSamples = 2000;
 
   auto const generate =
       [&]( SS& ss, ClassicGameSetupParamsCustom const& custom ) {
@@ -353,36 +356,59 @@ void generate_single_map_key( IEngine& engine, SS& ss,
     e_climate::wet,
   };
 
-  for( e_land_mass const land_mass : kLandMass ) {
-    for( e_land_form const land_form : kLandForm ) {
-      for( e_temperature const temperature : kTemps ) {
-        for( e_climate const climate : kClimates ) {
-          ClassicGameSetupParamsCustom const params{
+  vector<ClassicGameSetupParamsCustom> configs;
+
+  for( e_land_mass const land_mass : kLandMass )
+    for( e_land_form const land_form : kLandForm )
+      for( e_temperature const temperature : kTemps )
+        for( e_climate const climate : kClimates )
+          configs.push_back( ClassicGameSetupParamsCustom{
             .land_mass   = land_mass,
             .land_form   = land_form,
             .temperature = temperature,
-            .climate     = climate };
-          string const name( mode_name( params ) );
-          auto const stats =
-              create_biome_density_stats_collector( name );
-          CHECK( stats );
-          fmt::println( "generate for {}...", name );
-          ScopedTimer const timer(
-              format( "generate {} maps", kNumSamples ) );
-          fmt::print( "\033[?25l" );
-          SCOPE_EXIT { fmt::print( "\033[?25h" ); };
-          for( int i = 0; i < kNumSamples; ++i ) {
-            fmt::print( "  #{} ({:.3}%)          \r", i,
-                        i * 100.0 / kNumSamples );
-            SS ss;
-            generate( ss, params );
-            stats->collect( ss.terrain.real_terrain().map );
-          }
-          stats->summarize();
-          stats->write();
+            .climate     = climate } );
+
+  // Take by copy for lifetime reasons.
+  auto const spawn =
+      [&]( ClassicGameSetupParamsCustom const params ) {
+        string const name( mode_name( params ) );
+        fs::path const empirical_path = format(
+            "/home/dsicilia/dev/revolution-now/tools/"
+            "auto-measure/auto-map-gen/biomes/empirical/"
+            "{}.rows.gnuplot",
+            name );
+        if( !fs::exists( empirical_path ) ) {
+          lg.warn(
+              "skipping {} because empirical graph does not "
+              "exist for comparison.",
+              params );
+          return;
         }
-      }
-    }
+        auto const stats =
+            create_biome_density_stats_collector( name );
+        CHECK( stats );
+        fmt::println( "generate for {}...", name );
+        ScopedTimer const timer(
+            format( "generate {} maps", kNumSamples ) );
+        fmt::print( "\033[?25l" );
+        SCOPE_EXIT { fmt::print( "\033[?25h" ); };
+        for( int i = 0; i < kNumSamples; ++i ) {
+          fmt::print( "  #{} ({:.3}%)          \r", i,
+                      i * 100.0 / kNumSamples );
+          SS ss;
+          generate( ss, params );
+          stats->collect( ss.terrain.real_terrain().map );
+        }
+        stats->summarize();
+        stats->write();
+      };
+
+  int const cores = std::thread::hardware_concurrency();
+  for( auto const grp : configs | rv::chunk( cores ) ) {
+    vector<thread> ths;
+    for( ClassicGameSetupParamsCustom const& params : grp )
+      ths.emplace_back( [params, &spawn] { spawn( params ); } );
+    for( thread& th : ths ) th.join();
   }
 }
 
@@ -400,57 +426,56 @@ void generate_single_map_key( IEngine& engine, SS& ss,
 
   static auto constexpr kModes = {
     // clang-format off
-    tuple{ M::tiny,     F::isolated        },
-    tuple{ M::tiny,     F::archipelago     },
-    tuple{ M::tiny,     F::normal          },
-    tuple{ M::tiny,     F::continents      },
-    tuple{ M::tiny,     F::supercontinents },
-    tuple{ M::tiny,     F::isolated        },
     tuple{ M::small,    F::archipelago     },
     tuple{ M::small,    F::normal          },
     tuple{ M::small,    F::continents      },
-    tuple{ M::small,    F::supercontinents },
-    tuple{ M::moderate, F::isolated        },
     tuple{ M::moderate, F::archipelago     },
     tuple{ M::moderate, F::normal          },
     tuple{ M::moderate, F::continents      },
-    tuple{ M::moderate, F::supercontinents },
-    tuple{ M::large,    F::isolated        },
     tuple{ M::large,    F::archipelago     },
     tuple{ M::large,    F::normal          },
     tuple{ M::large,    F::continents      },
-    tuple{ M::large,    F::supercontinents },
-    tuple{ M::huge,     F::isolated        },
-    tuple{ M::huge,     F::archipelago     },
-    tuple{ M::huge,     F::normal          },
-    tuple{ M::huge,     F::continents      },
-    tuple{ M::huge,     F::supercontinents },
     // clang-format on
   };
 
-  for( auto const& [land_mass, land_form] : kModes ) {
-    ClassicGameSetupParamsCustom const params{
+  auto const spawn =
+      [&]( ClassicGameSetupParamsCustom const params ) {
+        string const name( mode_name( params ) );
+        auto const stats =
+            create_land_density_stats_collector( name );
+        fmt::println( "generating for {}...", name );
+        fmt::print( "\033[?25l" );
+        SCOPE_EXIT { fmt::print( "\033[?25h" ); };
+        for( int i = 0; i < kNumSamples; ++i ) {
+          fmt::print( "  #{} ({:.3}%)          \r", i,
+                      i * 100.0 / kNumSamples );
+          SS ss;
+          generate( ss, params );
+          stats->collect( ss.terrain.real_terrain().map );
+        }
+        stats->summarize();
+        stats->write();
+        fmt::print( "\n" );
+      };
+
+  vector<ClassicGameSetupParamsCustom> configs;
+
+  for( auto const& [land_mass, land_form] : kModes )
+    configs.push_back( {
       .land_mass   = land_mass,
       .land_form   = land_form,
       .temperature = e_temperature::temperate,
       .climate     = e_climate::normal,
-    };
-    string const name( mode_name( params ) );
-    auto const stats =
-        create_land_density_stats_collector( name );
-    fmt::println( "generating for {}...", name );
-    fmt::print( "\033[?25l" );
-    SCOPE_EXIT { fmt::print( "\033[?25h" ); };
-    for( int i = 0; i < kNumSamples; ++i ) {
-      fmt::print( "  #{} ({:.3}%)          \r", i,
-                  i * 100.0 / kNumSamples );
-      SS ss;
-      generate( ss, params );
-      stats->collect( ss.terrain.real_terrain().map );
-    }
-    stats->summarize();
-    stats->write();
-    fmt::print( "\n" );
+    } );
+
+  vector<thread> ths;
+
+  int const cores = std::thread::hardware_concurrency();
+  for( auto const grp : configs | rv::chunk( cores ) ) {
+    vector<thread> ths;
+    for( ClassicGameSetupParamsCustom const& params : grp )
+      ths.emplace_back( [params, &spawn] { spawn( params ); } );
+    for( thread& th : ths ) th.join();
   }
 }
 
@@ -475,22 +500,29 @@ void generate_single_map_key( IEngine& engine, SS& ss,
     pair{ e_land_mass::large, e_land_form::archipelago },
   };
 
-  for( auto const& [land_mass, land_form] : kModes ) {
-    string const name( mode_name( land_mass, land_form ) );
-    auto const stats = create_lake_frequency_stats_collector();
-    fmt::println( "generating for {}...", name );
-    for( int i = 0; i < kNumSamples; ++i ) {
-      SS ss;
-      generate( ss, { .land_mass   = land_mass,
-                      .land_form   = land_form,
-                      .temperature = e_temperature::temperate,
-                      .climate     = e_climate::normal } );
-      stats->collect( ss.terrain.real_terrain().map );
-    }
-    stats->summarize();
-    stats->write();
-    fmt::print( "\n" );
+  vector<thread> ths;
+
+  for( auto const& mode : kModes ) {
+    ths.emplace_back( [mode, &generate] {
+      auto const& [land_mass, land_form] = mode;
+      string const name( mode_name( land_mass, land_form ) );
+      auto const stats = create_lake_frequency_stats_collector();
+      fmt::println( "generating for {}...", name );
+      for( int i = 0; i < kNumSamples; ++i ) {
+        SS ss;
+        generate( ss, { .land_mass   = land_mass,
+                        .land_form   = land_form,
+                        .temperature = e_temperature::temperate,
+                        .climate     = e_climate::normal } );
+        stats->collect( ss.terrain.real_terrain().map );
+      }
+      stats->summarize();
+      stats->write();
+      fmt::print( "\n" );
+    } );
   }
+
+  for( thread& th : ths ) th.join();
 }
 
 [[maybe_unused]] void testing_map_gen_river_stats(
@@ -589,7 +621,7 @@ void generate_single_map_key( IEngine& engine, SS& ss,
 
 [[maybe_unused]] void testing_map_gen_formation_stats(
     IEngine& engine ) {
-  int constexpr kNumSamples = 10000;
+  static int constexpr kNumSamples = 10000;
 
   auto const generate =
       [&]( SS& ss, ClassicGameSetupParamsCustom const& custom ) {
@@ -604,14 +636,14 @@ void generate_single_map_key( IEngine& engine, SS& ss,
   static auto constexpr kModes = {
     // clang-format off
         tuple{ M::small,    F::archipelago, T::temperate, C::normal },
-        tuple{ M::moderate, F::normal,      T::temperate, C::normal },
-        tuple{ M::large,    F::continents,  T::temperate, C::normal },
-        tuple{ M::moderate, F::archipelago, T::temperate, C::normal },
-        tuple{ M::moderate, F::continents,  T::temperate, C::normal },
         tuple{ M::small,    F::normal,      T::temperate, C::normal },
-        tuple{ M::large,    F::normal,      T::temperate, C::normal },
         tuple{ M::small,    F::continents,  T::temperate, C::normal },
+        tuple{ M::moderate, F::archipelago, T::temperate, C::normal },
+        tuple{ M::moderate, F::normal,      T::temperate, C::normal },
+        tuple{ M::moderate, F::continents,  T::temperate, C::normal },
         tuple{ M::large,    F::archipelago, T::temperate, C::normal },
+        tuple{ M::large,    F::normal,      T::temperate, C::normal },
+        tuple{ M::large,    F::continents,  T::temperate, C::normal },
         tuple{ M::large,    F::continents,  T::cool,      C::arid   },
         tuple{ M::large,    F::continents,  T::temperate, C::arid   },
         tuple{ M::large,    F::continents,  T::warm,      C::arid   },
@@ -624,32 +656,40 @@ void generate_single_map_key( IEngine& engine, SS& ss,
     // clang-format on
   };
 
-  for( auto const& [land_mass, land_form, temperature, climate] :
-       kModes ) {
-    ClassicGameSetupParamsCustom const params{
-      .land_mass   = land_mass,
-      .land_form   = land_form,
-      .temperature = temperature,
-      .climate     = climate };
-    string const name( mode_name( params ) );
-    auto const stats = create_formations_stats_collector( name );
-    CHECK( stats );
-    fmt::println( "generate for {}...", name );
-    ScopedTimer const timer(
-        format( "generate {} maps", kNumSamples ) );
-    fmt::print( "\033[?25l" );
-    SCOPE_EXIT { fmt::print( "\033[?25h" ); };
-    for( int i = 0; i < kNumSamples; ++i ) {
-      fmt::print( "  #{} ({:.3}%)          \r", i + 1,
-                  i * 100.0 / kNumSamples );
-      SS ss;
-      generate( ss, params );
-      stats->collect( ss.terrain.real_terrain().map );
-    }
-    stats->summarize();
-    stats->write();
-    fmt::print( "\n" );
+  vector<thread> ths;
+
+  for( auto const& mode : kModes ) {
+    ths.emplace_back( [mode, &generate] {
+      auto const& [land_mass, land_form, temperature, climate] =
+          mode;
+      ClassicGameSetupParamsCustom const params{
+        .land_mass   = land_mass,
+        .land_form   = land_form,
+        .temperature = temperature,
+        .climate     = climate };
+      string const name( mode_name( params ) );
+      auto const stats =
+          create_formations_stats_collector( name );
+      CHECK( stats );
+      fmt::println( "generate for {}...", name );
+      ScopedTimer const timer(
+          format( "generate {} maps", kNumSamples ) );
+      fmt::print( "\033[?25l" );
+      SCOPE_EXIT { fmt::print( "\033[?25h" ); };
+      for( int i = 0; i < kNumSamples; ++i ) {
+        fmt::print( "  #{} ({:.3}%)          \r", i + 1,
+                    i * 100.0 / kNumSamples );
+        SS ss;
+        generate( ss, params );
+        stats->collect( ss.terrain.real_terrain().map );
+      }
+      stats->summarize();
+      stats->write();
+      fmt::print( "\n" );
+    } );
   }
+
+  for( thread& th : ths ) th.join();
 }
 
 } // namespace

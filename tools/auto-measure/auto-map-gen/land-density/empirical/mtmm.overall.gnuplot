@@ -1,16 +1,31 @@
 #!/usr/bin/env -S gnuplot -p
-set title "Overall Land Density (mtmm [2000])"
-set datafile separator ","
+set datafile separator comma
+
+$CSVData << EOF
+"density","frequency"
+"0.16","0.95"
+"0.17","6.95"
+"0.18","26.8"
+"0.19","37.45"
+"0.2","22.05"
+"0.21","5.55"
+"0.22","0.25"
+EOF
+
+outfile = system( "mktemp /tmp/gnuplot-XXXXXX.png" )
+
+set term png size 1920,1200 font "Fira Sans,14"
+set output outfile
+
+set title "Overall Land Density (empirical) (mtmm) [2000]"
 set key outside right
 set grid
 set xlabel "density"
 set ylabel "frequency"
-
-# Use the first row as column headers for titles.
 set key autotitle columnhead
-
-set yrange [0:*]
 set xrange [0:0.5]
+set yrange [0:*]
+plot for [col=2:*] $CSVData using 1:col with lines lw 3
 
-# Plot: x is column 1, then plot columns 2..N as separate lines.
-plot for [col=2:*] "mtmm.overall.csv" using 1:col with lines lw 2
+set output
+system sprintf( "eog --fullscreen '%s' >/dev/null 2>&1 &", outfile )

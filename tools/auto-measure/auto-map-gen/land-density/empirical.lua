@@ -5,6 +5,8 @@
 -----------------------------------------------------------------
 local Q = require( 'lib.query' )
 
+local plot = require( 'moon.plot' )
+
 -----------------------------------------------------------------
 -- Aliases.
 -----------------------------------------------------------------
@@ -12,81 +14,11 @@ local insert = table.insert
 local floor = math.floor
 local sort = table.sort
 local format = string.format
-local concat = table.concat
 
 -----------------------------------------------------------------
 -- Helpers.
 -----------------------------------------------------------------
-local function printfln( ... ) print( string.format( ... ) ) end
-
 local PLOTS_DIR = 'land-density/empirical'
-
-local GNUPLOT_FILE_TEMPLATE = [[
-#!/usr/bin/env -S gnuplot -p
-set title "{{TITLE}} ({{MODE}} [{{COUNT}}])"
-set datafile separator ","
-set key outside right
-set grid
-set xlabel "{{XLABEL}}"
-set ylabel "{{YLABEL}}"
-
-# Use the first row as column headers for titles.
-set key autotitle columnhead
-
-set yrange [{{YRANGE}}]
-set xrange [{{XRANGE}}]
-
-# Plot: x is column 1, then plot columns 2..N as separate lines.
-plot for [col=2:*] "{{CSV_STEM}}" using 1:col with lines lw 2
-]]
-
-local function write_spatial_gnuplot_file( csv_fname, mode, count )
-  assert( mode )
-  assert( count )
-  local gnuplot_fname = format( '%s/%s.spatial.gnuplot',
-                                PLOTS_DIR, mode )
-  printfln( 'writing gnuplot file %s...', gnuplot_fname )
-  local f<close> = assert( io.open( gnuplot_fname, 'w' ) )
-  local body = GNUPLOT_FILE_TEMPLATE
-  local subs = {
-    { key='{{TITLE}}', val='Spatial Land Density' },
-    { key='{{CSV_STEM}}', val=csv_fname }, --
-    { key='{{MODE}}', val=mode }, --
-    { key='{{COUNT}}', val=count }, --
-    { key='{{XRANGE}}', val='0:1.0' }, --
-    { key='{{YRANGE}}', val='0:1.0' }, --
-    { key='{{XLABEL}}', val='X or Y coordinate' }, --
-    { key='{{YLABEL}}', val='density' }, --
-  }
-  for _, p in ipairs( subs ) do
-    body = body:gsub( assert( p.key ), assert( p.val ) )
-  end
-  f:write( body )
-end
-
-local function write_overall_gnuplot_file( csv_fname, mode, count )
-  assert( mode )
-  assert( count )
-  local gnuplot_fname = format( '%s/%s.overall.gnuplot',
-                                PLOTS_DIR, mode )
-  printfln( 'writing gnuplot file %s...', gnuplot_fname )
-  local f<close> = assert( io.open( gnuplot_fname, 'w' ) )
-  local body = GNUPLOT_FILE_TEMPLATE
-  local subs = {
-    { key='{{TITLE}}', val='Overall Land Density' },
-    { key='{{CSV_STEM}}', val=csv_fname }, --
-    { key='{{MODE}}', val=mode }, --
-    { key='{{COUNT}}', val=count }, --
-    { key='{{XRANGE}}', val='0:0.5' }, --
-    { key='{{YRANGE}}', val='0:*' }, --
-    { key='{{XLABEL}}', val='density' }, --
-    { key='{{YLABEL}}', val='frequency' }, --
-  }
-  for _, p in ipairs( subs ) do
-    body = body:gsub( assert( p.key ), assert( p.val ) )
-  end
-  f:write( body )
-end
 
 -----------------------------------------------------------------
 -- Data.
@@ -139,20 +71,22 @@ end
 -- Final.
 -----------------------------------------------------------------
 local function write_spatial_density( mode )
-  local csv_fname = format( '%s.spatial.csv', mode )
-  local csv_path = format( '%s/%s', PLOTS_DIR, csv_fname )
-  write_spatial_gnuplot_file( csv_fname, mode, D.total_savs )
-  printfln( 'writing csv file %s...', csv_path )
-  local f<close> = assert( io.open( csv_path, 'w' ) )
-  local emit = function( fmt, ... )
-    f:write( format( fmt, ... ) )
-  end
-  local header = { 'coordinate', 'x', 'y', 'overall', 'arctic' }
-  emit( '%s\n', concat( header, ',' ) )
+  local opts = {
+    title=format( 'Spatial Land Density (empirical) (%s) [%d]',
+                  mode, D.total_savs ),
+    x_label='spatial coordinate',
+    y_label='density',
+    y_range='0:1.0',
+    x_range='0:1.0',
+  }
+  local csv_data = {
+    header={ 'coordinate', 'x', 'y', 'overall', 'arctic' },
+    rows={},
+  }
   local density = D.land_no_arctic /
                       (56 * (70 - 2) * D.total_savs)
   for p = 0, 1, .001 do
-    emit( '%.3f', p )
+    local row = { tostring( p ) }
     local x = floor( p * 56 + 1 )
     local y = floor( p * 70 + 1 )
     assert( x >= 1 )
@@ -167,23 +101,27 @@ local function write_spatial_density( mode )
     local density_y = count_y / (56 * D.total_savs)
     local arctic_density = assert( D.arctic_by_row[y] ) /
                                (56 * D.total_savs)
-    emit( ',%f,%f,%f,%f', density_x, density_y, density,
-          arctic_density )
-    emit( '\n' )
+    insert( row, density_x )
+    insert( row, density_y )
+    insert( row, density )
+    insert( row, arctic_density )
+    insert( csv_data.rows, row )
   end
+  local path = format( '%s/%s.spatial.gnuplot', PLOTS_DIR, mode )
+  plot.line_graph_to_file( path, csv_data, opts )
 end
 
 local function write_overall_density( mode )
-  local csv_fname = format( '%s.overall.csv', mode )
-  local csv_path = format( '%s/%s', PLOTS_DIR, csv_fname )
-  write_overall_gnuplot_file( csv_fname, mode, D.total_savs )
-  printfln( 'writing csv file %s...', csv_path )
-  local f<close> = assert( io.open( csv_path, 'w' ) )
-  local emit = function( fmt, ... )
-    f:write( format( fmt, ... ) )
-  end
-  local header = { 'density', 'frequency' }
-  emit( '%s\n', concat( header, ',' ) )
+
+  local opts = {
+    title=format( 'Overall Land Density (empirical) (%s) [%d]',
+                  mode, D.total_savs ),
+    x_label='density',
+    y_label='frequency',
+    y_range='0:*',
+    x_range='0:0.5',
+  }
+  local csv_data = { header={ 'density', 'frequency' }, rows={} }
   local sorted = {}
   for k, v in pairs( D.overall_density ) do
     -- 100 because our bucket size is .01
@@ -194,9 +132,13 @@ local function write_overall_density( mode )
     return assert( l.bucket ) < assert( r.bucket )
   end )
   for _, pair in ipairs( sorted ) do
-    emit( '%f,%f\n', assert( pair.bucket ),
-          assert( pair.frequency ) )
+    local row = {}
+    insert( row, assert( pair.bucket ) )
+    insert( row, assert( pair.frequency ) )
+    insert( csv_data.rows, row )
   end
+  local path = format( '%s/%s.overall.gnuplot', PLOTS_DIR, mode )
+  plot.line_graph_to_file( path, csv_data, opts )
 end
 
 -- Run once when finished alls avs.
@@ -206,6 +148,13 @@ local function finished( mode )
 end
 
 -----------------------------------------------------------------
+-- Collection stage.
+-----------------------------------------------------------------
+-- This gets run once after all modes are run (which happen in
+-- separate processes) to collect all of their results.
+local function collect() end
+
+-----------------------------------------------------------------
 -- Lambda.
 -----------------------------------------------------------------
-return { lambda=lambda, finished=finished }
+return { lambda=lambda, finished=finished, collect=collect }
