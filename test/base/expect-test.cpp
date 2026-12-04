@@ -316,6 +316,17 @@ TEST_CASE( "[expected] has_value/bool" ) {
   }
 }
 
+TEST_CASE( "[expected] has_value/ref/bool" ) {
+  E<int&, string> m1 = "hello";
+  REQUIRE( !m1.has_value() );
+  REQUIRE( m1.has_error() );
+  REQUIRE( !bool( m1 ) );
+  if( !m1 ) {
+  } else {
+    REQUIRE( false );
+  }
+}
+
 TEST_CASE( "[expected] T with no default constructor" ) {
   struct A {
     A() = delete;

@@ -1386,6 +1386,10 @@ class [[nodiscard]] expect<T&, E> { /* clang-format on */
     return p_ != nullptr;
   }
 
+  [[nodiscard]] constexpr bool has_error() const noexcept {
+    return p_ == nullptr;
+  }
+
   [[nodiscard]] constexpr explicit operator bool() const noexcept
       // If we have a expect<T, E> where either T or E is a bool
       // then don't allow conversion to bool, that's probably not
