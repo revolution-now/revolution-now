@@ -90,6 +90,15 @@ auto const& ascii_map_formatter = ascii_map_rivers_formatter;
 /****************************************************************
 ** Helpers.
 *****************************************************************/
+template<typename T>
+vector<T> chunk( vector<T>& in, int const n ) {
+  CHECK_GE( n, 0 );
+  int const take = std::min( n, int( ssize( in ) ) );
+  vector<T> res( in.end() - take, in.end() );
+  in.resize( in.size() - take );
+  return res;
+}
+
 string mode_name( ClassicGameSetupParamsCustom const params ) {
   string res;
   res.resize( 4 );
@@ -404,7 +413,8 @@ void generate_single_map_key( IEngine& engine, SS& ss,
       };
 
   int const cores = std::thread::hardware_concurrency();
-  for( auto const grp : configs | rv::chunk( cores ) ) {
+  while( !configs.empty() ) {
+    auto const grp = chunk( configs, cores );
     vector<thread> ths;
     for( ClassicGameSetupParamsCustom const& params : grp )
       ths.emplace_back( [params, &spawn] { spawn( params ); } );
@@ -471,7 +481,8 @@ void generate_single_map_key( IEngine& engine, SS& ss,
   vector<thread> ths;
 
   int const cores = std::thread::hardware_concurrency();
-  for( auto const grp : configs | rv::chunk( cores ) ) {
+  while( !configs.empty() ) {
+    auto const grp = chunk( configs, cores );
     vector<thread> ths;
     for( ClassicGameSetupParamsCustom const& params : grp )
       ths.emplace_back( [params, &spawn] { spawn( params ); } );
