@@ -118,7 +118,7 @@ bool TerrainState::square_exists( point const tile ) const {
 }
 
 bool TerrainState::square_exists( Coord coord ) const {
-  return square_exists( coord.to_gfx() );
+  return square_exists( coord );
 }
 
 base::maybe<MapSquare&> TerrainState::mutable_maybe_square_at(
@@ -129,7 +129,7 @@ base::maybe<MapSquare&> TerrainState::mutable_maybe_square_at(
 
 base::maybe<MapSquare&> TerrainState::mutable_maybe_square_at(
     Coord coord ) {
-  return mutable_maybe_square_at( coord.to_gfx() );
+  return mutable_maybe_square_at( coord );
 }
 
 base::maybe<PlayerTerrain const&> TerrainState::player_terrain(
@@ -153,11 +153,6 @@ base::maybe<MapSquare const&> TerrainState::maybe_square_at(
   return o_.real_terrain.map[tile.y][tile.x];
 }
 
-base::maybe<MapSquare const&> TerrainState::maybe_square_at(
-    Coord coord ) const {
-  return maybe_square_at( coord.to_gfx() );
-}
-
 MapSquare const& TerrainState::total_square_at(
     point const tile ) const {
   base::maybe<e_cardinal_direction> d =
@@ -167,29 +162,16 @@ MapSquare const& TerrainState::total_square_at(
   return square_at( tile );
 }
 
-MapSquare const& TerrainState::total_square_at(
-    Coord coord ) const {
-  return total_square_at( coord.to_gfx() );
-}
-
 base::maybe<e_cardinal_direction>
 TerrainState::proto_square_direction_for_tile(
     point const tile ) const {
   Rect rect = world_rect_tiles();
-  if( tile.x < rect.left_edge() ) return e_cardinal_direction::w;
-  if( tile.y < rect.top_edge() ) //
+  if( tile.x < rect.left() ) return e_cardinal_direction::w;
+  if( tile.y < rect.top() ) //
     return e_cardinal_direction::n;
-  if( tile.x >= rect.right_edge() )
-    return e_cardinal_direction::e;
-  if( tile.y >= rect.bottom_edge() )
-    return e_cardinal_direction::s;
+  if( tile.x >= rect.right() ) return e_cardinal_direction::e;
+  if( tile.y >= rect.bottom() ) return e_cardinal_direction::s;
   return base::nothing;
-}
-
-base::maybe<e_cardinal_direction>
-TerrainState::proto_square_direction_for_tile(
-    Coord coord ) const {
-  return proto_square_direction_for_tile( coord.to_gfx() );
 }
 
 MapSquare const& TerrainState::proto_square(
@@ -209,18 +191,10 @@ MapSquare const& TerrainState::square_at(
   return *res;
 }
 
-MapSquare const& TerrainState::square_at( Coord coord ) const {
-  return square_at( coord.to_gfx() );
-}
-
 MapSquare& TerrainState::mutable_square_at( point const tile ) {
   base::maybe<MapSquare&> res = mutable_maybe_square_at( tile );
   CHECK( res, "square {} does not exist!", tile );
   return *res;
-}
-
-MapSquare& TerrainState::mutable_square_at( Coord coord ) {
-  return mutable_square_at( coord.to_gfx() );
 }
 
 bool TerrainState::is_land( Coord coord ) const {
@@ -237,10 +211,9 @@ void TerrainState::initialize_player_terrain( e_player player,
   auto const& world_map = o_.real_terrain.map;
   for( Rect const tile :
        gfx::subrects( o_.real_terrain.map.rect() ) )
-    map[tile.upper_left()] = PlayerSquare::explored{
+    map[tile.origin] = PlayerSquare::explored{
       .fog_status = FogStatus::fogged{
-        .contents = { .square =
-                          world_map[tile.upper_left()] } } };
+        .contents = { .square = world_map[tile.origin] } } };
 }
 
 void TerrainState::testing_reset_player_terrain(

@@ -432,9 +432,9 @@ void HarborInPortShips::draw( rr::Renderer& renderer,
   typer.set_position( label_nw );
   typer.write( label );
 
-  point const mouse_pos = input::current_mouse_position()
-                              .to_gfx()
-                              .point_becomes_origin( coord );
+  point const mouse_pos =
+      input::current_mouse_position().point_becomes_origin(
+          coord );
   auto const hover_unit = [&]() -> maybe<UnitId> {
     if( dragging_.has_value() ) return nothing;
     for( auto const& [unit_id, bounds] : units )

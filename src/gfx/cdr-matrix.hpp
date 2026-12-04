@@ -86,9 +86,8 @@ cdr::value to_canonical( cdr::converter& conv,
   if( !write_defaults ) {
     conv.to_field( tbl, "has_coords", true );
     rect_iterator const ri( m.rect() );
-    for( gfx::point const p : ri ) {
-      rn::Coord const coord = rn::Coord::from_gfx( p ); // FIXME
-      T const& elem         = m[coord];
+    for( gfx::point const coord : ri ) {
+      T const& elem = m[coord];
       static const T def{};
       if( elem == def ) continue;
       lst.emplace_back(

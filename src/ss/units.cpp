@@ -1163,14 +1163,8 @@ std::unordered_set<GenericUnitId> const& UnitsState::from_coord(
     gfx::point const tile ) const {
   static unordered_set<GenericUnitId> const empty = {};
   // CHECK( square_exists( c ) );
-  return base::lookup( units_from_coords_,
-                       Coord::from_gfx( tile ) )
+  return base::lookup( units_from_coords_, tile )
       .value_or( empty );
-}
-
-unordered_set<GenericUnitId> const& UnitsState::from_coord(
-    Coord const& coord ) const {
-  return from_coord( coord.to_gfx() );
 }
 
 unordered_map<Coord, unordered_set<GenericUnitId>> const&

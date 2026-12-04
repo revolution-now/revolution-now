@@ -197,7 +197,7 @@ UprisingColonies find_uprising_colonies(
     if( up_colony.unit_count <= 0 ) continue;
     vector<point> tiles;
     tiles.reserve( 20 );
-    point const center = colony.location.to_gfx();
+    point const center = colony.location;
     for( e_direction const d : enum_values<e_direction> )
       tiles.push_back( center.moved( d ) );
     // This selects the outer circle:

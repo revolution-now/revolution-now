@@ -16,7 +16,7 @@ include "ss/unit.hpp"
 include "ss/native-unit.rds.hpp"
 
 # gfx
-include "gfx/coord.hpp"
+include "gfx/cartesian.hpp"
 
 # base
 include "base/maybe.hpp"
@@ -57,7 +57,7 @@ sumtype.PortStatus {
 sumtype.UnitOwnership {
   free {},
   world {
-    coord 'Coord',
+    coord 'gfx::point',
   },
   cargo {
     holder 'UnitId',
@@ -84,7 +84,7 @@ sumtype.UnitOwnership {
     # in turn, that value is not present (i.e. at the very start
     # of the game) then it will use the player's starting posi-
     # tion as a final fallback.
-    sailed_from 'base::maybe<Coord>',
+    sailed_from 'base::maybe<gfx::point>',
   },
   colony {
     id 'ColonyId',
@@ -95,7 +95,7 @@ sumtype.UnitOwnership {
 }
 
 struct.NativeUnitOwnership {
-  coord 'Coord',
+  coord 'gfx::point',
   # As in the OG, all braves are owned by a dwelling.
   dwelling_id 'DwellingId',
 }

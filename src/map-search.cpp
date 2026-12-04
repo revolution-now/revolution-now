@@ -86,7 +86,7 @@ outward_spiral_pythdist_search_existing_gen(
   };
 
   auto exists = [&]( point p ) {
-    return ss.terrain.square_exists( Coord::from_gfx( p ) );
+    return ss.terrain.square_exists( p );
   };
 
   // To avoid an infinite search, we need to call `take` before
@@ -135,8 +135,7 @@ maybe<Colony const&> find_any_close_colony(
        colony_id <= *last; ++colony_id ) {
     Colony const& colony = ss.colonies.colony_for( colony_id );
     double const distance =
-        ( colony.location - Coord::from_gfx( location ) )
-            .diagonal();
+        ( colony.location - location ).diagonal();
     if( distance > max_distance ) continue;
     if( !pred( colony ) ) continue;
     if( !state.has_value() || distance < state->distance )
@@ -157,8 +156,7 @@ maybe<Colony const&> find_close_explored_colony(
       outward_spiral_pythdist_search_existing_gen(
           ss, location, max_distance );
   for( point const point : search ) {
-    maybe<Colony const&> colony =
-        viz.colony_at( Coord::from_gfx( point ) );
+    maybe<Colony const&> colony = viz.colony_at( point );
     if( colony.has_value() ) return colony;
   }
   return nothing;
@@ -176,7 +174,7 @@ vector<ColonyId> close_friendly_colonies( SSConst const& ss,
       outward_spiral_pythdist_search_existing_gen(
           ss, start, max_distance );
   for( gfx::point p : points ) {
-    Coord const square = Coord::from_gfx( p );
+    Coord const square = p;
     // Is there a friendly colony there.
     maybe<ColonyId> const colony_id =
         ss.colonies.maybe_from_coord( square );
@@ -195,7 +193,7 @@ maybe<e_tribe> find_close_encountered_tribe(
       outward_spiral_pythdist_search_existing_gen(
           ss, location, max_distance );
   for( gfx::point const p : points ) {
-    Coord const square = Coord::from_gfx( p );
+    Coord const square = p;
     // Is there a tribe there that we've met?
     maybe<DwellingId> const dwelling_id =
         ss.natives.maybe_dwelling_from_coord( square );

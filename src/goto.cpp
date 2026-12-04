@@ -365,7 +365,7 @@ GotoPort find_goto_port( SSConst const& ss,
   res.colonies = ss.colonies.for_player( player_type );
   erase_if( res.colonies, [&]( ColonyId const colony_id ) {
     Colony const& colony = ss.colonies.colony_for( colony_id );
-    if( colony.location.to_gfx() == src )
+    if( colony.location == src )
       // By convention don't display the colony we're sitting on
       // top of.
       return ERASE;

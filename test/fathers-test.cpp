@@ -621,39 +621,41 @@ TEST_CASE(
 
   // First make sure that the dutch player can only see the
   // squares around their colony.
-  Rect expected_visible{ .x = 5, .y = 5, .w = 3, .h = 3 };
+  Rect expected_visible{ .origin = { .x = 5, .y = 5 },
+                         .size   = { .w = 3, .h = 3 } };
   UNWRAP_CHECK( dutch_map, W.terrain()
                                .player_terrain( e_player::dutch )
                                .member( &PlayerTerrain::map ) );
   for( Rect r :
        gfx::subrects( W.terrain().world_rect_tiles() ) ) {
     INFO( fmt::format( "r={}", r ) );
-    if( r.upper_left().is_inside( expected_visible ) ) {
-      REQUIRE( dutch_map[r.upper_left()]
+    if( r.origin.is_inside( expected_visible ) ) {
+      REQUIRE( dutch_map[r.origin]
                    .inner_if<explored>()
                    .get_if<clear>() );
     } else {
-      REQUIRE( dutch_map[r.upper_left()] == unexplored{} );
+      REQUIRE( dutch_map[r.origin] == unexplored{} );
     }
   }
 
   dutch.fathers.has[father] = true;
   on_father_received( W.ss(), W.ts(), W.rand(), dutch, father );
 
-  Rect const expected_visible_1 =
-      Rect{ .x = 1, .y = 1, .w = 11, .h = 11 };
+  Rect const expected_visible_1 = gfx::rect{
+    .origin = { .x = 1, .y = 1 }, .size = { .w = 11, .h = 11 } };
   Rect const expected_visible_2 =
-      Rect{ .x = 13, .y = 13, .w = 11, .h = 11 };
+      gfx::rect{ .origin = { .x = 13, .y = 13 },
+                 .size   = { .w = 11, .h = 11 } };
   for( Rect r :
        gfx::subrects( W.terrain().world_rect_tiles() ) ) {
     INFO( fmt::format( "r={}", r ) );
-    if( r.upper_left().is_inside( expected_visible_1 ) ||
-        r.upper_left().is_inside( expected_visible_2 ) ) {
-      REQUIRE( dutch_map[r.upper_left()]
+    if( r.origin.is_inside( expected_visible_1 ) ||
+        r.origin.is_inside( expected_visible_2 ) ) {
+      REQUIRE( dutch_map[r.origin]
                    .inner_if<explored>()
                    .get_if<clear>() );
     } else {
-      REQUIRE( dutch_map[r.upper_left()] == unexplored{} );
+      REQUIRE( dutch_map[r.origin] == unexplored{} );
     }
   }
 }

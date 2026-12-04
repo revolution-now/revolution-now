@@ -494,10 +494,10 @@ bool WindowManager::input( input::event_t const& event ) {
     if( old_view != new_view ) {
       if( old_view )
         old_view->view()->on_mouse_leave(
-            old_pos.with_new_origin( view_rect.upper_left() ) );
+            old_pos.point_becomes_origin( view_rect.origin ) );
       if( new_view )
         new_view->view()->on_mouse_enter(
-            new_pos.with_new_origin( view_rect.upper_left() ) );
+            new_pos.point_becomes_origin( view_rect.origin ) );
     }
   }
 

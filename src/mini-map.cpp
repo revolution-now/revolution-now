@@ -138,7 +138,7 @@ gfx::pixel color_for_square( MapSquare const& square ) {
 *****************************************************************/
 void MiniMap::fix_invariants() {
   gfx::drect const world =
-      ss_.terrain.world_rect_tiles().to_gfx().to_double();
+      ss_.terrain.world_rect_tiles().to_double();
   MiniMapState& minimap = ss_.land_view.minimap;
 
   // This one needs to be recomputed each time we change the
@@ -276,8 +276,8 @@ void MiniMap::drag_box( gfx::size const mouse_delta ) {
   viewport_.stop_auto_zoom();
   viewport_.stop_auto_panning();
   static_assert( kPixelsPerPoint / 2 > 0 );
-  viewport_.pan_by_world_coords(
-      Delta::from_gfx( mouse_delta * 32 / kPixelsPerPoint ) );
+  viewport_.pan_by_world_coords( mouse_delta * 32 /
+                                 kPixelsPerPoint );
   MiniMapState& minimap = ss_.land_view.minimap;
 
   gfx::drect const white_box =
@@ -453,7 +453,7 @@ void MiniMapView::draw_impl( rr::Renderer& renderer,
       chrono::milliseconds{ 500 };
 
   for( gfx::rect r : gfx::subrects( squares.truncated() ) ) {
-    Coord const land_coord = Coord::from_gfx( r.nw() );
+    Coord const land_coord = r.nw();
     CHECK( viz.on_map( land_coord ) );
     if( viz.visible( land_coord ) == e_tile_visibility::hidden )
       continue;
@@ -471,10 +471,10 @@ void MiniMapView::draw_impl( rr::Renderer& renderer,
       }
     }
     gfx::rect const pixel{
-      .origin = actual.nw() + ( land_coord.to_gfx() -
-                                squares.nw().truncated() ) *
-                                  kPixelsPerPoint,
-      .size = pixel_size };
+      .origin = actual.nw() +
+                ( land_coord - squares.nw().truncated() ) *
+                    kPixelsPerPoint,
+      .size   = pixel_size };
     painter.draw_solid_rect( pixel, color );
   }
 
@@ -527,12 +527,12 @@ void MiniMapView::draw( rr::Renderer& renderer,
           ss_, ts_.map_updater().options().player );
   SCOPED_RENDERER_MOD_ADD(
       painter_mods.repos.translation2,
-      where.distance_from_origin().to_gfx().to_double() );
+      where.distance_from_origin().to_double() );
   draw_impl( renderer, *viz );
 }
 
 Delta MiniMapView::delta() const {
-  return Delta::from_gfx( mini_map_.size_screen_pixels() );
+  return mini_map_.size_screen_pixels();
 }
 
 bool MiniMapView::on_wheel(
@@ -570,10 +570,10 @@ bool MiniMapView::on_mouse_drag(
   // would cause us to start dragging the map but end up dragging
   // the white box.
   if( event.state.phase == input::e_drag_phase::begin ) {
-    drag_state_ = event.state.origin.is_inside(
-                      Rect::from_gfx( white_box_pixels() ) )
-                      ? e_mini_map_drag::white_box
-                      : e_mini_map_drag::map;
+    drag_state_ =
+        event.state.origin.is_inside( white_box_pixels() )
+            ? e_mini_map_drag::white_box
+            : e_mini_map_drag::map;
     // When the right mouse button is used, always drag the map.
     // This allows the player a way to drag the map when the
     // white box is occupying the entire mini-map (which can
@@ -617,11 +617,11 @@ bool MiniMapView::on_mouse_button(
   // not in the view, and the view is exactly the size of the
   // mini-map, so we can assume that the location of the click
   // will always correspond to a real tile.
-  gfx::dpoint const p = event.pos.to_gfx().to_double();
-  viewport_.center_on_tile( Coord::from_gfx(
+  gfx::dpoint const p = event.pos.to_double();
+  viewport_.center_on_tile(
       ( p / kPixelsPerPoint +
         mini_map_.origin().distance_from_origin() )
-          .truncated() ) );
+          .truncated() );
   return true;
 }
 

@@ -156,11 +156,11 @@ void CompositeView::send_mouse_enter_leave_events(
     if( from.is_inside( p_view.rect() ) &&
         !to.is_inside( p_view.rect() ) )
       p_view.view->on_mouse_leave(
-          from.with_new_origin( p_view.rect().upper_left() ) );
+          from.point_becomes_origin( p_view.rect().origin ) );
     if( !from.is_inside( p_view.rect() ) &&
         to.is_inside( p_view.rect() ) )
       p_view.view->on_mouse_enter(
-          from.with_new_origin( p_view.rect().upper_left() ) );
+          from.point_becomes_origin( p_view.rect().origin ) );
   }
 }
 
@@ -212,7 +212,7 @@ void CompositeView::on_mouse_leave( Coord from ) {
     if( p_view.view->disabled() ) continue;
     if( from.is_inside( p_view.rect() ) )
       p_view.view->on_mouse_leave(
-          from.with_new_origin( p_view.rect().upper_left() ) );
+          from.point_becomes_origin( p_view.rect().origin ) );
   }
 }
 
@@ -222,7 +222,7 @@ void CompositeView::on_mouse_enter( Coord to ) {
     if( p_view.view->disabled() ) continue;
     if( to.is_inside( p_view.rect() ) )
       p_view.view->on_mouse_enter(
-          to.with_new_origin( p_view.rect().upper_left() ) );
+          to.point_becomes_origin( p_view.rect().origin ) );
   }
 }
 
@@ -479,7 +479,7 @@ void ButtonBaseView::draw( rr::Renderer& renderer,
 void ButtonBaseView::render_disabled( rr::Renderer& renderer,
                                       gfx::point where ) const {
   render_rect_of_sprites_with_border(
-      renderer, Coord::from_gfx( where ),
+      renderer, where,
       size_in_pixels_ / Delta{ .w = 8, .h = 8 }, //
       e_tile::button_up_mm, e_tile::button_up_um,
       e_tile::button_up_lm, e_tile::button_up_ml,
@@ -493,8 +493,7 @@ void ButtonBaseView::render_disabled( rr::Renderer& renderer,
 
   Coord text_position =
       centered( text_size_in_pixels_,
-                Rect::from( Coord::from_gfx( where ),
-                            size_in_pixels_ ) ) +
+                Rect::from( where, size_in_pixels_ ) ) +
       Delta{ .w = 1 } - Delta{ .h = 1 };
   render_text_markup( renderer, text_position, font::standard(),
                       rr::TextLayout{}, markup_info, label_ );
@@ -503,7 +502,7 @@ void ButtonBaseView::render_disabled( rr::Renderer& renderer,
 void ButtonBaseView::render_pressed( rr::Renderer& renderer,
                                      gfx::point where ) const {
   render_rect_of_sprites_with_border(
-      renderer, Coord::from_gfx( where ),
+      renderer, where,
       size_in_pixels_ / Delta{ .w = 8, .h = 8 }, //
       e_tile::button_down_mm, e_tile::button_down_um,
       e_tile::button_down_lm, e_tile::button_down_ml,
@@ -516,8 +515,7 @@ void ButtonBaseView::render_pressed( rr::Renderer& renderer,
                       /*highlight=*/{} };
   Coord text_position =
       centered( text_size_in_pixels_,
-                Rect::from( Coord::from_gfx( where ),
-                            size_in_pixels_ ) ) +
+                Rect::from( where, size_in_pixels_ ) ) +
       -Delta{ .w = 1 } + Delta{ .h = 1 };
   render_text_markup( renderer, text_position, font::standard(),
                       rr::TextLayout{}, markup_info, label_ );
@@ -528,7 +526,7 @@ void ButtonBaseView::render_unpressed( rr::Renderer& renderer,
   // TODO: get rid of all these tiles and just draw it like we do
   // in the trade route edit window.
   render_rect_of_sprites_with_border(
-      renderer, Coord::from_gfx( where ),
+      renderer, where,
       size_in_pixels_ / Delta{ .w = 8, .h = 8 }, //
       e_tile::button_up_mm, e_tile::button_up_um,
       e_tile::button_up_lm, e_tile::button_up_ml,
@@ -540,9 +538,9 @@ void ButtonBaseView::render_unpressed( rr::Renderer& renderer,
       TextMarkupInfo{ gfx::pixel::wood().shaded( 5 ),
                       /*highlight=*/{} };
 
-  point const text_position = centered(
-      text_size_in_pixels_,
-      Rect::from( Coord::from_gfx( where ), size_in_pixels_ ) );
+  point const text_position =
+      centered( text_size_in_pixels_,
+                Rect::from( where, size_in_pixels_ ) );
   render_text_markup( renderer, text_position, font::standard(),
                       rr::TextLayout{}, markup_info, label_ );
 }
@@ -550,7 +548,7 @@ void ButtonBaseView::render_unpressed( rr::Renderer& renderer,
 void ButtonBaseView::render_hover( rr::Renderer& renderer,
                                    gfx::point where ) const {
   render_rect_of_sprites_with_border(
-      renderer, Coord::from_gfx( where ),
+      renderer, where,
       size_in_pixels_ / Delta{ .w = 8, .h = 8 }, //
       e_tile::button_up_mm, e_tile::button_up_um,
       e_tile::button_up_lm, e_tile::button_up_ml,
@@ -561,9 +559,9 @@ void ButtonBaseView::render_hover( rr::Renderer& renderer,
   auto markup_info =
       TextMarkupInfo{ gfx::pixel::banana(), /*highlight=*/{} };
 
-  point const text_position = centered(
-      text_size_in_pixels_,
-      Rect::from( Coord::from_gfx( where ), size_in_pixels_ ) );
+  point const text_position =
+      centered( text_size_in_pixels_,
+                Rect::from( where, size_in_pixels_ ) );
   render_text_markup( renderer, text_position, font::standard(),
                       rr::TextLayout{}, markup_info, label_ );
 }
@@ -627,7 +625,7 @@ Delta LineEditorView::delta() const {
 void LineEditorView::render_background( rr::Renderer& renderer,
                                         Rect const& r ) const {
   renderer.painter().draw_solid_rect(
-      Rect::from( r.upper_left(), r.delta() ), bg_ );
+      Rect::from( r.origin, r.delta() ), bg_ );
 }
 
 // Implement Object
@@ -639,9 +637,7 @@ void LineEditorView::draw( rr::Renderer& renderer,
   typer.set_color( fg_ );
   gfx::size text_size =
       typer.dimensions_for_line( current_rendering_ );
-  Y text_pos_y =
-      centered( Delta::from_gfx( text_size ), bounds( coord ) )
-          .y;
+  Y text_pos_y = centered( text_size, bounds( coord ) ).y;
   typer.set_position( { .x = coord.x + 1, .y = text_pos_y } );
   typer.write( all_chars );
 
@@ -654,7 +650,7 @@ void LineEditorView::draw( rr::Renderer& renderer,
       rel_pos == 0
           ? W{ 0 }
           // The rendered text might have width 1 in this case.
-          : Delta::from_gfx( typer.dimensions_for_line(
+          :  typer.dimensions_for_line(
                                  string_up_to_cursor ) )
                 .w;
   Rect cursor{ .x = coord.x + 1 + rel_cursor_pixels,

@@ -105,15 +105,15 @@ struct ConsolePlane::Impl : public IPlane {
       if( console_rect.y == 0 ) {
         // Console is at the top.
         console_rect = console_rect.with_new_bottom_edge(
-            console_rect.bottom_edge() - kDividerHeight );
+            console_rect.bottom() - kDividerHeight );
         divider_rect.h = kDividerHeight;
-        divider_rect.y = console_rect.bottom_edge();
+        divider_rect.y = console_rect.bottom();
       } else {
         // Console is at the bottom.
         divider_rect.h = kDividerHeight;
-        divider_rect.y = console_rect.top_edge();
+        divider_rect.y = console_rect.top();
         console_rect   = console_rect.with_new_top_edge(
-            console_rect.top_edge() + kDividerHeight );
+            console_rect.top() + kDividerHeight );
       }
     }
     if( console_rect.w < total_area.w ) {
@@ -121,24 +121,23 @@ struct ConsolePlane::Impl : public IPlane {
       if( console_rect.x == 0 ) {
         // Console is on the left.
         console_rect = console_rect.with_new_right_edge(
-            console_rect.right_edge() - kDividerWidth );
+            console_rect.e() - kDividerWidth );
         divider_rect.w = kDividerWidth;
-        divider_rect.x = console_rect.right_edge();
+        divider_rect.x = console_rect.e();
       } else {
         // Console is on the right.
         divider_rect.w = kDividerWidth;
-        divider_rect.x = console_rect.left_edge();
+        divider_rect.x = console_rect.left();
         console_rect   = console_rect.with_new_left_edge(
-            console_rect.left_edge() + kDividerWidth );
+            console_rect.left() + kDividerWidth );
       }
     }
 
     // Render edit box.
     Delta const edit_box_delta = le_view_.get().delta();
-    auto console_edit_rect =
-        Rect::from( console_rect.lower_left() -
-                        Delta{ .h = edit_box_delta.h },
-                    edit_box_delta );
+    auto console_edit_rect     = Rect::from(
+        console_rect.sw() - Delta{ .h = edit_box_delta.h },
+        edit_box_delta );
     Rect text_rect = console_rect;
     if( render_edit_box ) text_rect.h -= edit_box_delta.h;
 
@@ -163,7 +162,7 @@ struct ConsolePlane::Impl : public IPlane {
     // Render the log
     int const max_lines = text_rect.h / kFontHeight;
     auto log_px_start =
-        text_rect.lower_left() - Delta{ .h = H{ kFontHeight } };
+        text_rect.sw() - Delta{ .h = H{ kFontHeight } };
     for( auto i = 0; i < max_lines; ++i ) {
       auto maybe_line = terminal_.line( i );
       if( !maybe_line ) break;
@@ -180,10 +179,9 @@ struct ConsolePlane::Impl : public IPlane {
 
     if( render_edit_box )
       le_view_.get().draw(
-          renderer,
-          console_edit_rect.upper_left() - Delta{ .w = 1 } );
+          renderer, console_edit_rect.origin - Delta{ .w = 1 } );
 
-    auto info_start = text_rect.lower_right() - Delta{ .w = 1 };
+    auto info_start = text_rect.se() - Delta{ .w = 1 };
 
     for( auto const& [name, mv_avg] : event_counts() ) {
       auto formatted = fmt::format(

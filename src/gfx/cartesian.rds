@@ -14,43 +14,43 @@ include "compatibility.hpp" # FIXME: temporary
 namespace "gfx"
 
 enum.e_side {
-   left, right,
+  left, right,
 }
 
 enum.e_direction {
   nw, n, ne,
-   w,     e,
+  w,      e,
   sw, s, se,
 }
 
 enum.e_cdirection {
   nw, n, ne,
-   w, c,  e,
+  w,  c,  e,
   sw, s, se,
 }
 
 enum.e_cardinal_direction {
-      n,
-   w,     e,
-      s,
+     n,
+  w,    e,
+     s,
 }
 
 enum.e_cardinal_cdirection {
-      n,
-   w, c,  e,
-      s,
+     n,
+  w, c, e,
+     s,
 }
 
 enum.e_diagonal_direction {
-  nw,    ne,
+  nw,  ne,
 
-  sw,    se,
+  sw,  se,
 }
 
 enum.e_diagonal_cdirection {
-  nw,    ne,
-      c,
-  sw,    se,
+  nw,  ne,
+     c,
+  sw,  se,
 }
 
 enum.e_direction_type {

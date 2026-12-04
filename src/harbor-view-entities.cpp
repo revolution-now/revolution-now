@@ -168,10 +168,11 @@ struct CompositeHarborSubView : public ui::InvisibleView,
       if( !coord.is_inside( pos_view.rect() ) ) continue;
       maybe<PositionedDraggableSubView<HarborDraggableObject>>
           p_view = ptrs_[i]->view_here(
-              coord.with_new_origin( pos_view.coord ) );
+              coord.point_becomes_origin( pos_view.coord ) );
       if( !p_view ) continue;
       p_view->upper_left =
-          p_view->upper_left.as_if_origin_were( pos_view.coord );
+          p_view->upper_left.origin_becomes_point(
+              pos_view.coord );
       return p_view;
     }
     if( coord.is_inside( bounds( {} ) ) )
@@ -187,10 +188,10 @@ struct CompositeHarborSubView : public ui::InvisibleView,
       if( !coord.is_inside( pos_view.rect() ) ) continue;
       maybe<DraggableObjectWithBounds<HarborDraggableObject>>
           obj = ptrs_[i]->object_here(
-              coord.with_new_origin( pos_view.coord ) );
+              coord.point_becomes_origin( pos_view.coord ) );
       if( !obj ) continue;
       obj->bounds =
-          obj->bounds.as_if_origin_were( pos_view.coord );
+          obj->bounds.origin_becomes_point( pos_view.coord );
       return obj;
     }
     // This view itself has no objects.

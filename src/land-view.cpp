@@ -1249,9 +1249,7 @@ struct LandViewPlane::Impl : public IPlane, public IMenuHandler {
         }
         if( mode_.top().holds<LandViewMode::view_mode>() ) {
           point const tile = white_box_tile( ss_ );
-          if( ss_.units.from_coord( Coord::from_gfx( tile ) )
-                  .empty() )
-            break;
+          if( ss_.units.from_coord( tile ).empty() ) break;
           return [tile, this] {
             raw_input_stream_.send(
                 RawInput( LandViewRawInput::cmd{
@@ -1713,7 +1711,6 @@ struct LandViewPlane::Impl : public IPlane, public IMenuHandler {
                       white_box_tile( ss_ )
                           .moved( *key_event.direction )
                           .clamped( viz_->rect_tiles()
-                                        .to_gfx()
                                         .with_dec_size() ) );
                 handled = true;
               }
@@ -1960,8 +1957,7 @@ struct LandViewPlane::Impl : public IPlane, public IMenuHandler {
   }
 
   wait<> center_on_tile( point const tile ) {
-    co_await viewport().center_on_tile_smooth(
-        Coord::from_gfx( tile ) );
+    co_await viewport().center_on_tile_smooth( tile );
   }
 
   void set_visibility( maybe<e_player> player ) {
@@ -2134,8 +2130,7 @@ struct LandViewPlane::Impl : public IPlane, public IMenuHandler {
     white_box_stream_->send(
         white_box_tile( ss_ )
             .moved( *direction )
-            .clamped(
-                viz_->rect_tiles().to_gfx().with_dec_size() ) );
+            .clamped( viz_->rect_tiles().with_dec_size() ) );
 
     co_return nothing;
   }
@@ -2352,7 +2347,7 @@ LandViewPlane::LandViewPlane( IEngine& engine, SS& ss, TS& ts,
   : impl_( new Impl( engine, ss, ts, visibility ) ) {}
 
 wait<> LandViewPlane::ensure_visible( Coord const& coord ) {
-  return impl_->animator_.ensure_visible( coord.to_gfx() );
+  return impl_->animator_.ensure_visible( coord );
 }
 
 wait<> LandViewPlane::center_on_tile( point const tile ) {

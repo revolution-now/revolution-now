@@ -12,12 +12,14 @@
 
 #include "core-config.hpp"
 
-// Rds
+// rds
 #include "unit.rds.hpp"
+
+// gfx
+#include "gfx/cartesian.hpp"
 
 namespace rn {
 
-struct Coord;
 struct SS;
 struct TS;
 struct UnitTypeAttributes;

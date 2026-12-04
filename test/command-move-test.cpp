@@ -104,7 +104,7 @@ TEST_CASE( "[command-move] ship can move from land to ocean" ) {
   Player& player = W.default_player();
   UnitId id      = W.add_unit_on_map( e_unit_type::galleon,
                                       Coord{ .x = 1, .y = 1 } )
-                  .id();
+                       .id();
   // Sanity check to make sure we are testing what we think we're
   // testing.
   REQUIRE( is_land( W.square( W.units().coord_for( id ) ) ) );
@@ -151,7 +151,7 @@ TEST_CASE( "[command-move] ship can't move into inland lake" ) {
   Player& player = W.default_player();
   UnitId id      = W.add_unit_on_map( e_unit_type::galleon,
                                       Coord{ .x = 4, .y = 2 } )
-                  .id();
+                       .id();
   // Sanity check to make sure we are testing what we think we're
   // testing.
   REQUIRE( is_land( W.square( W.units().coord_for( id ) ) ) );
@@ -695,8 +695,8 @@ TEST_CASE(
                      .outcome =
                          EuroUnitCombatOutcome::no_change{} },
       .defender  = {
-         .id = master_distiller.id(),
-         .outcome =
+        .id = master_distiller.id(),
+        .outcome =
             EuroColonyWorkerCombatOutcome::no_change{} } };
     W.combat()
         .EXPECT__euro_attack_undefended_colony(
@@ -785,7 +785,7 @@ TEST_CASE(
       REQUIRE( confirmed );
       mock_land_view.EXPECT__animate_if_visible( _ );
       co_await_test( handler->perform() );
-      REQUIRE( w.units().coord_for( caravel.id() ).to_gfx() ==
+      REQUIRE( w.units().coord_for( caravel.id() ) ==
                point{ .x = 7, .y = 1 } );
     }
 
@@ -799,7 +799,7 @@ TEST_CASE(
       REQUIRE( confirmed );
       mock_land_view.EXPECT__animate_if_visible( _ );
       co_await_test( handler->perform() );
-      REQUIRE( w.units().coord_for( caravel.id() ).to_gfx() ==
+      REQUIRE( w.units().coord_for( caravel.id() ) ==
                point{ .x = 8, .y = 1 } );
       REQUIRE_FALSE( w.events()
                          .one_time_help
@@ -815,7 +815,7 @@ TEST_CASE(
           .returns( ui::e_confirm::no );
       bool const confirmed = co_await_test( handler->confirm() );
       REQUIRE_FALSE( confirmed );
-      REQUIRE( w.units().coord_for( caravel.id() ).to_gfx() ==
+      REQUIRE( w.units().coord_for( caravel.id() ) ==
                point{ .x = 8, .y = 1 } );
       REQUIRE_FALSE( w.events()
                          .one_time_help
@@ -858,7 +858,7 @@ TEST_CASE(
       REQUIRE( confirmed );
       mock_land_view.EXPECT__animate_if_visible( _ );
       co_await_test( handler->perform() );
-      REQUIRE( w.units().coord_for( caravel.id() ).to_gfx() ==
+      REQUIRE( w.units().coord_for( caravel.id() ) ==
                point{ .x = 7, .y = 1 } );
       REQUIRE( w.events()
                    .one_time_help
@@ -874,7 +874,7 @@ TEST_CASE(
       REQUIRE( confirmed );
       mock_land_view.EXPECT__animate_if_visible( _ );
       co_await_test( handler->perform() );
-      REQUIRE( w.units().coord_for( caravel.id() ).to_gfx() ==
+      REQUIRE( w.units().coord_for( caravel.id() ) ==
                point{ .x = 8, .y = 1 } );
       REQUIRE( w.events()
                    .one_time_help
@@ -888,7 +888,7 @@ TEST_CASE(
       w.agent().EXPECT__message_box( not_permitted );
       bool const confirmed = co_await_test( handler->confirm() );
       REQUIRE_FALSE( confirmed );
-      REQUIRE( w.units().coord_for( caravel.id() ).to_gfx() ==
+      REQUIRE( w.units().coord_for( caravel.id() ) ==
                point{ .x = 8, .y = 1 } );
       REQUIRE( w.events()
                    .one_time_help
@@ -921,7 +921,7 @@ TEST_CASE( "[command-move] goto: high seas via sea lane" ) {
     REQUIRE( confirmed );
     mock_land_view.EXPECT__animate_if_visible( _ );
     co_await_test( handler->perform() );
-    REQUIRE( w.units().coord_for( caravel.id() ).to_gfx() ==
+    REQUIRE( w.units().coord_for( caravel.id() ) ==
              point{ .x = 7, .y = 1 } );
     REQUIRE( caravel.orders().holds<unit_orders::none>() );
   }
@@ -953,7 +953,7 @@ TEST_CASE( "[command-move] goto: high seas via sea lane" ) {
     REQUIRE( confirmed );
     mock_land_view.EXPECT__animate_if_visible( _ );
     co_await_test( handler->perform() );
-    REQUIRE( w.units().coord_for( caravel.id() ).to_gfx() ==
+    REQUIRE( w.units().coord_for( caravel.id() ) ==
              point{ .x = 7, .y = 1 } );
     REQUIRE( caravel.orders() ==
              unit_orders::go_to{
@@ -1125,7 +1125,7 @@ TEST_CASE(
   REQUIRE( confirmed );
   mock_land_view.EXPECT__animate_if_visible( _ );
   co_await_test( handler->perform() );
-  REQUIRE( w.units().coord_for( caravel.id() ).to_gfx() ==
+  REQUIRE( w.units().coord_for( caravel.id() ) ==
            point{ .x = 1, .y = 0 } );
   REQUIRE( caravel.orders().holds<unit_orders::none>() );
 }
@@ -1155,7 +1155,7 @@ TEST_CASE(
   REQUIRE( confirmed );
   mock_land_view.EXPECT__animate_if_visible( _ );
   co_await_test( handler->perform() );
-  REQUIRE( w.units().coord_for( caravel.id() ).to_gfx() ==
+  REQUIRE( w.units().coord_for( caravel.id() ) ==
            point{ .x = 1, .y = 0 } );
   REQUIRE( caravel.orders().holds<unit_orders::trade_route>() );
 }
@@ -1172,7 +1172,7 @@ TEST_CASE( "[command-move] move off top edge of map" ) {
       caravel.id(), command::move{ .d = e_direction::n } );
   bool const confirmed = co_await_test( handler->confirm() );
   REQUIRE_FALSE( confirmed );
-  REQUIRE( w.units().coord_for( caravel.id() ).to_gfx() ==
+  REQUIRE( w.units().coord_for( caravel.id() ) ==
            point{ .x = 0, .y = 0 } );
   REQUIRE( caravel.orders().holds<unit_orders::none>() );
 }

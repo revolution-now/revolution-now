@@ -427,8 +427,7 @@ void render_adjacent_overlap( IVisibility const& viz,
         painter_mods.depixelate.stage_gradient,
         gfx::dsize{ .h = -depixel_stage_slope } );
     SCOPED_RENDERER_MOD_SET(
-        painter_mods.depixelate.stage_anchor,
-        dst.to_gfx().to_double() );
+        painter_mods.depixelate.stage_anchor, dst.to_double() );
     // Need a new painter since we changed the mods.
     maybe<e_biome> ground = ground_terrain_for_square(
         viz, north, world_square - Delta{ .h = 1 } );
@@ -453,8 +452,7 @@ void render_adjacent_overlap( IVisibility const& viz,
         painter_mods.depixelate.stage_gradient,
         gfx::dsize{ .h = depixel_stage_slope } );
     SCOPED_RENDERER_MOD_SET(
-        painter_mods.depixelate.stage_anchor,
-        dst.to_gfx().to_double() );
+        painter_mods.depixelate.stage_anchor, dst.to_double() );
     // Need a new painter since we changed the mods.
     maybe<e_biome> ground = ground_terrain_for_square(
         viz, south, world_square + Delta{ .h = 1 } );
@@ -477,8 +475,7 @@ void render_adjacent_overlap( IVisibility const& viz,
         painter_mods.depixelate.stage_gradient,
         gfx::dsize{ .w = depixel_stage_slope } );
     SCOPED_RENDERER_MOD_SET(
-        painter_mods.depixelate.stage_anchor,
-        dst.to_gfx().to_double() );
+        painter_mods.depixelate.stage_anchor, dst.to_double() );
     // Need a new painter since we changed the mods.
     maybe<e_biome> ground = ground_terrain_for_square(
         viz, west, world_square - Delta{ .w = 1 } );
@@ -501,8 +498,7 @@ void render_adjacent_overlap( IVisibility const& viz,
         painter_mods.depixelate.stage_gradient,
         gfx::dsize{ .w = -depixel_stage_slope } );
     SCOPED_RENDERER_MOD_SET(
-        painter_mods.depixelate.stage_anchor,
-        dst.to_gfx().to_double() );
+        painter_mods.depixelate.stage_anchor, dst.to_double() );
     // Need a new painter since we changed the mods.
     maybe<e_biome> ground = ground_terrain_for_square(
         viz, east, world_square + Delta{ .w = 1 } );
@@ -2037,7 +2033,7 @@ void render_pixelated_overlay_transitions(
         painter_mods.depixelate.stage_gradient, gradient );
     SCOPED_RENDERER_MOD_SET(
         painter_mods.depixelate.stage_anchor,
-        ( where + delta ).to_gfx().to_double() );
+        ( where + delta ).to_double() );
     render_sprite_section( renderer, overlay_tile, where + delta,
                            part );
   };
@@ -2077,7 +2073,7 @@ void render_pixelated_overlay_transitions(
         painter_mods.depixelate.stage_gradient, gradient );
     SCOPED_RENDERER_MOD_SET(
         painter_mods.depixelate.stage_anchor,
-        ( where + delta ).to_gfx().to_double() );
+        ( where + delta ).to_double() );
     render_sprite_section( renderer, overlay_tile, where + delta,
                            part );
   };
@@ -2482,7 +2478,7 @@ void render_landscape_buffer(
                            rr::e_render_buffer::landscape );
   gfx::rect_iterator const ri( viz.rect_tiles() );
   for( gfx::point const p : ri ) {
-    Coord const square  = Coord::from_gfx( p );
+    Coord const square  = p;
     tile_bounds[square] = renderer.range_for( [&] {
       render_landscape_square_if_not_fully_hidden(
           renderer, square * g_tile_delta, square, viz,
@@ -2517,7 +2513,7 @@ void render_obfuscation_buffer(
                            rr::e_render_buffer::obfuscation );
   gfx::rect_iterator const ri( viz.rect_tiles() );
   for( gfx::point const p : ri ) {
-    Coord const square  = Coord::from_gfx( p );
+    Coord const square  = p;
     tile_bounds[square] = renderer.range_for( [&] {
       render_obfuscation_overlay( renderer,
                                   square * g_tile_delta, square,

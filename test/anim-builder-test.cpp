@@ -642,10 +642,7 @@ TEST_CASE( "[anim-builder] animated_contents" ) {
       .unit_id = edge_unit_id, .direction = d };
     set_prim( prim );
     BASE_CHECK( !w.ss().terrain.square_exists(
-        w.ss()
-            .units.coord_for( edge_unit_id )
-            .to_gfx()
-            .moved( d ) ) );
+        w.ss().units.coord_for( edge_unit_id ).moved( d ) ) );
     expected = { .tiles = { AnimatedTile{
                    .tile        = { .x = 0, .y = 1 },
                    .inhabitants = { Society::european{
@@ -701,10 +698,7 @@ TEST_CASE( "[anim-builder] animated_contents" ) {
       .unit_id = edge_unit_id, .direction = d };
     set_prim( prim );
     BASE_CHECK( !w.ss().terrain.square_exists(
-        w.ss()
-            .units.coord_for( edge_unit_id )
-            .to_gfx()
-            .moved( d ) ) );
+        w.ss().units.coord_for( edge_unit_id ).moved( d ) ) );
     expected = { .tiles = { AnimatedTile{
                    .tile        = { .x = 0, .y = 1 },
                    .inhabitants = { Society::european{

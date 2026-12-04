@@ -317,9 +317,9 @@ void HarborOutboundShips::draw( rr::Renderer& renderer,
 
   auto const units = this->units();
 
-  point const mouse_pos = input::current_mouse_position()
-                              .to_gfx()
-                              .point_becomes_origin( coord );
+  point const mouse_pos =
+      input::current_mouse_position().point_becomes_origin(
+          coord );
   auto const hover_unit = [&]() -> maybe<UnitId> {
     if( dragging_.has_value() ) return nothing;
     for( auto const& [unit_id, bounds] : units )
