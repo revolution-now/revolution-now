@@ -505,7 +505,7 @@ static vector<Coord> compute_tales_of_nearby_lands_tiles(
           .with_border_added( radius / 2 );
   VisibilityForPlayer const viz( ss, unit.player_type() );
   for( auto r : gfx::subrects( rect ) ) {
-    Coord const coord = r.upper_left();
+    Coord const coord = r.origin;
     maybe<MapSquare const&> square =
         ss.terrain.maybe_square_at( coord );
     // Square must exist on the map.

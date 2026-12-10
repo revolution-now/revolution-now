@@ -2407,6 +2407,12 @@ TEST_CASE( "[gfx/cartesian] point*size" ) {
   REQUIRE( p * s == point{ .x = 8, .y = 16 } );
 }
 
+TEST_CASE( "[gfx/cartesian] size*size" ) {
+  size l{ .w = 4, .h = 2 };
+  size r{ .w = 2, .h = 8 };
+  REQUIRE( l * r == size{ .w = 8, .h = 16 } );
+}
+
 TEST_CASE( "[gfx/cartesian] dpoint + dsize" ) {
   dpoint p{ .x = 4, .y = 2 };
   dsize s{ .w = 2, .h = 8 };
@@ -2836,21 +2842,6 @@ TEST_CASE( "[gfx/cartesian] UDLs" ) {
 
   auto constexpr nx = ( -4_x, 3_y );
   REQUIRE( nx == point{ .x = -4, .y = 3 } );
-}
-
-/****************************************************************
-** Interconversion (FIXME: temporary)
-*****************************************************************/
-TEST_CASE( "[gfx/cartesian] interconversion" ) {
-  ::rn::Coord const c = point{ .x = 6, .y = 7 };
-  REQUIRE( c == ::rn::Coord{ .x = 6, .y = 7 } );
-
-  ::rn::Delta const d = size{ .w = 6, .h = 7 };
-  REQUIRE( d == ::rn::Delta{ .w = 6, .h = 7 } );
-
-  ::rn::Rect const r = rect{ .origin = { .x = 1, .y = 2 },
-                             .size   = { .w = 6, .h = 7 } };
-  REQUIRE( r == ::rn::Rect{ .x = 1, .y = 2, .w = 6, .h = 7 } );
 }
 
 } // namespace

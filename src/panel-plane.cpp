@@ -152,7 +152,7 @@ struct PanelPlane::Impl : public IPlane, public IMenuHandler {
     view_vec.emplace_back( ui::OwningPositionedView{
       .view  = std::move( mini_map ),
       .coord = mini_map_area_.origin.point_becomes_origin(
-          panel_rect().upper_left() ) } );
+          panel_rect().origin ) } );
 
     auto button_view = make_unique<ui::ButtonView>(
         engine_.textometer(), "Next Turn", [this] {
@@ -165,7 +165,7 @@ struct PanelPlane::Impl : public IPlane, public IMenuHandler {
     auto button_size = button_view->delta();
     Coord where      = centered( button_size, panel_rect() );
     where.y          = panel_height() - button_size.h * 2;
-    where = Coord{} + ( where - panel_rect().upper_left() );
+    where            = Coord{} + ( where - panel_rect().origin );
 
     ui::OwningPositionedView p_view{
       .view = std::move( button_view ), .coord = where };
@@ -185,7 +185,7 @@ struct PanelPlane::Impl : public IPlane, public IMenuHandler {
   Delta delta() const override {
     return { panel_width(), panel_height() };
   }
-  Coord origin() const { return panel_rect().upper_left(); };
+  Coord origin() const { return panel_rect().origin; };
 
   ui::ButtonView& next_turn_button() const {
     auto p_view = view_->at( 1 );
@@ -232,11 +232,10 @@ struct PanelPlane::Impl : public IPlane, public IMenuHandler {
       size const padding = { .w = 8, .h = -4 };
       int const height   = 4;
       gfx::rect const curr_player_rect{
-        .origin = panel_rect().to_gfx().sw() +
-                  size{ .h = -height } + padding,
-        .size   = {
-          .w = panel_rect().to_gfx().size.w - padding.w * 2,
-          .h = height } };
+        .origin =
+            panel_rect().sw() + size{ .h = -height } + padding,
+        .size = { .w = panel_rect().size.w - padding.w * 2,
+                  .h = height } };
       renderer.painter().draw_solid_rect(
           curr_player_rect,
           config_nation.players[*entities.player_turn]
@@ -252,10 +251,10 @@ struct PanelPlane::Impl : public IPlane, public IMenuHandler {
       SCOPED_RENDERER_MOD_MUL( painter_mods.alpha, .75 );
       rr::Painter painter = renderer.painter();
       painter.draw_vertical_line(
-          r.upper_left(), r.h, config_ui.window.border_darker );
-      painter.draw_vertical_line(
-          r.upper_left() + Delta{ .w = 1 }, r.h,
-          config_ui.window.border_dark );
+          r.origin, r.h, config_ui.window.border_darker );
+      painter.draw_vertical_line( r.origin + Delta{ .w = 1 },
+                                  r.h,
+                                  config_ui.window.border_dark );
     }
 
     view_->draw( renderer, origin() );
@@ -401,8 +400,8 @@ struct PanelPlane::Impl : public IPlane, public IMenuHandler {
         centered( mini_map->delta(), mini_map_available );
     view_vec.emplace_back( ui::OwningPositionedView{
       .view  = std::move( mini_map ),
-      .coord = mini_map_upper_left.with_new_origin(
-          panel_rect().upper_left() ) } );
+      .coord = mini_map_upper_left.point_becomes_origin(
+          panel_rect().origin ) } );
 
     auto button_view = make_unique<ui::ButtonView>(
         engine_.textometer(), "Next Turn", [this] {
@@ -415,7 +414,7 @@ struct PanelPlane::Impl : public IPlane, public IMenuHandler {
     auto button_size = button_view->delta();
     Coord where      = centered( button_size, panel_rect() );
     where.y          = panel_height() - button_size.h * 2;
-    where = Coord{} + ( where - panel_rect().upper_left() );
+    where            = Coord{} + ( where - panel_rect().origin );
 
     ui::OwningPositionedView p_view{
       .view = std::move( button_view ), .coord = where };

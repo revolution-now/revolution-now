@@ -342,8 +342,7 @@ struct OmniPlane::Impl : public IPlane, public IMenuHandler {
     auto const default_logical = main_window_logical_rect(
         engine_.video(), engine_.window(),
         engine_.resolutions() );
-    tile_sprite( renderer, e_tile::hazard,
-                 Rect::from_gfx( default_logical ) );
+    tile_sprite( renderer, e_tile::hazard, default_logical );
     vector<string> help_msg{
       fmt::format( "  Window size {}x{} not supported.",
                    physical_size.w, physical_size.h ),

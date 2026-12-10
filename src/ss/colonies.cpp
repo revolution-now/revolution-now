@@ -243,7 +243,7 @@ base::maybe<ColonyId> ColoniesState::maybe_from_coord(
 
 base::maybe<ColonyId> ColoniesState::maybe_from_coord(
     gfx::point const tile ) const {
-  return maybe_from_coord( Coord::from_gfx( tile ) );
+  return maybe_from_coord( tile );
 }
 
 ColonyId ColoniesState::from_coord( Coord const& coord ) const {
@@ -253,7 +253,7 @@ ColonyId ColoniesState::from_coord( Coord const& coord ) const {
 
 ColonyId ColoniesState::from_coord(
     gfx::point const tile ) const {
-  return from_coord( Coord::from_gfx( tile ) );
+  return from_coord( tile );
 }
 
 base::maybe<ColonyId> ColoniesState::maybe_from_name(
@@ -284,7 +284,7 @@ void define_usertype_for( lua::state& st,
   u["exists"]         = &U::exists;
   u["colony_for_id"]  = [&]( U& o, ColonyId id ) -> Colony& {
     LUA_CHECK( st, o.exists( id ), "colony {} does not exist.",
-                id );
+               id );
     return o.colony_for( id );
   };
 };

@@ -30,6 +30,7 @@
 #include "src/luapp/as.hpp"
 #include "src/luapp/error.hpp"
 #include "src/luapp/ext-base.hpp"
+#include "src/luapp/ext-refl.hpp"
 #include "src/luapp/register.hpp"
 #include "src/luapp/rstring.hpp"
 #include "src/luapp/state.hpp"
@@ -152,11 +153,10 @@ LUA_FN( throwing, int, int x ) {
   return x + 1;
 };
 
-LUA_FN( coord_test, Coord, Coord const& coord ) {
-  auto new_coord = coord;
-  new_coord.x += 1;
-  new_coord.y += 1;
-  return new_coord;
+LUA_FN( coord_test, Coord&, Coord& coord ) {
+  coord.x += 1;
+  coord.y += 1;
+  return coord;
 }
 
 LUA_FN( opt_test, lua_expect<string>,
@@ -168,11 +168,16 @@ LUA_FN( opt_test, lua_expect<string>,
   return to_string( n );
 }
 
-LUA_FN( opt_test2, lua_expect<Coord>,
-        lua_expect<Coord> const& maybe_coord ) {
-  if( !maybe_coord ) return Coord{ .x = 5, .y = 7 };
-  return Coord{ .x = maybe_coord->x + 1,
-                .y = maybe_coord->y + 1 };
+LUA_FN( opt_test2, lua_expect<Coord&>,
+        lua_expect<Coord&> const maybe_coord ) {
+  if( !maybe_coord ) {
+    maybe_coord->x = 5;
+    maybe_coord->y = 7;
+    return *maybe_coord;
+  }
+  ++maybe_coord->x;
+  ++maybe_coord->y;
+  return *maybe_coord;
 }
 
 TEST_CASE( "[lua] after initialization" ) {
@@ -350,16 +355,6 @@ TEST_CASE( "[lua] after initialization" ) {
                  "values returned by Lua were not convertible "
                  "to that native type.  The Lua values received "
                  "were: [string]." } );
-
-    // Coord
-    REQUIRE(
-        st.script.run_safe<Coord>( "return nil" ).has_error() );
-    REQUIRE( st.script.run_safe<Coord>( "return {x=9, y=8}" ) ==
-             Coord{ .x = 9, .y = 8 } );
-    REQUIRE( st.script.run_safe<Coord>( "return 'hello'" )
-                 .has_error() );
-    REQUIRE(
-        st.script.run_safe<Coord>( "return 5" ).has_error() );
   }
 }
 

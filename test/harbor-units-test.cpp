@@ -758,9 +758,9 @@ TEST_CASE(
     // where we cannot find any where to place the unit.
     for( Rect const r :
          gfx::subrects( w.terrain().world_rect_tiles() ) )
-      if( w.terrain().square_at( r.upper_left() ).surface ==
+      if( w.terrain().square_at( r.origin ).surface ==
           e_surface::water )
-        w.add_unit_on_map( e_unit_type::caravel, r.upper_left(),
+        w.add_unit_on_map( e_unit_type::caravel, r.origin,
                            e_player::french );
 
     REQUIRE( find_new_world_arrival_square(

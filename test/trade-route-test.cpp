@@ -1146,8 +1146,8 @@ TEST_CASE( "[trade-route] create_trade_route_object" ) {
     .name   = "some route",
     .player = english,
     .type   = land,
-    .stops  = { { .target = TradeRouteTarget::harbor{} },
-                { .target = TradeRouteTarget::colony{ .colony_id =
+    .stops = { { .target = TradeRouteTarget::harbor{} },
+               { .target = TradeRouteTarget::colony{ .colony_id =
                                                          3 } } },
   };
   REQUIRE( f() == expected );
@@ -1382,9 +1382,9 @@ TEST_CASE( "[trade-route] select_trade_route" ) {
 
   route_ids = { 2, 4 };
   config    = {
-       .msg     = "Select Trade Route for [Caravel]:",
-       .options = { { .key = "2", .display_name = "sea.2" },
-                    { .key = "4", .display_name = "sea.4" } } };
+    .msg     = "Select Trade Route for [Caravel]:",
+    .options = { { .key = "2", .display_name = "sea.2" },
+                 { .key = "4", .display_name = "sea.4" } } };
   w.gui().EXPECT__choice( config ).returns( nothing );
   REQUIRE( f( ship ) == nothing );
   w.gui().EXPECT__choice( config ).returns( "4" );
@@ -1392,9 +1392,9 @@ TEST_CASE( "[trade-route] select_trade_route" ) {
 
   route_ids = { 1, 3 };
   config    = {
-       .msg     = "Select Trade Route for [Wagon Train]:",
-       .options = { { .key = "1", .display_name = "land.1" },
-                    { .key = "3", .display_name = "land.3" } } };
+    .msg     = "Select Trade Route for [Wagon Train]:",
+    .options = { { .key = "1", .display_name = "land.1" },
+                 { .key = "3", .display_name = "land.3" } } };
   w.gui().EXPECT__choice( config ).returns( nothing );
   REQUIRE( f( wagon ) == nothing );
   w.gui().EXPECT__choice( config ).returns( "1" );
@@ -2354,8 +2354,8 @@ TEST_WORLD( "[trade-route] evolve_trade_route_human" ) {
       .value()
       .en_route_to_stop = 1;
 
-  for( point const tile : gfx::rect_iterator(
-           terrain().world_rect_tiles().to_gfx() ) )
+  for( point const tile :
+       gfx::rect_iterator( terrain().world_rect_tiles() ) )
     make_clear( tile, wagon.player_type() );
 
   expected = EvolveTradeRoute::abort_no_path{};

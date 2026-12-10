@@ -38,8 +38,7 @@ TEST_CASE( "[text] rendered_text_size (no crash on empty)" ) {
 
   auto const f = [&] [[clang::noinline]] {
     return rendered_text_size( textometer, text_layout, r_info,
-                               text )
-        .to_gfx();
+                               text );
   };
 
   textometer.EXPECT__font_height().returns( 10 );

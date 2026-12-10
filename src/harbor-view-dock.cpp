@@ -295,9 +295,9 @@ wait<> HarborDockUnits::drop( HarborDraggableObject const& o,
 
 void HarborDockUnits::draw( rr::Renderer& renderer,
                             Coord const coord ) const {
-  point const mouse_pos = input::current_mouse_position()
-                              .to_gfx()
-                              .point_becomes_origin( coord );
+  point const mouse_pos =
+      input::current_mouse_position().point_becomes_origin(
+          coord );
   // Because of how the units are layered on top of each other,
   // we need to iterate backwards to find the unit that is high-
   // lighted (if any) first before we start drawing, given that
@@ -339,9 +339,9 @@ void HarborDockUnits::draw( rr::Renderer& renderer,
              .y = dock_layout.dock_row_start.y - 32 };
     e_unit_type const guard = e_unit_type::regular;
     int const spacing       = trimmed_area_for_unit_type( guard )
-                            .horizontal_slice()
-                            .len +
-                        2;
+                                  .horizontal_slice()
+                                  .len +
+                              2;
     for( int i = 0; i < 2; ++i ) {
       render_unit_type( renderer, p, guard,
                         UnitRenderOptions{} );

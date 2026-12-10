@@ -1585,4 +1585,8 @@ point operator*( point const p, size const s ) {
   return point{ .x = p.x * s.w, .y = p.y * s.h };
 }
 
+size operator*( size const l, size const r ) {
+  return size{ .w = l.w * r.w, .h = l.h * r.h };
+}
+
 } // namespace gfx

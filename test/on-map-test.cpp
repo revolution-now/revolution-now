@@ -441,14 +441,14 @@ TEST_CASE( "[on-map] non-interactive: removes LCR" ) {
   square.lost_city_rumor = true;
 
   // Before.
-  REQUIRE( W.units().coord_for( unit_id ).to_gfx() == kSrc );
+  REQUIRE( W.units().coord_for( unit_id ) == kSrc );
   REQUIRE( square.lost_city_rumor );
 
   TestingOnlyUnitOnMapMover::to_map_non_interactive(
       W.ss(), W.map_updater(), unit_id, { .x = 0, .y = 1 } );
 
   // After.
-  REQUIRE( W.units().coord_for( unit_id ).to_gfx() == kDst );
+  REQUIRE( W.units().coord_for( unit_id ) == kDst );
   REQUIRE_FALSE( square.lost_city_rumor );
 }
 

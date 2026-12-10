@@ -605,11 +605,10 @@ find_occupied_surrounding_colony_squares(
                   Delta{ .w = 5, .h = 5 } )
           .with_inc_size();
   for( Rect const square : gfx::subrects( search_space ) ) {
-    if( !ss.terrain.square_exists( square.upper_left() ) )
-      continue;
-    if( square.upper_left() == loc ) continue;
+    if( !ss.terrain.square_exists( square.origin ) ) continue;
+    if( square.origin == loc ) continue;
     maybe<ColonyId> const colony_id =
-        ss.colonies.maybe_from_coord( square.upper_left() );
+        ss.colonies.maybe_from_coord( square.origin );
     if( !colony_id.has_value() ) continue;
     Colony const& other_colony =
         ss.colonies.colony_for( *colony_id );

@@ -457,9 +457,9 @@ void HarborMarketCommodities::draw( rr::Renderer& renderer,
   render_sprite( renderer, layout_.exit_sign.nw(),
                  layout_.exit_sign_tile );
 
-  point const mouse_pos = input::current_mouse_position()
-                              .to_gfx()
-                              .point_becomes_origin( coord );
+  point const mouse_pos =
+      input::current_mouse_position().point_becomes_origin(
+          coord );
 
   bool const hover_over_exit =
       mouse_pos.is_inside( layout_.exit_sign );

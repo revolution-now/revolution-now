@@ -350,7 +350,7 @@ vector<Coord> unit_visible_squares(
       largest_possible_sighting_radius() * 2 + 1;
   res.reserve( largest_block_size * largest_block_size );
   for( Rect rect : gfx::subrects( possible ) ) {
-    point const coord = rect.upper_left();
+    point const coord = rect.origin;
     maybe<MapSquare const&> square =
         terrain.maybe_square_at( coord );
     if( !square.has_value() ) continue;

@@ -89,8 +89,7 @@ bool last_unit_input_is_in_stack_indirect(
 // dered.
 gfx::rect LandViewRenderer::get_render_rect_for_tile(
     gfx::point const tile ) const {
-  gfx::size const delta_in_tiles =
-      tile - covered_.upper_left().to_gfx();
+  gfx::size const delta_in_tiles = tile - covered_.origin;
   gfx::size const delta_in_pixels =
       delta_in_tiles * g_tile_delta.w;
   return gfx::rect{ .origin = gfx::point{} + delta_in_pixels,
@@ -99,8 +98,7 @@ gfx::rect LandViewRenderer::get_render_rect_for_tile(
 
 Rect LandViewRenderer::get_render_rect_for_tile(
     Coord tile ) const {
-  return Rect::from_gfx(
-      get_render_rect_for_tile( tile.to_gfx() ) );
+  return get_render_rect_for_tile( tile );
 }
 
 vector<GenericUnitId> land_view_unit_stack(
@@ -180,8 +178,7 @@ void LandViewRenderer::render_units_on_square(
   if( sorted.empty() ) return;
   GenericUnitId const max_defense = sorted[0];
 
-  Coord const where =
-      get_render_rect_for_tile( tile ).upper_left();
+  Coord const where = get_render_rect_for_tile( tile ).origin;
   bool const multiple_units     = ( sorted.size() > 1 );
   e_flag_count const flag_count = !multiple_units
                                       ? e_flag_count::single
@@ -222,8 +219,8 @@ LandViewRenderer::units_to_render() const {
     // Iterate over covered tiles.
     for( Rect tile : gfx::subrects( covered_ ) )
       for( GenericUnitId generic_id :
-           ss_.units.from_coord( tile.upper_left() ) )
-        res.emplace_back( tile.upper_left(), generic_id );
+           ss_.units.from_coord( tile.origin ) )
+        res.emplace_back( tile.origin, generic_id );
   }
   return res;
 }
@@ -419,8 +416,7 @@ void LandViewRenderer::render_units_impl() const {
   auto render_impl = [&]( GenericUnitId id, auto const& f ) {
     Coord const tile =
         coord_for_unit_multi_ownership_or_die( ss_, id );
-    Coord const where =
-        get_render_rect_for_tile( tile ).upper_left();
+    Coord const where = get_render_rect_for_tile( tile ).origin;
     bool const multiple_units =
         ss_.units.from_coord( tile ).size() > 1;
     e_flag_count const flag_count = multiple_units
@@ -562,8 +558,7 @@ void LandViewRenderer::render_units_impl() const {
     if( !anim->target.has_value() ) {
       Coord const tile =
           coord_for_unit_multi_ownership_or_die( ss_, id );
-      Coord const loc =
-          get_render_rect_for_tile( tile ).upper_left();
+      Coord const loc = get_render_rect_for_tile( tile ).origin;
       // Render and depixelate both the unit and the flag.
       SCOPED_RENDERER_MOD_SET(
           painter_mods.depixelate.hash_anchor, loc );
@@ -597,8 +592,7 @@ void LandViewRenderer::render_units_impl() const {
     if( !anim->target.has_value() ) {
       Coord const tile =
           coord_for_unit_multi_ownership_or_die( ss_, id );
-      Coord const loc =
-          get_render_rect_for_tile( tile ).upper_left();
+      Coord const loc = get_render_rect_for_tile( tile ).origin;
       // Render and depixelate both the unit and the flag.
       SCOPED_RENDERER_MOD_SET(
           painter_mods.depixelate.hash_anchor, loc );
@@ -641,7 +635,7 @@ void LandViewRenderer::render_units_impl() const {
 Coord LandViewRenderer::dwelling_pixel_coord_from_tile(
     Coord tile ) const {
   Coord const pixel_coord =
-      get_render_rect_for_tile( tile ).upper_left() -
+      get_render_rect_for_tile( tile ).origin -
       Delta{ .w = 6, .h = 6 };
   return pixel_coord;
 }
@@ -662,7 +656,7 @@ void LandViewRenderer::render_dwelling_depixelate(
   // As usual, the hash anchor coord is arbitrary so long as
   // its position is fixed relative to the sprite.
   Coord const hash_anchor =
-      get_render_rect_for_tile( tile ).upper_left();
+      get_render_rect_for_tile( tile ).origin;
   SCOPED_RENDERER_MOD_SET( painter_mods.depixelate.stage,
                            depixelate.stage );
   SCOPED_RENDERER_MOD_SET( painter_mods.depixelate.hash_anchor,
@@ -699,8 +693,8 @@ void LandViewRenderer::render_input_overrun_indicator() const {
                              .hourglass_hold_time;
   auto const kFadeTime = config_land_view.input_overrun_detection
                              .hourglass_fade_time;
-  double alpha     = 1.0;
-  auto const delta = Clock_t::now() - indicator.start_time;
+  double alpha         = 1.0;
+  auto const delta     = Clock_t::now() - indicator.start_time;
   if( delta > kHoldTime ) {
     auto fade_time = clamp(
         duration_cast<chrono::milliseconds>( delta - kHoldTime ),
@@ -709,14 +703,14 @@ void LandViewRenderer::render_input_overrun_indicator() const {
     alpha = 1.0 - alpha;
   }
   SCOPED_RENDERER_MOD_MUL( painter_mods.alpha, alpha );
-  render_sprite( renderer, indicator_render_rect.upper_left(),
+  render_sprite( renderer, indicator_render_rect.origin,
                  e_tile::lift_key );
 }
 
 Coord LandViewRenderer::colony_pixel_coord_from_tile(
     Coord tile ) const {
   Coord const pixel_coord =
-      get_render_rect_for_tile( tile ).upper_left() -
+      get_render_rect_for_tile( tile ).origin -
       Delta{ .w = 6, .h = 6 };
   return pixel_coord;
 }
@@ -756,7 +750,7 @@ void LandViewRenderer::render_colony_depixelate(
   // As usual, the hash anchor coord is arbitrary so long as
   // its position is fixed relative to the sprite.
   Coord const hash_anchor =
-      get_render_rect_for_tile( colony.location ).upper_left();
+      get_render_rect_for_tile( colony.location ).origin;
   SCOPED_RENDERER_MOD_SET( painter_mods.depixelate.stage,
                            animation.stage );
   SCOPED_RENDERER_MOD_SET( painter_mods.depixelate.hash_anchor,
@@ -822,7 +816,7 @@ void LandViewRenderer::render_units() const {
 
 void LandViewRenderer::render_dwellings() const {
   for( gfx::point const p : gfx::rect_iterator( covered_ ) ) {
-    Coord const tile                = Coord::from_gfx( p );
+    Coord const tile                = p;
     maybe<Dwelling const&> dwelling = viz_->dwelling_at( tile );
     if( !dwelling.has_value() ) continue;
     if( auto anim = lv_animator_.dwelling_animation( tile );
@@ -884,7 +878,7 @@ void LandViewRenderer::render_colonies() const {
   // we need to render colonies that are beyond the `covered`
   // rect.
   for( gfx::point const p : gfx::rect_iterator( covered_ ) ) {
-    Coord const tile            = Coord::from_gfx( p );
+    Coord const tile            = p;
     maybe<Colony const&> colony = viz_->colony_at( tile );
     if( !colony.has_value() ) continue;
     if( auto anim = lv_animator_.colony_animation( tile );
@@ -1069,12 +1063,12 @@ void LandViewRenderer::render_goto(
 
   if( !end_tile.is_inside( viewport_.world_rect_tiles() ) ) {
     e_tile const sprite =
-        end_tile.x >= viewport_.world_rect_tiles().right_edge()
+        end_tile.x >= viewport_.world_rect_tiles().e()
             ? e_tile::goto_arrow_e
             : e_tile::goto_arrow_w;
     int const kOffset = 10;
     size const offset =
-        end_tile.x >= viewport_.world_rect_tiles().right_edge()
+        end_tile.x >= viewport_.world_rect_tiles().e()
             ? size{ .w = -kOffset }
             : size{ .w = +kOffset };
     draw_sprite( sprite, offset );

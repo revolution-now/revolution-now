@@ -133,7 +133,7 @@ event_t from_SDL( IEngine& engine, ::SDL_Event sdl_event ) {
   int const scale_factor = get_resolution( engine )
                                .member( &gfx::Resolution::scale )
                                .value_or( 1 );
-  mouse -= Delta::from_gfx( viewport_offset );
+  mouse -= viewport_offset;
   mouse.x /= scale_factor;
   mouse.y /= scale_factor;
 
@@ -454,7 +454,7 @@ void update_mouse_pos_with_viewport_change(
   p += old_resolution.viewport.origin.distance_from_origin();
   p -= new_resolution.viewport.origin.distance_from_origin();
   p /= new_resolution.scale;
-  g_prev_mouse_pos = Coord::from_gfx( p );
+  g_prev_mouse_pos = p;
 }
 
 /****************************************************************

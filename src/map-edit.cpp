@@ -178,7 +178,7 @@ struct MapEditPlane::Impl : public IPlane, public IMenuHandler {
 
   bool on_input( input::event_t const& event ) override {
     input::event_t event_translated = mouse_origin_moved_by(
-        event, canvas_.upper_left().distance_from_origin() );
+        event, canvas_.origin.distance_from_origin() );
     input_.send( event_translated );
     if( event_translated.holds<input::win_event_t>() )
       // Generally we should return no here because this is an
@@ -551,8 +551,8 @@ wait<bool> MapEditPlane::Impl::handle_event(
   Coord click_pos = event.pos;
   if( left && click_pos.is_inside( toolbar_rect() ) ) {
     co_await click_on_toolbar(
-        Coord{} + ( click_pos - toolbar_rect().upper_left() ) /
-                      g_tile_delta );
+        Coord{} +
+        ( click_pos - toolbar_rect().origin ) / g_tile_delta );
     co_return false;
   }
   if( auto maybe_tile =
@@ -596,7 +596,7 @@ void MapEditPlane::Impl::render_toolbar(
       toolbar_rect().with_new_right_edge(
           0 + renderer.logical_screen_size().w ),
       gfx::pixel::black() );
-  Coord where = toolbar_rect().upper_left();
+  Coord where = toolbar_rect().origin;
   for( editor::e_toolbar_item item :
        refl::enum_values<editor::e_toolbar_item> ) {
     render_sprite( renderer, where, g_toolbar_items[item].tile );
@@ -607,7 +607,7 @@ void MapEditPlane::Impl::render_toolbar(
           gfx::pixel::green() );
     where.x += g_tile_delta.w;
   }
-  painter.draw_horizontal_line( toolbar_rect().lower_left(),
+  painter.draw_horizontal_line( toolbar_rect().sw(),
                                 renderer.logical_screen_size().w,
                                 gfx::pixel::black() );
 }

@@ -217,7 +217,7 @@ void ColViewBuildings::draw( rr::Renderer& renderer,
     painter.draw_empty_rect(
         rect, rr::Painter::e_border_mode::in_out, BROWN_COLOR );
     rr::Typer typer = renderer.typer(
-        rect.upper_left() + Delta{ .w = 2 } + Delta{ .h = 2 },
+        rect.origin + Delta{ .w = 2 } + Delta{ .h = 2 },
         BROWN_COLOR );
     maybe<e_colony_building> const building =
         building_for_slot( colony_, slot );

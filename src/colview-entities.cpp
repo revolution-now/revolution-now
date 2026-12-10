@@ -379,9 +379,8 @@ class TitleBar : public ui::View, public ColonySubView {
                              gfx::pixel::wood() );
     rr::Typer typer = renderer.typer( rr::TextLayout{} );
     typer.set_color( pixel::banana() );
-    typer.set_position(
-        gfx::centered_in( typer.dimensions_for_line( msg_ ),
-                          bounds( coord ).to_gfx() ) );
+    typer.set_position( gfx::centered_in(
+        typer.dimensions_for_line( msg_ ), bounds( coord ) ) );
     typer.write( msg_ );
   }
 
@@ -519,8 +518,7 @@ class MarketCommodities
       if( *comm_it == dragging_.member( &Commodity::type ) )
         label.value = 0;
       render_commodity_annotated_16(
-          renderer,
-          rect.upper_left() + rendered_commodity_offset(),
+          renderer, rect.origin + rendered_commodity_offset(),
           *comm_it,
           CommodityRenderStyle{ .label  = label,
                                 .dulled = false } );
@@ -706,7 +704,7 @@ class CargoView : public ui::View,
     for( int idx{ 0 }; idx < max_slots_drawable(); ++idx ) {
       UNWRAP_CHECK( info, slot_rect_from_idx( idx ) );
       auto [is_open, relative_rect] = info;
-      Rect rect = relative_rect.as_if_origin_were( coord );
+      Rect rect = relative_rect.origin_becomes_point( coord );
       if( !is_open ) {
         painter.draw_solid_rect(
             rect.shifted_by( Delta{ .w = 1, .h = 0 } ),
@@ -736,14 +734,14 @@ class CargoView : public ui::View,
           overload_visit(
               cargo.contents,
               [&]( Cargo::unit u ) {
-                render_unit( renderer, rect.upper_left(),
+                render_unit( renderer, rect.origin,
                              ss_.units.unit_for( u.id ),
                              UnitRenderOptions{} );
               },
               [&]( Cargo::commodity const& c ) {
                 render_commodity_annotated_16(
                     renderer,
-                    rect.upper_left() +
+                    rect.origin +
                         kCommodityInCargoHoldRenderingOffset,
                     c.obj );
               } );
@@ -958,7 +956,7 @@ class CargoView : public ui::View,
           [rect = rect]( Cargo::unit ) { return rect; },
           [rect = rect]( Cargo::commodity const& ) {
             return Rect::from(
-                rect.upper_left() +
+                rect.origin +
                     kCommodityInCargoHoldRenderingOffset,
                 kCommodityTileSize );
           } ) };
@@ -1184,7 +1182,7 @@ class UnitsAtGateColonyView
                              BROWN_COLOR );
     for( auto [unit_id, unit_pos] : positioned_units_ ) {
       if( dragging_ == unit_id ) continue;
-      Coord draw_pos   = unit_pos.as_if_origin_were( coord );
+      Coord draw_pos   = unit_pos.origin_becomes_point( coord );
       Unit const& unit = ss_.units.unit_for( unit_id );
       UnitFlagRenderInfo const flag_info =
           euro_unit_flag_render_info( unit, /*viewer=*/nothing,
@@ -1771,10 +1769,11 @@ struct CompositeColSubView : public ui::InvisibleView,
       if( !coord.is_inside( pos_view.rect() ) ) continue;
       maybe<PositionedDraggableSubView<ColViewObject>> p_view =
           ptrs_[i]->view_here(
-              coord.with_new_origin( pos_view.coord ) );
+              coord.point_becomes_origin( pos_view.coord ) );
       if( !p_view ) continue;
       p_view->upper_left =
-          p_view->upper_left.as_if_origin_were( pos_view.coord );
+          p_view->upper_left.origin_becomes_point(
+              pos_view.coord );
       return p_view;
     }
     if( coord.is_inside( bounds( {} ) ) )
@@ -1791,10 +1790,10 @@ struct CompositeColSubView : public ui::InvisibleView,
       if( !coord.is_inside( pos_view.rect() ) ) continue;
       maybe<DraggableObjectWithBounds<ColViewObject>> obj =
           ptrs_[i]->object_here(
-              coord.with_new_origin( pos_view.coord ) );
+              coord.point_becomes_origin( pos_view.coord ) );
       if( !obj ) continue;
       obj->bounds =
-          obj->bounds.as_if_origin_were( pos_view.coord );
+          obj->bounds.origin_becomes_point( pos_view.coord );
       return obj;
     }
     // This view itself has no objects.
@@ -1833,9 +1832,8 @@ void recomposite( IEngine& engine, SS& ss, TS& ts,
   auto* const p_title_view = title_bar.get();
   g_composition.entities[e_colview_entity::title_bar] =
       title_bar.get();
-  pos = Coord{};
-  Y const title_bar_bottom =
-      title_bar->bounds( pos ).bottom_edge();
+  pos                      = Coord{};
+  Y const title_bar_bottom = title_bar->bounds( pos ).bottom();
   views.push_back( ui::OwningPositionedView{
     .view = std::move( title_bar ), .coord = pos } );
 
@@ -1848,9 +1846,9 @@ void recomposite( IEngine& engine, SS& ss, TS& ts,
       engine, ss, ts, player, colony, comm_block_width );
   g_composition.entities[e_colview_entity::commodities] =
       market_commodities.get();
-  pos = Coord::from_gfx( gfx::centered_at_bottom(
+  pos = gfx::centered_at_bottom(
       market_commodities->delta(),
-      Rect::from( Coord{}, canvas_size ) ) );
+      Rect::from( Coord{}, canvas_size ) );
   auto const market_commodities_top = pos.y;
   views.push_back( ui::OwningPositionedView{
     .view = std::move( market_commodities ), .coord = pos } );
@@ -1868,7 +1866,7 @@ void recomposite( IEngine& engine, SS& ss, TS& ts,
       population_view.get();
   pos = Coord{ .x = 0, .y = middle_strip_top };
   X const population_right_edge =
-      population_view->bounds( pos ).right_edge();
+      population_view->bounds( pos ).e();
   views.push_back( ui::OwningPositionedView{
     .view = std::move( population_view ), .coord = pos } );
 
@@ -1881,9 +1879,8 @@ void recomposite( IEngine& engine, SS& ss, TS& ts,
       cargo_view.get();
   pos = Coord{ .x = population_right_edge,
                .y = middle_strip_top + 32 + 16 };
-  X const cargo_right_edge =
-      cargo_view->bounds( pos ).right_edge();
-  auto* p_cargo_view = cargo_view.get();
+  X const cargo_right_edge = cargo_view->bounds( pos ).e();
+  auto* p_cargo_view       = cargo_view.get();
   views.push_back( ui::OwningPositionedView{
     .view = std::move( cargo_view ), .coord = pos } );
 
@@ -1930,7 +1927,7 @@ void recomposite( IEngine& engine, SS& ss, TS& ts,
   pos = g_composition.entities[e_colview_entity::title_bar]
             ->view()
             .bounds( Coord{} )
-            .lower_right() -
+            .se() -
         Delta{ .w = land_view->delta().w };
   X const land_view_left_edge = pos.x;
   views.push_back( ui::OwningPositionedView{

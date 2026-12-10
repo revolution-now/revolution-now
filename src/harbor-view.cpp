@@ -170,7 +170,7 @@ struct HarborPlane : public IPlane {
         [&]( HarborDraggableObject::cargo_commodity const& o ) {
           render_commodity_20(
               renderer,
-              sprite_upper_left.to_gfx() +
+              sprite_upper_left +
                   kLabeledCommodity20CargoRenderOffset,
               o.comm.type );
         } );

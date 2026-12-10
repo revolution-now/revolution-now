@@ -120,8 +120,6 @@ struct UnitsState {
   UnitOwnership::harbor& harbor_view_state_of( UnitId id );
 
   std::unordered_set<GenericUnitId> const& from_coord(
-      Coord const& c ) const;
-  std::unordered_set<GenericUnitId> const& from_coord(
       gfx::point tile ) const;
 
   std::unordered_map<Coord,

@@ -409,7 +409,7 @@ struct DifficultyScreen : public IPlane {
     for( const auto& [difficulty, cell] : l.cells ) {
       rect const click_area{ .origin = cell.plate_origin,
                              .size   = kPlateSize };
-      if( event.pos.to_gfx().is_inside( click_area ) )
+      if( event.pos.is_inside( click_area ) )
         highlighted_ = difficulty;
     }
 
@@ -427,7 +427,7 @@ struct DifficultyScreen : public IPlane {
     if( !layout_ ) return false;
     auto const& l = *layout_;
 
-    if( event.pos.to_gfx().is_inside(
+    if( event.pos.is_inside(
             l.instructions_cell.select_rect ) ) {
       result_.set_value( selected_ );
     } else {
@@ -436,7 +436,7 @@ struct DifficultyScreen : public IPlane {
       for( const auto& [difficulty, cell] : l.cells ) {
         rect const click_area{ .origin = cell.plate_origin,
                                .size   = kPlateSize };
-        if( event.pos.to_gfx().is_inside( click_area ) )
+        if( event.pos.is_inside( click_area ) )
           selected_ = difficulty;
       }
     }

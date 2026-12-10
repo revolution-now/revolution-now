@@ -348,12 +348,12 @@ wait<> drag_drop_routine(
   // Next check if there is an object under the cursor.
   maybe<DraggableObjectWithBounds<Draggable>> const
       source_bounded_object = source_view.object_here(
-          origin.with_new_origin( source_upper_left ) );
+          origin.point_becomes_origin( source_upper_left ) );
   if( !source_bounded_object )
     NO_DRAG( "there is no object under the cursor." );
   Draggable source_object = source_bounded_object->obj;
   Rect source_object_bounds =
-      source_bounded_object->bounds.as_if_origin_were(
+      source_bounded_object->bounds.origin_becomes_point(
           source_upper_left );
 
   // Next check if source view allows dragging from that spot.
@@ -366,7 +366,7 @@ wait<> drag_drop_routine(
 
   bool can_drag = drag_source.try_drag(
       source_object,
-      origin.with_new_origin( source_upper_left ) );
+      origin.point_becomes_origin( source_upper_left ) );
   // This ensures that if the coroutine is interrupted somewhere
   // during the drag (e.g. early return, or cancellation) then
   // the source object will be told about it so that it can go
@@ -386,7 +386,7 @@ wait<> drag_drop_routine(
     .indicator            = e_drag_status_indicator::none,
     .source_requests_edit = event.mod.shf_down,
     .where                = origin,
-    .click_offset = origin - source_object_bounds.upper_left(),
+    .click_offset         = origin - source_object_bounds.origin,
   };
   SCOPE_EXIT { drag_state = nothing; };
 
@@ -468,7 +468,7 @@ wait<> drag_drop_routine(
     if( !maybe_drag_sink ) continue;
     IDragSink<Draggable>& drag_sink = *maybe_drag_sink;
     Coord sink_coord =
-        mouse_pos.with_new_origin( target_upper_left );
+        mouse_pos.point_becomes_origin( target_upper_left );
     // Assume the drag won't work unless we find out otherwise.
     drag_state->indicator = e_drag_status_indicator::bad;
 
@@ -598,7 +598,7 @@ wait<> drag_drop_routine(
       // sure that the source can handle it.
       bool can_drag = drag_source.try_drag(
           source_object,
-          origin.with_new_origin( source_upper_left ) );
+          origin.point_becomes_origin( source_upper_left ) );
       if( !can_drag ) {
         // The source and sink can't negotiate a way to make this
         // drag work, so cancel it.
@@ -639,7 +639,7 @@ wait<> drag_drop_routine(
       // sure that the source can handle it.
       bool can_drag = drag_source.try_drag(
           source_object,
-          origin.with_new_origin( source_upper_left ) );
+          origin.point_becomes_origin( source_upper_left ) );
       if( !can_drag ) {
         // The source and sink can't negotiate a way to make this
         // drag work, so cancel it.
@@ -708,7 +708,7 @@ wait<> drag_drop_routine(
     // method to get skipped, which may not be desirable.
     co_await drag_source.post_successful_source(
         source_object,
-        origin.with_new_origin( source_upper_left ) );
+        origin.point_becomes_origin( source_upper_left ) );
     co_await drag_sink.post_successful_sink(
         source_object, *source_entity, sink_coord );
 

@@ -46,6 +46,9 @@
 #include "base/to-str-ext-chrono.hpp" // IWYU pragma: keep
 #include "base/to-str-ext-std.hpp"    // IWYU pragma: keep
 
+// C++ standard library
+#include <cmath>
+
 using namespace std;
 
 namespace rn {
@@ -395,12 +398,12 @@ wait<> LandViewAnimator::slide_throttler_talk( co::latch& hold,
 }
 
 wait<> LandViewAnimator::ensure_visible( Coord const tile ) {
-  return ensure_visible( tile.to_gfx() );
+  return ensure_visible( tile );
 }
 
 wait<> LandViewAnimator::ensure_visible(
     gfx::point const tile ) {
-  if( !ss_.terrain.square_exists( Coord::from_gfx( tile ) ) ) {
+  if( !ss_.terrain.square_exists( tile ) ) {
     // We could have a situation where a ship is being animated
     // to move off the map edge to sail the high seas, and so
     // someone might end up calling this with such a tile. Even
@@ -424,7 +427,7 @@ wait<> LandViewAnimator::ensure_visible_unit(
       coord, coord_for_unit_multi_ownership( ss_, id ),
       "cannot obtain map coordinate for unit ID {}: {}", id,
       ss_.units.euro_unit_for( id ).refl() );
-  co_await ensure_visible( coord.to_gfx() );
+  co_await ensure_visible( coord );
 }
 
 // In this function we can assume that the `primitive` argument
@@ -448,8 +451,7 @@ wait<> LandViewAnimator::animate_action_primitive(
       break;
     }
     CASE( ensure_tile_visible ) {
-      co_await ensure_visible(
-          ensure_tile_visible.tile.to_gfx() );
+      co_await ensure_visible( ensure_tile_visible.tile );
       hold.count_down();
       break;
     }

@@ -129,11 +129,10 @@ void render_unit_flag( rr::Renderer& renderer, Coord where,
                        UnitFlagRenderInfo const& flag_info ) {
   if( flag_info.stacked )
     render_unit_flag_single(
-        renderer,
-        where.to_gfx() + flag_info.offsets.offset_stacked,
+        renderer, where + flag_info.offsets.offset_stacked,
         flag_info );
   render_unit_flag_single(
-      renderer, where.to_gfx() + flag_info.offsets.offset_first,
+      renderer, where + flag_info.offsets.offset_first,
       flag_info );
 }
 
@@ -492,7 +491,7 @@ void render_colony( rr::Renderer& renderer, Coord const where,
     UNWRAP_CHECK_T( Player const& player,
                     ss.players.players[colony.player] );
     point const flag_pos =
-        where.to_gfx().moved_right( 9 ).moved_down( 2 );
+        where.moved_right( 9 ).moved_down( 2 );
     if( is_ref( colony.player ) ) {
       e_player const colonial_player_type =
           colonial_player_for( nation_for( colony.player ) );

@@ -70,10 +70,10 @@ int turns_needed_for_high_seas(
   // that information is not available then just assume east
   // edge.
   Coord sailed_from = harbor_state.sailed_from.value_or(
-      terrain_state.world_rect_tiles().lower_right() );
+      terrain_state.world_rect_tiles().se() );
 
   if( sailed_from.x >=
-      terrain_state.world_rect_tiles().right_edge() / 2 )
+      terrain_state.world_rect_tiles().right() / 2 )
     return config_harbor.high_seas_turns_east;
 
   // We're on the west.

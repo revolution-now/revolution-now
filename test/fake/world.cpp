@@ -283,7 +283,7 @@ void World::init_player_maps() {
 
 MapSquare& World::square( point const p ) {
   ( *connectivity_ ) = {}; // mark as dirty.
-  return terrain().mutable_square_at( Coord::from_gfx( p ) );
+  return terrain().mutable_square_at( p );
 }
 
 RealTerrain& World::real_terrain() {
@@ -300,54 +300,47 @@ PlayerSquare& World::player_square(
       .mutable_terrain_use_with_care
       .mutable_player_terrain(
           player_type.value_or( default_player_type() ) )
-      .map[Coord::from_gfx( p )];
+      .map[p];
 }
 
 void World::add_forest( point const p ) {
-  map_updater_->modify_map_square(
-      Coord::from_gfx( p ), []( MapSquare& square ) {
-        square.overlay = e_land_overlay::forest;
-      } );
+  map_updater_->modify_map_square( p, []( MapSquare& square ) {
+    square.overlay = e_land_overlay::forest;
+  } );
 }
 
 void World::add_mountains( point const p ) {
-  map_updater_->modify_map_square(
-      Coord::from_gfx( p ), []( MapSquare& square ) {
-        square.overlay = e_land_overlay::mountains;
-      } );
+  map_updater_->modify_map_square( p, []( MapSquare& square ) {
+    square.overlay = e_land_overlay::mountains;
+  } );
 }
 
 void World::add_hills( point const p ) {
-  map_updater_->modify_map_square(
-      Coord::from_gfx( p ), []( MapSquare& square ) {
-        square.overlay = e_land_overlay::hills;
-      } );
+  map_updater_->modify_map_square( p, []( MapSquare& square ) {
+    square.overlay = e_land_overlay::hills;
+  } );
 }
 
 void World::add_road( point const p ) {
   map_updater_->modify_map_square(
-      Coord::from_gfx( p ),
-      []( MapSquare& square ) { square.road = true; } );
+      p, []( MapSquare& square ) { square.road = true; } );
 }
 
 void World::add_plow( point const p ) {
   map_updater_->modify_map_square(
-      Coord::from_gfx( p ),
-      []( MapSquare& square ) { square.irrigation = true; } );
+      p, []( MapSquare& square ) { square.irrigation = true; } );
 }
 
 void World::add_minor_river( point const p ) {
-  map_updater_->modify_map_square(
-      Coord::from_gfx( p ), []( MapSquare& square ) {
-        square.river = e_river::minor;
-      } );
+  map_updater_->modify_map_square( p, []( MapSquare& square ) {
+    square.river = e_river::minor;
+  } );
 }
 
 void World::add_major_river( point const p ) {
-  map_updater_->modify_map_square(
-      Coord::from_gfx( p ), []( MapSquare& square ) {
-        square.river = e_river::major;
-      } );
+  map_updater_->modify_map_square( p, []( MapSquare& square ) {
+    square.river = e_river::major;
+  } );
 }
 
 Unit& World::add_unit_in_port( e_unit_type type,
@@ -616,12 +609,12 @@ Dwelling& World::add_dwelling( point const tile,
                                e_tribe tribe ) {
   natives().create_or_get_tribe( tribe );
   DwellingId const id = natives().add_dwelling(
-      tribe, Coord::from_gfx( tile ),
+      tribe, tile,
       Dwelling{
         .population =
             config_natives.tribes[tribe].max_population,
       } );
-  set_road( map_updater(), Coord::from_gfx( tile ) );
+  set_road( map_updater(), tile );
   return natives().dwelling_for( id );
 }
 

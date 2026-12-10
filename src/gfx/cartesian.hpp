@@ -22,13 +22,6 @@
 // C++ standard library
 #include <algorithm>
 
-// TODO: temporary.
-namespace rn {
-struct Coord;
-struct Delta;
-struct Rect;
-}
-
 namespace gfx {
 
 struct drect;
@@ -127,14 +120,6 @@ struct size {
   int w = 0;
   int h = 0;
 
-  // Do some delayed type stuff so that we can break the circular
-  // reference of point<-->Delta since they both need to be in-
-  // terconvertible to each other for a smooth migration.
-  template<std::same_as<::rn::Delta> T = ::rn::Delta>
-  operator T() const {
-    return T{ .w = w, .h = h };
-  }
-
   [[nodiscard]] size with_w( int const new_w ) const {
     return size{ .w = new_w, .h = h };
   }
@@ -226,14 +211,6 @@ struct point {
 
   static point origin();
 
-  // Do some delayed type stuff so that we can break the circular
-  // reference of point<-->Coord since they both need to be in-
-  // terconvertible to each other for a smooth migration.
-  template<std::same_as<::rn::Coord> T = ::rn::Coord>
-  operator T() const {
-    return T{ .x = x, .y = y };
-  }
-
   [[nodiscard]] point point_becomes_origin( point p ) const;
   [[nodiscard]] point origin_becomes_point( point p ) const;
 
@@ -289,7 +266,7 @@ struct point {
   base::maybe<e_cdirection> cdirection_to( point dest ) const;
 
   // This will be a lexical ordering (y, then x) so that we can
-  // use Coords in contexts where they need some well-defined or-
+  // use points in contexts where they need some well-defined or-
   // dering.
   friend auto operator<=>( point const l, point const r ) {
     if( l.y != r.y ) return l.y <=> r.y;
@@ -372,15 +349,6 @@ struct interval {
 struct rect {
   point origin   = {}; // upper left when normalized.
   gfx::size size = {};
-
-  // Do some delayed type stuff so that we can break the circular
-  // reference of point<-->Rect since they both need to be inter-
-  // convertible to each other for a smooth migration.
-  template<std::same_as<::rn::Rect> T = ::rn::Rect>
-  operator T() const {
-    return T{
-      .x = origin.x, .y = origin.y, .w = size.w, .h = size.h };
-  }
 
   static rect from( point first, point opposite );
   static rect from( point first, struct size sz );
@@ -601,6 +569,7 @@ point find_placement( oriented_point const& op, size sz );
 [[nodiscard]] dpoint operator+( dsize const s, dpoint const p );
 
 [[nodiscard]] point operator*( point const p, size const s );
+[[nodiscard]] size operator*( size const l, size const r );
 
 /****************************************************************
 ** Strong typing/User-defined literals.

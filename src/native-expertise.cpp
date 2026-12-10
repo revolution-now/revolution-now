@@ -79,9 +79,9 @@ void add_outdoor_weights_around_square(
   //    x x x
   Rect const r = Rect::from( start, Delta{ .w = 1, .h = 1 } )
                      .with_border_added( 2 );
-  int count = 0; // for sanity checking.
+  int count    = 0; // for sanity checking.
   for( Rect sub_rect : gfx::subrects( r ) ) {
-    Coord const coord = sub_rect.upper_left();
+    Coord const coord = sub_rect.origin;
     Delta const delta = coord - start;
     // Remove corners.
     if( abs( delta.w ) + abs( delta.h ) >= 4 ) continue;

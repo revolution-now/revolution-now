@@ -149,11 +149,11 @@ Rect ColonyLandView::rect_for_unit( e_direction d ) const {
       NOT_IMPLEMENTED;
     }
     case e_render_mode::_6x6:
-      return Rect::from(
-          Coord{ .x = 1, .y = 1 }.moved( d ) * g_tile_delta *
-                  Delta{ .w = 2, .h = 2 } +
-              ( g_tile_delta / Delta{ .w = 2, .h = 2 } ),
-          g_tile_delta );
+      return Rect::from( Coord{ .x = 1, .y = 1 }.moved( d ) *
+                                 g_tile_delta *
+                                 Delta{ .w = 2, .h = 2 } +
+                             ( g_tile_delta / 2 ),
+                         g_tile_delta );
   }
 }
 
@@ -338,9 +338,8 @@ wait<> ColonyLandView::disown_dragged_object() {
 
 void ColonyLandView::draw_land_3x3( rr::Renderer& renderer,
                                     Coord const coord ) const {
-  point const mouse_pos =
-      input::current_mouse_position().to_gfx();
-  bool const hover = mouse_pos.is_inside( bounds( coord ) );
+  point const mouse_pos = input::current_mouse_position();
+  bool const hover      = mouse_pos.is_inside( bounds( coord ) );
 
   SCOPED_RENDERER_MOD_ADD(
       painter_mods.repos.translation2,
@@ -357,10 +356,11 @@ void ColonyLandView::draw_land_3x3( rr::Renderer& renderer,
   Coord const colony_square = colony_.location;
   VisibilityForPlayer const viz( ss_, player_.type );
   // Render terrain.
-  for( Rect const local_rect : gfx::subrects(
-           Rect{ .x = 0, .y = 0, .w = 3, .h = 3 } ) ) {
-    Coord const local_coord = local_rect.upper_left();
-    Coord world_square      = colony_square +
+  for( Rect const local_rect :
+       gfx::subrects( rect{ .origin = { .x = 0, .y = 0 },
+                            .size   = { .w = 3, .h = 3 } } ) ) {
+    Coord const local_coord = local_rect.origin;
+    Coord world_square = colony_square +
                          local_coord.distance_from_origin() -
                          Delta{ .w = 1, .h = 1 };
     render_terrain_square_merged(
@@ -385,10 +385,11 @@ void ColonyLandView::draw_land_3x3( rr::Renderer& renderer,
   // Render native dwellings.
   // FIXME: large dwellings (Inca) can spill over outside of the
   // land box; they need to somehow be clipped.
-  for( Rect const local_rect : gfx::subrects(
-           Rect{ .x = 0, .y = 0, .w = 3, .h = 3 } ) ) {
-    Coord const local_coord = local_rect.upper_left();
-    auto world_square       = colony_square +
+  for( Rect const local_rect :
+       gfx::subrects( rect{ .origin = { .x = 0, .y = 0 },
+                            .size   = { .w = 3, .h = 3 } } ) ) {
+    Coord const local_coord = local_rect.origin;
+    auto world_square = colony_square +
                         local_coord.distance_from_origin() -
                         Delta{ .w = 1, .h = 1 };
     // We always render the real thing when directly visible by a
@@ -405,9 +406,10 @@ void ColonyLandView::draw_land_3x3( rr::Renderer& renderer,
   }
 
   // Render native-owned land markers (totem poles).
-  for( Rect const local_rect : gfx::subrects(
-           Rect{ .x = 0, .y = 0, .w = 3, .h = 3 } ) ) {
-    Coord const local_coord = local_rect.upper_left();
+  for( Rect const local_rect :
+       gfx::subrects( rect{ .origin = { .x = 0, .y = 0 },
+                            .size   = { .w = 3, .h = 3 } } ) ) {
+    Coord const local_coord = local_rect.origin;
     static Coord const local_colony_loc =
         Coord{ .x = 1, .y = 1 };
     auto world_square = colony_square +
@@ -431,10 +433,11 @@ void ColonyLandView::draw_land_3x3( rr::Renderer& renderer,
   }
 
   // Render colonies.
-  for( Rect const local_rect : gfx::subrects(
-           Rect{ .x = 0, .y = 0, .w = 3, .h = 3 } ) ) {
-    Coord const local_coord = local_rect.upper_left();
-    auto world_square       = colony_square +
+  for( Rect const local_rect :
+       gfx::subrects( rect{ .origin = { .x = 0, .y = 0 },
+                            .size   = { .w = 3, .h = 3 } } ) ) {
+    Coord const local_coord = local_rect.origin;
+    auto world_square = colony_square +
                         local_coord.distance_from_origin() -
                         Delta{ .w = 1, .h = 1 };
     auto maybe_col_id =
@@ -443,7 +446,7 @@ void ColonyLandView::draw_land_3x3( rr::Renderer& renderer,
     render_colony(
         renderer,
         local_coord * g_tile_delta - Delta{ .w = 6, .h = 6 },
-        viz, colony_square.to_gfx(), ss_,
+        viz, colony_square, ss_,
         ss_.colonies.colony_for( *maybe_col_id ),
         ColonyRenderOptions{ .render_building   = true,
                              .render_name       = false,

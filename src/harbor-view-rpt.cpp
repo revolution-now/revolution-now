@@ -85,9 +85,8 @@ wait<> HarborRptButtons::perform_click(
   // still over a button then we want to restart the hover state.
   SCOPE_EXIT {
     update_mouse_hover(
-        input::current_mouse_position()
-            .to_gfx()
-            .point_becomes_origin( layout_.view.origin ) );
+        input::current_mouse_position().point_becomes_origin(
+            layout_.view.origin ) );
   };
   SCOPE_EXIT { harbor_dock_units_.update_units(); };
   switch( *button ) {
@@ -111,9 +110,8 @@ wait<bool> HarborRptButtons::perform_key(
   if( event.mod.shf_down ) co_return false;
   SCOPE_EXIT {
     update_mouse_hover(
-        input::current_mouse_position()
-            .to_gfx()
-            .point_becomes_origin( layout_.view.origin ) );
+        input::current_mouse_position().point_becomes_origin(
+            layout_.view.origin ) );
   };
   switch( event.keycode ) {
     case ::SDLK_r:

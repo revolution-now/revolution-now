@@ -251,7 +251,7 @@ RoyalMoneyChange evolved_royal_money(
   res.old_value         = royal_money;
   res.per_turn_increase = config_revolution.royal_money
                               .constant_per_turn[difficulty];
-  res.new_value = res.old_value + res.per_turn_increase;
+  res.new_value         = res.old_value + res.per_turn_increase;
   int const threshold =
       config_revolution.royal_money.threshold_for_new_ref;
   if( res.new_value >= threshold ) {
@@ -401,7 +401,7 @@ RefColonySelectionMetrics ref_colony_selection_metrics(
       .tile = tile, .captured_units = std::move( captured ) };
   };
   for( e_direction const d : enum_values<e_direction> ) {
-    point const ship_tile = colony.location.to_gfx().moved( d );
+    point const ship_tile = colony.location.moved( d );
     if( !ss.terrain.square_exists( ship_tile ) ) continue;
     MapSquare const& square = ss.terrain.square_at( ship_tile );
     if( !is_water( square ) ) continue;
@@ -738,8 +738,8 @@ RefLandingUnits create_ref_landing_units(
                   ss.players.players[colonist_player_type] );
   UNWRAP_CHECK_T( Player const& ref_player,
                   ss.players.players[ref_player_type] );
-  res.ship.unit_id      = create_free_unit( ss.units, ref_player,
-                                            e_unit_type::man_o_war );
+  res.ship.unit_id = create_free_unit( ss.units, ref_player,
+                                       e_unit_type::man_o_war );
   res.ship.landing_tile = plan.ship_tile;
   auto& force = colonial_player.revolution.expeditionary_force;
   auto const dec_and_check = [&]( int& n ) {

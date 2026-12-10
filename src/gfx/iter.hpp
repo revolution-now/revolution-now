@@ -25,10 +25,6 @@ namespace gfx {
 // multiple of the chunks then some subrects may be smaller than
 // the chunk size. In other words, all subrects generated will be
 // inside the main rect.
-base::generator<rn::Rect> subrects( rn::Rect rect,
-                                    rn::Delta chunk = rn::Delta{
-                                      .w = 1, .h = 1 } );
-
 base::generator<rect> subrects( rect rect, size chunk = size{
                                              .w = 1, .h = 1 } );
 

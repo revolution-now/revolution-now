@@ -33,6 +33,9 @@
 #include "base/math.hpp"
 #include "base/scope-exit.hpp"
 
+// C++ standard library
+#include <cmath>
+
 using namespace std;
 
 namespace rn {
@@ -138,7 +141,8 @@ void ViewportController::advance_zoom_point_seek(
   } else {
     return;
   }
-  auto log_zoom_change = log( 1.0 + vel_to_use.to_double() );
+  auto log_zoom_change =
+      std::log( 1.0 + vel_to_use.to_double() );
   // .98 found empirically, makes it slightly better, where "bet-
   // ter" means that the same pixel stays under the cursor as the
   // zooming happens.
@@ -397,10 +401,10 @@ gfx::drect ViewportController::get_bounds() const {
 
 Rect ViewportController::get_bounds_rounded() const {
   gfx::drect dres = get_bounds();
-  return Rect{ .x = int( dres.origin.x ),
-               .y = int( dres.origin.y ),
-               .w = int( dres.size.w ),
-               .h = int( dres.size.h ) };
+  return gfx::rect{ .origin = { .x = int( dres.origin.x ),
+                                .y = int( dres.origin.y ) },
+                    .size   = { .w = int( dres.size.w ),
+                                .h = int( dres.size.h ) } };
 }
 
 point ViewportController::center_rounded() const {
@@ -469,13 +473,13 @@ Rect ViewportController::covered_tiles() const {
   // compute it based on that.
   gfx::drect const pixels = covered_pixels();
   Rect res;
-  res.x = int( pixels.origin.x / 32.0 );
-  res.y = int( pixels.origin.y / 32.0 );
-  res.w = int( pixels.right() / 32.0 ) - res.x;
-  res.h = int( pixels.bottom() / 32.0 ) - res.y;
-  if( fmod( pixels.right(), 32.0 ) > 0 ) ++res.w;
-  if( fmod( pixels.bottom(), 32.0 ) > 0 ) ++res.h;
-  res = res.clamp( world_rect_tiles() );
+  res.origin.x = int( pixels.origin.x / 32.0 );
+  res.origin.y = int( pixels.origin.y / 32.0 );
+  res.size.w   = int( pixels.right() / 32.0 ) - res.origin.x;
+  res.size.h   = int( pixels.bottom() / 32.0 ) - res.origin.y;
+  if( fmod( pixels.right(), 32.0 ) > 0 ) ++res.size.w;
+  if( fmod( pixels.bottom(), 32.0 ) > 0 ) ++res.size.h;
+  res = res.clamped( world_rect_tiles() );
   return res;
 }
 
@@ -488,7 +492,7 @@ bool ViewportController::is_fully_visible_x() const {
   // accurate.
   gfx::drect const covered = covered_pixels();
   return covered.origin.x == 0 &&
-         covered.size.w == world_rect_pixels().w;
+         covered.size.w == world_rect_pixels().size.w;
 }
 
 bool ViewportController::is_fully_visible_y() const {
@@ -496,7 +500,7 @@ bool ViewportController::is_fully_visible_y() const {
   // accurate.
   gfx::drect const covered = covered_pixels();
   return covered.origin.y == 0 &&
-         covered.size.h == world_rect_pixels().h;
+         covered.size.h == world_rect_pixels().size.h;
 }
 
 // Tiles that are fully visible. The rect returned here will be
@@ -531,10 +535,10 @@ gfx::drect ViewportController::covered_pixels() const {
 
 Rect ViewportController::covered_pixels_rounded() const {
   gfx::drect dres = covered_pixels();
-  return Rect{ .x = int( dres.origin.x ),
-               .y = int( dres.origin.y ),
-               .w = int( dres.size.w ),
-               .h = int( dres.size.h ) };
+  return gfx::rect{ .origin = { .x = int( dres.origin.x ),
+                                .y = int( dres.origin.y ) },
+                    .size   = { .w = int( dres.size.w ),
+                                .h = int( dres.size.h ) } };
 }
 
 gfx::drect ViewportController::rendering_dest_rect() const {
@@ -555,17 +559,17 @@ gfx::drect ViewportController::rendering_dest_rect() const {
   }
   CHECK_GE( res.origin.x, 0 );
   CHECK_GE( res.origin.y, 0 );
-  CHECK_LE( res.right(), viewport_rect_pixels_.right_edge() );
-  CHECK_LE( res.bottom(), viewport_rect_pixels_.bottom_edge() );
+  CHECK_LE( res.right(), viewport_rect_pixels_.right() );
+  CHECK_LE( res.bottom(), viewport_rect_pixels_.bottom() );
   return res;
 }
 
 Rect ViewportController::rendering_dest_rect_rounded() const {
   gfx::drect dres = rendering_dest_rect();
-  return Rect{ .x = int( dres.origin.x ),
-               .y = int( dres.origin.y ),
-               .w = int( dres.size.w ),
-               .h = int( dres.size.h ) };
+  return gfx::rect{ .origin = { .x = int( dres.origin.x ),
+                                .y = int( dres.origin.y ) },
+                    .size   = { .w = int( dres.size.w ),
+                                .h = int( dres.size.h ) } };
 }
 
 gfx::dpoint
@@ -577,9 +581,11 @@ ViewportController::landscape_buffer_render_upper_left() const {
       dest );
   gfx::dpoint res = centered;
   if( !is_fully_visible_x() )
-    res.x = viewport_rect_pixels_.x - start_x() * get_zoom();
+    res.x =
+        viewport_rect_pixels_.origin.x - start_x() * get_zoom();
   if( !is_fully_visible_y() )
-    res.y = viewport_rect_pixels_.y - start_y() * get_zoom();
+    res.y =
+        viewport_rect_pixels_.origin.y - start_y() * get_zoom();
   return res;
 }
 
@@ -615,7 +621,7 @@ point ViewportController::
                            visible_on_screen.size.h;
 
   rect const viewport_or_world =
-      get_bounds_rounded().clamp( this->world_rect_pixels() );
+      get_bounds_rounded().clamped( this->world_rect_pixels() );
 
   point const res{
     .x = int( viewport_or_world.origin.x +
@@ -628,7 +634,7 @@ point ViewportController::
 
 double ViewportController::optimal_min_zoom() const {
   Delta world_pixels    = world_size_pixels();
-  Delta viewport_pixels = viewport_rect_pixels_.delta();
+  Delta viewport_pixels = viewport_rect_pixels_.size;
   double optimal_zoom_for_x =
       double( viewport_pixels.w ) / world_pixels.w;
   double optimal_zoom_for_y =
@@ -641,8 +647,7 @@ double ViewportController::optimal_min_zoom() const {
 
 point ViewportController::world_tile_to_world_pixel_center(
     point const world_tile ) const {
-  return world_tile * g_tile_delta.to_gfx() +
-         g_tile_delta.to_gfx() / 2;
+  return world_tile * g_tile_delta + g_tile_delta / 2;
 }
 
 maybe<point> ViewportController::world_tile_to_screen_pixel(
@@ -656,22 +661,22 @@ maybe<point> ViewportController::world_pixel_to_screen_pixel(
   Rect covered_pixels = this->covered_pixels_rounded();
   if( !world_pixel.is_inside( covered_pixels ) ) return nothing;
   double x_percent =
-      double( ( world_pixel.x - covered_pixels.x ) ) /
-      covered_pixels.w;
+      double( ( world_pixel.x - covered_pixels.origin.x ) ) /
+      covered_pixels.size.w;
   double y_percent =
-      double( ( world_pixel.y - covered_pixels.y ) ) /
-      covered_pixels.h;
-  Rect dst = rendering_dest_rect_rounded();
-  dst.w    = static_cast<int>( dst.w * x_percent );
-  dst.h    = static_cast<int>( dst.h * y_percent );
-  return dst.lower_right();
+      double( ( world_pixel.y - covered_pixels.origin.y ) ) /
+      covered_pixels.size.h;
+  Rect dst   = rendering_dest_rect_rounded();
+  dst.size.w = static_cast<int>( dst.size.w * x_percent );
+  dst.size.h = static_cast<int>( dst.size.h * y_percent );
+  return dst.se();
 }
 
 maybe<point> ViewportController::screen_pixel_to_world_tile(
     point pixel_coord ) const {
   auto maybe_pixel = screen_pixel_to_world_pixel( pixel_coord );
   if( !maybe_pixel.has_value() ) return {};
-  return maybe_pixel.value() / g_tile_delta.to_gfx();
+  return maybe_pixel.value() / g_tile_delta;
 }
 
 point ViewportController::
@@ -785,8 +790,7 @@ wait<> ViewportController::center_on_tile_smooth( point coord ) {
 
 bool ViewportController::is_tile_fully_visible(
     point const& coord ) const {
-  Rect box =
-      Rect::from( coord * g_tile_delta.to_gfx(), g_tile_delta );
+  Rect box = Rect::from( coord * g_tile_delta, g_tile_delta );
   return box.is_inside( get_bounds_rounded() );
 }
 
@@ -796,7 +800,7 @@ template<typename C>
 bool is_tile_fully_visible( ViewportController const& vp,
                             point const& coords ) {
   auto tile_rect = Rect::from( coords, Delta{ .w = 1, .h = 1 } );
-  auto tile_pixel_rect = tile_rect * g_tile_delta;
+  auto tile_pixel_rect = tile_rect * 32;
   auto covered         = vp.covered_pixels_rounded();
   return tile_pixel_rect.is_inside( covered );
 }
