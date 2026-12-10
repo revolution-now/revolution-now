@@ -41,6 +41,9 @@
 // base
 #include "base/logger.hpp"
 
+// C++ standard library
+#include <cmath>
+
 using namespace std;
 
 namespace rn {
@@ -416,8 +419,8 @@ void render_adjacent_overlap( IVisibility const& viz,
     // Render bottom part of north tile.
     Rect src  = Rect::from( Coord{}, g_tile_delta );
     Coord dst = where;
-    src.h -= chop_h;
-    src.y += chop_h;
+    src.size.h -= chop_h;
+    src.origin.y += chop_h;
     dst.y += 0;
     SCOPED_RENDERER_MOD_MUL( painter_mods.depixelate.stage,
                              0.5 );
@@ -441,8 +444,8 @@ void render_adjacent_overlap( IVisibility const& viz,
     // Render northern part of southern tile.
     Rect src  = Rect::from( Coord{}, g_tile_delta );
     Coord dst = where;
-    src.h -= chop_h;
-    src.y += 0;
+    src.size.h -= chop_h;
+    src.origin.y += 0;
     dst.y += chop_h;
     SCOPED_RENDERER_MOD_MUL( painter_mods.depixelate.stage,
                              0.0 );
@@ -466,8 +469,8 @@ void render_adjacent_overlap( IVisibility const& viz,
     // Render east part of western tile.
     Rect src  = Rect::from( Coord{}, g_tile_delta );
     Coord dst = where;
-    src.w -= chop_w;
-    src.x += chop_w;
+    src.size.w -= chop_w;
+    src.origin.x += chop_w;
     dst.x += 0;
     SCOPED_RENDERER_MOD_MUL( painter_mods.depixelate.stage,
                              0.5 );
@@ -489,8 +492,8 @@ void render_adjacent_overlap( IVisibility const& viz,
     // Render west part of eastern tile.
     Rect src  = Rect::from( Coord{}, g_tile_delta );
     Coord dst = where;
-    src.w -= chop_w;
-    src.x += 0;
+    src.size.w -= chop_w;
+    src.origin.x += 0;
     dst.x += chop_w;
     SCOPED_RENDERER_MOD_MUL( painter_mods.depixelate.stage,
                              1.0 );
@@ -1994,7 +1997,7 @@ void render_pixelated_overlay_transitions(
         renderer, overlay_tile,
         where +
             Delta{ .w = kEdgeThickness, .h = kEdgeThickness },
-        tile_rect.edges_removed( kEdgeThickness ) );
+        tile_rect.with_edges_removed( kEdgeThickness ) );
 
   // --------------- Sides ----------------
 

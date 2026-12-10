@@ -143,12 +143,19 @@ struct size {
   // Returns a dsize; auto is used to avoid circular dependency.
   [[nodiscard]] auto to_double() const;
 
+  // Given a grid size this will round each dimension up to the
+  // nearest multiple of that size.
+  [[nodiscard]] size rounded_up( size grid_size ) const;
+
   [[nodiscard]] double pythagorean() const;
 
   // The minimum number of steps that a king would need on a
   // chessboard to get from one tile to another. This is relevant
   // for computing unit distances.
   [[nodiscard]] int chessboard_distance() const;
+
+  // Multiply both components by the scale and round.
+  [[nodiscard]] size multiply_and_round( double scale ) const;
 
   [[nodiscard]] size operator+( size term ) const;
 
@@ -227,6 +234,8 @@ struct point {
 
   [[nodiscard]] bool is_inside( rect const& r ) const;
 
+  [[nodiscard]] bool is_adjacent_to( point other ) const;
+
   [[nodiscard]] bool operator==( point const& ) const = default;
 
   void operator+=( size const s );
@@ -264,6 +273,11 @@ struct point {
   // nothing will be returned.
   base::maybe<e_direction> direction_to( point dest ) const;
   base::maybe<e_cdirection> cdirection_to( point dest ) const;
+
+  // How many concentric squares around this square do we have to
+  // draw before we arrive at a square that includes `other`.
+  [[nodiscard]] int concentric_square_distance(
+      point other ) const;
 
   // This will be a lexical ordering (y, then x) so that we can
   // use points in contexts where they need some well-defined or-
@@ -570,6 +584,10 @@ point find_placement( oriented_point const& op, size sz );
 
 [[nodiscard]] point operator*( point const p, size const s );
 [[nodiscard]] size operator*( size const l, size const r );
+
+[[nodiscard]] size operator/( size const l, size const r );
+
+[[nodiscard]] size operator%( size const l, size const r );
 
 /****************************************************************
 ** Strong typing/User-defined literals.

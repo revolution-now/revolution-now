@@ -30,6 +30,9 @@
 // base
 #include "base/keyval.hpp"
 
+// C++ standard library
+#include <cmath>
+
 using namespace std;
 
 namespace rn {

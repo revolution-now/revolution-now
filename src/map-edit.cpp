@@ -409,7 +409,7 @@ wait<> MapEditPlane::Impl::click_on_toolbar( Coord tile ) {
 
 Rect MapEditPlane::Impl::viewport_rect() const {
   auto rect                = viewport_rect_pixels();
-  Delta const toolbar_size = toolbar_rect().delta();
+  Delta const toolbar_size = toolbar_rect().size;
   rect.size.h -= toolbar_size.h;
   rect.origin.y += toolbar_size.h;
   return rect;

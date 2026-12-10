@@ -356,10 +356,10 @@ void ViewportController::stop_auto_panning() {
 
 double ViewportController::min_zoom_for_no_border() const {
   auto min_zoom_for_x =
-      double( viewport_rect_pixels_.delta().w ) /
+      double( viewport_rect_pixels_.size.w ) /
       double( ( world_size_tiles() * g_tile_delta ).w );
   auto min_zoom_for_y =
-      double( viewport_rect_pixels_.delta().h ) /
+      double( viewport_rect_pixels_.size.h ) /
       double( ( world_size_tiles() * g_tile_delta ).h );
   return std::max( min_zoom_for_x, min_zoom_for_y );
 }
@@ -374,10 +374,10 @@ double ViewportController::min_zoom_allowed() const {
 }
 
 double ViewportController::x_world_pixels_in_viewport() const {
-  return double( viewport_rect_pixels_.delta().w ) / o_.zoom;
+  return double( viewport_rect_pixels_.size.w ) / o_.zoom;
 }
 double ViewportController::y_world_pixels_in_viewport() const {
-  return double( viewport_rect_pixels_.delta().h ) / o_.zoom;
+  return double( viewport_rect_pixels_.size.h ) / o_.zoom;
 }
 
 double ViewportController::start_x() const {
@@ -518,7 +518,8 @@ Rect ViewportController::fully_covered_tiles() const {
         long( end_x() ), g_tile_width ),
     .y = base::round_down_to_nearest_int_multiple(
         long( end_y() ), g_tile_height ) };
-  return Rect::from( upper_left, lower_right ) / g_tile_delta;
+  return Rect::from( upper_left / g_tile_delta,
+                     lower_right / g_tile_delta );
 }
 
 gfx::drect ViewportController::covered_pixels() const {
@@ -824,7 +825,7 @@ bool are_tile_surroundings_as_fully_visible_as_can_be(
   // ible region and the world rect in order for the below to
   // work properly at the world's edge.
   auto remove_edges = []( Rect r ) {
-    return r.edges_removed(); //.edges_removed();
+    return r.with_edges_removed(); //.edges_removed();
   };
 
   bool visible_in_inner_viewport =

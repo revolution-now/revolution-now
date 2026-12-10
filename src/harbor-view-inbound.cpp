@@ -287,8 +287,8 @@ void HarborInboundShips::draw( rr::Renderer& renderer,
     if( hb_state.selected_unit == unit_id )
       rr::draw_empty_rect_faded_corners(
           renderer,
-          rect{ .origin = {}, .size = bounds.size } -
-              size{ .w = 1, .h = 1 },
+          rect{ .origin = {}, .size = bounds.size }.moved(
+              size{ .w = -1, .h = -1 } ),
           config_ui.harbor.ship_select_box_color );
   }
 }

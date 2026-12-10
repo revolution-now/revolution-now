@@ -96,7 +96,7 @@ void CompositeView::draw( rr::Renderer& renderer,
 Delta CompositeView::delta() const {
   auto uni0n = L2( _1.uni0n( _2.view->bounds( _2.coord ) ) );
   auto rect  = accumulate( begin(), end(), Rect{}, uni0n );
-  return { .w = rect.w, .h = rect.h };
+  return { .w = rect.size.w, .h = rect.size.h };
 }
 
 maybe<PositionedView> CompositeView::first_view_under_cursor(
@@ -420,7 +420,7 @@ ButtonBaseView::ButtonBaseView(
         textometer, label,
         rendered_text_size( textometer, rr::TextLayout{},
                             /*reflow_info=*/{}, label )
-                    .round_up( Delta{ .w = 8, .h = 8 } ) /
+                    .rounded_up( Delta{ .w = 8, .h = 8 } ) /
                 Delta{ .w = 8, .h = 8 } +
             Delta{ .w = 2 } + Delta{ .h = 1 },
         type ) {}
@@ -492,8 +492,8 @@ void ButtonBaseView::render_disabled( rr::Renderer& renderer,
     /*highlight=*/{} };
 
   Coord text_position =
-      centered( text_size_in_pixels_,
-                Rect::from( where, size_in_pixels_ ) ) +
+      centered_in( text_size_in_pixels_,
+                   Rect::from( where, size_in_pixels_ ) ) +
       Delta{ .w = 1 } - Delta{ .h = 1 };
   render_text_markup( renderer, text_position, font::standard(),
                       rr::TextLayout{}, markup_info, label_ );
@@ -514,8 +514,8 @@ void ButtonBaseView::render_pressed( rr::Renderer& renderer,
       TextMarkupInfo{ gfx::pixel::banana().shaded( 2 ),
                       /*highlight=*/{} };
   Coord text_position =
-      centered( text_size_in_pixels_,
-                Rect::from( where, size_in_pixels_ ) ) +
+      centered_in( text_size_in_pixels_,
+                   Rect::from( where, size_in_pixels_ ) ) +
       -Delta{ .w = 1 } + Delta{ .h = 1 };
   render_text_markup( renderer, text_position, font::standard(),
                       rr::TextLayout{}, markup_info, label_ );
@@ -539,8 +539,8 @@ void ButtonBaseView::render_unpressed( rr::Renderer& renderer,
                       /*highlight=*/{} };
 
   point const text_position =
-      centered( text_size_in_pixels_,
-                Rect::from( where, size_in_pixels_ ) );
+      centered_in( text_size_in_pixels_,
+                   Rect::from( where, size_in_pixels_ ) );
   render_text_markup( renderer, text_position, font::standard(),
                       rr::TextLayout{}, markup_info, label_ );
 }
@@ -560,8 +560,8 @@ void ButtonBaseView::render_hover( rr::Renderer& renderer,
       TextMarkupInfo{ gfx::pixel::banana(), /*highlight=*/{} };
 
   point const text_position =
-      centered( text_size_in_pixels_,
-                Rect::from( where, size_in_pixels_ ) );
+      centered_in( text_size_in_pixels_,
+                   Rect::from( where, size_in_pixels_ ) );
   render_text_markup( renderer, text_position, font::standard(),
                       rr::TextLayout{}, markup_info, label_ );
 }
@@ -625,7 +625,7 @@ Delta LineEditorView::delta() const {
 void LineEditorView::render_background( rr::Renderer& renderer,
                                         Rect const& r ) const {
   renderer.painter().draw_solid_rect(
-      Rect::from( r.origin, r.delta() ), bg_ );
+      Rect::from( r.origin, r.size ), bg_ );
 }
 
 // Implement Object
@@ -637,7 +637,7 @@ void LineEditorView::draw( rr::Renderer& renderer,
   typer.set_color( fg_ );
   gfx::size text_size =
       typer.dimensions_for_line( current_rendering_ );
-  Y text_pos_y = centered( text_size, bounds( coord ) ).y;
+  Y text_pos_y = centered_in( text_size, bounds( coord ) ).y;
   typer.set_position( { .x = coord.x + 1, .y = text_pos_y } );
   typer.write( all_chars );
 
@@ -646,17 +646,15 @@ void LineEditorView::draw( rr::Renderer& renderer,
   CHECK( rel_pos <= int( all_chars.size() ) );
   string string_up_to_cursor( all_chars.begin(),
                               all_chars.begin() + rel_pos );
-  W rel_cursor_pixels =
+  int const rel_cursor_pixels =
       rel_pos == 0
-          ? W{ 0 }
+          ? 0
           // The rendered text might have width 1 in this case.
-          :  typer.dimensions_for_line(
-                                 string_up_to_cursor ) )
-                .w;
-  Rect cursor{ .x = coord.x + 1 + rel_cursor_pixels,
-               .y = coord.y + 1,
-               .w = cursor_width_,
-               .h = delta().h - 2 };
+          : typer.dimensions_for_line( string_up_to_cursor ).w;
+  Rect cursor{
+    .origin = { .x = coord.x + 1 + rel_cursor_pixels,
+                .y = coord.y + 1 },
+    .size   = { .w = cursor_width_, .h = delta().h - 2 } };
   renderer.painter().draw_solid_rect( cursor, fg_ );
 }
 

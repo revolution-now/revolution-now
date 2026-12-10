@@ -22,6 +22,7 @@
 
 // C++ standard library
 #include <algorithm>
+#include <cmath>
 #include <ranges>
 
 using namespace std;
@@ -255,16 +256,16 @@ TileSpreadRenderPlan build_progress_tile_spread(
       spec, spread, config.progress_count );
   TileSpreadSpecs const tile_specs{
     .spreads       = { TileSpreadSpecWithSourceSpec{
-            .algo_spec = spec,
-            .tile_spec =
+      .algo_spec = spec,
+      .tile_spec =
           TileSpreadSpec{
-                  .icon_spread  = spread,
-                  .tile         = config.tile,
-                  .label_opts   = config.options.label_opts,
-                  .label_count  = config.label_override.has_value()
-                                      ? config.label_override
-                                      : config.progress_count,
-                  .overlay_tile = nothing } } },
+            .icon_spread  = spread,
+            .tile         = config.tile,
+            .label_opts   = config.options.label_opts,
+            .label_count  = config.label_override.has_value()
+                                ? config.label_override
+                                : config.progress_count,
+            .overlay_tile = nothing } } },
     .group_spacing = 0,
     .label_policy  = config.options.label_policy };
   TileSpreadRenderPlans plans =

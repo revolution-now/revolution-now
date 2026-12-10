@@ -132,7 +132,7 @@ struct WindowManager {
     auto const area = main_window_logical_rect(
         engine_.video(), engine_.window(),
         engine_.resolutions() );
-    find_window( win ).pos = centered( win.delta(), area );
+    find_window( win ).pos = centered_in( win.delta(), area );
   }
 
   void add_window( Window& window ) {
@@ -309,7 +309,7 @@ void Window::draw( rr::Renderer& renderer, Coord where ) const {
     rr::Painter painter = renderer.painter();
     gfx::rect const r   = rect( Coord{} );
     // Render shadow behind window.
-    painter.draw_solid_rect( r + Delta{ .w = 4, .h = 4 },
+    painter.draw_solid_rect( r.moved( Delta{ .w = 4, .h = 4 } ),
                              gfx::pixel{ 0, 0, 0, 64 } );
     tile_sprite( renderer, e_tile::wood_middle,
                  rect( Coord{} ) );
@@ -382,7 +382,7 @@ void WindowManager::draw_layout( rr::Renderer& renderer ) const {
     Delta const rendered_size =
         active_transient_message_->rendered_size;
     Coord const start =
-        centered( rendered_size, area ).with_y( area.top() ) +
+        centered_in( rendered_size, area ).with_y( area.top() ) +
         Delta{ .h = 5 };
     Rect const background = Rect::from( start, rendered_size )
                                 .with_border_added( 2 );

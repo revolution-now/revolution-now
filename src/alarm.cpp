@@ -26,6 +26,9 @@
 #include "ss/terrain.hpp"
 #include "ss/tribe.rds.hpp"
 
+// C++ standard library
+#include <cmath>
+
 using namespace std;
 
 namespace rn {

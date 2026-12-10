@@ -95,8 +95,6 @@ struct LandViewRenderer {
 
   void render_colonies() const;
 
-  Rect get_render_rect_for_tile( Coord tile ) const;
-
   gfx::rect get_render_rect_for_tile(
       gfx::point const tile ) const;
 

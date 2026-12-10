@@ -30,6 +30,9 @@
 #include "base/conv.hpp"
 #include "base/string.hpp"
 
+// C++ standard library
+#include <cmath>
+
 using namespace std;
 
 namespace rn {

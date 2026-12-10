@@ -70,7 +70,7 @@ ShipRepairPort find_repair_port_for_ship_pre_independence(
     // Drydock into the colony via cheat mode, then we may end up
     // sending the ship there, but so be it.
     double const distance =
-        ( colony.location - ship_location ).diagonal();
+        ( colony.location - ship_location ).pythagorean();
     if( !found_colony.has_value() ||
         distance < found_colony->distance )
       found_colony = ColonyWithDrydock{ .colony_id = colony_id,

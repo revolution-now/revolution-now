@@ -428,11 +428,11 @@ PositionedHarborSubView<HarborBackdrop> HarborBackdrop::create(
   unique_ptr<HarborBackdrop> view;
   HarborSubView* harbor_sub_view = nullptr;
 
-  Layout const layout = recomposite( rand, canvas.delta() );
+  Layout const layout = recomposite( rand, canvas.size );
   point const origin  = {};
 
   view = make_unique<HarborBackdrop>( engine, ss, ts, player,
-                                      canvas.delta(), layout );
+                                      canvas.size, layout );
   harbor_sub_view          = view.get();
   HarborBackdrop* p_actual = view.get();
   return PositionedHarborSubView<HarborBackdrop>{

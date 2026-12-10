@@ -707,7 +707,7 @@ class CargoView : public ui::View,
       Rect rect = relative_rect.origin_becomes_point( coord );
       if( !is_open ) {
         painter.draw_solid_rect(
-            rect.shifted_by( Delta{ .w = 1, .h = 0 } ),
+            rect.moved( Delta{ .w = 1, .h = 0 } ),
             gfx::pixel::wood() );
         continue;
       }
@@ -1197,8 +1197,8 @@ class UnitsAtGateColonyView
       if( selected_ == unit_id )
         rr::draw_empty_rect_faded_corners(
             renderer,
-            rect{ .origin = draw_pos, .size = g_tile_delta } -
-                size{ .w = 1, .h = 1 },
+            rect{ .origin = draw_pos, .size = g_tile_delta }
+                .moved( size{ .w = -1, .h = -1 } ),
             pixel::green() );
     }
   }
@@ -1861,25 +1861,25 @@ void recomposite( IEngine& engine, SS& ss, TS& ts,
   // [Population] -----------------------------------------------
   auto population_view = PopulationView::create(
       engine, ss, ts, player, colony,
-      middle_strip_size.with_width( middle_strip_size.w / 3 ) );
+      middle_strip_size.with_w( middle_strip_size.w / 3 ) );
   g_composition.entities[e_colview_entity::population] =
       population_view.get();
   pos = Coord{ .x = 0, .y = middle_strip_top };
   X const population_right_edge =
-      population_view->bounds( pos ).e();
+      population_view->bounds( pos ).right();
   views.push_back( ui::OwningPositionedView{
     .view = std::move( population_view ), .coord = pos } );
 
   // [Cargo] ----------------------------------------------------
   auto cargo_view = CargoView::create(
       engine, ss, ts, player, colony, *p_title_view,
-      middle_strip_size.with_width( middle_strip_size.w / 3 )
-          .with_height( 32 ) );
+      middle_strip_size.with_w( middle_strip_size.w / 3 )
+          .with_h( 32 ) );
   g_composition.entities[e_colview_entity::cargo] =
       cargo_view.get();
   pos = Coord{ .x = population_right_edge,
                .y = middle_strip_top + 32 + 16 };
-  X const cargo_right_edge = cargo_view->bounds( pos ).e();
+  X const cargo_right_edge = cargo_view->bounds( pos ).right();
   auto* p_cargo_view       = cargo_view.get();
   views.push_back( ui::OwningPositionedView{
     .view = std::move( cargo_view ), .coord = pos } );
@@ -1887,8 +1887,8 @@ void recomposite( IEngine& engine, SS& ss, TS& ts,
   // [Units at Gate outside colony] -----------------------------
   auto units_at_gate_view = UnitsAtGateColonyView::create(
       engine, ss, ts, player, colony, p_cargo_view,
-      middle_strip_size.with_width( middle_strip_size.w / 3 )
-          .with_height( middle_strip_size.h - 32 ) );
+      middle_strip_size.with_w( middle_strip_size.w / 3 )
+          .with_h( middle_strip_size.h - 32 ) );
   g_composition.entities[e_colview_entity::units_at_gate] =
       units_at_gate_view.get();
   pos =
@@ -1899,7 +1899,7 @@ void recomposite( IEngine& engine, SS& ss, TS& ts,
   // [Production] -----------------------------------------------
   auto production_view = ProductionView::create(
       engine, ss, ts, player, colony,
-      middle_strip_size.with_width( middle_strip_size.w / 3 ) );
+      middle_strip_size.with_w( middle_strip_size.w / 3 ) );
   g_composition.entities[e_colview_entity::production] =
       production_view.get();
   pos = Coord{ .x = cargo_right_edge, .y = middle_strip_top };

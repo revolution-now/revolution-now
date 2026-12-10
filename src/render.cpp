@@ -113,7 +113,7 @@ void render_unit_flag_single(
       string const text( 1, character.value );
       Delta char_size =
           renderer.typer().dimensions_for_line( text );
-      render_text( renderer, centered( char_size, rect ),
+      render_text( renderer, centered_in( char_size, rect ),
                    font::nat_icon(), character.color, text );
       break;
     }

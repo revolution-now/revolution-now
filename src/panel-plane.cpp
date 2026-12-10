@@ -114,17 +114,17 @@ struct PanelPlane::Impl : public IPlane, public IMenuHandler {
   Rect mini_map_available_rect() const {
     Rect mini_map_available_rect = panel_rect();
     int const kBorder            = 8;
-    mini_map_available_rect.x += kBorder;
-    mini_map_available_rect.y += kBorder;
-    mini_map_available_rect.w -= kBorder * 2;
+    mini_map_available_rect.origin.x += kBorder;
+    mini_map_available_rect.origin.y += kBorder;
+    mini_map_available_rect.size.w -= kBorder * 2;
     // This mirrors the OG's ratio, which appears to be a good
     // one both in terms of function and appearance.
-    mini_map_available_rect.h =
-        static_cast<int>( mini_map_available_rect.h / 4.5 );
-    if( mini_map_available_rect.h % 2 != 0 )
-      --mini_map_available_rect.h;
-    if( mini_map_available_rect.w % 2 != 0 )
-      --mini_map_available_rect.w;
+    mini_map_available_rect.size.h =
+        static_cast<int>( mini_map_available_rect.size.h / 4.5 );
+    if( mini_map_available_rect.size.h % 2 != 0 )
+      --mini_map_available_rect.size.h;
+    if( mini_map_available_rect.size.w % 2 != 0 )
+      --mini_map_available_rect.size.w;
     return mini_map_available_rect;
   }
 
@@ -145,10 +145,10 @@ struct PanelPlane::Impl : public IPlane, public IMenuHandler {
     Rect const mini_map_available = mini_map_available_rect();
     auto mini_map                 = make_unique<MiniMapView>(
         ss, ts, land_view_plane.viewport(),
-        mini_map_available.delta() );
+        mini_map_available.size );
     mini_map_area_.size = mini_map->delta();
     mini_map_area_.origin =
-        centered( mini_map->delta(), mini_map_available );
+        centered_in( mini_map->delta(), mini_map_available );
     view_vec.emplace_back( ui::OwningPositionedView{
       .view  = std::move( mini_map ),
       .coord = mini_map_area_.origin.point_becomes_origin(
@@ -163,7 +163,7 @@ struct PanelPlane::Impl : public IPlane, public IMenuHandler {
     button_view->blink( /*enabled=*/true );
 
     auto button_size = button_view->delta();
-    Coord where      = centered( button_size, panel_rect() );
+    Coord where      = centered_in( button_size, panel_rect() );
     where.y          = panel_height() - button_size.h * 2;
     where            = Coord{} + ( where - panel_rect().origin );
 
@@ -179,8 +179,8 @@ struct PanelPlane::Impl : public IPlane, public IMenuHandler {
 
   void advance_state() override { view_->advance_state(); }
 
-  W panel_width() const { return panel_rect().w; }
-  H panel_height() const { return panel_rect().h; }
+  W panel_width() const { return panel_rect().size.w; }
+  H panel_height() const { return panel_rect().size.h; }
 
   Delta delta() const override {
     return { panel_width(), panel_height() };
@@ -225,7 +225,7 @@ struct PanelPlane::Impl : public IPlane, public IMenuHandler {
         renderer, ss_, where, *viz,
         panel_render_plan( ss_, *viz, engine_.textometer(),
                            panel_layout( ss_, *viz, entities ),
-                           panel_rect().w ) );
+                           panel_rect().size.w ) );
 
     // Bottom.
     if( entities.player_turn.has_value() ) {
@@ -251,21 +251,21 @@ struct PanelPlane::Impl : public IPlane, public IMenuHandler {
       SCOPED_RENDERER_MOD_MUL( painter_mods.alpha, .75 );
       rr::Painter painter = renderer.painter();
       painter.draw_vertical_line(
-          r.origin, r.h, config_ui.window.border_darker );
+          r.origin, r.size.h, config_ui.window.border_darker );
       painter.draw_vertical_line( r.origin + Delta{ .w = 1 },
-                                  r.h,
+                                  r.size.h,
                                   config_ui.window.border_dark );
     }
 
     view_->draw( renderer, origin() );
 
-    int const x_margin =
-        std::max( mini_map_area_.origin.x - panel_rect().x, 0 );
+    int const x_margin = std::max(
+        mini_map_area_.origin.x - panel_rect().origin.x, 0 );
     Coord const divider_p =
         mini_map_area_.sw()
-            .with_x( panel_rect().x )
+            .with_x( panel_rect().origin.x )
             .moved_down( std::min( 8, x_margin ) + 2 );
-    render_divider( renderer, divider_p, panel_rect().w );
+    render_divider( renderer, divider_p, panel_rect().size.w );
 
     Coord const p = divider_p + Delta{ .w = 8, .h = 6 };
     draw_some_stats( renderer, p );
@@ -395,9 +395,9 @@ struct PanelPlane::Impl : public IPlane, public IMenuHandler {
     Rect const mini_map_available = mini_map_available_rect();
     auto mini_map                 = make_unique<MiniMapView>(
         ss_, ts_, land_view_plane_.viewport(),
-        mini_map_available.delta() );
+        mini_map_available.size );
     Coord const mini_map_upper_left =
-        centered( mini_map->delta(), mini_map_available );
+        centered_in( mini_map->delta(), mini_map_available );
     view_vec.emplace_back( ui::OwningPositionedView{
       .view  = std::move( mini_map ),
       .coord = mini_map_upper_left.point_becomes_origin(
@@ -412,7 +412,7 @@ struct PanelPlane::Impl : public IPlane, public IMenuHandler {
     button_view->blink( /*enabled=*/true );
 
     auto button_size = button_view->delta();
-    Coord where      = centered( button_size, panel_rect() );
+    Coord where      = centered_in( button_size, panel_rect() );
     where.y          = panel_height() - button_size.h * 2;
     where            = Coord{} + ( where - panel_rect().origin );
 

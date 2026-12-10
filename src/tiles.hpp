@@ -74,9 +74,6 @@ void testing_set_burrow_cache( e_tile tile, int id );
 /****************************************************************
 ** Rendering Tiles
 *****************************************************************/
-void render_sprite( rr::Renderer& renderer, Coord where,
-                    e_tile tile );
-
 void render_sprite( rr::Renderer& renderer, gfx::point where,
                     e_tile tile );
 

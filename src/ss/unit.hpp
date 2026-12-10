@@ -141,7 +141,7 @@ struct ND Unit {
   friend void change_unit_player_and_move( SS& ss, TS& ts,
                                            Unit& unit,
                                            e_player new_player,
-                                           Coord target );
+                                           gfx::point target );
 
  public:
   // Implement refl::WrapsReflected.

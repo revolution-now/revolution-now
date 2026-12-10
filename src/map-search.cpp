@@ -135,7 +135,7 @@ maybe<Colony const&> find_any_close_colony(
        colony_id <= *last; ++colony_id ) {
     Colony const& colony = ss.colonies.colony_for( colony_id );
     double const distance =
-        ( colony.location - location ).diagonal();
+        ( colony.location - location ).pythagorean();
     if( distance > max_distance ) continue;
     if( !pred( colony ) ) continue;
     if( !state.has_value() || distance < state->distance )

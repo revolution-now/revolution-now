@@ -100,35 +100,35 @@ struct ConsolePlane::Impl : public IPlane {
         engine_.resolutions() );
     Rect divider_rect = console_rect;
 
-    if( console_rect.h < total_area.h ) {
+    if( console_rect.size.h < total_area.size.h ) {
       // Console is either at the top or bottom.
-      if( console_rect.y == 0 ) {
+      if( console_rect.origin.y == 0 ) {
         // Console is at the top.
         console_rect = console_rect.with_new_bottom_edge(
             console_rect.bottom() - kDividerHeight );
-        divider_rect.h = kDividerHeight;
-        divider_rect.y = console_rect.bottom();
+        divider_rect.size.h   = kDividerHeight;
+        divider_rect.origin.y = console_rect.bottom();
       } else {
         // Console is at the bottom.
-        divider_rect.h = kDividerHeight;
-        divider_rect.y = console_rect.top();
-        console_rect   = console_rect.with_new_top_edge(
+        divider_rect.size.h   = kDividerHeight;
+        divider_rect.origin.y = console_rect.top();
+        console_rect          = console_rect.with_new_top_edge(
             console_rect.top() + kDividerHeight );
       }
     }
-    if( console_rect.w < total_area.w ) {
+    if( console_rect.size.w < total_area.size.w ) {
       // Console is either at the left or right.
-      if( console_rect.x == 0 ) {
+      if( console_rect.origin.x == 0 ) {
         // Console is on the left.
         console_rect = console_rect.with_new_right_edge(
-            console_rect.e() - kDividerWidth );
-        divider_rect.w = kDividerWidth;
-        divider_rect.x = console_rect.e();
+            console_rect.right() - kDividerWidth );
+        divider_rect.size.w   = kDividerWidth;
+        divider_rect.origin.x = console_rect.right();
       } else {
         // Console is on the right.
-        divider_rect.w = kDividerWidth;
-        divider_rect.x = console_rect.left();
-        console_rect   = console_rect.with_new_left_edge(
+        divider_rect.size.w   = kDividerWidth;
+        divider_rect.origin.x = console_rect.left();
+        console_rect          = console_rect.with_new_left_edge(
             console_rect.left() + kDividerWidth );
       }
     }
@@ -139,7 +139,7 @@ struct ConsolePlane::Impl : public IPlane {
         console_rect.sw() - Delta{ .h = edit_box_delta.h },
         edit_box_delta );
     Rect text_rect = console_rect;
-    if( render_edit_box ) text_rect.h -= edit_box_delta.h;
+    if( render_edit_box ) text_rect.size.h -= edit_box_delta.h;
 
     tile_sprite( renderer, e_tile::wood_middle, console_rect );
     painter.draw_solid_rect( divider_rect,
@@ -160,7 +160,7 @@ struct ConsolePlane::Impl : public IPlane {
     };
 
     // Render the log
-    int const max_lines = text_rect.h / kFontHeight;
+    int const max_lines = text_rect.size.h / kFontHeight;
     auto log_px_start =
         text_rect.sw() - Delta{ .h = H{ kFontHeight } };
     for( auto i = 0; i < max_lines; ++i ) {

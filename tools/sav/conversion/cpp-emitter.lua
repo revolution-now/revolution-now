@@ -393,6 +393,8 @@ local function replace_non_identifier_chars( raw )
   raw = raw:gsub( '?', 'q' )
   raw = raw:gsub( '#', 'h' )
   raw = raw:gsub( '/', '_' )
+  raw = raw:gsub( '%%', 'p' )
+  raw = raw:gsub( '%.', 'd' )
   return raw
 end
 

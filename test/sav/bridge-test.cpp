@@ -158,7 +158,7 @@ void og_bidirectional_scenario_1( sav::ColonySAV& out ) {
   out.connectivity.land_connectivity[3].west = true;
 
   // Land View.
-  out.stuff.zoom_level       = 2;
+  out.stuff.zoom_level       = sav::zoom_level_type::_25p;
   out.stuff.viewport_x       = 4;
   out.stuff.viewport_y       = 5;
   out.stuff.white_box_x      = 14;
@@ -514,7 +514,7 @@ void og_unidirectional_scenario_2( sav::ColonySAV& out ) {
   out.tile[8 + 26].hill_river = HR::cc;
 
   // Land View.
-  out.stuff.zoom_level       = 2;
+  out.stuff.zoom_level       = sav::zoom_level_type::_25p;
   out.stuff.viewport_x       = 4;
   out.stuff.viewport_y       = 5;
   out.stuff.white_box_x      = 14;

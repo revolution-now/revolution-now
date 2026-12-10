@@ -96,11 +96,6 @@ gfx::rect LandViewRenderer::get_render_rect_for_tile(
                     .size   = g_tile_delta };
 }
 
-Rect LandViewRenderer::get_render_rect_for_tile(
-    Coord tile ) const {
-  return get_render_rect_for_tile( tile );
-}
-
 vector<GenericUnitId> land_view_unit_stack(
     SSConst const& ss, Coord tile,
     maybe<UnitId> last_unit_input ) {
@@ -1063,12 +1058,12 @@ void LandViewRenderer::render_goto(
 
   if( !end_tile.is_inside( viewport_.world_rect_tiles() ) ) {
     e_tile const sprite =
-        end_tile.x >= viewport_.world_rect_tiles().e()
+        end_tile.x >= viewport_.world_rect_tiles().right()
             ? e_tile::goto_arrow_e
             : e_tile::goto_arrow_w;
     int const kOffset = 10;
     size const offset =
-        end_tile.x >= viewport_.world_rect_tiles().e()
+        end_tile.x >= viewport_.world_rect_tiles().right()
             ? size{ .w = -kOffset }
             : size{ .w = +kOffset };
     draw_sprite( sprite, offset );

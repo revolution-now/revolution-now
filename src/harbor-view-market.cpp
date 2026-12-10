@@ -566,7 +566,7 @@ PositionedHarborSubView<HarborMarketCommodities>
 HarborMarketCommodities::create(
     IEngine& engine, SS& ss, TS& ts, Player& player, Rect canvas,
     HarborStatusBar& harbor_status_bar ) {
-  size const sz = canvas.delta();
+  size const sz = canvas.size;
 
   Layout layout;
 

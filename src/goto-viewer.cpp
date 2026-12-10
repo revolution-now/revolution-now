@@ -104,7 +104,7 @@ e_map_side GotoMapViewer::map_side( point const tile ) const {
 e_map_side_edge GotoMapViewer::is_on_map_side_edge(
     point const p ) const {
   using enum e_map_side_edge;
-  size const map_size = viz_.rect_tiles().delta();
+  size const map_size = viz_.rect_tiles().size;
   if( p.x == 0 ) return pacific;
   if( p.x == map_size.w - 1 ) return atlantic;
   return none;

@@ -730,7 +730,8 @@ TEST_CASE( "[enter-dwelling] compute_speak_with_chief" ) {
       // Remove squares in the radius of the scout, which are al-
       // ready visible.
       static Rect const scout_visible{
-        .x = 1, .y = 1, .w = 5, .h = 5 };
+        .origin = { .x = 1, .y = 1 },
+        .size   = { .w = 5, .h = 5 } };
       if( c.is_inside( scout_visible ) ) continue;
       expected_tiles.push_back( c );
     }
@@ -753,7 +754,8 @@ TEST_CASE( "[enter-dwelling] compute_speak_with_chief" ) {
       // Remove squares in the radius of the scout, which are al-
       // ready visible.
       static Rect const scout_visible{
-        .x = 1, .y = 1, .w = 5, .h = 5 };
+        .origin = { .x = 1, .y = 1 },
+        .size   = { .w = 5, .h = 5 } };
       if( c.is_inside( scout_visible ) ) continue;
       expected_tiles.push_back( c );
     }

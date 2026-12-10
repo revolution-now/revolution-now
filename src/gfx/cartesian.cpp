@@ -645,6 +645,13 @@ size size::max_with( size const rhs ) const {
   return size{ std::max( w, rhs.w ), std::max( h, rhs.h ) };
 }
 
+size size::rounded_up( size const grid_size ) const {
+  point bottom_right = point{} + *this;
+  return bottom_right
+      .rounded_to_multiple_to_plus_inf( grid_size )
+      .distance_from_origin();
+}
+
 size size::abs() const {
   size res = *this;
   if( res.w < 0 ) res.w = -res.w;
@@ -659,6 +666,12 @@ double size::pythagorean() const {
 int size::chessboard_distance() const {
   size const normalized = abs();
   return std::max( normalized.w, normalized.h );
+}
+
+size size::multiply_and_round( double const scale ) const {
+  return size{
+    .w = static_cast<int>( std::lround( w * scale ) ),
+    .h = static_cast<int>( std::lround( h * scale ) ) };
 }
 
 size size::operator+( size const term ) const {
@@ -755,6 +768,10 @@ bool point::is_inside( rect const& r ) const {
   return ( x >= r.origin.x ) && ( y >= r.origin.y ) &&
          ( x < r.origin.x + r.size.w ) &&
          ( y < r.origin.y + r.size.h );
+}
+
+bool point::is_adjacent_to( point const other ) const {
+  return direction_to( other ).has_value();
 }
 
 void point::operator+=( size const s ) {
@@ -922,6 +939,24 @@ maybe<e_cdirection> point::cdirection_to(
     if( moved( d ) == dest ) //
       return d;
   return nothing;
+}
+
+int point::concentric_square_distance(
+    point const other ) const {
+  // If *this is the 0 below, then the result will be:
+  //
+  //       . . .
+  //   3 3 3 3 3 3 3
+  //   3 2 2 2 2 2 3
+  //  .3 2 1 1 1 2 3 .
+  //  .3 2 1 0 1 2 3 .
+  //  .3 2 1 1 1 2 3 .
+  //   3 2 2 2 2 2 3
+  //   3 3 3 3 3 3 3
+  //       . . .
+  //
+  size const delta = ( *this - other ).abs();
+  return std::max( delta.w, delta.h );
 }
 
 /****************************************************************
@@ -1587,6 +1622,14 @@ point operator*( point const p, size const s ) {
 
 size operator*( size const l, size const r ) {
   return size{ .w = l.w * r.w, .h = l.h * r.h };
+}
+
+size operator/( size const l, size const r ) {
+  return size{ .w = l.w / r.w, .h = l.h / r.h };
+}
+
+size operator%( size const l, size const r ) {
+  return size{ .w = l.w % r.w, .h = l.h % r.h };
 }
 
 } // namespace gfx

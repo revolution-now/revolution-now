@@ -1051,10 +1051,10 @@ cdr::result<yes_no_byte> from_canonical(
 ** zoom_level_type
 *****************************************************************/
 enum class zoom_level_type : uint16_t {
-  _100%  = 0x0000,
-  _50%   = 0x0001,
-  _25%   = 0x0002,
-  _12.5% = 0x0003,
+  _100p  = 0x0000,  // original: "100%"
+  _50p   = 0x0001,  // original: "50%"
+  _25p   = 0x0002,  // original: "25%"
+  _12d5p = 0x0003,  // original: "12.5%"
 };
 
 // String conversion.

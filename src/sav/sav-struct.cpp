@@ -2058,10 +2058,10 @@ cdr::result<yes_no_byte> from_canonical(
 *****************************************************************/
 void to_str( zoom_level_type const& o, std::string& out, base::tag<zoom_level_type> ) {
   switch( o ) {
-    case zoom_level_type::_100%: out += "100%"; return;
-    case zoom_level_type::_50%: out += "50%"; return;
-    case zoom_level_type::_25%: out += "25%"; return;
-    case zoom_level_type::_12.5%: out += "12.5%"; return;
+    case zoom_level_type::_100p: out += "100%"; return;
+    case zoom_level_type::_50p: out += "50%"; return;
+    case zoom_level_type::_25p: out += "25%"; return;
+    case zoom_level_type::_12d5p: out += "12.5%"; return;
   }
   out += "<unrecognized>";
 }
@@ -2070,10 +2070,10 @@ cdr::value to_canonical( cdr::converter&,
                          zoom_level_type const& o,
                          cdr::tag_t<zoom_level_type> ) {
   switch( o ) {
-    case zoom_level_type::_100%: return "100%";
-    case zoom_level_type::_50%: return "50%";
-    case zoom_level_type::_25%: return "25%";
-    case zoom_level_type::_12.5%: return "12.5%";
+    case zoom_level_type::_100p: return "100%";
+    case zoom_level_type::_50p: return "50%";
+    case zoom_level_type::_25p: return "25%";
+    case zoom_level_type::_12d5p: return "12.5%";
   }
   return cdr::null;
 }
@@ -2084,10 +2084,10 @@ cdr::result<zoom_level_type> from_canonical(
                          cdr::tag_t<zoom_level_type> ) {
   UNWRAP_RETURN( str, conv.ensure_type<std::string>( v ) );
   static std::map<std::string, zoom_level_type> const m{
-    { "100%", zoom_level_type::_100% },
-    { "50%", zoom_level_type::_50% },
-    { "25%", zoom_level_type::_25% },
-    { "12.5%", zoom_level_type::_12.5% },
+    { "100%", zoom_level_type::_100p },
+    { "50%", zoom_level_type::_50p },
+    { "25%", zoom_level_type::_25p },
+    { "12.5%", zoom_level_type::_12d5p },
   };
   if( auto it = m.find( str ); it != m.end() )
     return it->second;

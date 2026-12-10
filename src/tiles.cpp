@@ -212,11 +212,6 @@ void render_sprite( rr::Renderer& renderer, gfx::point where,
   renderer.painter().draw_sprite( atlas_lookup( tile ), where );
 }
 
-void render_sprite( rr::Renderer& renderer, Coord where,
-                    e_tile tile ) {
-  render_sprite( renderer, where, tile );
-}
-
 void render_sprite_section( rr::Renderer& renderer,
                             e_tile const tile, point const where,
                             rect const source ) {
@@ -335,30 +330,30 @@ void render_sprite_stencil( rr::Renderer& renderer, Coord where,
 void tile_sprite( rr::Renderer& renderer, e_tile tile,
                   Rect const& rect ) {
   Delta info = sprite_size( tile );
-  auto mod   = rect.delta() % info;
-  if( mod.w == 0 && rect.delta().w != 0 ) mod.w = 1 * info.w;
-  if( mod.h == 0 && rect.delta().h != 0 ) mod.h = 1 * info.h;
+  auto mod   = rect.size % info;
+  if( mod.w == 0 && rect.size.w != 0 ) mod.w = 1 * info.w;
+  if( mod.h == 0 && rect.size.h != 0 ) mod.h = 1 * info.h;
   auto smaller_rect = Rect::from(
-      rect.origin, rect.delta() - Delta{ .w = 1, .h = 1 } );
+      rect.origin, rect.size - Delta{ .w = 1, .h = 1 } );
   for( Rect const r : gfx::subrects(
-           Rect::from( Coord{}, smaller_rect.delta() / info ) ) )
+           Rect::from( Coord{}, smaller_rect.size / info ) ) )
     render_sprite(
         renderer,
         rect.origin + r.origin.distance_from_origin() * info,
         tile );
-  for( H h = 0; h < smaller_rect.h / info.h; ++h ) {
+  for( H h = 0; h < smaller_rect.size.h / info.h; ++h ) {
     auto where = rect.ne() - Delta{ .w = mod.w } +
                  Delta{ .h = h } * info.h;
     render_sprite_section(
         renderer, tile, where,
-        Rect::from( Coord{}, mod.with_height( 1 * info.h ) ) );
+        Rect::from( Coord{}, mod.with_h( 1 * info.h ) ) );
   }
-  for( W w = 0; w < smaller_rect.w / info.w; ++w ) {
+  for( W w = 0; w < smaller_rect.size.w / info.w; ++w ) {
     auto where = rect.sw() - Delta{ .h = mod.h } +
                  Delta{ .w = w } * info.w;
     render_sprite_section(
         renderer, tile, where,
-        Rect::from( Coord{}, mod.with_width( 1 * info.w ) ) );
+        Rect::from( Coord{}, mod.with_h( 1 * info.w ) ) );
   }
   auto where = rect.se() - mod;
   render_sprite_section( renderer, tile, where,
@@ -389,7 +384,7 @@ void render_rect_of_sprites_with_border(
   auto scale = sprite_middle;
 
   auto to_pixels = [&]( Coord coord ) {
-    coord = scale * coord;
+    coord = coord * scale;
     // coord is now in pixels.
     auto delta = coord - Coord{};
     return dest_origin + delta;
@@ -397,38 +392,39 @@ void render_rect_of_sprites_with_border(
 
   Rect dst_tile_rect = Rect::from( Coord{}, size_tiles );
   for( Rect const r :
-       gfx::subrects( dst_tile_rect.edges_removed() ) )
+       gfx::subrects( dst_tile_rect.with_edges_removed() ) )
     render_sprite( renderer, to_pixels( r.origin ), middle );
 
-  for( X x = dst_tile_rect.x + 1; x < dst_tile_rect.e() - 1;
-       ++x )
+  for( X x = dst_tile_rect.origin.x + 1;
+       x < dst_tile_rect.right() - 1; ++x )
     render_sprite( renderer, to_pixels( { .x = x, .y = 0 } ),
                    top );
-  for( X x = dst_tile_rect.x + 1; x < dst_tile_rect.e() - 1;
-       ++x )
+  for( X x = dst_tile_rect.origin.x + 1;
+       x < dst_tile_rect.right() - 1; ++x )
     render_sprite(
         renderer,
         to_pixels( { .x = x,
                      .y = 0 + ( dst_tile_rect.bottom() - 1 ) } ),
         bottom );
-  for( Y y = dst_tile_rect.y + 1; y < dst_tile_rect.bottom() - 1;
-       ++y )
+  for( Y y = dst_tile_rect.origin.y + 1;
+       y < dst_tile_rect.bottom() - 1; ++y )
     render_sprite( renderer, to_pixels( { .x = 0, .y = y } ),
                    left );
-  for( Y y = dst_tile_rect.y + 1; y < dst_tile_rect.bottom() - 1;
-       ++y )
+  for( Y y = dst_tile_rect.origin.y + 1;
+       y < dst_tile_rect.bottom() - 1; ++y )
     render_sprite(
         renderer,
         to_pixels(
-            { .x = 0 + ( dst_tile_rect.e() - 1 ), .y = y } ),
+            { .x = 0 + ( dst_tile_rect.right() - 1 ), .y = y } ),
         right );
 
   render_sprite( renderer, to_pixels( { .x = 0, .y = 0 } ),
                  top_left );
-  render_sprite( renderer,
-                 to_pixels( { .x = 0 + ( dst_tile_rect.e() - 1 ),
-                              .y = 0 } ),
-                 top_right );
+  render_sprite(
+      renderer,
+      to_pixels(
+          { .x = 0 + ( dst_tile_rect.right() - 1 ), .y = 0 } ),
+      top_right );
   render_sprite(
       renderer,
       to_pixels(
@@ -436,7 +432,7 @@ void render_rect_of_sprites_with_border(
       bottom_left );
   render_sprite(
       renderer,
-      to_pixels( { .x = 0 + ( dst_tile_rect.e() - 1 ),
+      to_pixels( { .x = 0 + ( dst_tile_rect.right() - 1 ),
                    .y = 0 + ( dst_tile_rect.bottom() - 1 ) } ),
       bottom_right );
 }

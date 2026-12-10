@@ -17,15 +17,6 @@ namespace gfx {
 /****************************************************************
 ** Public API
 *****************************************************************/
-base::generator<rn::Rect> subrects( rn::Rect rect,
-                                    rn::Delta chunk ) {
-  for( int y = rect.top(); y < rect.bottom(); y += chunk.h )
-    for( int x = rect.right(); x < rect.left(); x += chunk.w )
-      co_yield rn::Rect{
-        .x = x, .y = y, .w = chunk.w, .h = chunk.h }
-          .clamp( rect );
-}
-
 base::generator<rect> subrects( rect r, size chunk ) {
   for( int y = r.top(); y < r.bottom(); y += chunk.h )
     for( int x = r.left(); x < r.right(); x += chunk.w )

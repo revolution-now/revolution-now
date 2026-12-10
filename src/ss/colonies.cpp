@@ -237,23 +237,14 @@ base::maybe<ColonyId> ColoniesState::last_colony_id() const {
 }
 
 base::maybe<ColonyId> ColoniesState::maybe_from_coord(
-    Coord const& coord ) const {
-  return base::lookup( colony_from_coord_, coord );
-}
-
-base::maybe<ColonyId> ColoniesState::maybe_from_coord(
     gfx::point const tile ) const {
-  return maybe_from_coord( tile );
-}
-
-ColonyId ColoniesState::from_coord( Coord const& coord ) const {
-  UNWRAP_CHECK( id, maybe_from_coord( coord ) );
-  return id;
+  return base::lookup( colony_from_coord_, tile );
 }
 
 ColonyId ColoniesState::from_coord(
     gfx::point const tile ) const {
-  return from_coord( tile );
+  UNWRAP_CHECK( id, maybe_from_coord( tile ) );
+  return id;
 }
 
 base::maybe<ColonyId> ColoniesState::maybe_from_name(

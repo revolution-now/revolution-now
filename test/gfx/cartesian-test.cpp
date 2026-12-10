@@ -463,6 +463,17 @@ TEST_CASE( "[gfx/cartesian] size::chessboard_distance" ) {
   REQUIRE( s.chessboard_distance() == 12 );
 }
 
+TEST_CASE( "[gfx/cartesian] size::multiply_and_round" ) {
+  size s = {};
+
+  s = { .w = 8, .h = -5 };
+  REQUIRE( s.multiply_and_round( .3 ) ==
+           size{ .w = 2, .h = -2 } );
+  s = { .w = 5, .h = 12 };
+  REQUIRE( s.multiply_and_round( .5 ) ==
+           size{ .w = 3, .h = 6 } );
+}
+
 TEST_CASE( "[gfx/cartesian] size::abs" ) {
   size s = {};
 
@@ -744,6 +755,30 @@ TEST_CASE( "[gfx/cartesian] point::is_inside" ) {
   REQUIRE( p.is_inside( r ) == ex );
 }
 
+TEST_CASE( "[gfx/cartesian] point::is_adjacent_to" ) {
+  point const p = { .x = 3, .y = -2 };
+  point p2      = {};
+
+  p2 = { .x = 0, .y = 0 };
+  REQUIRE_FALSE( p.is_adjacent_to( p2 ) );
+  p2 = { .x = 1, .y = 0 };
+  REQUIRE_FALSE( p.is_adjacent_to( p2 ) );
+  p2 = { .x = 2, .y = 0 };
+  REQUIRE_FALSE( p.is_adjacent_to( p2 ) );
+  p2 = { .x = 2, .y = -1 };
+  REQUIRE( p.is_adjacent_to( p2 ) );
+  p2 = { .x = 2, .y = -2 };
+  REQUIRE_FALSE( p.is_adjacent_to( p2 ) );
+  p2 = { .x = 3, .y = -1 };
+  REQUIRE_FALSE( p.is_adjacent_to( p2 ) );
+  p2 = { .x = 4, .y = -1 };
+  REQUIRE( p.is_adjacent_to( p2 ) );
+  p2 = { .x = 2, .y = -3 };
+  REQUIRE( p.is_adjacent_to( p2 ) );
+  p2 = { .x = 4, .y = -3 };
+  REQUIRE( p.is_adjacent_to( p2 ) );
+}
+
 TEST_CASE( "[gfx/cartesian] operator+=( size )" ) {
   point p{ .x = 4, .y = 2 };
   size const s{ .w = 5, .h = 1 };
@@ -916,6 +951,33 @@ TEST_CASE( "[gfx/cartesian] point::cdirection_to" ) {
 
   REQUIRE( p.cdirection_to( { .x = 3, .y = 2 } ) == nothing );
   REQUIRE( p.cdirection_to( { .x = 1, .y = 4 } ) == nothing );
+}
+
+TEST_CASE(
+    "[gfx/cartesian] point::concentric_square_distance" ) {
+  point const src{ .x = 3, .y = 4 };
+  point other;
+
+  auto const f = [&] {
+    return src.concentric_square_distance( other );
+  };
+
+  other = src;
+  REQUIRE( f() == 0 );
+  --other.x;
+  REQUIRE( f() == 1 );
+  ++other.y;
+  REQUIRE( f() == 1 );
+  ++other.y;
+  REQUIRE( f() == 2 );
+  ++other.y;
+  REQUIRE( f() == 3 );
+  --other.x;
+  REQUIRE( f() == 3 );
+  --other.x;
+  REQUIRE( f() == 3 );
+  --other.x;
+  REQUIRE( f() == 4 );
 }
 
 /****************************************************************
@@ -2375,8 +2437,8 @@ TEST_CASE( "[gfx/cartesian] drect::origin_becomes_point" ) {
 ** Combining Operators
 *****************************************************************/
 TEST_CASE( "[gfx/cartesian] point + size" ) {
-  point p{ .x = 4, .y = 2 };
-  size s{ .w = 2, .h = 8 };
+  point const p{ .x = 4, .y = 2 };
+  size const s{ .w = 2, .h = 8 };
   REQUIRE( p + s == point{ .x = 6, .y = 10 } );
   REQUIRE( s + p == point{ .x = 6, .y = 10 } );
 }
@@ -2389,33 +2451,51 @@ TEST_CASE( "[gfx/cartesian] point += size" ) {
 }
 
 TEST_CASE( "[gfx/cartesian] point - point" ) {
-  point p1{ .x = 4, .y = 2 };
-  point p2{ .x = 2, .y = 4 };
+  point const p1{ .x = 4, .y = 2 };
+  point const p2{ .x = 2, .y = 4 };
   REQUIRE( p1 - p2 == size{ .w = 2, .h = -2 } );
 }
 
 TEST_CASE( "[gfx/cartesian] dpoint - dpoint" ) {
-  dpoint p1{ .x = 4.1, .y = 2 };
-  dpoint p2{ .x = 2, .y = 4 };
+  dpoint const p1{ .x = 4.1, .y = 2 };
+  dpoint const p2{ .x = 2, .y = 4 };
   REQUIRE( ( p1 - p2 ).w == 2.1_a );
   REQUIRE( ( p1 - p2 ).h == -2.0_a );
 }
 
 TEST_CASE( "[gfx/cartesian] point*size" ) {
-  point p{ .x = 4, .y = 2 };
-  size s{ .w = 2, .h = 8 };
+  point const p{ .x = 4, .y = 2 };
+  size const s{ .w = 2, .h = 8 };
   REQUIRE( p * s == point{ .x = 8, .y = 16 } );
 }
 
 TEST_CASE( "[gfx/cartesian] size*size" ) {
-  size l{ .w = 4, .h = 2 };
-  size r{ .w = 2, .h = 8 };
+  size const l{ .w = 4, .h = 2 };
+  size const r{ .w = 2, .h = 8 };
   REQUIRE( l * r == size{ .w = 8, .h = 16 } );
 }
 
+TEST_CASE( "[gfx/cartesian] point/size" ) {
+  point const l{ .x = 4, .y = 2 };
+  size const r{ .w = 2, .h = 8 };
+  REQUIRE( l / r == point{ .x = 2, .x = 0 } );
+}
+
+TEST_CASE( "[gfx/cartesian] size/size" ) {
+  size const l{ .w = 4, .h = 2 };
+  size const r{ .w = 2, .h = 8 };
+  REQUIRE( l / r == size{ .w = 2, .h = 0 } );
+}
+
+TEST_CASE( "[gfx/cartesian] size%size" ) {
+  size const l{ .w = 4, .h = 4 };
+  size const r{ .w = 3, .h = 2 };
+  REQUIRE( l % r == size{ .w = 1, .h = 0 } );
+}
+
 TEST_CASE( "[gfx/cartesian] dpoint + dsize" ) {
-  dpoint p{ .x = 4, .y = 2 };
-  dsize s{ .w = 2, .h = 8 };
+  dpoint const p{ .x = 4, .y = 2 };
+  dsize const s{ .w = 2, .h = 8 };
   REQUIRE( p + s == dpoint{ .x = 6, .y = 10 } );
   REQUIRE( s + p == dpoint{ .x = 6, .y = 10 } );
 }

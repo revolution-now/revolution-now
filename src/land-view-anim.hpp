@@ -132,8 +132,6 @@ struct LandViewAnimator {
 
   // Smooth map scrolling.
 
-  [[deprecated]] wait<> ensure_visible( Coord coord );
-
   wait<> ensure_visible( gfx::point tile );
 
   wait<> ensure_visible_unit( GenericUnitId id );

@@ -32,6 +32,9 @@
 // refl
 #include "refl/to-str.hpp"
 
+// C++ standard library
+#include <cmath>
+
 using namespace std;
 
 namespace rn {
@@ -55,10 +58,10 @@ void clamp_bid_prices( SS& ss, e_player const player_type ) {
                         .price_limits.bid_price_min;
     int const max = config_market.price_behavior[type]
                         .price_limits.bid_price_max;
-    int& bid = old_world_state( ss, player_type )
-                   .market.commodities[type]
-                   .bid_price;
-    bid = clamp( bid, min, max );
+    int& bid      = old_world_state( ss, player_type )
+                        .market.commodities[type]
+                        .bid_price;
+    bid           = clamp( bid, min, max );
   }
 }
 

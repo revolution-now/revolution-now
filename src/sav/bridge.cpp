@@ -33,6 +33,7 @@
 #include "base/timer.hpp"
 
 // C++ standard library
+#include <cmath>
 #include <type_traits>
 
 using namespace std;
@@ -1005,21 +1006,20 @@ ConvResult convert_trade_routes_to_og(
 *****************************************************************/
 ConvResult convert_landview_to_ng( sav::ColonySAV const& sav,
                                    rn::LandViewState& out ) {
+  // Just in case we don't cover all values.
+  out.viewport.zoom = 1.0;
   switch( sav.stuff.zoom_level ) {
-    case 0:
+    case sav::zoom_level_type::_100p:
       out.viewport.zoom = 1.0;
       break;
-    case 1:
+    case sav::zoom_level_type::_50p:
       out.viewport.zoom = 0.5;
       break;
-    case 2:
+    case sav::zoom_level_type::_25p:
       out.viewport.zoom = 0.25;
       break;
-    case 3:
+    case sav::zoom_level_type::_12d5p:
       out.viewport.zoom = 0.125;
-      break;
-    default:
-      out.viewport.zoom = 1.0;
       break;
   }
   out.viewport.center_x = ( sav.stuff.viewport_x - 1 ) * 32;
@@ -1053,13 +1053,13 @@ ConvResult convert_landview_to_ng( sav::ColonySAV const& sav,
 ConvResult convert_landview_to_og( rn::LandViewState const& in,
                                    sav::ColonySAV& out ) {
   if( in.viewport.zoom >= .75 )
-    out.stuff.zoom_level = 0;
+    out.stuff.zoom_level = sav::zoom_level_type::_100p;
   else if( in.viewport.zoom >= .37 )
-    out.stuff.zoom_level = 1;
+    out.stuff.zoom_level = sav::zoom_level_type::_50p;
   else if( in.viewport.zoom >= .19 )
-    out.stuff.zoom_level = 2;
+    out.stuff.zoom_level = sav::zoom_level_type::_25p;
   else
-    out.stuff.zoom_level = 3;
+    out.stuff.zoom_level = sav::zoom_level_type::_12d5p;
 
   if( out.header.map_size_x == 0 || out.header.map_size_y == 0 )
     return "The OG map size must be populated before converting "

@@ -397,10 +397,6 @@ wait<> LandViewAnimator::slide_throttler_talk( co::latch& hold,
   co_await slide_throttler_impl( hold, d, slide.slide );
 }
 
-wait<> LandViewAnimator::ensure_visible( Coord const tile ) {
-  return ensure_visible( tile );
-}
-
 wait<> LandViewAnimator::ensure_visible(
     gfx::point const tile ) {
   if( !ss_.terrain.square_exists( tile ) ) {

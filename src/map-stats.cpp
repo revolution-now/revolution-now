@@ -47,6 +47,7 @@
 #include "base/string.hpp"
 
 // C++ standard library
+#include <cmath>
 #include <fstream>
 
 namespace rn {

@@ -105,10 +105,9 @@ Delta TerrainState::world_size_tiles() const {
 }
 
 Rect TerrainState::world_rect_tiles() const {
-  return { .x = 0,
-           .y = 0,
-           .w = world_size_tiles().w,
-           .h = world_size_tiles().h };
+  return { .origin = { .x = 0, .y = 0 },
+           .size   = { .w = world_size_tiles().w,
+                       .h = world_size_tiles().h } };
 }
 
 bool TerrainState::square_exists( point const tile ) const {
@@ -117,19 +116,10 @@ bool TerrainState::square_exists( point const tile ) const {
       rect{ .origin = {}, .size = world_map().size() } );
 }
 
-bool TerrainState::square_exists( Coord coord ) const {
-  return square_exists( coord );
-}
-
 base::maybe<MapSquare&> TerrainState::mutable_maybe_square_at(
     point const tile ) {
   if( !square_exists( tile ) ) return base::nothing;
   return o_.real_terrain.map[tile.y][tile.x];
-}
-
-base::maybe<MapSquare&> TerrainState::mutable_maybe_square_at(
-    Coord coord ) {
-  return mutable_maybe_square_at( coord );
 }
 
 base::maybe<PlayerTerrain const&> TerrainState::player_terrain(
