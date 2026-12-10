@@ -64,12 +64,11 @@
       "hint_ship_valuable": false,
       "hint_ship_in_colony": false
     },
-    "unknown39": "00 00",
+    "america_map": 0,
     "year": 1552,
     "season": "spring",
     "turn": 60,
-    "tile_selection_mode": "01",
-    "unknown40": "00",
+    "tile_selection_mode": 1,
     "active_unit": -1,
     "nation_turn": "Netherlands",
     "curr_nation_map_view": "Netherlands",
@@ -81,16 +80,48 @@
     "show_entire_map": 1,
     "fixed_nation_map_view": "None",
     "difficulty": "Viceroy",
-    "unknown43a": "0f",
-    "unknown43b": "19",
-    "founding_father": "ff ff ff ff ff 00 ff ff ff ff 03 ff 03 03 ff ff 03 ff ff 03 ff ff ff ff ff",
-    "unknown44aa": "01 00",
-    "manual_save_flag": "01",
-    "unknown44ab": "00",
+    "year_high": 15,
+    "year_low": 25,
+    "founding_father": [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      0,
+      -1,
+      -1,
+      -1,
+      -1,
+      3,
+      -1,
+      3,
+      3,
+      -1,
+      -1,
+      3,
+      -1,
+      -1,
+      3,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "game_in_progress": 1,
+    "human_turn_active": 1,
     "end_of_turn_sign": "Flashing",
-    "nation_relation": "2d 00 ff ff ff ff ff ff",
+    "war_started": [
+      45,
+      -1,
+      -1,
+      -1
+    ],
     "rebel_sentiment_report": 100,
-    "unknown45a": "01 00 02 00 00 00",
+    "mother_country": "France",
+    "intervention_nation": "Spain",
+    "mercenary_nation": "England",
     "last_reported_rebel_sentiment": 10,
     "expeditionary_force": {
       "regulars": 0,
@@ -141,8 +172,7 @@
         "named_new_world": false
       },
       "control": "WITHDRAWN",
-      "founded_colonies": 3,
-      "diplomacy": "00"
+      "founded_colonies": 3
     },
     {
       "name": "Jacques Cartier",
@@ -152,8 +182,7 @@
         "named_new_world": false
       },
       "control": "AI",
-      "founded_colonies": 1,
-      "diplomacy": "00"
+      "founded_colonies": 1
     },
     {
       "name": "Christopher Columbus",
@@ -163,8 +192,7 @@
         "named_new_world": false
       },
       "control": "WITHDRAWN",
-      "founded_colonies": 1,
-      "diplomacy": "00"
+      "founded_colonies": 1
     },
     {
       "name": "Michiel De Ruyter",
@@ -174,18 +202,31 @@
         "named_new_world": true
       },
       "control": "PLAYER",
-      "founded_colonies": 2,
-      "diplomacy": "00"
+      "founded_colonies": 2
     }
   ],
-  "OTHER": {
-    "unknown51a": "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
-    "click_before_open_colony x, y": [
-      44,
-      26
-    ],
-    "unknown51b": "00 00"
-  },
+  "OTHER": [
+    {
+      "map_center_x": 0,
+      "map_center_y": 0,
+      "zoom": 0
+    },
+    {
+      "map_center_x": 0,
+      "map_center_y": 0,
+      "zoom": 0
+    },
+    {
+      "map_center_x": 0,
+      "map_center_y": 0,
+      "zoom": 0
+    },
+    {
+      "map_center_x": 44,
+      "map_center_y": 26,
+      "zoom": 0
+    }
+  ],
   "COLONY": [
     {
       "x, y": [
@@ -194,7 +235,7 @@
       ],
       "name": "New Amsterdam",
       "nation_id": "Netherlands",
-      "unknown08a": "00",
+      "ai_flags": 0,
       "colony_flags": {
         "tory_uprising": false,
         "level2_sol_bonus": true,
@@ -205,7 +246,8 @@
         "port_colony": true,
         "construction_complete_blinking": false
       },
-      "unknown08b": "00 00",
+      "ai_plan_flags": 0,
+      "desired_defenders_threat": 0,
       "population": 7,
       "occupation": [
         "Farmer",
@@ -275,7 +317,7 @@
         "Expert farmer",
         "Expert farmer"
       ],
-      "duration": [
+      "teaching_progress": [
         {
           "dur_1": 15,
           "dur_2": 15
@@ -351,7 +393,20 @@
         "tile_SE": -1,
         "tile_SW": -1
       },
-      "unknown10": "ff ff ff ff ff ff ff ff ff ff ff ff",
+      "other_worker_slots": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
       "buildings": {
         "fortification": "3",
         "armory": "3",
@@ -391,13 +446,17 @@
         "tools": false,
         "muskets": false
       },
-      "unknown11": "00 ff 00 00 c5 00",
+      "ai_idle_turns": 0,
+      "wanted_goods": -1,
+      "desired_defenders": 0,
+      "turns_since_ship": 0,
+      "colony_changed": 197,
       "hammers": 0,
       "building_in_production": "2b",
       "warehouse_level": 1,
-      "unknown12a": "01",
+      "capitols": 1,
       "depletion_counter": 0,
-      "hammers_purchased": 40,
+      "bonus_hammers": 40,
       "stock": {
         "food": 169,
         "sugar": 15,
@@ -438,7 +497,7 @@
       ],
       "name": "Quebec",
       "nation_id": "England",
-      "unknown08a": "b8",
+      "ai_flags": 184,
       "colony_flags": {
         "tory_uprising": false,
         "level2_sol_bonus": false,
@@ -449,7 +508,8 @@
         "port_colony": true,
         "construction_complete_blinking": false
       },
-      "unknown08b": "80 00",
+      "ai_plan_flags": 128,
+      "desired_defenders_threat": 0,
       "population": 2,
       "occupation": [
         "Silver miner",
@@ -519,7 +579,7 @@
         "Expert farmer",
         "Expert farmer"
       ],
-      "duration": [
+      "teaching_progress": [
         {
           "dur_1": 0,
           "dur_2": 0
@@ -595,7 +655,20 @@
         "tile_SE": -1,
         "tile_SW": -1
       },
-      "unknown10": "ff ff ff ff ff ff ff ff ff ff ff ff",
+      "other_worker_slots": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
       "buildings": {
         "fortification": "0",
         "armory": "0",
@@ -635,13 +708,17 @@
         "tools": false,
         "muskets": false
       },
-      "unknown11": "09 0f 00 01 90 00",
+      "ai_idle_turns": 9,
+      "wanted_goods": 15,
+      "desired_defenders": 0,
+      "turns_since_ship": 1,
+      "colony_changed": 144,
       "hammers": 6,
       "building_in_production": "ff",
       "warehouse_level": 0,
-      "unknown12a": "00",
+      "capitols": 0,
       "depletion_counter": 25,
-      "hammers_purchased": 10,
+      "bonus_hammers": 10,
       "stock": {
         "food": 57,
         "sugar": 0,
@@ -682,7 +759,7 @@
       ],
       "name": "Jamestown",
       "nation_id": "England",
-      "unknown08a": "f8",
+      "ai_flags": 248,
       "colony_flags": {
         "tory_uprising": false,
         "level2_sol_bonus": false,
@@ -693,7 +770,8 @@
         "port_colony": true,
         "construction_complete_blinking": false
       },
-      "unknown08b": "00 00",
+      "ai_plan_flags": 0,
+      "desired_defenders_threat": 0,
       "population": 4,
       "occupation": [
         "Farmer",
@@ -763,7 +841,7 @@
         "Expert farmer",
         "Expert farmer"
       ],
-      "duration": [
+      "teaching_progress": [
         {
           "dur_1": 0,
           "dur_2": 0
@@ -839,7 +917,20 @@
         "tile_SE": -1,
         "tile_SW": 2
       },
-      "unknown10": "ff ff ff ff ff ff ff ff ff ff ff ff",
+      "other_worker_slots": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
       "buildings": {
         "fortification": "0",
         "armory": "0",
@@ -879,13 +970,17 @@
         "tools": false,
         "muskets": false
       },
-      "unknown11": "00 0f 01 17 51 00",
+      "ai_idle_turns": 0,
+      "wanted_goods": 15,
+      "desired_defenders": 1,
+      "turns_since_ship": 23,
+      "colony_changed": 81,
       "hammers": 30,
       "building_in_production": "00",
       "warehouse_level": 0,
-      "unknown12a": "00",
+      "capitols": 0,
       "depletion_counter": 0,
-      "hammers_purchased": 0,
+      "bonus_hammers": 0,
       "stock": {
         "food": 19,
         "sugar": 0,
@@ -926,7 +1021,7 @@
       ],
       "name": "Isabella",
       "nation_id": "Spain",
-      "unknown08a": "b8",
+      "ai_flags": 184,
       "colony_flags": {
         "tory_uprising": false,
         "level2_sol_bonus": false,
@@ -937,7 +1032,8 @@
         "port_colony": true,
         "construction_complete_blinking": false
       },
-      "unknown08b": "00 00",
+      "ai_plan_flags": 0,
+      "desired_defenders_threat": 0,
       "population": 3,
       "occupation": [
         "Carpenter",
@@ -1007,7 +1103,7 @@
         "Expert farmer",
         "Expert farmer"
       ],
-      "duration": [
+      "teaching_progress": [
         {
           "dur_1": 0,
           "dur_2": 0
@@ -1083,7 +1179,20 @@
         "tile_SE": -1,
         "tile_SW": 2
       },
-      "unknown10": "ff ff ff ff ff ff ff ff ff ff ff ff",
+      "other_worker_slots": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
       "buildings": {
         "fortification": "0",
         "armory": "0",
@@ -1123,13 +1232,17 @@
         "tools": false,
         "muskets": false
       },
-      "unknown11": "10 0f 00 01 31 00",
+      "ai_idle_turns": 16,
+      "wanted_goods": 15,
+      "desired_defenders": 0,
+      "turns_since_ship": 1,
+      "colony_changed": 49,
       "hammers": 42,
       "building_in_production": "00",
       "warehouse_level": 0,
-      "unknown12a": "00",
+      "capitols": 0,
       "depletion_counter": 9,
-      "hammers_purchased": 10,
+      "bonus_hammers": 10,
       "stock": {
         "food": 42,
         "sugar": 0,
@@ -1170,7 +1283,7 @@
       ],
       "name": "Plymouth",
       "nation_id": "England",
-      "unknown08a": "94",
+      "ai_flags": 148,
       "colony_flags": {
         "tory_uprising": false,
         "level2_sol_bonus": false,
@@ -1181,7 +1294,8 @@
         "port_colony": true,
         "construction_complete_blinking": false
       },
-      "unknown08b": "80 00",
+      "ai_plan_flags": 128,
+      "desired_defenders_threat": 0,
       "population": 1,
       "occupation": [
         "Farmer",
@@ -1251,7 +1365,7 @@
         "Expert farmer",
         "Expert farmer"
       ],
-      "duration": [
+      "teaching_progress": [
         {
           "dur_1": 0,
           "dur_2": 0
@@ -1327,7 +1441,20 @@
         "tile_SE": -1,
         "tile_SW": 0
       },
-      "unknown10": "ff ff ff ff ff ff ff ff ff ff ff ff",
+      "other_worker_slots": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
       "buildings": {
         "fortification": "0",
         "armory": "0",
@@ -1367,13 +1494,17 @@
         "tools": false,
         "muskets": false
       },
-      "unknown11": "06 08 00 09 11 00",
+      "ai_idle_turns": 6,
+      "wanted_goods": 8,
+      "desired_defenders": 0,
+      "turns_since_ship": 9,
+      "colony_changed": 17,
       "hammers": 0,
       "building_in_production": "ff",
       "warehouse_level": 0,
-      "unknown12a": "00",
+      "capitols": 0,
       "depletion_counter": 0,
-      "hammers_purchased": 0,
+      "bonus_hammers": 0,
       "stock": {
         "food": 79,
         "sugar": 0,
@@ -1414,7 +1545,7 @@
       ],
       "name": "Roanoke",
       "nation_id": "England",
-      "unknown08a": "b0",
+      "ai_flags": 176,
       "colony_flags": {
         "tory_uprising": false,
         "level2_sol_bonus": false,
@@ -1425,7 +1556,8 @@
         "port_colony": true,
         "construction_complete_blinking": false
       },
-      "unknown08b": "80 00",
+      "ai_plan_flags": 128,
+      "desired_defenders_threat": 0,
       "population": 1,
       "occupation": [
         "Fur trapper",
@@ -1495,7 +1627,7 @@
         "Expert farmer",
         "Expert farmer"
       ],
-      "duration": [
+      "teaching_progress": [
         {
           "dur_1": 0,
           "dur_2": 0
@@ -1571,7 +1703,20 @@
         "tile_SE": -1,
         "tile_SW": -1
       },
-      "unknown10": "ff ff ff ff ff ff ff ff ff ff ff ff",
+      "other_worker_slots": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
       "buildings": {
         "fortification": "0",
         "armory": "0",
@@ -1611,13 +1756,17 @@
         "tools": false,
         "muskets": false
       },
-      "unknown11": "03 08 00 03 11 00",
+      "ai_idle_turns": 3,
+      "wanted_goods": 8,
+      "desired_defenders": 0,
+      "turns_since_ship": 3,
+      "colony_changed": 17,
       "hammers": 0,
       "building_in_production": "ff",
       "warehouse_level": 0,
-      "unknown12a": "00",
+      "capitols": 0,
       "depletion_counter": 0,
-      "hammers_purchased": 0,
+      "bonus_hammers": 0,
       "stock": {
         "food": 6,
         "sugar": 0,
@@ -1666,7 +1815,7 @@
         "vis_to_spanish": true,
         "vis_to_dutch": true
       },
-      "unknown15": {
+      "unit_flags": {
         "unknown15a": "0000000",
         "damaged": false
       },
@@ -1700,7 +1849,7 @@
         0,
         0
       ],
-      "turns_worked": 0,
+      "unit_timer": 0,
       "auxiliary_data": 28,
       "transport_chain": {
         "next_unit_idx": 1,
@@ -1720,7 +1869,7 @@
         "vis_to_spanish": true,
         "vis_to_dutch": true
       },
-      "unknown15": {
+      "unit_flags": {
         "unknown15a": "0000000",
         "damaged": false
       },
@@ -1754,7 +1903,7 @@
         0,
         0
       ],
-      "turns_worked": 0,
+      "unit_timer": 0,
       "auxiliary_data": 28,
       "transport_chain": {
         "next_unit_idx": 2,
@@ -1774,7 +1923,7 @@
         "vis_to_spanish": true,
         "vis_to_dutch": true
       },
-      "unknown15": {
+      "unit_flags": {
         "unknown15a": "0000000",
         "damaged": false
       },
@@ -1808,7 +1957,7 @@
         0,
         0
       ],
-      "turns_worked": 0,
+      "unit_timer": 0,
       "auxiliary_data": 28,
       "transport_chain": {
         "next_unit_idx": 3,
@@ -1828,7 +1977,7 @@
         "vis_to_spanish": true,
         "vis_to_dutch": true
       },
-      "unknown15": {
+      "unit_flags": {
         "unknown15a": "0000000",
         "damaged": false
       },
@@ -1862,7 +2011,7 @@
         0,
         0
       ],
-      "turns_worked": 0,
+      "unit_timer": 0,
       "auxiliary_data": 28,
       "transport_chain": {
         "next_unit_idx": 4,
@@ -1882,7 +2031,7 @@
         "vis_to_spanish": true,
         "vis_to_dutch": true
       },
-      "unknown15": {
+      "unit_flags": {
         "unknown15a": "0000000",
         "damaged": false
       },
@@ -1916,7 +2065,7 @@
         0,
         0
       ],
-      "turns_worked": 0,
+      "unit_timer": 0,
       "auxiliary_data": 28,
       "transport_chain": {
         "next_unit_idx": 5,
@@ -1936,7 +2085,7 @@
         "vis_to_spanish": true,
         "vis_to_dutch": true
       },
-      "unknown15": {
+      "unit_flags": {
         "unknown15a": "0000000",
         "damaged": false
       },
@@ -1970,7 +2119,7 @@
         0,
         0
       ],
-      "turns_worked": 0,
+      "unit_timer": 0,
       "auxiliary_data": 28,
       "transport_chain": {
         "next_unit_idx": 6,
@@ -1990,7 +2139,7 @@
         "vis_to_spanish": true,
         "vis_to_dutch": true
       },
-      "unknown15": {
+      "unit_flags": {
         "unknown15a": "0000000",
         "damaged": false
       },
@@ -2024,7 +2173,7 @@
         0,
         0
       ],
-      "turns_worked": 0,
+      "unit_timer": 0,
       "auxiliary_data": 28,
       "transport_chain": {
         "next_unit_idx": 7,
@@ -2044,7 +2193,7 @@
         "vis_to_spanish": true,
         "vis_to_dutch": true
       },
-      "unknown15": {
+      "unit_flags": {
         "unknown15a": "0000000",
         "damaged": false
       },
@@ -2078,7 +2227,7 @@
         0,
         0
       ],
-      "turns_worked": 0,
+      "unit_timer": 0,
       "auxiliary_data": 28,
       "transport_chain": {
         "next_unit_idx": 8,
@@ -2098,7 +2247,7 @@
         "vis_to_spanish": true,
         "vis_to_dutch": true
       },
-      "unknown15": {
+      "unit_flags": {
         "unknown15a": "0000000",
         "damaged": false
       },
@@ -2132,7 +2281,7 @@
         0,
         0
       ],
-      "turns_worked": 0,
+      "unit_timer": 0,
       "auxiliary_data": 28,
       "transport_chain": {
         "next_unit_idx": 21,
@@ -2152,7 +2301,7 @@
         "vis_to_spanish": false,
         "vis_to_dutch": true
       },
-      "unknown15": {
+      "unit_flags": {
         "unknown15a": "0000000",
         "damaged": false
       },
@@ -2186,7 +2335,7 @@
         0,
         0
       ],
-      "turns_worked": 0,
+      "unit_timer": 0,
       "auxiliary_data": 21,
       "transport_chain": {
         "next_unit_idx": 10,
@@ -2206,7 +2355,7 @@
         "vis_to_spanish": false,
         "vis_to_dutch": true
       },
-      "unknown15": {
+      "unit_flags": {
         "unknown15a": "0000000",
         "damaged": false
       },
@@ -2240,7 +2389,7 @@
         0,
         0
       ],
-      "turns_worked": 0,
+      "unit_timer": 0,
       "auxiliary_data": 21,
       "transport_chain": {
         "next_unit_idx": 11,
@@ -2260,7 +2409,7 @@
         "vis_to_spanish": false,
         "vis_to_dutch": true
       },
-      "unknown15": {
+      "unit_flags": {
         "unknown15a": "0000000",
         "damaged": false
       },
@@ -2294,7 +2443,7 @@
         0,
         0
       ],
-      "turns_worked": 0,
+      "unit_timer": 0,
       "auxiliary_data": 21,
       "transport_chain": {
         "next_unit_idx": 12,
@@ -2314,7 +2463,7 @@
         "vis_to_spanish": false,
         "vis_to_dutch": true
       },
-      "unknown15": {
+      "unit_flags": {
         "unknown15a": "0000000",
         "damaged": false
       },
@@ -2348,7 +2497,7 @@
         0,
         0
       ],
-      "turns_worked": 0,
+      "unit_timer": 0,
       "auxiliary_data": 21,
       "transport_chain": {
         "next_unit_idx": 13,
@@ -2368,7 +2517,7 @@
         "vis_to_spanish": false,
         "vis_to_dutch": true
       },
-      "unknown15": {
+      "unit_flags": {
         "unknown15a": "0000000",
         "damaged": false
       },
@@ -2402,7 +2551,7 @@
         0,
         0
       ],
-      "turns_worked": 0,
+      "unit_timer": 0,
       "auxiliary_data": 21,
       "transport_chain": {
         "next_unit_idx": 14,
@@ -2422,7 +2571,7 @@
         "vis_to_spanish": false,
         "vis_to_dutch": true
       },
-      "unknown15": {
+      "unit_flags": {
         "unknown15a": "0000000",
         "damaged": false
       },
@@ -2456,7 +2605,7 @@
         0,
         0
       ],
-      "turns_worked": 0,
+      "unit_timer": 0,
       "auxiliary_data": 21,
       "transport_chain": {
         "next_unit_idx": 15,
@@ -2476,7 +2625,7 @@
         "vis_to_spanish": false,
         "vis_to_dutch": true
       },
-      "unknown15": {
+      "unit_flags": {
         "unknown15a": "0000000",
         "damaged": false
       },
@@ -2510,7 +2659,7 @@
         0,
         0
       ],
-      "turns_worked": 0,
+      "unit_timer": 0,
       "auxiliary_data": 21,
       "transport_chain": {
         "next_unit_idx": 16,
@@ -2530,7 +2679,7 @@
         "vis_to_spanish": false,
         "vis_to_dutch": true
       },
-      "unknown15": {
+      "unit_flags": {
         "unknown15a": "0000000",
         "damaged": false
       },
@@ -2564,7 +2713,7 @@
         0,
         0
       ],
-      "turns_worked": 0,
+      "unit_timer": 0,
       "auxiliary_data": 21,
       "transport_chain": {
         "next_unit_idx": 17,
@@ -2584,7 +2733,7 @@
         "vis_to_spanish": false,
         "vis_to_dutch": true
       },
-      "unknown15": {
+      "unit_flags": {
         "unknown15a": "0000000",
         "damaged": false
       },
@@ -2618,7 +2767,7 @@
         0,
         0
       ],
-      "turns_worked": 0,
+      "unit_timer": 0,
       "auxiliary_data": 21,
       "transport_chain": {
         "next_unit_idx": 18,
@@ -2638,7 +2787,7 @@
         "vis_to_spanish": false,
         "vis_to_dutch": true
       },
-      "unknown15": {
+      "unit_flags": {
         "unknown15a": "0000000",
         "damaged": false
       },
@@ -2672,7 +2821,7 @@
         0,
         0
       ],
-      "turns_worked": 0,
+      "unit_timer": 0,
       "auxiliary_data": 21,
       "transport_chain": {
         "next_unit_idx": 19,
@@ -2692,7 +2841,7 @@
         "vis_to_spanish": false,
         "vis_to_dutch": true
       },
-      "unknown15": {
+      "unit_flags": {
         "unknown15a": "0000000",
         "damaged": false
       },
@@ -2726,7 +2875,7 @@
         0,
         0
       ],
-      "turns_worked": 0,
+      "unit_timer": 0,
       "auxiliary_data": 21,
       "transport_chain": {
         "next_unit_idx": 20,
@@ -2746,7 +2895,7 @@
         "vis_to_spanish": false,
         "vis_to_dutch": true
       },
-      "unknown15": {
+      "unit_flags": {
         "unknown15a": "0000000",
         "damaged": false
       },
@@ -2780,7 +2929,7 @@
         0,
         0
       ],
-      "turns_worked": 0,
+      "unit_timer": 0,
       "auxiliary_data": 21,
       "transport_chain": {
         "next_unit_idx": 0,
@@ -2800,7 +2949,7 @@
         "vis_to_spanish": false,
         "vis_to_dutch": true
       },
-      "unknown15": {
+      "unit_flags": {
         "unknown15a": "0000000",
         "damaged": false
       },
@@ -2834,7 +2983,7 @@
         0,
         0
       ],
-      "turns_worked": 0,
+      "unit_timer": 0,
       "auxiliary_data": 21,
       "transport_chain": {
         "next_unit_idx": 22,
@@ -2854,7 +3003,7 @@
         "vis_to_spanish": false,
         "vis_to_dutch": true
       },
-      "unknown15": {
+      "unit_flags": {
         "unknown15a": "0000000",
         "damaged": false
       },
@@ -2888,7 +3037,7 @@
         0,
         0
       ],
-      "turns_worked": 0,
+      "unit_timer": 0,
       "auxiliary_data": 21,
       "transport_chain": {
         "next_unit_idx": 23,
@@ -2908,7 +3057,7 @@
         "vis_to_spanish": false,
         "vis_to_dutch": true
       },
-      "unknown15": {
+      "unit_flags": {
         "unknown15a": "0000000",
         "damaged": false
       },
@@ -2942,7 +3091,7 @@
         0,
         0
       ],
-      "turns_worked": 0,
+      "unit_timer": 0,
       "auxiliary_data": 21,
       "transport_chain": {
         "next_unit_idx": 24,
@@ -2962,7 +3111,7 @@
         "vis_to_spanish": false,
         "vis_to_dutch": true
       },
-      "unknown15": {
+      "unit_flags": {
         "unknown15a": "0000000",
         "damaged": false
       },
@@ -2996,7 +3145,7 @@
         0,
         0
       ],
-      "turns_worked": 0,
+      "unit_timer": 0,
       "auxiliary_data": 21,
       "transport_chain": {
         "next_unit_idx": -1,
@@ -3020,7 +3169,7 @@
         "Master carpenter",
         "Master gunsmith"
       ],
-      "unused07": "00",
+      "grants_taken": 0,
       "recruit_count": 0,
       "founding_fathers": {
         "adam_smith": false,
@@ -3050,17 +3199,19 @@
         "bartolme_de_las_casas": false,
         "unknown00": "0000000"
       },
-      "unknown21": "00",
+      "padding_0b": "00",
       "liberty_bells_total": 32,
       "liberty_bells_last_turn": 4,
-      "unknown22": "00 00",
+      "last_tax_delta": 0,
       "next_founding_father": 22,
       "founding_father_count": 1,
+      "padding_15": "00",
       "prob_founding_father_count_end": "00 00",
       "villages_burned": 0,
       "rebel_sentiment": 5,
       "total_rebels_last_report": 0,
-      "unknown23a": "00 00 00",
+      "unknown23a": "00 00",
+      "padding_1d": "00",
       "artillery_bought_count": 0,
       "boycott_bitmap": {
         "food": false,
@@ -3153,9 +3304,18 @@
           "unused": false
         }
       ],
-      "unknown26a": "00 00 00 00",
-      "unknown26b": "1d 1a",
-      "unknown26c": "1e 00 00 02 00 00",
+      "diplomacy_timers": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nation_seed": 29,
+      "nation_seed_increment": 26,
+      "last_colony_founding_turn": 30,
+      "artillery_credit": 0,
+      "musket_reserve": 2,
+      "horse_reserve": 0,
       "trade": {
         "euro_price": [
           1,
@@ -3264,7 +3424,7 @@
         "Free colonist",
         "Master carpenter"
       ],
-      "unused07": "00",
+      "grants_taken": 0,
       "recruit_count": 0,
       "founding_fathers": {
         "adam_smith": false,
@@ -3294,17 +3454,19 @@
         "bartolme_de_las_casas": false,
         "unknown00": "0000000"
       },
-      "unknown21": "00",
+      "padding_0b": "00",
       "liberty_bells_total": 6,
       "liberty_bells_last_turn": 0,
-      "unknown22": "00 00",
+      "last_tax_delta": 0,
       "next_founding_father": 7,
       "founding_father_count": 0,
+      "padding_15": "00",
       "prob_founding_father_count_end": "00 00",
       "villages_burned": 0,
       "rebel_sentiment": 3,
       "total_rebels_last_report": 0,
-      "unknown23a": "00 00 00",
+      "unknown23a": "00 00",
+      "padding_1d": "00",
       "artillery_bought_count": 0,
       "boycott_bitmap": {
         "food": false,
@@ -3397,9 +3559,18 @@
           "unused": false
         }
       ],
-      "unknown26a": "00 00 00 00",
-      "unknown26b": "0b 07",
-      "unknown26c": "04 00 00 00 00 00",
+      "diplomacy_timers": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nation_seed": 11,
+      "nation_seed_increment": 7,
+      "last_colony_founding_turn": 4,
+      "artillery_credit": 0,
+      "musket_reserve": 0,
+      "horse_reserve": 0,
       "trade": {
         "euro_price": [
           1,
@@ -3508,7 +3679,7 @@
         "Petty criminal",
         "Seasoned scout"
       ],
-      "unused07": "00",
+      "grants_taken": 0,
       "recruit_count": 0,
       "founding_fathers": {
         "adam_smith": false,
@@ -3538,17 +3709,19 @@
         "bartolme_de_las_casas": false,
         "unknown00": "0000000"
       },
-      "unknown21": "00",
+      "padding_0b": "00",
       "liberty_bells_total": 25,
       "liberty_bells_last_turn": 1,
-      "unknown22": "00 00",
+      "last_tax_delta": 0,
       "next_founding_father": 6,
       "founding_father_count": 0,
+      "padding_15": "00",
       "prob_founding_father_count_end": "00 00",
       "villages_burned": 0,
       "rebel_sentiment": 6,
       "total_rebels_last_report": 0,
-      "unknown23a": "00 00 00",
+      "unknown23a": "00 00",
+      "padding_1d": "00",
       "artillery_bought_count": 0,
       "boycott_bitmap": {
         "food": false,
@@ -3641,9 +3814,18 @@
           "unused": false
         }
       ],
-      "unknown26a": "00 00 00 00",
-      "unknown26b": "02 12",
-      "unknown26c": "08 00 00 00 00 00",
+      "diplomacy_timers": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nation_seed": 2,
+      "nation_seed_increment": 18,
+      "last_colony_founding_turn": 8,
+      "artillery_credit": 0,
+      "musket_reserve": 0,
+      "horse_reserve": 0,
       "trade": {
         "euro_price": [
           1,
@@ -3752,7 +3934,7 @@
         "Master blacksmith",
         "Petty criminal"
       ],
-      "unused07": "00",
+      "grants_taken": 0,
       "recruit_count": 0,
       "founding_fathers": {
         "adam_smith": false,
@@ -3782,17 +3964,19 @@
         "bartolme_de_las_casas": false,
         "unknown00": "0000000"
       },
-      "unknown21": "00",
+      "padding_0b": "00",
       "liberty_bells_total": 1848,
       "liberty_bells_last_turn": 42,
-      "unknown22": "00 00",
+      "last_tax_delta": 0,
       "next_founding_father": 17,
       "founding_father_count": 5,
+      "padding_15": "00",
       "prob_founding_father_count_end": "00 00",
       "villages_burned": 2,
       "rebel_sentiment": 100,
       "total_rebels_last_report": 0,
-      "unknown23a": "00 00 00",
+      "unknown23a": "00 00",
+      "padding_1d": "00",
       "artillery_bought_count": 0,
       "boycott_bitmap": {
         "food": false,
@@ -3885,9 +4069,18 @@
           "unused": false
         }
       ],
-      "unknown26a": "00 00 00 00",
-      "unknown26b": "07 07",
-      "unknown26c": "11 00 00 00 00 00",
+      "diplomacy_timers": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nation_seed": 7,
+      "nation_seed_increment": 7,
+      "last_colony_founding_turn": 17,
+      "artillery_credit": 0,
+      "musket_reserve": 0,
+      "horse_reserve": 0,
       "trade": {
         "euro_price": [
           1,
@@ -4001,7 +4194,7 @@
       "horse_herds": 0,
       "unknown31c": "00",
       "horse_breeding": 0,
-      "unknown31d": "00 00",
+      "silver_base": 0,
       "stock": {
         "food": 0,
         "sugar": 0,
@@ -4020,7 +4213,18 @@
         "tools": 0,
         "muskets": 0
       },
-      "unknown32": "00 00 00 00 00 00 00 00 00 00 00 00",
+      "mood": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "calm": [
+        0,
+        0,
+        0,
+        0
+      ],
       "relation_by_nations": [
         {
           "attitude?": 0,
@@ -4043,7 +4247,7 @@
           "unused": false
         }
       ],
-      "zeros33": "00 00 00 00 00 00 00 00",
+      "unknown33": "00 00 00 00 00 00 00 00",
       "alarm_by_player": [
         10,
         12,
@@ -4068,7 +4272,7 @@
       "horse_herds": 0,
       "unknown31c": "00",
       "horse_breeding": 0,
-      "unknown31d": "06 00",
+      "silver_base": 6,
       "stock": {
         "food": 0,
         "sugar": 0,
@@ -4087,7 +4291,18 @@
         "tools": 0,
         "muskets": 0
       },
-      "unknown32": "00 00 00 00 00 00 00 00 00 00 00 00",
+      "mood": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "calm": [
+        0,
+        0,
+        0,
+        0
+      ],
       "relation_by_nations": [
         {
           "attitude?": 0,
@@ -4110,7 +4325,7 @@
           "unused": false
         }
       ],
-      "zeros33": "00 00 00 00 00 00 00 00",
+      "unknown33": "00 00 00 00 00 00 00 00",
       "alarm_by_player": [
         44,
         7,
@@ -4135,7 +4350,7 @@
       "horse_herds": 0,
       "unknown31c": "00",
       "horse_breeding": 0,
-      "unknown31d": "07 00",
+      "silver_base": 7,
       "stock": {
         "food": 0,
         "sugar": 0,
@@ -4154,7 +4369,18 @@
         "tools": 0,
         "muskets": 0
       },
-      "unknown32": "00 00 00 00 00 00 00 00 06 00 01 00",
+      "mood": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "calm": [
+        6,
+        0,
+        1,
+        0
+      ],
       "relation_by_nations": [
         {
           "attitude?": 0,
@@ -4177,7 +4403,7 @@
           "unused": false
         }
       ],
-      "zeros33": "00 00 00 00 00 00 00 00",
+      "unknown33": "00 00 00 00 00 00 00 00",
       "alarm_by_player": [
         15,
         4,
@@ -4202,7 +4428,7 @@
       "horse_herds": 0,
       "unknown31c": "00",
       "horse_breeding": 0,
-      "unknown31d": "02 00",
+      "silver_base": 2,
       "stock": {
         "food": 0,
         "sugar": 0,
@@ -4221,7 +4447,18 @@
         "tools": 0,
         "muskets": 0
       },
-      "unknown32": "00 00 00 00 00 00 00 00 01 05 00 02",
+      "mood": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "calm": [
+        1,
+        5,
+        0,
+        2
+      ],
       "relation_by_nations": [
         {
           "attitude?": 0,
@@ -4244,7 +4481,7 @@
           "unused": false
         }
       ],
-      "zeros33": "00 00 00 00 00 00 00 00",
+      "unknown33": "00 00 00 00 00 00 00 00",
       "alarm_by_player": [
         2,
         0,
@@ -4269,7 +4506,7 @@
       "horse_herds": 0,
       "unknown31c": "00",
       "horse_breeding": 0,
-      "unknown31d": "31 00",
+      "silver_base": 49,
       "stock": {
         "food": 0,
         "sugar": 0,
@@ -4288,7 +4525,18 @@
         "tools": 0,
         "muskets": 0
       },
-      "unknown32": "00 00 00 00 00 00 00 00 00 00 00 00",
+      "mood": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "calm": [
+        0,
+        0,
+        0,
+        0
+      ],
       "relation_by_nations": [
         {
           "attitude?": 0,
@@ -4311,7 +4559,7 @@
           "unused": false
         }
       ],
-      "zeros33": "00 00 00 00 00 00 00 00",
+      "unknown33": "00 00 00 00 00 00 00 00",
       "alarm_by_player": [
         3,
         8,
@@ -4336,7 +4584,7 @@
       "horse_herds": 1,
       "unknown31c": "00",
       "horse_breeding": 2,
-      "unknown31d": "00 00",
+      "silver_base": 0,
       "stock": {
         "food": 0,
         "sugar": 0,
@@ -4355,7 +4603,18 @@
         "tools": 0,
         "muskets": 0
       },
-      "unknown32": "00 00 00 00 00 00 00 00 00 00 00 00",
+      "mood": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "calm": [
+        0,
+        0,
+        0,
+        0
+      ],
       "relation_by_nations": [
         {
           "attitude?": 0,
@@ -4378,7 +4637,7 @@
           "unused": false
         }
       ],
-      "zeros33": "00 00 00 00 00 00 00 00",
+      "unknown33": "00 00 00 00 00 00 00 00",
       "alarm_by_player": [
         13,
         0,
@@ -4403,7 +4662,7 @@
       "horse_herds": 0,
       "unknown31c": "00",
       "horse_breeding": 0,
-      "unknown31d": "00 00",
+      "silver_base": 0,
       "stock": {
         "food": 0,
         "sugar": 0,
@@ -4422,7 +4681,18 @@
         "tools": 0,
         "muskets": 0
       },
-      "unknown32": "00 00 00 00 00 00 00 00 00 00 00 00",
+      "mood": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "calm": [
+        0,
+        0,
+        0,
+        0
+      ],
       "relation_by_nations": [
         {
           "attitude?": 0,
@@ -4445,7 +4715,7 @@
           "unused": false
         }
       ],
-      "zeros33": "00 00 00 00 00 00 00 00",
+      "unknown33": "00 00 00 00 00 00 00 00",
       "alarm_by_player": [
         13,
         14,
@@ -4470,7 +4740,7 @@
       "horse_herds": 0,
       "unknown31c": "00",
       "horse_breeding": 0,
-      "unknown31d": "00 00",
+      "silver_base": 0,
       "stock": {
         "food": 0,
         "sugar": 0,
@@ -4489,7 +4759,18 @@
         "tools": 0,
         "muskets": 0
       },
-      "unknown32": "00 00 00 00 00 00 00 00 00 00 00 00",
+      "mood": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "calm": [
+        0,
+        0,
+        0,
+        0
+      ],
       "relation_by_nations": [
         {
           "attitude?": 0,
@@ -4512,7 +4793,7 @@
           "unused": false
         }
       ],
-      "zeros33": "00 00 00 00 00 00 00 00",
+      "unknown33": "00 00 00 00 00 00 00 00",
       "alarm_by_player": [
         7,
         6,
@@ -4522,7 +4803,20 @@
     }
   ],
   "STUFF": {
-    "unknown34": "01 ff 00 00 01 00 01 00 ff ff 00 01",
+    "leader_traits": [
+      1,
+      255,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      255,
+      255,
+      0,
+      1
+    ],
     "nation_unit_count": {
       "english": 0,
       "french": 0,
@@ -4535,7 +4829,7 @@
       "spanish": 1,
       "dutch": 1
     },
-    "unknown34a": {
+    "nation_free_colonists": {
       "english": "01",
       "french": "00",
       "spanish": "01",
@@ -4554,7 +4848,7 @@
         7,
         22
       ],
-      "unknown36ab": {
+      "nation_land_strength": {
         "english": "18",
         "french": "00",
         "spanish": "40",
@@ -4573,19 +4867,548 @@
         0
       ]
     },
-    "unknown36ac": [
-      "10 00 00 00 38 00 40 04 00 00 00 00 00 00 00 00 00 00 18 00 01 01 00 00 00 00 00 00 00 00 00 00 00 02 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 03 00 00 00 00",
-      "00 00 00 00 00 00 00 02 00 00 00 00 00 00 00 00 00 0a 00 00 01 00 04 00 0a 00 00 00 00 00 00 00 00 00 09 03 00 00 01 01 00 04 00 00 02 00 00 00 00 00 00 00 04 04 00 00 04 00 04 00 00 00 00 00",
-      "00 00 00 00 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 03 00 00 00 00 00 00 00 00 00 19 00 00 00 00 00 00 00 00 00 00 00 00 00",
-      "00 00 00 00 01 01 00 00 01 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 00 00 00 00 00 00 00 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00",
-      "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 18 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
-      "00 00 00 00 04 03 00 00 01 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 06 00 00 00 00 00 00 00 00 00 16 00 00 00 00 00 00 00 00 00 00 00 00 00",
-      "00 00 00 00 00 10 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 38 00 00 00 00 00 00 00 00 00 ff 00 00 00 00 00 00 00 00 00 00 00 00 00",
-      "00 00 00 00 00 10 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 38 00 00 00 00 00 00 00 00 00 ff 00 00 00 00 00 00 00 00 00 00 00 00 00"
+    "military_power": [
+      16,
+      0,
+      56,
+      1088
     ],
-    "unknown36ad": "02 00 00 00 03 00 07 00",
+    "armed_ship_count": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ai_military_target": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "nation_strength": [
+      0,
+      0,
+      24,
+      0
+    ],
+    "unit_tally": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      10,
+      0,
+      0,
+      1,
+      0,
+      4,
+      0,
+      10,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "region_settlement_count": [
+      0,
+      0,
+      9,
+      3,
+      0,
+      0,
+      1,
+      1,
+      0,
+      4,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0
+    ],
+    "region_flags": [
+      0,
+      0,
+      0,
+      0,
+      4,
+      4,
+      0,
+      0,
+      4,
+      0,
+      4,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "region_unit_count": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      25,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "region_colony_count": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "region_available_strength": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      24,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "region_population": [
+      0,
+      0,
+      0,
+      0,
+      4,
+      3,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      6,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      22,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "region_defensive_strength": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      16,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      56,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      255,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "region_offensive_strength": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      16,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      56,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      255,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "average_colony_size": [
+      2,
+      0,
+      3,
+      7
+    ],
     "show_colony_prod_quantities": "yes",
-    "unknown_tribe_data_1": {
+    "tribe_strength": {
       "inca": "10",
       "aztec": "48",
       "arawak": "40",
@@ -4595,7 +5418,7 @@
       "sioux": "30",
       "tupi": "a0"
     },
-    "unknown_tribe_data_2": {
+    "tribe_population": {
       "inca": "16",
       "aztec": "42",
       "arawak": "29",
@@ -4615,41 +5438,139 @@
       "sioux": 0,
       "tupi": 0
     },
-    "unknown_tribe_data_4": {
-      "inca": "00",
-      "aztec": "00",
-      "arawak": "00",
-      "iroquois": "00",
-      "cherokee": "00",
-      "apache": "00",
-      "sioux": "00",
-      "tupi": "00"
-    },
-    "unknown_tribe_data_5": {
-      "inca": "00",
-      "aztec": "10",
-      "arawak": "00",
-      "iroquois": "00",
-      "cherokee": "00",
-      "apache": "00",
-      "sioux": "00",
-      "tupi": "00"
-    },
-    "unknown_tribe_data_6": {
-      "inca": "00",
-      "aztec": "00",
-      "arawak": "30",
-      "iroquois": "08",
-      "cherokee": "10",
-      "apache": "00",
-      "sioux": "00",
-      "tupi": "00"
-    },
-    "unknown36b": "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 30 00 08 08 00 00 00 00 00 00 00 00 00 30 00 00 00 00 00 00 00 00 00 00 00 68 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 30 28 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 30 00 00 00 00 00 00 00 00 48 18 00 00 08 08 00 20 00 00 10 00 00 00",
+    "tribe_region_strength": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      16,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      48,
+      8,
+      16,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      48,
+      0,
+      8,
+      8,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      48,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      104,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      48,
+      40,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      48,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      72,
+      24,
+      0,
+      0,
+      8,
+      8,
+      0,
+      32,
+      0,
+      0,
+      16,
+      0,
+      0,
+      0
+    ],
     "white_box_x": 44,
     "white_box_y": 28,
     "zoom_level": 0,
-    "unknown37": "00",
     "viewport_x": 44,
     "viewport_y": 28
   },
@@ -114467,19 +115388,26 @@
       }
     ]
   },
-  "unknown_map38c2": [
-    "00 00",
-    "92 00",
-    "e4 00",
-    "4d 00",
-    "0b 00",
-    "0a 00",
-    "08 00",
-    "03 00",
-    "47 00"
+  "region_farmland": [
+    0,
+    146,
+    228,
+    77,
+    11,
+    10,
+    8,
+    3,
+    71,
+    108,
+    2,
+    8,
+    7,
+    0,
+    0,
+    0
   ],
-  "unknown_map38c3": "6c 00 02 00 08 00 07 00 00 00 00 00 00 00 00 00",
-  "strategy": [
+  "region_size": [
+    0,
     257,
     355,
     129,
@@ -114493,11 +115421,12 @@
     10,
     10,
     1,
-    1
+    1,
+    49
   ],
-  "unknown_map38d": "31 00 4a e8 82 72 0b c5 0e 00",
-  "prime_resource_seed": 179,
-  "unknown39d": "0b",
+  "random_state": 1921181770,
+  "seed_base": 967947,
+  "prime_resource_seed": 2995,
   "TRADE_ROUTE": [
     {
       "name": "Fort Orange Cargo",

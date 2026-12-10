@@ -434,12 +434,11 @@ TEST_CASE( "[sav/bridge] NG to OG [scenario 1]" ) {
   REQUIRE( to.mask == exp.mask );
   REQUIRE( to.path == exp.path );
   REQUIRE( to.seen == exp.seen );
-  REQUIRE( to.unknown_map38c2 == exp.unknown_map38c2 );
-  REQUIRE( to.unknown_map38c3 == exp.unknown_map38c3 );
-  REQUIRE( to.strategy == exp.strategy );
-  REQUIRE( to.unknown_map38d == exp.unknown_map38d );
+  REQUIRE( to.region_farmland == exp.region_farmland );
+  REQUIRE( to.region_size == exp.region_size );
+  REQUIRE( to.random_state == exp.random_state );
+  REQUIRE( to.seed_base == exp.seed_base );
   REQUIRE( to.prime_resource_seed == exp.prime_resource_seed );
-  REQUIRE( to.unknown39d == exp.unknown39d );
   REQUIRE( to.trade_route == exp.trade_route );
 
 #if 1

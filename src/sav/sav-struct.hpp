@@ -453,7 +453,7 @@ enum class occupation_type : uint8_t {
   preacher        = 0x10,
   statesman       = 0x11,
   teacher         = 0x12,
-  qqqqqqqqqq      = 0x13,  // original: "??????????"
+  colonist        = 0x13,
 };
 
 // String conversion.
@@ -473,17 +473,18 @@ cdr::result<occupation_type> from_canonical(
 ** orders_type
 *****************************************************************/
 enum class orders_type : uint8_t {
-  none      = 0x00,
-  sentry    = 0x01,
-  trading   = 0x02,
-  g0to      = 0x03,
-  fortify   = 0x05,
-  fortified = 0x06,
-  plow      = 0x08,
-  road      = 0x09,
-  unknowna  = 0x0A,
-  unknownb  = 0x0B,
-  unknownc  = 0x0C,
+  none         = 0x00,
+  sentry       = 0x01,
+  trading      = 0x02,
+  g0to         = 0x03,
+  fortify      = 0x05,
+  fortified    = 0x06,
+  build_colony = 0x07,
+  plow         = 0x08,
+  road         = 0x09,
+  unknowna     = 0x0A,
+  mission      = 0x0B,
+  unknownc     = 0x0C,
 };
 
 // String conversion.
@@ -1228,32 +1229,32 @@ cdr::result<ColonyFlags> from_canonical(
                          cdr::tag_t<ColonyFlags> );
 
 /****************************************************************
-** Duration
+** TeachingProgress
 *****************************************************************/
-struct Duration {
+struct TeachingProgress {
   uint8_t dur_1 : 4 = {};
   uint8_t dur_2 : 4 = {};
 
-  bool operator==( Duration const& ) const = default;
+  bool operator==( TeachingProgress const& ) const = default;
 };
 
 // String conversion.
-void to_str( Duration const& o, std::string& out, base::tag<Duration> );
+void to_str( TeachingProgress const& o, std::string& out, base::tag<TeachingProgress> );
 
 // Binary conversion.
-bool read_binary( base::IBinaryIO& b, Duration& o );
+bool read_binary( base::IBinaryIO& b, TeachingProgress& o );
 
-bool write_binary( base::IBinaryIO& b, Duration const& o );
+bool write_binary( base::IBinaryIO& b, TeachingProgress const& o );
 
 // Cdr conversions.
 cdr::value to_canonical( cdr::converter& conv,
-                         Duration const& o,
-                         cdr::tag_t<Duration> );
+                         TeachingProgress const& o,
+                         cdr::tag_t<TeachingProgress> );
 
-cdr::result<Duration> from_canonical(
+cdr::result<TeachingProgress> from_canonical(
                          cdr::converter& conv,
                          cdr::value const& v,
-                         cdr::tag_t<Duration> );
+                         cdr::tag_t<TeachingProgress> );
 
 /****************************************************************
 ** Buildings
@@ -1374,32 +1375,32 @@ cdr::result<NationInfo> from_canonical(
                          cdr::tag_t<NationInfo> );
 
 /****************************************************************
-** Unknown15
+** UnitFlags
 *****************************************************************/
-struct Unknown15 {
+struct UnitFlags {
   uint8_t unknown15a : 7 = {};
   bool damaged : 1 = {};
 
-  bool operator==( Unknown15 const& ) const = default;
+  bool operator==( UnitFlags const& ) const = default;
 };
 
 // String conversion.
-void to_str( Unknown15 const& o, std::string& out, base::tag<Unknown15> );
+void to_str( UnitFlags const& o, std::string& out, base::tag<UnitFlags> );
 
 // Binary conversion.
-bool read_binary( base::IBinaryIO& b, Unknown15& o );
+bool read_binary( base::IBinaryIO& b, UnitFlags& o );
 
-bool write_binary( base::IBinaryIO& b, Unknown15 const& o );
+bool write_binary( base::IBinaryIO& b, UnitFlags const& o );
 
 // Cdr conversions.
 cdr::value to_canonical( cdr::converter& conv,
-                         Unknown15 const& o,
-                         cdr::tag_t<Unknown15> );
+                         UnitFlags const& o,
+                         cdr::tag_t<UnitFlags> );
 
-cdr::result<Unknown15> from_canonical(
+cdr::result<UnitFlags> from_canonical(
                          cdr::converter& conv,
                          cdr::value const& v,
-                         cdr::tag_t<Unknown15> );
+                         cdr::tag_t<UnitFlags> );
 
 /****************************************************************
 ** CargoItems
@@ -2118,12 +2119,11 @@ struct HEADER {
   GameFlags1 game_flags_1 = {};
   ColonyReportOptionsToDisable colony_report_options_to_disable = {};
   GameFlags2 game_flags_2 = {};
-  bytes<2> unknown39 = {};
+  int16_t america_map = {};
   uint16_t year = {};
   season_type season = {};
   uint16_t turn = {};
-  bytes<1> tile_selection_mode = {};
-  bytes<1> unknown40 = {};
+  int16_t tile_selection_mode = {};
   int16_t active_unit = {};
   nation_2byte_type nation_turn = {};
   nation_2byte_type curr_nation_map_view = {};
@@ -2135,16 +2135,17 @@ struct HEADER {
   uint16_t show_entire_map = {};
   nation_2byte_type fixed_nation_map_view = {};
   difficulty_type difficulty = {};
-  bytes<1> unknown43a = {};
-  bytes<1> unknown43b = {};
-  bytes<25> founding_father = {};
-  bytes<2> unknown44aa = {};
-  bytes<1> manual_save_flag = {};
-  bytes<1> unknown44ab = {};
+  int8_t year_high = {};
+  int8_t year_low = {};
+  std::array<int8_t, 25> founding_father = {};
+  int16_t game_in_progress = {};
+  int16_t human_turn_active = {};
   end_of_turn_sign_type end_of_turn_sign = {};
-  bytes<8> nation_relation = {};
+  std::array<int16_t, 4> war_started = {};
   int16_t rebel_sentiment_report = {};
-  bytes<6> unknown45a = {};
+  nation_2byte_type mother_country = {};
+  nation_2byte_type intervention_nation = {};
+  nation_2byte_type mercenary_nation = {};
   int16_t last_reported_rebel_sentiment = {};
   ExpeditionaryForce expeditionary_force = {};
   BackupForce backup_force = {};
@@ -2181,8 +2182,7 @@ struct PLAYER {
   array_string<24> country_name = {};
   PlayerFlags player_flags = {};
   control_type control = {};
-  uint8_t founded_colonies = {};
-  bytes<1> diplomacy = {};
+  int16_t founded_colonies = {};
 
   bool operator==( PLAYER const& ) const = default;
 };
@@ -2209,9 +2209,9 @@ cdr::result<PLAYER> from_canonical(
 ** OTHER
 *****************************************************************/
 struct OTHER {
-  bytes<18> unknown51a = {};
-  std::array<uint16_t, 2> click_before_open_colony_x_y = {};
-  bytes<2> unknown51b = {};
+  int16_t map_center_x = {};
+  int16_t map_center_y = {};
+  int16_t zoom = {};
 
   bool operator==( OTHER const& ) const = default;
 };
@@ -2377,24 +2377,29 @@ struct COLONY {
   std::array<uint8_t, 2> x_y = {};
   array_string<24> name = {};
   nation_type nation_id = {};
-  bytes<1> unknown08a = {};
+  uint8_t ai_flags = {};
   ColonyFlags colony_flags = {};
-  bytes<2> unknown08b = {};
+  uint8_t ai_plan_flags = {};
+  uint8_t desired_defenders_threat = {};
   uint8_t population = {};
   std::array<occupation_type, 32> occupation = {};
   std::array<profession_type, 32> profession = {};
-  std::array<Duration, 16> duration = {};
+  std::array<TeachingProgress, 16> teaching_progress = {};
   Tiles tiles = {};
-  bytes<12> unknown10 = {};
+  std::array<int8_t, 12> other_worker_slots = {};
   Buildings buildings = {};
   CustomHouseFlags custom_house_flags = {};
-  bytes<6> unknown11 = {};
+  int8_t ai_idle_turns = {};
+  int8_t wanted_goods = {};
+  int8_t desired_defenders = {};
+  int8_t turns_since_ship = {};
+  int16_t colony_changed = {};
   uint16_t hammers = {};
   bytes<1> building_in_production = {};
   uint8_t warehouse_level = {};
-  bytes<1> unknown12a = {};
+  uint8_t capitols = {};
   uint8_t depletion_counter = {};
-  uint16_t hammers_purchased = {};
+  int16_t bonus_hammers = {};
   Stock stock = {};
   PopulationOnMap population_on_map = {};
   FortificationOnMap fortification_on_map = {};
@@ -2457,9 +2462,9 @@ struct UNIT {
   std::array<uint8_t, 2> x_y = {};
   unit_type type = {};
   NationInfo nation_info = {};
-  Unknown15 unknown15 = {};
+  UnitFlags unit_flags = {};
   uint8_t moves = {};
-  uint8_t origin_settlement = {};
+  int8_t origin_settlement = {};
   array_string<1> ai_plan_mode = {};
   orders_type orders = {};
   uint8_t goto_x = {};
@@ -2468,7 +2473,7 @@ struct UNIT {
   uint8_t holds_occupied = {};
   std::array<CargoItems, 3> cargo_items = {};
   std::array<uint8_t, 6> cargo_hold = {};
-  uint8_t turns_worked = {};
+  uint8_t unit_timer = {};
   uint8_t auxiliary_data = {};
   TransportChain transport_chain = {};
 
@@ -2539,7 +2544,7 @@ cdr::result<IntrinsicVolume> from_canonical(
 ** Trade
 *****************************************************************/
 struct Trade {
-  std::array<uint8_t, 16> euro_price = {};
+  std::array<int8_t, 16> euro_price = {};
   IntrinsicVolume intrinsic_volume = {};
   std::array<int32_t, 16> gold = {};
   std::array<int32_t, 16> tons_traded = {};
@@ -2573,20 +2578,22 @@ struct NATION {
   NationFlags nation_flags = {};
   uint8_t tax_rate = {};
   std::array<profession_type, 3> recruit = {};
-  bytes<1> unused07 = {};
+  uint8_t grants_taken = {};
   uint8_t recruit_count = {};
   FoundingFathers founding_fathers = {};
-  bytes<1> unknown21 = {};
+  bytes<1> padding_0b = {};
   int16_t liberty_bells_total = {};
   int16_t liberty_bells_last_turn = {};
-  bytes<2> unknown22 = {};
+  int16_t last_tax_delta = {};
   int16_t next_founding_father = {};
-  uint16_t founding_father_count = {};
+  uint8_t founding_father_count = {};
+  bytes<1> padding_15 = {};
   bytes<2> prob_founding_father_count_end = {};
   uint8_t villages_burned = {};
   int8_t rebel_sentiment = {};
   uint8_t total_rebels_last_report = {};
-  bytes<3> unknown23a = {};
+  bytes<2> unknown23a = {};
+  bytes<1> padding_1d = {};
   uint16_t artillery_bought_count = {};
   BoycottBitmap boycott_bitmap = {};
   int32_t royal_money = {};
@@ -2597,9 +2604,13 @@ struct NATION {
   std::array<uint8_t, 2> point_return_from_europe = {};
   std::array<RelationByNations, 4> relation_by_nations = {};
   std::array<RelationByIndian, 8> relation_by_indian = {};
-  bytes<4> unknown26a = {};
-  bytes<2> unknown26b = {};
-  bytes<6> unknown26c = {};
+  std::array<uint8_t, 4> diplomacy_timers = {};
+  uint8_t nation_seed = {};
+  uint8_t nation_seed_increment = {};
+  int16_t last_colony_founding_turn = {};
+  uint8_t artillery_credit = {};
+  uint8_t musket_reserve = {};
+  uint16_t horse_reserve = {};
   Trade trade = {};
 
   bool operator==( NATION const& ) const = default;
@@ -2661,7 +2672,7 @@ struct DWELLING {
   uint8_t population = {};
   Mission mission = {};
   int8_t growth_counter = {};
-  bytes<1> unknown28a = {};
+  int8_t refused = {};
   bytes<1> last_bought = {};
   bytes<1> last_sold = {};
   std::array<Alarm, 4> alarm = {};
@@ -2696,15 +2707,16 @@ struct TRIBE {
   TribeFlags tribe_flags = {};
   bytes<3> unknown31b = {};
   int8_t muskets = {};
-  uint8_t horse_herds = {};
+  int8_t horse_herds = {};
   bytes<1> unknown31c = {};
-  uint16_t horse_breeding = {};
-  bytes<2> unknown31d = {};
+  int16_t horse_breeding = {};
+  int16_t silver_base = {};
   Stock stock = {};
-  bytes<12> unknown32 = {};
+  std::array<int16_t, 4> mood = {};
+  std::array<int8_t, 4> calm = {};
   std::array<RelationByNations2, 4> relation_by_nations = {};
-  bytes<8> zeros33 = {};
-  std::array<uint16_t, 4> alarm_by_player = {};
+  bytes<8> unknown33 = {};
+  std::array<int16_t, 4> alarm_by_player = {};
 
   bool operator==( TRIBE const& ) const = default;
 };
@@ -2788,34 +2800,34 @@ cdr::result<NationColonyCount> from_canonical(
                          cdr::tag_t<NationColonyCount> );
 
 /****************************************************************
-** Unknown34a
+** NationFreeColonists
 *****************************************************************/
-struct Unknown34a {
+struct NationFreeColonists {
   bytes<1> english = {};
   bytes<1> french = {};
   bytes<1> spanish = {};
   bytes<1> dutch = {};
 
-  bool operator==( Unknown34a const& ) const = default;
+  bool operator==( NationFreeColonists const& ) const = default;
 };
 
 // String conversion.
-void to_str( Unknown34a const& o, std::string& out, base::tag<Unknown34a> );
+void to_str( NationFreeColonists const& o, std::string& out, base::tag<NationFreeColonists> );
 
 // Binary conversion.
-bool read_binary( base::IBinaryIO& b, Unknown34a& o );
+bool read_binary( base::IBinaryIO& b, NationFreeColonists& o );
 
-bool write_binary( base::IBinaryIO& b, Unknown34a const& o );
+bool write_binary( base::IBinaryIO& b, NationFreeColonists const& o );
 
 // Cdr conversions.
 cdr::value to_canonical( cdr::converter& conv,
-                         Unknown34a const& o,
-                         cdr::tag_t<Unknown34a> );
+                         NationFreeColonists const& o,
+                         cdr::tag_t<NationFreeColonists> );
 
-cdr::result<Unknown34a> from_canonical(
+cdr::result<NationFreeColonists> from_canonical(
                          cdr::converter& conv,
                          cdr::value const& v,
-                         cdr::tag_t<Unknown34a> );
+                         cdr::tag_t<NationFreeColonists> );
 
 /****************************************************************
 ** TotalColoniesPopulation
@@ -2848,41 +2860,41 @@ cdr::result<TotalColoniesPopulation> from_canonical(
                          cdr::tag_t<TotalColoniesPopulation> );
 
 /****************************************************************
-** Unknown36ab
+** NationLandStrength
 *****************************************************************/
-struct Unknown36ab {
+struct NationLandStrength {
   bytes<1> english = {};
   bytes<1> french = {};
   bytes<1> spanish = {};
   bytes<1> dutch = {};
 
-  bool operator==( Unknown36ab const& ) const = default;
+  bool operator==( NationLandStrength const& ) const = default;
 };
 
 // String conversion.
-void to_str( Unknown36ab const& o, std::string& out, base::tag<Unknown36ab> );
+void to_str( NationLandStrength const& o, std::string& out, base::tag<NationLandStrength> );
 
 // Binary conversion.
-bool read_binary( base::IBinaryIO& b, Unknown36ab& o );
+bool read_binary( base::IBinaryIO& b, NationLandStrength& o );
 
-bool write_binary( base::IBinaryIO& b, Unknown36ab const& o );
+bool write_binary( base::IBinaryIO& b, NationLandStrength const& o );
 
 // Cdr conversions.
 cdr::value to_canonical( cdr::converter& conv,
-                         Unknown36ab const& o,
-                         cdr::tag_t<Unknown36ab> );
+                         NationLandStrength const& o,
+                         cdr::tag_t<NationLandStrength> );
 
-cdr::result<Unknown36ab> from_canonical(
+cdr::result<NationLandStrength> from_canonical(
                          cdr::converter& conv,
                          cdr::value const& v,
-                         cdr::tag_t<Unknown36ab> );
+                         cdr::tag_t<NationLandStrength> );
 
 /****************************************************************
 ** ForeignAffairsReport
 *****************************************************************/
 struct ForeignAffairsReport {
   std::array<uint8_t, 4> population = {};
-  Unknown36ab unknown36ab = {};
+  NationLandStrength nation_land_strength = {};
   std::array<uint8_t, 4> merchant_marine = {};
   std::array<uint8_t, 4> ship_counts = {};
 
@@ -2908,9 +2920,9 @@ cdr::result<ForeignAffairsReport> from_canonical(
                          cdr::tag_t<ForeignAffairsReport> );
 
 /****************************************************************
-** UnknownTribeData1
+** TribeStrength
 *****************************************************************/
-struct UnknownTribeData1 {
+struct TribeStrength {
   bytes<1> inca = {};
   bytes<1> aztec = {};
   bytes<1> arawak = {};
@@ -2920,31 +2932,31 @@ struct UnknownTribeData1 {
   bytes<1> sioux = {};
   bytes<1> tupi = {};
 
-  bool operator==( UnknownTribeData1 const& ) const = default;
+  bool operator==( TribeStrength const& ) const = default;
 };
 
 // String conversion.
-void to_str( UnknownTribeData1 const& o, std::string& out, base::tag<UnknownTribeData1> );
+void to_str( TribeStrength const& o, std::string& out, base::tag<TribeStrength> );
 
 // Binary conversion.
-bool read_binary( base::IBinaryIO& b, UnknownTribeData1& o );
+bool read_binary( base::IBinaryIO& b, TribeStrength& o );
 
-bool write_binary( base::IBinaryIO& b, UnknownTribeData1 const& o );
+bool write_binary( base::IBinaryIO& b, TribeStrength const& o );
 
 // Cdr conversions.
 cdr::value to_canonical( cdr::converter& conv,
-                         UnknownTribeData1 const& o,
-                         cdr::tag_t<UnknownTribeData1> );
+                         TribeStrength const& o,
+                         cdr::tag_t<TribeStrength> );
 
-cdr::result<UnknownTribeData1> from_canonical(
+cdr::result<TribeStrength> from_canonical(
                          cdr::converter& conv,
                          cdr::value const& v,
-                         cdr::tag_t<UnknownTribeData1> );
+                         cdr::tag_t<TribeStrength> );
 
 /****************************************************************
-** UnknownTribeData2
+** TribePopulation
 *****************************************************************/
-struct UnknownTribeData2 {
+struct TribePopulation {
   bytes<1> inca = {};
   bytes<1> aztec = {};
   bytes<1> arawak = {};
@@ -2954,26 +2966,26 @@ struct UnknownTribeData2 {
   bytes<1> sioux = {};
   bytes<1> tupi = {};
 
-  bool operator==( UnknownTribeData2 const& ) const = default;
+  bool operator==( TribePopulation const& ) const = default;
 };
 
 // String conversion.
-void to_str( UnknownTribeData2 const& o, std::string& out, base::tag<UnknownTribeData2> );
+void to_str( TribePopulation const& o, std::string& out, base::tag<TribePopulation> );
 
 // Binary conversion.
-bool read_binary( base::IBinaryIO& b, UnknownTribeData2& o );
+bool read_binary( base::IBinaryIO& b, TribePopulation& o );
 
-bool write_binary( base::IBinaryIO& b, UnknownTribeData2 const& o );
+bool write_binary( base::IBinaryIO& b, TribePopulation const& o );
 
 // Cdr conversions.
 cdr::value to_canonical( cdr::converter& conv,
-                         UnknownTribeData2 const& o,
-                         cdr::tag_t<UnknownTribeData2> );
+                         TribePopulation const& o,
+                         cdr::tag_t<TribePopulation> );
 
-cdr::result<UnknownTribeData2> from_canonical(
+cdr::result<TribePopulation> from_canonical(
                          cdr::converter& conv,
                          cdr::value const& v,
-                         cdr::tag_t<UnknownTribeData2> );
+                         cdr::tag_t<TribePopulation> );
 
 /****************************************************************
 ** TribeDwellingCount
@@ -3010,131 +3022,37 @@ cdr::result<TribeDwellingCount> from_canonical(
                          cdr::tag_t<TribeDwellingCount> );
 
 /****************************************************************
-** UnknownTribeData4
-*****************************************************************/
-struct UnknownTribeData4 {
-  bytes<1> inca = {};
-  bytes<1> aztec = {};
-  bytes<1> arawak = {};
-  bytes<1> iroquois = {};
-  bytes<1> cherokee = {};
-  bytes<1> apache = {};
-  bytes<1> sioux = {};
-  bytes<1> tupi = {};
-
-  bool operator==( UnknownTribeData4 const& ) const = default;
-};
-
-// String conversion.
-void to_str( UnknownTribeData4 const& o, std::string& out, base::tag<UnknownTribeData4> );
-
-// Binary conversion.
-bool read_binary( base::IBinaryIO& b, UnknownTribeData4& o );
-
-bool write_binary( base::IBinaryIO& b, UnknownTribeData4 const& o );
-
-// Cdr conversions.
-cdr::value to_canonical( cdr::converter& conv,
-                         UnknownTribeData4 const& o,
-                         cdr::tag_t<UnknownTribeData4> );
-
-cdr::result<UnknownTribeData4> from_canonical(
-                         cdr::converter& conv,
-                         cdr::value const& v,
-                         cdr::tag_t<UnknownTribeData4> );
-
-/****************************************************************
-** UnknownTribeData5
-*****************************************************************/
-struct UnknownTribeData5 {
-  bytes<1> inca = {};
-  bytes<1> aztec = {};
-  bytes<1> arawak = {};
-  bytes<1> iroquois = {};
-  bytes<1> cherokee = {};
-  bytes<1> apache = {};
-  bytes<1> sioux = {};
-  bytes<1> tupi = {};
-
-  bool operator==( UnknownTribeData5 const& ) const = default;
-};
-
-// String conversion.
-void to_str( UnknownTribeData5 const& o, std::string& out, base::tag<UnknownTribeData5> );
-
-// Binary conversion.
-bool read_binary( base::IBinaryIO& b, UnknownTribeData5& o );
-
-bool write_binary( base::IBinaryIO& b, UnknownTribeData5 const& o );
-
-// Cdr conversions.
-cdr::value to_canonical( cdr::converter& conv,
-                         UnknownTribeData5 const& o,
-                         cdr::tag_t<UnknownTribeData5> );
-
-cdr::result<UnknownTribeData5> from_canonical(
-                         cdr::converter& conv,
-                         cdr::value const& v,
-                         cdr::tag_t<UnknownTribeData5> );
-
-/****************************************************************
-** UnknownTribeData6
-*****************************************************************/
-struct UnknownTribeData6 {
-  bytes<1> inca = {};
-  bytes<1> aztec = {};
-  bytes<1> arawak = {};
-  bytes<1> iroquois = {};
-  bytes<1> cherokee = {};
-  bytes<1> apache = {};
-  bytes<1> sioux = {};
-  bytes<1> tupi = {};
-
-  bool operator==( UnknownTribeData6 const& ) const = default;
-};
-
-// String conversion.
-void to_str( UnknownTribeData6 const& o, std::string& out, base::tag<UnknownTribeData6> );
-
-// Binary conversion.
-bool read_binary( base::IBinaryIO& b, UnknownTribeData6& o );
-
-bool write_binary( base::IBinaryIO& b, UnknownTribeData6 const& o );
-
-// Cdr conversions.
-cdr::value to_canonical( cdr::converter& conv,
-                         UnknownTribeData6 const& o,
-                         cdr::tag_t<UnknownTribeData6> );
-
-cdr::result<UnknownTribeData6> from_canonical(
-                         cdr::converter& conv,
-                         cdr::value const& v,
-                         cdr::tag_t<UnknownTribeData6> );
-
-/****************************************************************
 ** STUFF
 *****************************************************************/
 struct STUFF {
-  bytes<12> unknown34 = {};
+  std::array<uint8_t, 12> leader_traits = {};
   NationUnitCount nation_unit_count = {};
   NationColonyCount nation_colony_count = {};
-  Unknown34a unknown34a = {};
+  NationFreeColonists nation_free_colonists = {};
   TotalColoniesPopulation total_colonies_population = {};
   ForeignAffairsReport foreign_affairs_report = {};
-  std::array<bytes<64>, 8> unknown36ac = {};
-  bytes<8> unknown36ad = {};
+  std::array<uint16_t, 4> military_power = {};
+  std::array<uint8_t, 4> armed_ship_count = {};
+  std::array<uint8_t, 4> ai_military_target = {};
+  std::array<uint8_t, 4> nation_strength = {};
+  std::array<uint8_t, 76> unit_tally = {};
+  std::array<uint8_t, 16> region_settlement_count = {};
+  std::array<uint8_t, 16> region_flags = {};
+  std::array<uint8_t, 64> region_unit_count = {};
+  std::array<uint8_t, 64> region_colony_count = {};
+  std::array<uint8_t, 64> region_available_strength = {};
+  std::array<uint8_t, 64> region_population = {};
+  std::array<uint8_t, 64> region_defensive_strength = {};
+  std::array<uint8_t, 64> region_offensive_strength = {};
+  std::array<int16_t, 4> average_colony_size = {};
   yes_no_byte show_colony_prod_quantities = {};
-  UnknownTribeData1 unknown_tribe_data_1 = {};
-  UnknownTribeData2 unknown_tribe_data_2 = {};
+  TribeStrength tribe_strength = {};
+  TribePopulation tribe_population = {};
   TribeDwellingCount tribe_dwelling_count = {};
-  UnknownTribeData4 unknown_tribe_data_4 = {};
-  UnknownTribeData5 unknown_tribe_data_5 = {};
-  UnknownTribeData6 unknown_tribe_data_6 = {};
-  bytes<104> unknown36b = {};
+  std::array<uint8_t, 128> tribe_region_strength = {};
   uint16_t white_box_x = {};
   uint16_t white_box_y = {};
-  uint8_t zoom_level = {};
-  bytes<1> unknown37 = {};
+  int16_t zoom_level = {};
   uint16_t viewport_x = {};
   uint16_t viewport_y = {};
 
@@ -3254,7 +3172,7 @@ cdr::result<TRADEROUTE> from_canonical(
 struct ColonySAV {
   HEADER header = {};
   std::array<PLAYER, 4> player = {};
-  OTHER other = {};
+  std::array<OTHER, 4> other = {};
   std::vector<COLONY> colony = {};
   std::vector<UNIT> unit = {};
   std::array<NATION, 4> nation = {};
@@ -3266,12 +3184,11 @@ struct ColonySAV {
   std::vector<PATH> path = {};
   std::vector<SEEN> seen = {};
   CONNECTIVITY connectivity = {};
-  std::array<bytes<2>, 9> unknown_map38c2 = {};
-  bytes<16> unknown_map38c3 = {};
-  std::array<uint16_t, 14> strategy = {};
-  bytes<10> unknown_map38d = {};
-  uint8_t prime_resource_seed = {};
-  bytes<1> unknown39d = {};
+  std::array<int16_t, 16> region_farmland = {};
+  std::array<int16_t, 16> region_size = {};
+  uint32_t random_state = {};
+  uint32_t seed_base = {};
+  uint16_t prime_resource_seed = {};
   std::array<TRADEROUTE, 12> trade_route = {};
 
   bool operator==( ColonySAV const& ) const = default;

@@ -15,12 +15,11 @@
         "PATH",
         "SEEN",
         "CONNECTIVITY",
-        "unknown_map38c2",
-        "unknown_map38c3",
-        "strategy",
-        "unknown_map38d",
+        "region_farmland",
+        "region_size",
+        "random_state",
+        "seed_base",
         "prime_resource_seed",
-        "unknown39d",
         "TRADE_ROUTE"
     ],
     "__metadata":
@@ -206,7 +205,7 @@
             "Preacher": "10",
             "Statesman": "11",
             "Teacher": "12",
-            "??????????": "13"
+            "Colonist": "13"
         },
         "profession_type":
         {
@@ -343,10 +342,11 @@
             "goto": "03",
             "fortify": "05",
             "fortified": "06",
+            "build_colony": "07",
             "plow": "08",
             "road": "09",
             "unknowna": "0A",
-            "unknownb": "0B",
+            "mission": "0B",
             "unknownc": "0C"
         },
         "direction_type":
@@ -432,12 +432,11 @@
                 "game_flags_1",
                 "colony_report_options_to_disable",
                 "game_flags_2",
-                "unknown39",
+                "america_map",
                 "year",
                 "season",
                 "turn",
                 "tile_selection_mode",
-                "unknown40",
                 "active_unit",
                 "nation_turn",
                 "curr_nation_map_view",
@@ -449,16 +448,17 @@
                 "show_entire_map",
                 "fixed_nation_map_view",
                 "difficulty",
-                "unknown43a",
-                "unknown43b",
+                "year_high",
+                "year_low",
                 "founding_father",
-                "unknown44aa",
-                "manual_save_flag",
-                "unknown44ab",
+                "game_in_progress",
+                "human_turn_active",
                 "end_of_turn_sign",
-                "nation_relation",
+                "war_started",
                 "rebel_sentiment_report",
-                "unknown45a",
+                "mother_country",
+                "intervention_nation",
+                "mercenary_nation",
                 "last_reported_rebel_sentiment",
                 "expeditionary_force",
                 "backup_force",
@@ -608,12 +608,11 @@
                     "hint_ship_in_colony": {"size": 1, "type": "bit_bool", "__hint": "Message about cargo the first time a ship arrives in a colony."}
                 }
             },
-            "unknown39": {"size": 2},
+            "america_map": {"size": 2, "type": "int"},
             "year": {"size": 2, "type": "uint"},
             "season": {"size": 2, "type": "season_type"},
             "turn": {"size": 2, "type": "uint"},
-            "tile_selection_mode": {"size": 1},
-            "unknown40": {"size": 1},
+            "tile_selection_mode": {"size": 2, "type": "int"},
             "active_unit": {"size": 2, "type": "int", "__hint": "index of an active unit in UNITs section, or -1 if none."},
             "nation_turn": {"size": 2, "type": "nation_2byte_type"},
             "curr_nation_map_view": {"size": 2, "type": "nation_2byte_type"},
@@ -625,16 +624,17 @@
             "show_entire_map": {"size": 2, "type": "uint"},
             "fixed_nation_map_view": {"size": 2, "type": "nation_2byte_type", "__hint": "Set only if a specific nation is chosen from the Cheat->Reveal Map menu; otherwise None"},
             "difficulty": {"size": 1, "type": "difficulty_type"},
-            "unknown43a": {"size": 1, "__hint": "looks somehow related to tax rate, despite the dedicated tax_rate field that we already have."},
-            "unknown43b": {"size": 1},
-            "founding_father": {"size": 25},
-            "unknown44aa": {"size": 2},
-            "manual_save_flag": {"size": 1, "__hint": "01 for manual saves, 00 for autosaves. In case of 00 the game immediately ends your turn after loading the SAV"},
-            "unknown44ab": {"size": 1},
+            "year_high": {"size": 1, "type": "int", "__hint": "Political event state before independence; century of declaration afterwards."},
+            "year_low": {"size": 1, "type": "int", "__hint": "Political event state before independence; year within century of declaration afterwards."},
+            "founding_father": {"size": 1, "type": "int", "cols": 25, "__hint": "Owning nation for each Founding Father."},
+            "game_in_progress": {"size": 2, "type": "int"},
+            "human_turn_active": {"size": 2, "type": "int"},
             "end_of_turn_sign": {"size": 2, "type": "end_of_turn_sign_type"},
-            "nation_relation": {"size": 8},
+            "war_started": {"size": 2, "type": "int", "cols": 4},
             "rebel_sentiment_report": {"size": 2, "type": "int", "__hint": "0-100, displayed in continental congress report for all players."},
-            "unknown45a": {"size": 6},
+            "mother_country": {"size": 2, "type": "nation_2byte_type"},
+            "intervention_nation": {"size": 2, "type": "nation_2byte_type"},
+            "mercenary_nation": {"size": 2, "type": "nation_2byte_type"},
             "last_reported_rebel_sentiment": {"size": 2, "type": "int", "__hint": "Most recent reported rebel sentiment divided by 10.  Likely used to schedule notifications about changes in rebel sentiment."},
             "expeditionary_force":
             {
@@ -728,14 +728,7 @@
         "count": 4,
         "struct":
         {
-            "__key_order": [
-                "name",
-                "country_name",
-                "player_flags",
-                "control",
-                "founded_colonies",
-                "diplomacy"
-            ],
+            "__key_order": ["name", "country_name", "player_flags", "control", "founded_colonies"],
             "name": {"size": 24, "type": "str"},
             "country_name": {"size": 24, "type": "str"},
             "player_flags":
@@ -748,18 +741,18 @@
                 }
             },
             "control": {"size": 1, "type": "control_type"},
-            "founded_colonies": {"size": 1, "type": "uint", "__hint": "might be used to pick next colony name"},
-            "diplomacy": {"size": 1}
+            "founded_colonies": {"size": 2, "type": "int", "__hint": "Number of colony names consumed."}
         }
     },
     "OTHER":
     {
+        "count": 4,
         "struct":
         {
-            "__key_order": ["unknown51a", "click_before_open_colony x, y", "unknown51b"],
-            "unknown51a": {"size": 18, "__hint": "unexplored"},
-            "click_before_open_colony x, y": {"size": 2, "count": 2, "type": "uint", "no_indent": true},
-            "unknown51b": {"size": 2, "__hint": "unexplored"}
+            "__key_order": ["map_center_x", "map_center_y", "zoom"],
+            "map_center_x": {"size": 2, "type": "int"},
+            "map_center_y": {"size": 2, "type": "int"},
+            "zoom": {"size": 2, "type": "int"}
         }
     },
     "COLONY":
@@ -772,24 +765,29 @@
                 "x, y",
                 "name",
                 "nation_id",
-                "unknown08a",
+                "ai_flags",
                 "colony_flags",
-                "unknown08b",
+                "ai_plan_flags",
+                "desired_defenders_threat",
                 "population",
                 "occupation",
                 "profession",
-                "duration",
+                "teaching_progress",
                 "tiles",
-                "unknown10",
+                "other_worker_slots",
                 "buildings",
                 "custom_house_flags",
-                "unknown11",
+                "ai_idle_turns",
+                "wanted_goods",
+                "desired_defenders",
+                "turns_since_ship",
+                "colony_changed",
                 "hammers",
                 "building_in_production",
                 "warehouse_level",
-                "unknown12a",
+                "capitols",
                 "depletion_counter",
-                "hammers_purchased",
+                "bonus_hammers",
                 "stock",
                 "population_on_map",
                 "fortification_on_map",
@@ -799,7 +797,7 @@
             "x, y": {"size": 1, "count": 2, "type": "uint", "no_indent": true},
             "name": {"size": 24, "type": "str"},
             "nation_id": {"size": 1, "type": "nation_type"},
-            "unknown08a": {"size": 1},
+            "ai_flags": {"size": 1, "type": "uint"},
             "colony_flags":
             {
                 "bit_struct":
@@ -824,13 +822,14 @@
                     "construction_complete_blinking": {"size": 1, "type": "bit_bool"}
                 }
             },
-            "unknown08b": {"size": 2},
+            "ai_plan_flags": {"size": 1, "type": "uint"},
+            "desired_defenders_threat": {"size": 1, "type": "uint"},
             "population": {"size": 1, "type": "uint"},
             "occupation": {"size": 1, "count": 1, "cols": 32, "type": "occupation_type"},
             "profession": {"size": 1, "count": 1, "cols": 32, "type": "profession_type"},
-            "duration":
+            "teaching_progress":
             {
-                "__hint": "duration of colonist's work at their jobs",
+                "__hint": "Packed teaching progress counters",
                 "no_indent": true,
                 "count": 16,
                 "compact": true,
@@ -866,7 +865,7 @@
                     "tile_SW": {"size": 1, "type": "int"}
                 }
             },
-            "unknown10": {"size": 12},
+            "other_worker_slots": {"size": 1, "type": "int", "cols": 12},
             "buildings":
             {
                 "bit_struct":
@@ -953,13 +952,17 @@
                     "muskets": {"size": 1, "type": "bit_bool"}
                 }
             },
-            "unknown11": {"size": 6},
+            "ai_idle_turns": {"size": 1, "type": "int"},
+            "wanted_goods": {"size": 1, "type": "int"},
+            "desired_defenders": {"size": 1, "type": "int"},
+            "turns_since_ship": {"size": 1, "type": "int"},
+            "colony_changed": {"size": 2, "type": "int"},
             "hammers": {"size": 2, "type": "uint"},
             "building_in_production": {"size": 1},
             "warehouse_level": {"size": 1, "type": "uint", "__hint": "normally can be 0, 1 (for wh) or 2 (for wh exp), but can be manually set to any value"},
-            "unknown12a": {"size": 1},
+            "capitols": {"size": 1, "type": "uint"},
             "depletion_counter": {"size": 1, "type": "uint", "__hint": "when this hits 50 the silver/minerals resources being worked in the colony will deplete."},
-            "hammers_purchased": {"size": 2, "type": "uint", "__hint": "Cumulative hammers purchased (rushed construction). Possibly unused or used by AI."},
+            "bonus_hammers": {"size": 2, "type": "int"},
             "stock":
             {
                 "struct":
@@ -1035,7 +1038,7 @@
                 "x, y",
                 "type",
                 "nation_info",
-                "unknown15",
+                "unit_flags",
                 "moves",
                 "origin_settlement",
                 "ai_plan_mode",
@@ -1046,7 +1049,7 @@
                 "holds_occupied",
                 "cargo_items",
                 "cargo_hold",
-                "turns_worked",
+                "unit_timer",
                 "auxiliary_data",
                 "transport_chain"
             ],
@@ -1065,17 +1068,17 @@
                     "vis_to_dutch": {"size": 1, "type": "bit_bool"}
                 }
             },
-            "unknown15":
+            "unit_flags":
             {
                 "bit_struct":
                 {
                     "__key_order": ["unknown15a", "damaged"],
                     "unknown15a": {"size": 7},
-                    "damaged": {"size": 1, "type": "bit_bool", "__hint": "Applies to artillery.  check if applies to ships."}
+                    "damaged": {"size": 1, "type": "bit_bool", "__hint": "Applies to artillery and ships."}
                 }
             },
             "moves": {"size": 1, "type": "uint", "__hint": "'moves' count already made. One 'move' is one move by road"},
-            "origin_settlement": {"size": 1, "type": "uint", "__hint": "index of COLONY (for colonist) or DWELLING (for brave) where unit is from"},
+            "origin_settlement": {"size": 1, "type": "int"},
             "ai_plan_mode": {"size": 1, "type": "str", "__hint": "Unit planning modes flag character (ASCII). Holds 'E' when unit is in goto mode to Europe."},
             "orders": {"size": 1, "type": "orders_type"},
             "goto_x": {"size": 1, "type": "uint"},
@@ -1095,7 +1098,7 @@
                 }
             },
             "cargo_hold": {"size": 1, "cols": 6, "type": "uint", "no_indent": true, "__hint": "last number contains pioneer tool count."},
-            "turns_worked": {"size": 1, "type": "uint", "__hint": "for ships on the high seas this is a counter that determines when they advance to the next position, which seems to happen when the value is 1 for sailing from either east or west."},
+            "unit_timer": {"size": 1, "type": "uint", "__hint": "Overloaded work, voyage, repair, conversion or native AI timer."},
             "auxiliary_data": {"size": 1, "type": "uint", "__hint": "May contain unit profession, treasure amount, or trade route state. See supplemental-info.md for info for details."},
             "transport_chain":
             {
@@ -1122,20 +1125,22 @@
                 "nation_flags",
                 "tax_rate",
                 "recruit",
-                "unused07",
+                "grants_taken",
                 "recruit_count",
                 "founding_fathers",
-                "unknown21",
+                "padding_0b",
                 "liberty_bells_total",
                 "liberty_bells_last_turn",
-                "unknown22",
+                "last_tax_delta",
                 "next_founding_father",
                 "founding_father_count",
+                "padding_15",
                 "prob_founding_father_count_end",
                 "villages_burned",
                 "rebel_sentiment",
                 "total_rebels_last_report",
                 "unknown23a",
+                "padding_1d",
                 "artillery_bought_count",
                 "boycott_bitmap",
                 "royal_money",
@@ -1146,9 +1151,13 @@
                 "point_return_from_europe",
                 "relation_by_nations",
                 "relation_by_indian",
-                "unknown26a",
-                "unknown26b",
-                "unknown26c",
+                "diplomacy_timers",
+                "nation_seed",
+                "nation_seed_increment",
+                "last_colony_founding_turn",
+                "artillery_credit",
+                "musket_reserve",
+                "horse_reserve",
                 "trade"
             ],
             "nation_flags":
@@ -1173,7 +1182,7 @@
             },
             "tax_rate": {"size": 1, "type": "uint"},
             "recruit": {"size": 1, "cols": 3, "type": "profession_type", "no_indent": true},
-            "unused07": {"size": 1},
+            "grants_taken": {"size": 1, "type": "uint"},
             "recruit_count": {"size": 1, "type": "uint"},
             "founding_fathers":
             {
@@ -1235,17 +1244,19 @@
                     "unknown00": {"size": 7}
                 }
             },
-            "unknown21": {"size": 1},
+            "padding_0b": {"size": 1},
             "liberty_bells_total": {"size": 2, "type": "int"},
             "liberty_bells_last_turn": {"size": 2, "type": "int"},
-            "unknown22": {"size": 2},
+            "last_tax_delta": {"size": 2, "type": "int"},
             "next_founding_father": {"size": 2, "type": "int", "__hint": "index of founding father currently in progress, or -1 if none."},
-            "founding_father_count": {"size": 2, "type": "uint"},
+            "founding_father_count": {"size": 1, "type": "uint"},
+            "padding_15": {"size": 1},
             "prob_founding_father_count_end": {"size": 2},
             "villages_burned": {"size": 1, "type": "uint"},
             "rebel_sentiment": {"size": 1, "type": "int", "__hint": "0-100, rebel sentiment for nation. Computed each turn, but appears unused; instead rebel_sentiment_report in the header is used for all nations."},
             "total_rebels_last_report": {"size": 1, "type": "uint", "__hint": "Tracks the last rebel count reported for the nation when it is AI (only).  After the AI nation is granted independence this stops getting updated. Note this is only for reporting; the actual value is likely computed from rebel_sentiment."},
-            "unknown23a": {"size": 3},
+            "unknown23a": {"size": 2},
+            "padding_1d": {"size": 1},
             "artillery_bought_count": {"size": 2, "type": "uint"},
             "boycott_bitmap":
             {
@@ -1315,9 +1326,13 @@
                     "unused": {"size": 1, "type": "bit_bool"}
                 }
             },
-            "unknown26a": {"size": 4},
-            "unknown26b": {"size": 2},
-            "unknown26c": {"size": 6},
+            "diplomacy_timers": {"size": 1, "type": "uint", "cols": 4},
+            "nation_seed": {"size": 1, "type": "uint"},
+            "nation_seed_increment": {"size": 1, "type": "uint"},
+            "last_colony_founding_turn": {"size": 2, "type": "int"},
+            "artillery_credit": {"size": 1, "type": "uint"},
+            "musket_reserve": {"size": 1, "type": "uint"},
+            "horse_reserve": {"size": 2, "type": "uint"},
             "trade":
             {
                 "struct":
@@ -1331,7 +1346,7 @@
                         "tons_traded",
                         "tons_traded2"
                     ],
-                    "euro_price": {"size": 1, "cols": 16, "type": "uint", "no_indent": true},
+                    "euro_price": {"size": 1, "type": "int", "cols": 16, "no_indent": true},
                     "intrinsic_volume":
                     {
                         "struct":
@@ -1393,7 +1408,7 @@
                 "population",
                 "mission",
                 "growth_counter",
-                "unknown28a",
+                "refused",
                 "last_bought",
                 "last_sold",
                 "alarm"
@@ -1424,7 +1439,7 @@
                 }
             },
             "growth_counter": {"size": 1, "type": "int"},
-            "unknown28a": {"size": 1, "__hint": "always seems to be 0xff."},
+            "refused": {"size": 1, "type": "int", "__hint": "Refusal state; exact semantics unresolved."},
             "last_bought": {"size": 1},
             "last_sold": {"size": 1},
             "alarm":
@@ -1468,11 +1483,12 @@
                 "horse_herds",
                 "unknown31c",
                 "horse_breeding",
-                "unknown31d",
+                "silver_base",
                 "stock",
-                "unknown32",
+                "mood",
+                "calm",
                 "relation_by_nations",
-                "zeros33",
+                "unknown33",
                 "alarm_by_player"
             ],
             "capitol (x, y)": {"size": 1, "type": "uint", "cols": 2, "no_indent": true},
@@ -1490,10 +1506,10 @@
             },
             "unknown31b": {"size": 3},
             "muskets": {"size": 1, "type": "int", "__hint": "not including muskets equipped by braves"},
-            "horse_herds": {"size": 1, "type": "uint"},
+            "horse_herds": {"size": 1, "type": "int"},
             "unknown31c": {"size": 1},
-            "horse_breeding": {"size": 2, "type": "uint"},
-            "unknown31d": {"size": 2},
+            "horse_breeding": {"size": 2, "type": "int"},
+            "silver_base": {"size": 2, "type": "int"},
             "stock":
             {
                 "__hint": "stock of each good used for trading (gifting and stealing not included). can be negative.",
@@ -1535,7 +1551,8 @@
                     "muskets": {"size": 2, "type": "int"}
                 }
             },
-            "unknown32": {"size": 12},
+            "mood": {"size": 2, "type": "int", "cols": 4},
+            "calm": {"size": 1, "type": "int", "cols": 4},
             "relation_by_nations":
             {
                 "count": 4,
@@ -1547,8 +1564,8 @@
                     "unused": {"size": 1, "type": "bit_bool"}
                 }
             },
-            "zeros33": {"size": 8},
-            "alarm_by_player": {"size": 2, "cols": 4, "type": "uint", "no_indent": true}
+            "unknown33": {"size": 8},
+            "alarm_by_player": {"size": 2, "type": "int", "cols": 4, "no_indent": true}
         }
     },
     "STUFF":
@@ -1556,30 +1573,38 @@
         "struct":
         {
             "__key_order": [
-                "unknown34",
+                "leader_traits",
                 "nation_unit_count",
                 "nation_colony_count",
-                "unknown34a",
+                "nation_free_colonists",
                 "total_colonies_population",
                 "foreign_affairs_report",
-                "unknown36ac",
-                "unknown36ad",
+                "military_power",
+                "armed_ship_count",
+                "ai_military_target",
+                "nation_strength",
+                "unit_tally",
+                "region_settlement_count",
+                "region_flags",
+                "region_unit_count",
+                "region_colony_count",
+                "region_available_strength",
+                "region_population",
+                "region_defensive_strength",
+                "region_offensive_strength",
+                "average_colony_size",
                 "show_colony_prod_quantities",
-                "unknown_tribe_data_1",
-                "unknown_tribe_data_2",
+                "tribe_strength",
+                "tribe_population",
                 "tribe_dwelling_count",
-                "unknown_tribe_data_4",
-                "unknown_tribe_data_5",
-                "unknown_tribe_data_6",
-                "unknown36b",
+                "tribe_region_strength",
                 "white_box_x",
                 "white_box_y",
                 "zoom_level",
-                "unknown37",
                 "viewport_x",
                 "viewport_y"
             ],
-            "unknown34": {"size": 12},
+            "leader_traits": {"size": 1, "type": "uint", "count": 4, "cols": 3},
             "nation_unit_count":
             {
                 "__hint": "Number of free units the player has. See supplemental-info.md for more information.",
@@ -1604,7 +1629,7 @@
                     "dutch": {"size": 1, "type": "uint", "no_indent": true}
                 }
             },
-            "unknown34a":
+            "nation_free_colonists":
             {
                 "struct":
                 {
@@ -1630,9 +1655,9 @@
             {
                 "struct":
                 {
-                    "__key_order": ["population", "unknown36ab", "merchant_marine", "ship_counts"],
+                    "__key_order": ["population", "nation_land_strength", "merchant_marine", "ship_counts"],
                     "population": {"size": 1, "type": "uint", "cols": 4, "no_indent": true},
-                    "unknown36ab":
+                    "nation_land_strength":
                     {
                         "struct":
                         {
@@ -1647,10 +1672,22 @@
                     "ship_counts": {"size": 1, "type": "uint", "cols": 4, "no_indent": true, "__hint": "See supplemental-info.md for details"}
                 }
             },
-            "unknown36ac": {"size": 64, "cols": 8},
-            "unknown36ad": {"size": 8},
+            "military_power": {"size": 2, "type": "uint", "cols": 4},
+            "armed_ship_count": {"size": 1, "type": "uint", "cols": 4},
+            "ai_military_target": {"size": 1, "type": "uint", "cols": 4},
+            "nation_strength": {"size": 1, "type": "uint", "cols": 4},
+            "unit_tally": {"size": 1, "type": "uint", "count": 4, "cols": 19},
+            "region_settlement_count": {"size": 1, "type": "uint", "cols": 16},
+            "region_flags": {"size": 1, "type": "uint", "cols": 16},
+            "region_unit_count": {"size": 1, "type": "uint", "count": 4, "cols": 16},
+            "region_colony_count": {"size": 1, "type": "uint", "count": 4, "cols": 16},
+            "region_available_strength": {"size": 1, "type": "uint", "count": 4, "cols": 16},
+            "region_population": {"size": 1, "type": "uint", "count": 4, "cols": 16},
+            "region_defensive_strength": {"size": 1, "type": "uint", "count": 4, "cols": 16},
+            "region_offensive_strength": {"size": 1, "type": "uint", "count": 4, "cols": 16},
+            "average_colony_size": {"size": 2, "type": "int", "cols": 4},
             "show_colony_prod_quantities": {"size": 1, "type": "yes_no_byte"},
-            "unknown_tribe_data_1":
+            "tribe_strength":
             {
                 "struct":
                 {
@@ -1665,7 +1702,7 @@
                     "tupi": {"size": 1}
                 }
             },
-            "unknown_tribe_data_2":
+            "tribe_population":
             {
                 "struct":
                 {
@@ -1695,56 +1732,10 @@
                     "tupi": {"size": 1, "type": "uint"}
                 }
             },
-            "unknown_tribe_data_4":
-            {
-                "struct":
-                {
-                    "__key_order": ["inca", "aztec", "arawak", "iroquois", "cherokee", "apache", "sioux", "tupi"],
-                    "inca": {"size": 1},
-                    "aztec": {"size": 1},
-                    "arawak": {"size": 1},
-                    "iroquois": {"size": 1},
-                    "cherokee": {"size": 1},
-                    "apache": {"size": 1},
-                    "sioux": {"size": 1},
-                    "tupi": {"size": 1}
-                }
-            },
-            "unknown_tribe_data_5":
-            {
-                "struct":
-                {
-                    "__key_order": ["inca", "aztec", "arawak", "iroquois", "cherokee", "apache", "sioux", "tupi"],
-                    "inca": {"size": 1},
-                    "aztec": {"size": 1},
-                    "arawak": {"size": 1},
-                    "iroquois": {"size": 1},
-                    "cherokee": {"size": 1},
-                    "apache": {"size": 1},
-                    "sioux": {"size": 1},
-                    "tupi": {"size": 1}
-                }
-            },
-            "unknown_tribe_data_6":
-            {
-                "struct":
-                {
-                    "__key_order": ["inca", "aztec", "arawak", "iroquois", "cherokee", "apache", "sioux", "tupi"],
-                    "inca": {"size": 1},
-                    "aztec": {"size": 1},
-                    "arawak": {"size": 1},
-                    "iroquois": {"size": 1},
-                    "cherokee": {"size": 1},
-                    "apache": {"size": 1},
-                    "sioux": {"size": 1},
-                    "tupi": {"size": 1}
-                }
-            },
-            "unknown36b": {"size": 104},
+            "tribe_region_strength": {"size": 1, "type": "uint", "count": 8, "cols": 16},
             "white_box_x": {"size": 2, "type": "uint", "__hint": "white selector square x (though it is not always visible)."},
             "white_box_y": {"size": 2, "type": "uint", "__hint": "white selector square y (though it is not always visible)."},
-            "zoom_level": {"size": 1, "type": "uint"},
-            "unknown37": {"size": 1},
+            "zoom_level": {"size": 2, "type": "int"},
             "viewport_x": {"size": 2, "type": "uint"},
             "viewport_y": {"size": 2, "type": "uint"}
         }
@@ -1863,12 +1854,11 @@
             }
         }
     },
-    "unknown_map38c2": {"size": 2, "count": 9},
-    "unknown_map38c3": {"size": 16},
-    "strategy": {"size": 2, "type": "uint", "count": 14, "__hint": "these are the numbers that appear on screen when selecting 'show strategy' from the cheat menu."},
-    "unknown_map38d": {"size": 10},
-    "prime_resource_seed": {"size": 1, "type": "uint", "__hint": "seed for both prime resources and lost city rumors."},
-    "unknown39d": {"size": 1, "__hint": "Seems to be constant throughout the game.  Could be the high byte of the prime_resource_seed, though if it is then it would have no visible effect since the seed's value only matters mod 32."},
+    "region_farmland": {"size": 2, "type": "int", "count": 16},
+    "region_size": {"size": 2, "type": "int", "count": 16},
+    "random_state": {"size": 4, "type": "uint"},
+    "seed_base": {"size": 4, "type": "uint"},
+    "prime_resource_seed": {"size": 2, "type": "uint", "__hint": "Seed for prime resources and lost city rumors."},
     "TRADE_ROUTE":
     {
         "count": 12,

@@ -129,21 +129,17 @@ valid_or<string> read( IBinaryIO& b, ColonySAV& out ) {
 
   if( !read_binary( b, out.connectivity ) )
     return fmt::format( "while reading connectivity section." );
-  if( !read_binary( b, out.unknown_map38c2 ) )
+  if( !read_binary( b, out.region_farmland ) )
     return fmt::format(
-        "while reading unknown_map38c2 section." );
-  if( !read_binary( b, out.unknown_map38c3 ) )
-    return fmt::format(
-        "while reading unknown_map38c3 section." );
-  if( !read_binary( b, out.strategy ) )
-    return fmt::format( "while reading strategy section." );
-  if( !read_binary( b, out.unknown_map38d ) )
-    return fmt::format(
-        "while reading unknown_map38d section." );
+        "while reading region_farmland section." );
+  if( !read_binary( b, out.region_size ) )
+    return fmt::format( "while reading region_size section." );
+  if( !read_binary( b, out.random_state ) )
+    return fmt::format( "while reading random_state section." );
+  if( !read_binary( b, out.seed_base ) )
+    return fmt::format( "while reading seed_base section." );
   if( !read_binary( b, out.prime_resource_seed ) )
-    return fmt::format( "while reading prime resource seed." );
-  if( !read_binary( b, out.unknown39d ) )
-    return fmt::format( "while reading unknown39d section." );
+    return fmt::format( "while reading prime_resource_seed." );
   if( !read_binary( b, out.trade_route ) )
     return fmt::format( "while reading trade route array." );
 
@@ -232,21 +228,17 @@ valid_or<string> write( IBinaryIO& b, ColonySAV const& out ) {
 
   if( !write_binary( b, out.connectivity ) )
     return fmt::format( "while writing connectivity section." );
-  if( !write_binary( b, out.unknown_map38c2 ) )
+  if( !write_binary( b, out.region_farmland ) )
     return fmt::format(
-        "while writing unknown_map38c2 section." );
-  if( !write_binary( b, out.unknown_map38c3 ) )
-    return fmt::format(
-        "while writing unknown_map38c3 section." );
-  if( !write_binary( b, out.strategy ) )
-    return fmt::format( "while writing strategy section." );
-  if( !write_binary( b, out.unknown_map38d ) )
-    return fmt::format(
-        "while writing unknown_map38d section." );
+        "while writing region_farmland section." );
+  if( !write_binary( b, out.region_size ) )
+    return fmt::format( "while writing region_size section." );
+  if( !write_binary( b, out.random_state ) )
+    return fmt::format( "while writing random_state section." );
+  if( !write_binary( b, out.seed_base ) )
+    return fmt::format( "while writing seed_base section." );
   if( !write_binary( b, out.prime_resource_seed ) )
-    return fmt::format( "while writing prime resource seed." );
-  if( !write_binary( b, out.unknown39d ) )
-    return fmt::format( "while writing unknown39d section." );
+    return fmt::format( "while writing prime_resource_seed." );
   if( !write_binary( b, out.trade_route ) )
     return fmt::format( "while writing trade route array." );
 

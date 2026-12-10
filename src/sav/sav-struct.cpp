@@ -847,7 +847,7 @@ void to_str( occupation_type const& o, std::string& out, base::tag<occupation_ty
     case occupation_type::preacher: out += "Preacher"; return;
     case occupation_type::statesman: out += "Statesman"; return;
     case occupation_type::teacher: out += "Teacher"; return;
-    case occupation_type::qqqqqqqqqq: out += "??????????"; return;
+    case occupation_type::colonist: out += "Colonist"; return;
   }
   out += "<unrecognized>";
 }
@@ -875,7 +875,7 @@ cdr::value to_canonical( cdr::converter&,
     case occupation_type::preacher: return "Preacher";
     case occupation_type::statesman: return "Statesman";
     case occupation_type::teacher: return "Teacher";
-    case occupation_type::qqqqqqqqqq: return "??????????";
+    case occupation_type::colonist: return "Colonist";
   }
   return cdr::null;
 }
@@ -905,7 +905,7 @@ cdr::result<occupation_type> from_canonical(
     { "Preacher", occupation_type::preacher },
     { "Statesman", occupation_type::statesman },
     { "Teacher", occupation_type::teacher },
-    { "??????????", occupation_type::qqqqqqqqqq },
+    { "Colonist", occupation_type::colonist },
   };
   if( auto it = m.find( str ); it != m.end() )
     return it->second;
@@ -924,10 +924,11 @@ void to_str( orders_type const& o, std::string& out, base::tag<orders_type> ) {
     case orders_type::g0to: out += "goto"; return;
     case orders_type::fortify: out += "fortify"; return;
     case orders_type::fortified: out += "fortified"; return;
+    case orders_type::build_colony: out += "build_colony"; return;
     case orders_type::plow: out += "plow"; return;
     case orders_type::road: out += "road"; return;
     case orders_type::unknowna: out += "unknowna"; return;
-    case orders_type::unknownb: out += "unknownb"; return;
+    case orders_type::mission: out += "mission"; return;
     case orders_type::unknownc: out += "unknownc"; return;
   }
   out += "<unrecognized>";
@@ -943,10 +944,11 @@ cdr::value to_canonical( cdr::converter&,
     case orders_type::g0to: return "goto";
     case orders_type::fortify: return "fortify";
     case orders_type::fortified: return "fortified";
+    case orders_type::build_colony: return "build_colony";
     case orders_type::plow: return "plow";
     case orders_type::road: return "road";
     case orders_type::unknowna: return "unknowna";
-    case orders_type::unknownb: return "unknownb";
+    case orders_type::mission: return "mission";
     case orders_type::unknownc: return "unknownc";
   }
   return cdr::null;
@@ -964,10 +966,11 @@ cdr::result<orders_type> from_canonical(
     { "goto", orders_type::g0to },
     { "fortify", orders_type::fortify },
     { "fortified", orders_type::fortified },
+    { "build_colony", orders_type::build_colony },
     { "plow", orders_type::plow },
     { "road", orders_type::road },
     { "unknowna", orders_type::unknowna },
-    { "unknownb", orders_type::unknownb },
+    { "mission", orders_type::mission },
     { "unknownc", orders_type::unknownc },
   };
   if( auto it = m.find( str ); it != m.end() )
@@ -2640,17 +2643,17 @@ cdr::result<ColonyFlags> from_canonical(
 }
 
 /****************************************************************
-** Duration
+** TeachingProgress
 *****************************************************************/
-void to_str( Duration const& o, std::string& out, base::tag<Duration> ) {
-  out += "Duration{";
+void to_str( TeachingProgress const& o, std::string& out, base::tag<TeachingProgress> ) {
+  out += "TeachingProgress{";
   out += "dur_1="; base::to_str( o.dur_1, out ); out += ',';
   out += "dur_2="; base::to_str( o.dur_2, out );
   out += '}';
 }
 
 // Binary conversion.
-bool read_binary( base::IBinaryIO& b, Duration& o ) {
+bool read_binary( base::IBinaryIO& b, TeachingProgress& o ) {
   uint8_t bits = 0;
   if( !b.read_bytes<1>( bits ) ) return false;
   o.dur_1 = (bits & 0b1111); bits >>= 4;
@@ -2658,7 +2661,7 @@ bool read_binary( base::IBinaryIO& b, Duration& o ) {
   return true;
 }
 
-bool write_binary( base::IBinaryIO& b, Duration const& o ) {
+bool write_binary( base::IBinaryIO& b, TeachingProgress const& o ) {
   uint8_t bits = 0;
   bits |= (o.dur_2 & 0b1111); bits <<= 4;
   bits |= (o.dur_1 & 0b1111); bits <<= 0;
@@ -2666,8 +2669,8 @@ bool write_binary( base::IBinaryIO& b, Duration const& o ) {
 }
 
 cdr::value to_canonical( cdr::converter& conv,
-                         Duration const& o,
-                         cdr::tag_t<Duration> ) {
+                         TeachingProgress const& o,
+                         cdr::tag_t<TeachingProgress> ) {
   cdr::table tbl;
   conv.to_field( tbl, "dur_1", o.dur_1 );
   conv.to_field( tbl, "dur_2", o.dur_2 );
@@ -2678,12 +2681,12 @@ cdr::value to_canonical( cdr::converter& conv,
   return tbl;
 }
 
-cdr::result<Duration> from_canonical(
+cdr::result<TeachingProgress> from_canonical(
                          cdr::converter& conv,
                          cdr::value const& v,
-                         cdr::tag_t<Duration> ) {
+                         cdr::tag_t<TeachingProgress> ) {
   UNWRAP_RETURN( tbl, conv.ensure_type<cdr::table>( v ) );
-  Duration res = {};
+  TeachingProgress res = {};
   std::set<std::string> used_keys;
   CONV_FROM_FIELD( "dur_1", dur_1 );
   CONV_FROM_FIELD( "dur_2", dur_2 );
@@ -3052,17 +3055,17 @@ cdr::result<NationInfo> from_canonical(
 }
 
 /****************************************************************
-** Unknown15
+** UnitFlags
 *****************************************************************/
-void to_str( Unknown15 const& o, std::string& out, base::tag<Unknown15> ) {
-  out += "Unknown15{";
+void to_str( UnitFlags const& o, std::string& out, base::tag<UnitFlags> ) {
+  out += "UnitFlags{";
   out += "unknown15a="; base::to_str( bits<7>{ o.unknown15a }, out ); out += ',';
   out += "damaged="; base::to_str( o.damaged, out );
   out += '}';
 }
 
 // Binary conversion.
-bool read_binary( base::IBinaryIO& b, Unknown15& o ) {
+bool read_binary( base::IBinaryIO& b, UnitFlags& o ) {
   uint8_t bits = 0;
   if( !b.read_bytes<1>( bits ) ) return false;
   o.unknown15a = (bits & 0b1111111); bits >>= 7;
@@ -3070,7 +3073,7 @@ bool read_binary( base::IBinaryIO& b, Unknown15& o ) {
   return true;
 }
 
-bool write_binary( base::IBinaryIO& b, Unknown15 const& o ) {
+bool write_binary( base::IBinaryIO& b, UnitFlags const& o ) {
   uint8_t bits = 0;
   bits |= (o.damaged & 0b1); bits <<= 7;
   bits |= (o.unknown15a & 0b1111111); bits <<= 0;
@@ -3078,8 +3081,8 @@ bool write_binary( base::IBinaryIO& b, Unknown15 const& o ) {
 }
 
 cdr::value to_canonical( cdr::converter& conv,
-                         Unknown15 const& o,
-                         cdr::tag_t<Unknown15> ) {
+                         UnitFlags const& o,
+                         cdr::tag_t<UnitFlags> ) {
   cdr::table tbl;
   conv.to_field( tbl, "unknown15a", bits<7>{ o.unknown15a } );
   conv.to_field( tbl, "damaged", o.damaged );
@@ -3090,12 +3093,12 @@ cdr::value to_canonical( cdr::converter& conv,
   return tbl;
 }
 
-cdr::result<Unknown15> from_canonical(
+cdr::result<UnitFlags> from_canonical(
                          cdr::converter& conv,
                          cdr::value const& v,
-                         cdr::tag_t<Unknown15> ) {
+                         cdr::tag_t<UnitFlags> ) {
   UNWRAP_RETURN( tbl, conv.ensure_type<cdr::table>( v ) );
-  Unknown15 res = {};
+  UnitFlags res = {};
   std::set<std::string> used_keys;
   CONV_FROM_BITSTRING_FIELD( "unknown15a", unknown15a, 7 );
   CONV_FROM_FIELD( "damaged", damaged );
@@ -4786,12 +4789,11 @@ void to_str( HEADER const& o, std::string& out, base::tag<HEADER> ) {
   out += "game_flags_1="; base::to_str( o.game_flags_1, out ); out += ',';
   out += "colony_report_options_to_disable="; base::to_str( o.colony_report_options_to_disable, out ); out += ',';
   out += "game_flags_2="; base::to_str( o.game_flags_2, out ); out += ',';
-  out += "unknown39="; base::to_str( o.unknown39, out ); out += ',';
+  out += "america_map="; base::to_str( o.america_map, out ); out += ',';
   out += "year="; base::to_str( o.year, out ); out += ',';
   out += "season="; base::to_str( o.season, out ); out += ',';
   out += "turn="; base::to_str( o.turn, out ); out += ',';
   out += "tile_selection_mode="; base::to_str( o.tile_selection_mode, out ); out += ',';
-  out += "unknown40="; base::to_str( o.unknown40, out ); out += ',';
   out += "active_unit="; base::to_str( o.active_unit, out ); out += ',';
   out += "nation_turn="; base::to_str( o.nation_turn, out ); out += ',';
   out += "curr_nation_map_view="; base::to_str( o.curr_nation_map_view, out ); out += ',';
@@ -4803,16 +4805,17 @@ void to_str( HEADER const& o, std::string& out, base::tag<HEADER> ) {
   out += "show_entire_map="; base::to_str( o.show_entire_map, out ); out += ',';
   out += "fixed_nation_map_view="; base::to_str( o.fixed_nation_map_view, out ); out += ',';
   out += "difficulty="; base::to_str( o.difficulty, out ); out += ',';
-  out += "unknown43a="; base::to_str( o.unknown43a, out ); out += ',';
-  out += "unknown43b="; base::to_str( o.unknown43b, out ); out += ',';
+  out += "year_high="; base::to_str( o.year_high, out ); out += ',';
+  out += "year_low="; base::to_str( o.year_low, out ); out += ',';
   out += "founding_father="; base::to_str( o.founding_father, out ); out += ',';
-  out += "unknown44aa="; base::to_str( o.unknown44aa, out ); out += ',';
-  out += "manual_save_flag="; base::to_str( o.manual_save_flag, out ); out += ',';
-  out += "unknown44ab="; base::to_str( o.unknown44ab, out ); out += ',';
+  out += "game_in_progress="; base::to_str( o.game_in_progress, out ); out += ',';
+  out += "human_turn_active="; base::to_str( o.human_turn_active, out ); out += ',';
   out += "end_of_turn_sign="; base::to_str( o.end_of_turn_sign, out ); out += ',';
-  out += "nation_relation="; base::to_str( o.nation_relation, out ); out += ',';
+  out += "war_started="; base::to_str( o.war_started, out ); out += ',';
   out += "rebel_sentiment_report="; base::to_str( o.rebel_sentiment_report, out ); out += ',';
-  out += "unknown45a="; base::to_str( o.unknown45a, out ); out += ',';
+  out += "mother_country="; base::to_str( o.mother_country, out ); out += ',';
+  out += "intervention_nation="; base::to_str( o.intervention_nation, out ); out += ',';
+  out += "mercenary_nation="; base::to_str( o.mercenary_nation, out ); out += ',';
   out += "last_reported_rebel_sentiment="; base::to_str( o.last_reported_rebel_sentiment, out ); out += ',';
   out += "expeditionary_force="; base::to_str( o.expeditionary_force, out ); out += ',';
   out += "backup_force="; base::to_str( o.backup_force, out ); out += ',';
@@ -4834,12 +4837,11 @@ bool read_binary( base::IBinaryIO& b, HEADER& o ) {
     && read_binary( b, o.game_flags_1 )
     && read_binary( b, o.colony_report_options_to_disable )
     && read_binary( b, o.game_flags_2 )
-    && read_binary( b, o.unknown39 )
+    && read_binary( b, o.america_map )
     && read_binary( b, o.year )
     && read_binary( b, o.season )
     && read_binary( b, o.turn )
     && read_binary( b, o.tile_selection_mode )
-    && read_binary( b, o.unknown40 )
     && read_binary( b, o.active_unit )
     && read_binary( b, o.nation_turn )
     && read_binary( b, o.curr_nation_map_view )
@@ -4851,16 +4853,17 @@ bool read_binary( base::IBinaryIO& b, HEADER& o ) {
     && read_binary( b, o.show_entire_map )
     && read_binary( b, o.fixed_nation_map_view )
     && read_binary( b, o.difficulty )
-    && read_binary( b, o.unknown43a )
-    && read_binary( b, o.unknown43b )
+    && read_binary( b, o.year_high )
+    && read_binary( b, o.year_low )
     && read_binary( b, o.founding_father )
-    && read_binary( b, o.unknown44aa )
-    && read_binary( b, o.manual_save_flag )
-    && read_binary( b, o.unknown44ab )
+    && read_binary( b, o.game_in_progress )
+    && read_binary( b, o.human_turn_active )
     && read_binary( b, o.end_of_turn_sign )
-    && read_binary( b, o.nation_relation )
+    && read_binary( b, o.war_started )
     && read_binary( b, o.rebel_sentiment_report )
-    && read_binary( b, o.unknown45a )
+    && read_binary( b, o.mother_country )
+    && read_binary( b, o.intervention_nation )
+    && read_binary( b, o.mercenary_nation )
     && read_binary( b, o.last_reported_rebel_sentiment )
     && read_binary( b, o.expeditionary_force )
     && read_binary( b, o.backup_force )
@@ -4881,12 +4884,11 @@ bool write_binary( base::IBinaryIO& b, HEADER const& o ) {
     && write_binary( b, o.game_flags_1 )
     && write_binary( b, o.colony_report_options_to_disable )
     && write_binary( b, o.game_flags_2 )
-    && write_binary( b, o.unknown39 )
+    && write_binary( b, o.america_map )
     && write_binary( b, o.year )
     && write_binary( b, o.season )
     && write_binary( b, o.turn )
     && write_binary( b, o.tile_selection_mode )
-    && write_binary( b, o.unknown40 )
     && write_binary( b, o.active_unit )
     && write_binary( b, o.nation_turn )
     && write_binary( b, o.curr_nation_map_view )
@@ -4898,16 +4900,17 @@ bool write_binary( base::IBinaryIO& b, HEADER const& o ) {
     && write_binary( b, o.show_entire_map )
     && write_binary( b, o.fixed_nation_map_view )
     && write_binary( b, o.difficulty )
-    && write_binary( b, o.unknown43a )
-    && write_binary( b, o.unknown43b )
+    && write_binary( b, o.year_high )
+    && write_binary( b, o.year_low )
     && write_binary( b, o.founding_father )
-    && write_binary( b, o.unknown44aa )
-    && write_binary( b, o.manual_save_flag )
-    && write_binary( b, o.unknown44ab )
+    && write_binary( b, o.game_in_progress )
+    && write_binary( b, o.human_turn_active )
     && write_binary( b, o.end_of_turn_sign )
-    && write_binary( b, o.nation_relation )
+    && write_binary( b, o.war_started )
     && write_binary( b, o.rebel_sentiment_report )
-    && write_binary( b, o.unknown45a )
+    && write_binary( b, o.mother_country )
+    && write_binary( b, o.intervention_nation )
+    && write_binary( b, o.mercenary_nation )
     && write_binary( b, o.last_reported_rebel_sentiment )
     && write_binary( b, o.expeditionary_force )
     && write_binary( b, o.backup_force )
@@ -4930,12 +4933,11 @@ cdr::value to_canonical( cdr::converter& conv,
   conv.to_field( tbl, "game_flags_1", o.game_flags_1 );
   conv.to_field( tbl, "colony_report_options_to_disable", o.colony_report_options_to_disable );
   conv.to_field( tbl, "game_flags_2", o.game_flags_2 );
-  conv.to_field( tbl, "unknown39", o.unknown39 );
+  conv.to_field( tbl, "america_map", o.america_map );
   conv.to_field( tbl, "year", o.year );
   conv.to_field( tbl, "season", o.season );
   conv.to_field( tbl, "turn", o.turn );
   conv.to_field( tbl, "tile_selection_mode", o.tile_selection_mode );
-  conv.to_field( tbl, "unknown40", o.unknown40 );
   conv.to_field( tbl, "active_unit", o.active_unit );
   conv.to_field( tbl, "nation_turn", o.nation_turn );
   conv.to_field( tbl, "curr_nation_map_view", o.curr_nation_map_view );
@@ -4947,16 +4949,17 @@ cdr::value to_canonical( cdr::converter& conv,
   conv.to_field( tbl, "show_entire_map", o.show_entire_map );
   conv.to_field( tbl, "fixed_nation_map_view", o.fixed_nation_map_view );
   conv.to_field( tbl, "difficulty", o.difficulty );
-  conv.to_field( tbl, "unknown43a", o.unknown43a );
-  conv.to_field( tbl, "unknown43b", o.unknown43b );
+  conv.to_field( tbl, "year_high", o.year_high );
+  conv.to_field( tbl, "year_low", o.year_low );
   conv.to_field( tbl, "founding_father", o.founding_father );
-  conv.to_field( tbl, "unknown44aa", o.unknown44aa );
-  conv.to_field( tbl, "manual_save_flag", o.manual_save_flag );
-  conv.to_field( tbl, "unknown44ab", o.unknown44ab );
+  conv.to_field( tbl, "game_in_progress", o.game_in_progress );
+  conv.to_field( tbl, "human_turn_active", o.human_turn_active );
   conv.to_field( tbl, "end_of_turn_sign", o.end_of_turn_sign );
-  conv.to_field( tbl, "nation_relation", o.nation_relation );
+  conv.to_field( tbl, "war_started", o.war_started );
   conv.to_field( tbl, "rebel_sentiment_report", o.rebel_sentiment_report );
-  conv.to_field( tbl, "unknown45a", o.unknown45a );
+  conv.to_field( tbl, "mother_country", o.mother_country );
+  conv.to_field( tbl, "intervention_nation", o.intervention_nation );
+  conv.to_field( tbl, "mercenary_nation", o.mercenary_nation );
   conv.to_field( tbl, "last_reported_rebel_sentiment", o.last_reported_rebel_sentiment );
   conv.to_field( tbl, "expeditionary_force", o.expeditionary_force );
   conv.to_field( tbl, "backup_force", o.backup_force );
@@ -4973,12 +4976,11 @@ cdr::value to_canonical( cdr::converter& conv,
     "game_flags_1",
     "colony_report_options_to_disable",
     "game_flags_2",
-    "unknown39",
+    "america_map",
     "year",
     "season",
     "turn",
     "tile_selection_mode",
-    "unknown40",
     "active_unit",
     "nation_turn",
     "curr_nation_map_view",
@@ -4990,16 +4992,17 @@ cdr::value to_canonical( cdr::converter& conv,
     "show_entire_map",
     "fixed_nation_map_view",
     "difficulty",
-    "unknown43a",
-    "unknown43b",
+    "year_high",
+    "year_low",
     "founding_father",
-    "unknown44aa",
-    "manual_save_flag",
-    "unknown44ab",
+    "game_in_progress",
+    "human_turn_active",
     "end_of_turn_sign",
-    "nation_relation",
+    "war_started",
     "rebel_sentiment_report",
-    "unknown45a",
+    "mother_country",
+    "intervention_nation",
+    "mercenary_nation",
     "last_reported_rebel_sentiment",
     "expeditionary_force",
     "backup_force",
@@ -5026,12 +5029,11 @@ cdr::result<HEADER> from_canonical(
   CONV_FROM_FIELD( "game_flags_1", game_flags_1 );
   CONV_FROM_FIELD( "colony_report_options_to_disable", colony_report_options_to_disable );
   CONV_FROM_FIELD( "game_flags_2", game_flags_2 );
-  CONV_FROM_FIELD( "unknown39", unknown39 );
+  CONV_FROM_FIELD( "america_map", america_map );
   CONV_FROM_FIELD( "year", year );
   CONV_FROM_FIELD( "season", season );
   CONV_FROM_FIELD( "turn", turn );
   CONV_FROM_FIELD( "tile_selection_mode", tile_selection_mode );
-  CONV_FROM_FIELD( "unknown40", unknown40 );
   CONV_FROM_FIELD( "active_unit", active_unit );
   CONV_FROM_FIELD( "nation_turn", nation_turn );
   CONV_FROM_FIELD( "curr_nation_map_view", curr_nation_map_view );
@@ -5043,16 +5045,17 @@ cdr::result<HEADER> from_canonical(
   CONV_FROM_FIELD( "show_entire_map", show_entire_map );
   CONV_FROM_FIELD( "fixed_nation_map_view", fixed_nation_map_view );
   CONV_FROM_FIELD( "difficulty", difficulty );
-  CONV_FROM_FIELD( "unknown43a", unknown43a );
-  CONV_FROM_FIELD( "unknown43b", unknown43b );
+  CONV_FROM_FIELD( "year_high", year_high );
+  CONV_FROM_FIELD( "year_low", year_low );
   CONV_FROM_FIELD( "founding_father", founding_father );
-  CONV_FROM_FIELD( "unknown44aa", unknown44aa );
-  CONV_FROM_FIELD( "manual_save_flag", manual_save_flag );
-  CONV_FROM_FIELD( "unknown44ab", unknown44ab );
+  CONV_FROM_FIELD( "game_in_progress", game_in_progress );
+  CONV_FROM_FIELD( "human_turn_active", human_turn_active );
   CONV_FROM_FIELD( "end_of_turn_sign", end_of_turn_sign );
-  CONV_FROM_FIELD( "nation_relation", nation_relation );
+  CONV_FROM_FIELD( "war_started", war_started );
   CONV_FROM_FIELD( "rebel_sentiment_report", rebel_sentiment_report );
-  CONV_FROM_FIELD( "unknown45a", unknown45a );
+  CONV_FROM_FIELD( "mother_country", mother_country );
+  CONV_FROM_FIELD( "intervention_nation", intervention_nation );
+  CONV_FROM_FIELD( "mercenary_nation", mercenary_nation );
   CONV_FROM_FIELD( "last_reported_rebel_sentiment", last_reported_rebel_sentiment );
   CONV_FROM_FIELD( "expeditionary_force", expeditionary_force );
   CONV_FROM_FIELD( "backup_force", backup_force );
@@ -5072,8 +5075,7 @@ void to_str( PLAYER const& o, std::string& out, base::tag<PLAYER> ) {
   out += "country_name="; base::to_str( o.country_name, out ); out += ',';
   out += "player_flags="; base::to_str( o.player_flags, out ); out += ',';
   out += "control="; base::to_str( o.control, out ); out += ',';
-  out += "founded_colonies="; base::to_str( o.founded_colonies, out ); out += ',';
-  out += "diplomacy="; base::to_str( o.diplomacy, out );
+  out += "founded_colonies="; base::to_str( o.founded_colonies, out );
   out += '}';
 }
 
@@ -5085,7 +5087,6 @@ bool read_binary( base::IBinaryIO& b, PLAYER& o ) {
     && read_binary( b, o.player_flags )
     && read_binary( b, o.control )
     && read_binary( b, o.founded_colonies )
-    && read_binary( b, o.diplomacy )
     ;
 }
 
@@ -5096,7 +5097,6 @@ bool write_binary( base::IBinaryIO& b, PLAYER const& o ) {
     && write_binary( b, o.player_flags )
     && write_binary( b, o.control )
     && write_binary( b, o.founded_colonies )
-    && write_binary( b, o.diplomacy )
     ;
 }
 
@@ -5109,14 +5109,12 @@ cdr::value to_canonical( cdr::converter& conv,
   conv.to_field( tbl, "player_flags", o.player_flags );
   conv.to_field( tbl, "control", o.control );
   conv.to_field( tbl, "founded_colonies", o.founded_colonies );
-  conv.to_field( tbl, "diplomacy", o.diplomacy );
   tbl["__key_order"] = cdr::list{
     "name",
     "country_name",
     "player_flags",
     "control",
     "founded_colonies",
-    "diplomacy",
   };
   return tbl;
 }
@@ -5133,7 +5131,6 @@ cdr::result<PLAYER> from_canonical(
   CONV_FROM_FIELD( "player_flags", player_flags );
   CONV_FROM_FIELD( "control", control );
   CONV_FROM_FIELD( "founded_colonies", founded_colonies );
-  CONV_FROM_FIELD( "diplomacy", diplomacy );
   GOOD_OR_RETURN( conv.end_field_tracking( tbl, used_keys ) );
   return res;
 }
@@ -5143,26 +5140,26 @@ cdr::result<PLAYER> from_canonical(
 *****************************************************************/
 void to_str( OTHER const& o, std::string& out, base::tag<OTHER> ) {
   out += "OTHER{";
-  out += "unknown51a="; base::to_str( o.unknown51a, out ); out += ',';
-  out += "click_before_open_colony_x_y="; base::to_str( o.click_before_open_colony_x_y, out ); out += ',';
-  out += "unknown51b="; base::to_str( o.unknown51b, out );
+  out += "map_center_x="; base::to_str( o.map_center_x, out ); out += ',';
+  out += "map_center_y="; base::to_str( o.map_center_y, out ); out += ',';
+  out += "zoom="; base::to_str( o.zoom, out );
   out += '}';
 }
 
 // Binary conversion.
 bool read_binary( base::IBinaryIO& b, OTHER& o ) {
   return true
-    && read_binary( b, o.unknown51a )
-    && read_binary( b, o.click_before_open_colony_x_y )
-    && read_binary( b, o.unknown51b )
+    && read_binary( b, o.map_center_x )
+    && read_binary( b, o.map_center_y )
+    && read_binary( b, o.zoom )
     ;
 }
 
 bool write_binary( base::IBinaryIO& b, OTHER const& o ) {
   return true
-    && write_binary( b, o.unknown51a )
-    && write_binary( b, o.click_before_open_colony_x_y )
-    && write_binary( b, o.unknown51b )
+    && write_binary( b, o.map_center_x )
+    && write_binary( b, o.map_center_y )
+    && write_binary( b, o.zoom )
     ;
 }
 
@@ -5170,13 +5167,13 @@ cdr::value to_canonical( cdr::converter& conv,
                          OTHER const& o,
                          cdr::tag_t<OTHER> ) {
   cdr::table tbl;
-  conv.to_field( tbl, "unknown51a", o.unknown51a );
-  conv.to_field( tbl, "click_before_open_colony x, y", o.click_before_open_colony_x_y );
-  conv.to_field( tbl, "unknown51b", o.unknown51b );
+  conv.to_field( tbl, "map_center_x", o.map_center_x );
+  conv.to_field( tbl, "map_center_y", o.map_center_y );
+  conv.to_field( tbl, "zoom", o.zoom );
   tbl["__key_order"] = cdr::list{
-    "unknown51a",
-    "click_before_open_colony x, y",
-    "unknown51b",
+    "map_center_x",
+    "map_center_y",
+    "zoom",
   };
   return tbl;
 }
@@ -5188,9 +5185,9 @@ cdr::result<OTHER> from_canonical(
   UNWRAP_RETURN( tbl, conv.ensure_type<cdr::table>( v ) );
   OTHER res = {};
   std::set<std::string> used_keys;
-  CONV_FROM_FIELD( "unknown51a", unknown51a );
-  CONV_FROM_FIELD( "click_before_open_colony x, y", click_before_open_colony_x_y );
-  CONV_FROM_FIELD( "unknown51b", unknown51b );
+  CONV_FROM_FIELD( "map_center_x", map_center_x );
+  CONV_FROM_FIELD( "map_center_y", map_center_y );
+  CONV_FROM_FIELD( "zoom", zoom );
   GOOD_OR_RETURN( conv.end_field_tracking( tbl, used_keys ) );
   return res;
 }
@@ -5551,24 +5548,29 @@ void to_str( COLONY const& o, std::string& out, base::tag<COLONY> ) {
   out += "x_y="; base::to_str( o.x_y, out ); out += ',';
   out += "name="; base::to_str( o.name, out ); out += ',';
   out += "nation_id="; base::to_str( o.nation_id, out ); out += ',';
-  out += "unknown08a="; base::to_str( o.unknown08a, out ); out += ',';
+  out += "ai_flags="; base::to_str( o.ai_flags, out ); out += ',';
   out += "colony_flags="; base::to_str( o.colony_flags, out ); out += ',';
-  out += "unknown08b="; base::to_str( o.unknown08b, out ); out += ',';
+  out += "ai_plan_flags="; base::to_str( o.ai_plan_flags, out ); out += ',';
+  out += "desired_defenders_threat="; base::to_str( o.desired_defenders_threat, out ); out += ',';
   out += "population="; base::to_str( o.population, out ); out += ',';
   out += "occupation="; base::to_str( o.occupation, out ); out += ',';
   out += "profession="; base::to_str( o.profession, out ); out += ',';
-  out += "duration="; base::to_str( o.duration, out ); out += ',';
+  out += "teaching_progress="; base::to_str( o.teaching_progress, out ); out += ',';
   out += "tiles="; base::to_str( o.tiles, out ); out += ',';
-  out += "unknown10="; base::to_str( o.unknown10, out ); out += ',';
+  out += "other_worker_slots="; base::to_str( o.other_worker_slots, out ); out += ',';
   out += "buildings="; base::to_str( o.buildings, out ); out += ',';
   out += "custom_house_flags="; base::to_str( o.custom_house_flags, out ); out += ',';
-  out += "unknown11="; base::to_str( o.unknown11, out ); out += ',';
+  out += "ai_idle_turns="; base::to_str( o.ai_idle_turns, out ); out += ',';
+  out += "wanted_goods="; base::to_str( o.wanted_goods, out ); out += ',';
+  out += "desired_defenders="; base::to_str( o.desired_defenders, out ); out += ',';
+  out += "turns_since_ship="; base::to_str( o.turns_since_ship, out ); out += ',';
+  out += "colony_changed="; base::to_str( o.colony_changed, out ); out += ',';
   out += "hammers="; base::to_str( o.hammers, out ); out += ',';
   out += "building_in_production="; base::to_str( o.building_in_production, out ); out += ',';
   out += "warehouse_level="; base::to_str( o.warehouse_level, out ); out += ',';
-  out += "unknown12a="; base::to_str( o.unknown12a, out ); out += ',';
+  out += "capitols="; base::to_str( o.capitols, out ); out += ',';
   out += "depletion_counter="; base::to_str( o.depletion_counter, out ); out += ',';
-  out += "hammers_purchased="; base::to_str( o.hammers_purchased, out ); out += ',';
+  out += "bonus_hammers="; base::to_str( o.bonus_hammers, out ); out += ',';
   out += "stock="; base::to_str( o.stock, out ); out += ',';
   out += "population_on_map="; base::to_str( o.population_on_map, out ); out += ',';
   out += "fortification_on_map="; base::to_str( o.fortification_on_map, out ); out += ',';
@@ -5583,24 +5585,29 @@ bool read_binary( base::IBinaryIO& b, COLONY& o ) {
     && read_binary( b, o.x_y )
     && read_binary( b, o.name )
     && read_binary( b, o.nation_id )
-    && read_binary( b, o.unknown08a )
+    && read_binary( b, o.ai_flags )
     && read_binary( b, o.colony_flags )
-    && read_binary( b, o.unknown08b )
+    && read_binary( b, o.ai_plan_flags )
+    && read_binary( b, o.desired_defenders_threat )
     && read_binary( b, o.population )
     && read_binary( b, o.occupation )
     && read_binary( b, o.profession )
-    && read_binary( b, o.duration )
+    && read_binary( b, o.teaching_progress )
     && read_binary( b, o.tiles )
-    && read_binary( b, o.unknown10 )
+    && read_binary( b, o.other_worker_slots )
     && read_binary( b, o.buildings )
     && read_binary( b, o.custom_house_flags )
-    && read_binary( b, o.unknown11 )
+    && read_binary( b, o.ai_idle_turns )
+    && read_binary( b, o.wanted_goods )
+    && read_binary( b, o.desired_defenders )
+    && read_binary( b, o.turns_since_ship )
+    && read_binary( b, o.colony_changed )
     && read_binary( b, o.hammers )
     && read_binary( b, o.building_in_production )
     && read_binary( b, o.warehouse_level )
-    && read_binary( b, o.unknown12a )
+    && read_binary( b, o.capitols )
     && read_binary( b, o.depletion_counter )
-    && read_binary( b, o.hammers_purchased )
+    && read_binary( b, o.bonus_hammers )
     && read_binary( b, o.stock )
     && read_binary( b, o.population_on_map )
     && read_binary( b, o.fortification_on_map )
@@ -5614,24 +5621,29 @@ bool write_binary( base::IBinaryIO& b, COLONY const& o ) {
     && write_binary( b, o.x_y )
     && write_binary( b, o.name )
     && write_binary( b, o.nation_id )
-    && write_binary( b, o.unknown08a )
+    && write_binary( b, o.ai_flags )
     && write_binary( b, o.colony_flags )
-    && write_binary( b, o.unknown08b )
+    && write_binary( b, o.ai_plan_flags )
+    && write_binary( b, o.desired_defenders_threat )
     && write_binary( b, o.population )
     && write_binary( b, o.occupation )
     && write_binary( b, o.profession )
-    && write_binary( b, o.duration )
+    && write_binary( b, o.teaching_progress )
     && write_binary( b, o.tiles )
-    && write_binary( b, o.unknown10 )
+    && write_binary( b, o.other_worker_slots )
     && write_binary( b, o.buildings )
     && write_binary( b, o.custom_house_flags )
-    && write_binary( b, o.unknown11 )
+    && write_binary( b, o.ai_idle_turns )
+    && write_binary( b, o.wanted_goods )
+    && write_binary( b, o.desired_defenders )
+    && write_binary( b, o.turns_since_ship )
+    && write_binary( b, o.colony_changed )
     && write_binary( b, o.hammers )
     && write_binary( b, o.building_in_production )
     && write_binary( b, o.warehouse_level )
-    && write_binary( b, o.unknown12a )
+    && write_binary( b, o.capitols )
     && write_binary( b, o.depletion_counter )
-    && write_binary( b, o.hammers_purchased )
+    && write_binary( b, o.bonus_hammers )
     && write_binary( b, o.stock )
     && write_binary( b, o.population_on_map )
     && write_binary( b, o.fortification_on_map )
@@ -5647,24 +5659,29 @@ cdr::value to_canonical( cdr::converter& conv,
   conv.to_field( tbl, "x, y", o.x_y );
   conv.to_field( tbl, "name", o.name );
   conv.to_field( tbl, "nation_id", o.nation_id );
-  conv.to_field( tbl, "unknown08a", o.unknown08a );
+  conv.to_field( tbl, "ai_flags", o.ai_flags );
   conv.to_field( tbl, "colony_flags", o.colony_flags );
-  conv.to_field( tbl, "unknown08b", o.unknown08b );
+  conv.to_field( tbl, "ai_plan_flags", o.ai_plan_flags );
+  conv.to_field( tbl, "desired_defenders_threat", o.desired_defenders_threat );
   conv.to_field( tbl, "population", o.population );
   conv.to_field( tbl, "occupation", o.occupation );
   conv.to_field( tbl, "profession", o.profession );
-  conv.to_field( tbl, "duration", o.duration );
+  conv.to_field( tbl, "teaching_progress", o.teaching_progress );
   conv.to_field( tbl, "tiles", o.tiles );
-  conv.to_field( tbl, "unknown10", o.unknown10 );
+  conv.to_field( tbl, "other_worker_slots", o.other_worker_slots );
   conv.to_field( tbl, "buildings", o.buildings );
   conv.to_field( tbl, "custom_house_flags", o.custom_house_flags );
-  conv.to_field( tbl, "unknown11", o.unknown11 );
+  conv.to_field( tbl, "ai_idle_turns", o.ai_idle_turns );
+  conv.to_field( tbl, "wanted_goods", o.wanted_goods );
+  conv.to_field( tbl, "desired_defenders", o.desired_defenders );
+  conv.to_field( tbl, "turns_since_ship", o.turns_since_ship );
+  conv.to_field( tbl, "colony_changed", o.colony_changed );
   conv.to_field( tbl, "hammers", o.hammers );
   conv.to_field( tbl, "building_in_production", o.building_in_production );
   conv.to_field( tbl, "warehouse_level", o.warehouse_level );
-  conv.to_field( tbl, "unknown12a", o.unknown12a );
+  conv.to_field( tbl, "capitols", o.capitols );
   conv.to_field( tbl, "depletion_counter", o.depletion_counter );
-  conv.to_field( tbl, "hammers_purchased", o.hammers_purchased );
+  conv.to_field( tbl, "bonus_hammers", o.bonus_hammers );
   conv.to_field( tbl, "stock", o.stock );
   conv.to_field( tbl, "population_on_map", o.population_on_map );
   conv.to_field( tbl, "fortification_on_map", o.fortification_on_map );
@@ -5674,24 +5691,29 @@ cdr::value to_canonical( cdr::converter& conv,
     "x, y",
     "name",
     "nation_id",
-    "unknown08a",
+    "ai_flags",
     "colony_flags",
-    "unknown08b",
+    "ai_plan_flags",
+    "desired_defenders_threat",
     "population",
     "occupation",
     "profession",
-    "duration",
+    "teaching_progress",
     "tiles",
-    "unknown10",
+    "other_worker_slots",
     "buildings",
     "custom_house_flags",
-    "unknown11",
+    "ai_idle_turns",
+    "wanted_goods",
+    "desired_defenders",
+    "turns_since_ship",
+    "colony_changed",
     "hammers",
     "building_in_production",
     "warehouse_level",
-    "unknown12a",
+    "capitols",
     "depletion_counter",
-    "hammers_purchased",
+    "bonus_hammers",
     "stock",
     "population_on_map",
     "fortification_on_map",
@@ -5711,24 +5733,29 @@ cdr::result<COLONY> from_canonical(
   CONV_FROM_FIELD( "x, y", x_y );
   CONV_FROM_FIELD( "name", name );
   CONV_FROM_FIELD( "nation_id", nation_id );
-  CONV_FROM_FIELD( "unknown08a", unknown08a );
+  CONV_FROM_FIELD( "ai_flags", ai_flags );
   CONV_FROM_FIELD( "colony_flags", colony_flags );
-  CONV_FROM_FIELD( "unknown08b", unknown08b );
+  CONV_FROM_FIELD( "ai_plan_flags", ai_plan_flags );
+  CONV_FROM_FIELD( "desired_defenders_threat", desired_defenders_threat );
   CONV_FROM_FIELD( "population", population );
   CONV_FROM_FIELD( "occupation", occupation );
   CONV_FROM_FIELD( "profession", profession );
-  CONV_FROM_FIELD( "duration", duration );
+  CONV_FROM_FIELD( "teaching_progress", teaching_progress );
   CONV_FROM_FIELD( "tiles", tiles );
-  CONV_FROM_FIELD( "unknown10", unknown10 );
+  CONV_FROM_FIELD( "other_worker_slots", other_worker_slots );
   CONV_FROM_FIELD( "buildings", buildings );
   CONV_FROM_FIELD( "custom_house_flags", custom_house_flags );
-  CONV_FROM_FIELD( "unknown11", unknown11 );
+  CONV_FROM_FIELD( "ai_idle_turns", ai_idle_turns );
+  CONV_FROM_FIELD( "wanted_goods", wanted_goods );
+  CONV_FROM_FIELD( "desired_defenders", desired_defenders );
+  CONV_FROM_FIELD( "turns_since_ship", turns_since_ship );
+  CONV_FROM_FIELD( "colony_changed", colony_changed );
   CONV_FROM_FIELD( "hammers", hammers );
   CONV_FROM_FIELD( "building_in_production", building_in_production );
   CONV_FROM_FIELD( "warehouse_level", warehouse_level );
-  CONV_FROM_FIELD( "unknown12a", unknown12a );
+  CONV_FROM_FIELD( "capitols", capitols );
   CONV_FROM_FIELD( "depletion_counter", depletion_counter );
-  CONV_FROM_FIELD( "hammers_purchased", hammers_purchased );
+  CONV_FROM_FIELD( "bonus_hammers", bonus_hammers );
   CONV_FROM_FIELD( "stock", stock );
   CONV_FROM_FIELD( "population_on_map", population_on_map );
   CONV_FROM_FIELD( "fortification_on_map", fortification_on_map );
@@ -5797,7 +5824,7 @@ void to_str( UNIT const& o, std::string& out, base::tag<UNIT> ) {
   out += "x_y="; base::to_str( o.x_y, out ); out += ',';
   out += "type="; base::to_str( o.type, out ); out += ',';
   out += "nation_info="; base::to_str( o.nation_info, out ); out += ',';
-  out += "unknown15="; base::to_str( o.unknown15, out ); out += ',';
+  out += "unit_flags="; base::to_str( o.unit_flags, out ); out += ',';
   out += "moves="; base::to_str( o.moves, out ); out += ',';
   out += "origin_settlement="; base::to_str( o.origin_settlement, out ); out += ',';
   out += "ai_plan_mode="; base::to_str( o.ai_plan_mode, out ); out += ',';
@@ -5808,7 +5835,7 @@ void to_str( UNIT const& o, std::string& out, base::tag<UNIT> ) {
   out += "holds_occupied="; base::to_str( o.holds_occupied, out ); out += ',';
   out += "cargo_items="; base::to_str( o.cargo_items, out ); out += ',';
   out += "cargo_hold="; base::to_str( o.cargo_hold, out ); out += ',';
-  out += "turns_worked="; base::to_str( o.turns_worked, out ); out += ',';
+  out += "unit_timer="; base::to_str( o.unit_timer, out ); out += ',';
   out += "auxiliary_data="; base::to_str( o.auxiliary_data, out ); out += ',';
   out += "transport_chain="; base::to_str( o.transport_chain, out );
   out += '}';
@@ -5820,7 +5847,7 @@ bool read_binary( base::IBinaryIO& b, UNIT& o ) {
     && read_binary( b, o.x_y )
     && read_binary( b, o.type )
     && read_binary( b, o.nation_info )
-    && read_binary( b, o.unknown15 )
+    && read_binary( b, o.unit_flags )
     && read_binary( b, o.moves )
     && read_binary( b, o.origin_settlement )
     && read_binary( b, o.ai_plan_mode )
@@ -5831,7 +5858,7 @@ bool read_binary( base::IBinaryIO& b, UNIT& o ) {
     && read_binary( b, o.holds_occupied )
     && read_binary( b, o.cargo_items )
     && read_binary( b, o.cargo_hold )
-    && read_binary( b, o.turns_worked )
+    && read_binary( b, o.unit_timer )
     && read_binary( b, o.auxiliary_data )
     && read_binary( b, o.transport_chain )
     ;
@@ -5842,7 +5869,7 @@ bool write_binary( base::IBinaryIO& b, UNIT const& o ) {
     && write_binary( b, o.x_y )
     && write_binary( b, o.type )
     && write_binary( b, o.nation_info )
-    && write_binary( b, o.unknown15 )
+    && write_binary( b, o.unit_flags )
     && write_binary( b, o.moves )
     && write_binary( b, o.origin_settlement )
     && write_binary( b, o.ai_plan_mode )
@@ -5853,7 +5880,7 @@ bool write_binary( base::IBinaryIO& b, UNIT const& o ) {
     && write_binary( b, o.holds_occupied )
     && write_binary( b, o.cargo_items )
     && write_binary( b, o.cargo_hold )
-    && write_binary( b, o.turns_worked )
+    && write_binary( b, o.unit_timer )
     && write_binary( b, o.auxiliary_data )
     && write_binary( b, o.transport_chain )
     ;
@@ -5866,7 +5893,7 @@ cdr::value to_canonical( cdr::converter& conv,
   conv.to_field( tbl, "x, y", o.x_y );
   conv.to_field( tbl, "type", o.type );
   conv.to_field( tbl, "nation_info", o.nation_info );
-  conv.to_field( tbl, "unknown15", o.unknown15 );
+  conv.to_field( tbl, "unit_flags", o.unit_flags );
   conv.to_field( tbl, "moves", o.moves );
   conv.to_field( tbl, "origin_settlement", o.origin_settlement );
   conv.to_field( tbl, "ai_plan_mode", o.ai_plan_mode );
@@ -5877,14 +5904,14 @@ cdr::value to_canonical( cdr::converter& conv,
   conv.to_field( tbl, "holds_occupied", o.holds_occupied );
   conv.to_field( tbl, "cargo_items", o.cargo_items );
   conv.to_field( tbl, "cargo_hold", o.cargo_hold );
-  conv.to_field( tbl, "turns_worked", o.turns_worked );
+  conv.to_field( tbl, "unit_timer", o.unit_timer );
   conv.to_field( tbl, "auxiliary_data", o.auxiliary_data );
   conv.to_field( tbl, "transport_chain", o.transport_chain );
   tbl["__key_order"] = cdr::list{
     "x, y",
     "type",
     "nation_info",
-    "unknown15",
+    "unit_flags",
     "moves",
     "origin_settlement",
     "ai_plan_mode",
@@ -5895,7 +5922,7 @@ cdr::value to_canonical( cdr::converter& conv,
     "holds_occupied",
     "cargo_items",
     "cargo_hold",
-    "turns_worked",
+    "unit_timer",
     "auxiliary_data",
     "transport_chain",
   };
@@ -5912,7 +5939,7 @@ cdr::result<UNIT> from_canonical(
   CONV_FROM_FIELD( "x, y", x_y );
   CONV_FROM_FIELD( "type", type );
   CONV_FROM_FIELD( "nation_info", nation_info );
-  CONV_FROM_FIELD( "unknown15", unknown15 );
+  CONV_FROM_FIELD( "unit_flags", unit_flags );
   CONV_FROM_FIELD( "moves", moves );
   CONV_FROM_FIELD( "origin_settlement", origin_settlement );
   CONV_FROM_FIELD( "ai_plan_mode", ai_plan_mode );
@@ -5923,7 +5950,7 @@ cdr::result<UNIT> from_canonical(
   CONV_FROM_FIELD( "holds_occupied", holds_occupied );
   CONV_FROM_FIELD( "cargo_items", cargo_items );
   CONV_FROM_FIELD( "cargo_hold", cargo_hold );
-  CONV_FROM_FIELD( "turns_worked", turns_worked );
+  CONV_FROM_FIELD( "unit_timer", unit_timer );
   CONV_FROM_FIELD( "auxiliary_data", auxiliary_data );
   CONV_FROM_FIELD( "transport_chain", transport_chain );
   GOOD_OR_RETURN( conv.end_field_tracking( tbl, used_keys ) );
@@ -6142,20 +6169,22 @@ void to_str( NATION const& o, std::string& out, base::tag<NATION> ) {
   out += "nation_flags="; base::to_str( o.nation_flags, out ); out += ',';
   out += "tax_rate="; base::to_str( o.tax_rate, out ); out += ',';
   out += "recruit="; base::to_str( o.recruit, out ); out += ',';
-  out += "unused07="; base::to_str( o.unused07, out ); out += ',';
+  out += "grants_taken="; base::to_str( o.grants_taken, out ); out += ',';
   out += "recruit_count="; base::to_str( o.recruit_count, out ); out += ',';
   out += "founding_fathers="; base::to_str( o.founding_fathers, out ); out += ',';
-  out += "unknown21="; base::to_str( o.unknown21, out ); out += ',';
+  out += "padding_0b="; base::to_str( o.padding_0b, out ); out += ',';
   out += "liberty_bells_total="; base::to_str( o.liberty_bells_total, out ); out += ',';
   out += "liberty_bells_last_turn="; base::to_str( o.liberty_bells_last_turn, out ); out += ',';
-  out += "unknown22="; base::to_str( o.unknown22, out ); out += ',';
+  out += "last_tax_delta="; base::to_str( o.last_tax_delta, out ); out += ',';
   out += "next_founding_father="; base::to_str( o.next_founding_father, out ); out += ',';
   out += "founding_father_count="; base::to_str( o.founding_father_count, out ); out += ',';
+  out += "padding_15="; base::to_str( o.padding_15, out ); out += ',';
   out += "prob_founding_father_count_end="; base::to_str( o.prob_founding_father_count_end, out ); out += ',';
   out += "villages_burned="; base::to_str( o.villages_burned, out ); out += ',';
   out += "rebel_sentiment="; base::to_str( o.rebel_sentiment, out ); out += ',';
   out += "total_rebels_last_report="; base::to_str( o.total_rebels_last_report, out ); out += ',';
   out += "unknown23a="; base::to_str( o.unknown23a, out ); out += ',';
+  out += "padding_1d="; base::to_str( o.padding_1d, out ); out += ',';
   out += "artillery_bought_count="; base::to_str( o.artillery_bought_count, out ); out += ',';
   out += "boycott_bitmap="; base::to_str( o.boycott_bitmap, out ); out += ',';
   out += "royal_money="; base::to_str( o.royal_money, out ); out += ',';
@@ -6166,9 +6195,13 @@ void to_str( NATION const& o, std::string& out, base::tag<NATION> ) {
   out += "point_return_from_europe="; base::to_str( o.point_return_from_europe, out ); out += ',';
   out += "relation_by_nations="; base::to_str( o.relation_by_nations, out ); out += ',';
   out += "relation_by_indian="; base::to_str( o.relation_by_indian, out ); out += ',';
-  out += "unknown26a="; base::to_str( o.unknown26a, out ); out += ',';
-  out += "unknown26b="; base::to_str( o.unknown26b, out ); out += ',';
-  out += "unknown26c="; base::to_str( o.unknown26c, out ); out += ',';
+  out += "diplomacy_timers="; base::to_str( o.diplomacy_timers, out ); out += ',';
+  out += "nation_seed="; base::to_str( o.nation_seed, out ); out += ',';
+  out += "nation_seed_increment="; base::to_str( o.nation_seed_increment, out ); out += ',';
+  out += "last_colony_founding_turn="; base::to_str( o.last_colony_founding_turn, out ); out += ',';
+  out += "artillery_credit="; base::to_str( o.artillery_credit, out ); out += ',';
+  out += "musket_reserve="; base::to_str( o.musket_reserve, out ); out += ',';
+  out += "horse_reserve="; base::to_str( o.horse_reserve, out ); out += ',';
   out += "trade="; base::to_str( o.trade, out );
   out += '}';
 }
@@ -6179,20 +6212,22 @@ bool read_binary( base::IBinaryIO& b, NATION& o ) {
     && read_binary( b, o.nation_flags )
     && read_binary( b, o.tax_rate )
     && read_binary( b, o.recruit )
-    && read_binary( b, o.unused07 )
+    && read_binary( b, o.grants_taken )
     && read_binary( b, o.recruit_count )
     && read_binary( b, o.founding_fathers )
-    && read_binary( b, o.unknown21 )
+    && read_binary( b, o.padding_0b )
     && read_binary( b, o.liberty_bells_total )
     && read_binary( b, o.liberty_bells_last_turn )
-    && read_binary( b, o.unknown22 )
+    && read_binary( b, o.last_tax_delta )
     && read_binary( b, o.next_founding_father )
     && read_binary( b, o.founding_father_count )
+    && read_binary( b, o.padding_15 )
     && read_binary( b, o.prob_founding_father_count_end )
     && read_binary( b, o.villages_burned )
     && read_binary( b, o.rebel_sentiment )
     && read_binary( b, o.total_rebels_last_report )
     && read_binary( b, o.unknown23a )
+    && read_binary( b, o.padding_1d )
     && read_binary( b, o.artillery_bought_count )
     && read_binary( b, o.boycott_bitmap )
     && read_binary( b, o.royal_money )
@@ -6203,9 +6238,13 @@ bool read_binary( base::IBinaryIO& b, NATION& o ) {
     && read_binary( b, o.point_return_from_europe )
     && read_binary( b, o.relation_by_nations )
     && read_binary( b, o.relation_by_indian )
-    && read_binary( b, o.unknown26a )
-    && read_binary( b, o.unknown26b )
-    && read_binary( b, o.unknown26c )
+    && read_binary( b, o.diplomacy_timers )
+    && read_binary( b, o.nation_seed )
+    && read_binary( b, o.nation_seed_increment )
+    && read_binary( b, o.last_colony_founding_turn )
+    && read_binary( b, o.artillery_credit )
+    && read_binary( b, o.musket_reserve )
+    && read_binary( b, o.horse_reserve )
     && read_binary( b, o.trade )
     ;
 }
@@ -6215,20 +6254,22 @@ bool write_binary( base::IBinaryIO& b, NATION const& o ) {
     && write_binary( b, o.nation_flags )
     && write_binary( b, o.tax_rate )
     && write_binary( b, o.recruit )
-    && write_binary( b, o.unused07 )
+    && write_binary( b, o.grants_taken )
     && write_binary( b, o.recruit_count )
     && write_binary( b, o.founding_fathers )
-    && write_binary( b, o.unknown21 )
+    && write_binary( b, o.padding_0b )
     && write_binary( b, o.liberty_bells_total )
     && write_binary( b, o.liberty_bells_last_turn )
-    && write_binary( b, o.unknown22 )
+    && write_binary( b, o.last_tax_delta )
     && write_binary( b, o.next_founding_father )
     && write_binary( b, o.founding_father_count )
+    && write_binary( b, o.padding_15 )
     && write_binary( b, o.prob_founding_father_count_end )
     && write_binary( b, o.villages_burned )
     && write_binary( b, o.rebel_sentiment )
     && write_binary( b, o.total_rebels_last_report )
     && write_binary( b, o.unknown23a )
+    && write_binary( b, o.padding_1d )
     && write_binary( b, o.artillery_bought_count )
     && write_binary( b, o.boycott_bitmap )
     && write_binary( b, o.royal_money )
@@ -6239,9 +6280,13 @@ bool write_binary( base::IBinaryIO& b, NATION const& o ) {
     && write_binary( b, o.point_return_from_europe )
     && write_binary( b, o.relation_by_nations )
     && write_binary( b, o.relation_by_indian )
-    && write_binary( b, o.unknown26a )
-    && write_binary( b, o.unknown26b )
-    && write_binary( b, o.unknown26c )
+    && write_binary( b, o.diplomacy_timers )
+    && write_binary( b, o.nation_seed )
+    && write_binary( b, o.nation_seed_increment )
+    && write_binary( b, o.last_colony_founding_turn )
+    && write_binary( b, o.artillery_credit )
+    && write_binary( b, o.musket_reserve )
+    && write_binary( b, o.horse_reserve )
     && write_binary( b, o.trade )
     ;
 }
@@ -6253,20 +6298,22 @@ cdr::value to_canonical( cdr::converter& conv,
   conv.to_field( tbl, "nation_flags", o.nation_flags );
   conv.to_field( tbl, "tax_rate", o.tax_rate );
   conv.to_field( tbl, "recruit", o.recruit );
-  conv.to_field( tbl, "unused07", o.unused07 );
+  conv.to_field( tbl, "grants_taken", o.grants_taken );
   conv.to_field( tbl, "recruit_count", o.recruit_count );
   conv.to_field( tbl, "founding_fathers", o.founding_fathers );
-  conv.to_field( tbl, "unknown21", o.unknown21 );
+  conv.to_field( tbl, "padding_0b", o.padding_0b );
   conv.to_field( tbl, "liberty_bells_total", o.liberty_bells_total );
   conv.to_field( tbl, "liberty_bells_last_turn", o.liberty_bells_last_turn );
-  conv.to_field( tbl, "unknown22", o.unknown22 );
+  conv.to_field( tbl, "last_tax_delta", o.last_tax_delta );
   conv.to_field( tbl, "next_founding_father", o.next_founding_father );
   conv.to_field( tbl, "founding_father_count", o.founding_father_count );
+  conv.to_field( tbl, "padding_15", o.padding_15 );
   conv.to_field( tbl, "prob_founding_father_count_end", o.prob_founding_father_count_end );
   conv.to_field( tbl, "villages_burned", o.villages_burned );
   conv.to_field( tbl, "rebel_sentiment", o.rebel_sentiment );
   conv.to_field( tbl, "total_rebels_last_report", o.total_rebels_last_report );
   conv.to_field( tbl, "unknown23a", o.unknown23a );
+  conv.to_field( tbl, "padding_1d", o.padding_1d );
   conv.to_field( tbl, "artillery_bought_count", o.artillery_bought_count );
   conv.to_field( tbl, "boycott_bitmap", o.boycott_bitmap );
   conv.to_field( tbl, "royal_money", o.royal_money );
@@ -6277,28 +6324,34 @@ cdr::value to_canonical( cdr::converter& conv,
   conv.to_field( tbl, "point_return_from_europe", o.point_return_from_europe );
   conv.to_field( tbl, "relation_by_nations", o.relation_by_nations );
   conv.to_field( tbl, "relation_by_indian", o.relation_by_indian );
-  conv.to_field( tbl, "unknown26a", o.unknown26a );
-  conv.to_field( tbl, "unknown26b", o.unknown26b );
-  conv.to_field( tbl, "unknown26c", o.unknown26c );
+  conv.to_field( tbl, "diplomacy_timers", o.diplomacy_timers );
+  conv.to_field( tbl, "nation_seed", o.nation_seed );
+  conv.to_field( tbl, "nation_seed_increment", o.nation_seed_increment );
+  conv.to_field( tbl, "last_colony_founding_turn", o.last_colony_founding_turn );
+  conv.to_field( tbl, "artillery_credit", o.artillery_credit );
+  conv.to_field( tbl, "musket_reserve", o.musket_reserve );
+  conv.to_field( tbl, "horse_reserve", o.horse_reserve );
   conv.to_field( tbl, "trade", o.trade );
   tbl["__key_order"] = cdr::list{
     "nation_flags",
     "tax_rate",
     "recruit",
-    "unused07",
+    "grants_taken",
     "recruit_count",
     "founding_fathers",
-    "unknown21",
+    "padding_0b",
     "liberty_bells_total",
     "liberty_bells_last_turn",
-    "unknown22",
+    "last_tax_delta",
     "next_founding_father",
     "founding_father_count",
+    "padding_15",
     "prob_founding_father_count_end",
     "villages_burned",
     "rebel_sentiment",
     "total_rebels_last_report",
     "unknown23a",
+    "padding_1d",
     "artillery_bought_count",
     "boycott_bitmap",
     "royal_money",
@@ -6309,9 +6362,13 @@ cdr::value to_canonical( cdr::converter& conv,
     "point_return_from_europe",
     "relation_by_nations",
     "relation_by_indian",
-    "unknown26a",
-    "unknown26b",
-    "unknown26c",
+    "diplomacy_timers",
+    "nation_seed",
+    "nation_seed_increment",
+    "last_colony_founding_turn",
+    "artillery_credit",
+    "musket_reserve",
+    "horse_reserve",
     "trade",
   };
   return tbl;
@@ -6327,20 +6384,22 @@ cdr::result<NATION> from_canonical(
   CONV_FROM_FIELD( "nation_flags", nation_flags );
   CONV_FROM_FIELD( "tax_rate", tax_rate );
   CONV_FROM_FIELD( "recruit", recruit );
-  CONV_FROM_FIELD( "unused07", unused07 );
+  CONV_FROM_FIELD( "grants_taken", grants_taken );
   CONV_FROM_FIELD( "recruit_count", recruit_count );
   CONV_FROM_FIELD( "founding_fathers", founding_fathers );
-  CONV_FROM_FIELD( "unknown21", unknown21 );
+  CONV_FROM_FIELD( "padding_0b", padding_0b );
   CONV_FROM_FIELD( "liberty_bells_total", liberty_bells_total );
   CONV_FROM_FIELD( "liberty_bells_last_turn", liberty_bells_last_turn );
-  CONV_FROM_FIELD( "unknown22", unknown22 );
+  CONV_FROM_FIELD( "last_tax_delta", last_tax_delta );
   CONV_FROM_FIELD( "next_founding_father", next_founding_father );
   CONV_FROM_FIELD( "founding_father_count", founding_father_count );
+  CONV_FROM_FIELD( "padding_15", padding_15 );
   CONV_FROM_FIELD( "prob_founding_father_count_end", prob_founding_father_count_end );
   CONV_FROM_FIELD( "villages_burned", villages_burned );
   CONV_FROM_FIELD( "rebel_sentiment", rebel_sentiment );
   CONV_FROM_FIELD( "total_rebels_last_report", total_rebels_last_report );
   CONV_FROM_FIELD( "unknown23a", unknown23a );
+  CONV_FROM_FIELD( "padding_1d", padding_1d );
   CONV_FROM_FIELD( "artillery_bought_count", artillery_bought_count );
   CONV_FROM_FIELD( "boycott_bitmap", boycott_bitmap );
   CONV_FROM_FIELD( "royal_money", royal_money );
@@ -6351,9 +6410,13 @@ cdr::result<NATION> from_canonical(
   CONV_FROM_FIELD( "point_return_from_europe", point_return_from_europe );
   CONV_FROM_FIELD( "relation_by_nations", relation_by_nations );
   CONV_FROM_FIELD( "relation_by_indian", relation_by_indian );
-  CONV_FROM_FIELD( "unknown26a", unknown26a );
-  CONV_FROM_FIELD( "unknown26b", unknown26b );
-  CONV_FROM_FIELD( "unknown26c", unknown26c );
+  CONV_FROM_FIELD( "diplomacy_timers", diplomacy_timers );
+  CONV_FROM_FIELD( "nation_seed", nation_seed );
+  CONV_FROM_FIELD( "nation_seed_increment", nation_seed_increment );
+  CONV_FROM_FIELD( "last_colony_founding_turn", last_colony_founding_turn );
+  CONV_FROM_FIELD( "artillery_credit", artillery_credit );
+  CONV_FROM_FIELD( "musket_reserve", musket_reserve );
+  CONV_FROM_FIELD( "horse_reserve", horse_reserve );
   CONV_FROM_FIELD( "trade", trade );
   GOOD_OR_RETURN( conv.end_field_tracking( tbl, used_keys ) );
   return res;
@@ -6421,7 +6484,7 @@ void to_str( DWELLING const& o, std::string& out, base::tag<DWELLING> ) {
   out += "population="; base::to_str( o.population, out ); out += ',';
   out += "mission="; base::to_str( o.mission, out ); out += ',';
   out += "growth_counter="; base::to_str( o.growth_counter, out ); out += ',';
-  out += "unknown28a="; base::to_str( o.unknown28a, out ); out += ',';
+  out += "refused="; base::to_str( o.refused, out ); out += ',';
   out += "last_bought="; base::to_str( o.last_bought, out ); out += ',';
   out += "last_sold="; base::to_str( o.last_sold, out ); out += ',';
   out += "alarm="; base::to_str( o.alarm, out );
@@ -6437,7 +6500,7 @@ bool read_binary( base::IBinaryIO& b, DWELLING& o ) {
     && read_binary( b, o.population )
     && read_binary( b, o.mission )
     && read_binary( b, o.growth_counter )
-    && read_binary( b, o.unknown28a )
+    && read_binary( b, o.refused )
     && read_binary( b, o.last_bought )
     && read_binary( b, o.last_sold )
     && read_binary( b, o.alarm )
@@ -6452,7 +6515,7 @@ bool write_binary( base::IBinaryIO& b, DWELLING const& o ) {
     && write_binary( b, o.population )
     && write_binary( b, o.mission )
     && write_binary( b, o.growth_counter )
-    && write_binary( b, o.unknown28a )
+    && write_binary( b, o.refused )
     && write_binary( b, o.last_bought )
     && write_binary( b, o.last_sold )
     && write_binary( b, o.alarm )
@@ -6469,7 +6532,7 @@ cdr::value to_canonical( cdr::converter& conv,
   conv.to_field( tbl, "population", o.population );
   conv.to_field( tbl, "mission", o.mission );
   conv.to_field( tbl, "growth_counter", o.growth_counter );
-  conv.to_field( tbl, "unknown28a", o.unknown28a );
+  conv.to_field( tbl, "refused", o.refused );
   conv.to_field( tbl, "last_bought", o.last_bought );
   conv.to_field( tbl, "last_sold", o.last_sold );
   conv.to_field( tbl, "alarm", o.alarm );
@@ -6480,7 +6543,7 @@ cdr::value to_canonical( cdr::converter& conv,
     "population",
     "mission",
     "growth_counter",
-    "unknown28a",
+    "refused",
     "last_bought",
     "last_sold",
     "alarm",
@@ -6501,7 +6564,7 @@ cdr::result<DWELLING> from_canonical(
   CONV_FROM_FIELD( "population", population );
   CONV_FROM_FIELD( "mission", mission );
   CONV_FROM_FIELD( "growth_counter", growth_counter );
-  CONV_FROM_FIELD( "unknown28a", unknown28a );
+  CONV_FROM_FIELD( "refused", refused );
   CONV_FROM_FIELD( "last_bought", last_bought );
   CONV_FROM_FIELD( "last_sold", last_sold );
   CONV_FROM_FIELD( "alarm", alarm );
@@ -6522,11 +6585,12 @@ void to_str( TRIBE const& o, std::string& out, base::tag<TRIBE> ) {
   out += "horse_herds="; base::to_str( o.horse_herds, out ); out += ',';
   out += "unknown31c="; base::to_str( o.unknown31c, out ); out += ',';
   out += "horse_breeding="; base::to_str( o.horse_breeding, out ); out += ',';
-  out += "unknown31d="; base::to_str( o.unknown31d, out ); out += ',';
+  out += "silver_base="; base::to_str( o.silver_base, out ); out += ',';
   out += "stock="; base::to_str( o.stock, out ); out += ',';
-  out += "unknown32="; base::to_str( o.unknown32, out ); out += ',';
+  out += "mood="; base::to_str( o.mood, out ); out += ',';
+  out += "calm="; base::to_str( o.calm, out ); out += ',';
   out += "relation_by_nations="; base::to_str( o.relation_by_nations, out ); out += ',';
-  out += "zeros33="; base::to_str( o.zeros33, out ); out += ',';
+  out += "unknown33="; base::to_str( o.unknown33, out ); out += ',';
   out += "alarm_by_player="; base::to_str( o.alarm_by_player, out );
   out += '}';
 }
@@ -6542,11 +6606,12 @@ bool read_binary( base::IBinaryIO& b, TRIBE& o ) {
     && read_binary( b, o.horse_herds )
     && read_binary( b, o.unknown31c )
     && read_binary( b, o.horse_breeding )
-    && read_binary( b, o.unknown31d )
+    && read_binary( b, o.silver_base )
     && read_binary( b, o.stock )
-    && read_binary( b, o.unknown32 )
+    && read_binary( b, o.mood )
+    && read_binary( b, o.calm )
     && read_binary( b, o.relation_by_nations )
-    && read_binary( b, o.zeros33 )
+    && read_binary( b, o.unknown33 )
     && read_binary( b, o.alarm_by_player )
     ;
 }
@@ -6561,11 +6626,12 @@ bool write_binary( base::IBinaryIO& b, TRIBE const& o ) {
     && write_binary( b, o.horse_herds )
     && write_binary( b, o.unknown31c )
     && write_binary( b, o.horse_breeding )
-    && write_binary( b, o.unknown31d )
+    && write_binary( b, o.silver_base )
     && write_binary( b, o.stock )
-    && write_binary( b, o.unknown32 )
+    && write_binary( b, o.mood )
+    && write_binary( b, o.calm )
     && write_binary( b, o.relation_by_nations )
-    && write_binary( b, o.zeros33 )
+    && write_binary( b, o.unknown33 )
     && write_binary( b, o.alarm_by_player )
     ;
 }
@@ -6582,11 +6648,12 @@ cdr::value to_canonical( cdr::converter& conv,
   conv.to_field( tbl, "horse_herds", o.horse_herds );
   conv.to_field( tbl, "unknown31c", o.unknown31c );
   conv.to_field( tbl, "horse_breeding", o.horse_breeding );
-  conv.to_field( tbl, "unknown31d", o.unknown31d );
+  conv.to_field( tbl, "silver_base", o.silver_base );
   conv.to_field( tbl, "stock", o.stock );
-  conv.to_field( tbl, "unknown32", o.unknown32 );
+  conv.to_field( tbl, "mood", o.mood );
+  conv.to_field( tbl, "calm", o.calm );
   conv.to_field( tbl, "relation_by_nations", o.relation_by_nations );
-  conv.to_field( tbl, "zeros33", o.zeros33 );
+  conv.to_field( tbl, "unknown33", o.unknown33 );
   conv.to_field( tbl, "alarm_by_player", o.alarm_by_player );
   tbl["__key_order"] = cdr::list{
     "capitol (x, y)",
@@ -6597,11 +6664,12 @@ cdr::value to_canonical( cdr::converter& conv,
     "horse_herds",
     "unknown31c",
     "horse_breeding",
-    "unknown31d",
+    "silver_base",
     "stock",
-    "unknown32",
+    "mood",
+    "calm",
     "relation_by_nations",
-    "zeros33",
+    "unknown33",
     "alarm_by_player",
   };
   return tbl;
@@ -6622,11 +6690,12 @@ cdr::result<TRIBE> from_canonical(
   CONV_FROM_FIELD( "horse_herds", horse_herds );
   CONV_FROM_FIELD( "unknown31c", unknown31c );
   CONV_FROM_FIELD( "horse_breeding", horse_breeding );
-  CONV_FROM_FIELD( "unknown31d", unknown31d );
+  CONV_FROM_FIELD( "silver_base", silver_base );
   CONV_FROM_FIELD( "stock", stock );
-  CONV_FROM_FIELD( "unknown32", unknown32 );
+  CONV_FROM_FIELD( "mood", mood );
+  CONV_FROM_FIELD( "calm", calm );
   CONV_FROM_FIELD( "relation_by_nations", relation_by_nations );
-  CONV_FROM_FIELD( "zeros33", zeros33 );
+  CONV_FROM_FIELD( "unknown33", unknown33 );
   CONV_FROM_FIELD( "alarm_by_player", alarm_by_player );
   GOOD_OR_RETURN( conv.end_field_tracking( tbl, used_keys ) );
   return res;
@@ -6759,10 +6828,10 @@ cdr::result<NationColonyCount> from_canonical(
 }
 
 /****************************************************************
-** Unknown34a
+** NationFreeColonists
 *****************************************************************/
-void to_str( Unknown34a const& o, std::string& out, base::tag<Unknown34a> ) {
-  out += "Unknown34a{";
+void to_str( NationFreeColonists const& o, std::string& out, base::tag<NationFreeColonists> ) {
+  out += "NationFreeColonists{";
   out += "english="; base::to_str( o.english, out ); out += ',';
   out += "french="; base::to_str( o.french, out ); out += ',';
   out += "spanish="; base::to_str( o.spanish, out ); out += ',';
@@ -6771,7 +6840,7 @@ void to_str( Unknown34a const& o, std::string& out, base::tag<Unknown34a> ) {
 }
 
 // Binary conversion.
-bool read_binary( base::IBinaryIO& b, Unknown34a& o ) {
+bool read_binary( base::IBinaryIO& b, NationFreeColonists& o ) {
   return true
     && read_binary( b, o.english )
     && read_binary( b, o.french )
@@ -6780,7 +6849,7 @@ bool read_binary( base::IBinaryIO& b, Unknown34a& o ) {
     ;
 }
 
-bool write_binary( base::IBinaryIO& b, Unknown34a const& o ) {
+bool write_binary( base::IBinaryIO& b, NationFreeColonists const& o ) {
   return true
     && write_binary( b, o.english )
     && write_binary( b, o.french )
@@ -6790,8 +6859,8 @@ bool write_binary( base::IBinaryIO& b, Unknown34a const& o ) {
 }
 
 cdr::value to_canonical( cdr::converter& conv,
-                         Unknown34a const& o,
-                         cdr::tag_t<Unknown34a> ) {
+                         NationFreeColonists const& o,
+                         cdr::tag_t<NationFreeColonists> ) {
   cdr::table tbl;
   conv.to_field( tbl, "english", o.english );
   conv.to_field( tbl, "french", o.french );
@@ -6806,12 +6875,12 @@ cdr::value to_canonical( cdr::converter& conv,
   return tbl;
 }
 
-cdr::result<Unknown34a> from_canonical(
+cdr::result<NationFreeColonists> from_canonical(
                          cdr::converter& conv,
                          cdr::value const& v,
-                         cdr::tag_t<Unknown34a> ) {
+                         cdr::tag_t<NationFreeColonists> ) {
   UNWRAP_RETURN( tbl, conv.ensure_type<cdr::table>( v ) );
-  Unknown34a res = {};
+  NationFreeColonists res = {};
   std::set<std::string> used_keys;
   CONV_FROM_FIELD( "english", english );
   CONV_FROM_FIELD( "french", french );
@@ -6885,10 +6954,10 @@ cdr::result<TotalColoniesPopulation> from_canonical(
 }
 
 /****************************************************************
-** Unknown36ab
+** NationLandStrength
 *****************************************************************/
-void to_str( Unknown36ab const& o, std::string& out, base::tag<Unknown36ab> ) {
-  out += "Unknown36ab{";
+void to_str( NationLandStrength const& o, std::string& out, base::tag<NationLandStrength> ) {
+  out += "NationLandStrength{";
   out += "english="; base::to_str( o.english, out ); out += ',';
   out += "french="; base::to_str( o.french, out ); out += ',';
   out += "spanish="; base::to_str( o.spanish, out ); out += ',';
@@ -6897,7 +6966,7 @@ void to_str( Unknown36ab const& o, std::string& out, base::tag<Unknown36ab> ) {
 }
 
 // Binary conversion.
-bool read_binary( base::IBinaryIO& b, Unknown36ab& o ) {
+bool read_binary( base::IBinaryIO& b, NationLandStrength& o ) {
   return true
     && read_binary( b, o.english )
     && read_binary( b, o.french )
@@ -6906,7 +6975,7 @@ bool read_binary( base::IBinaryIO& b, Unknown36ab& o ) {
     ;
 }
 
-bool write_binary( base::IBinaryIO& b, Unknown36ab const& o ) {
+bool write_binary( base::IBinaryIO& b, NationLandStrength const& o ) {
   return true
     && write_binary( b, o.english )
     && write_binary( b, o.french )
@@ -6916,8 +6985,8 @@ bool write_binary( base::IBinaryIO& b, Unknown36ab const& o ) {
 }
 
 cdr::value to_canonical( cdr::converter& conv,
-                         Unknown36ab const& o,
-                         cdr::tag_t<Unknown36ab> ) {
+                         NationLandStrength const& o,
+                         cdr::tag_t<NationLandStrength> ) {
   cdr::table tbl;
   conv.to_field( tbl, "english", o.english );
   conv.to_field( tbl, "french", o.french );
@@ -6932,12 +7001,12 @@ cdr::value to_canonical( cdr::converter& conv,
   return tbl;
 }
 
-cdr::result<Unknown36ab> from_canonical(
+cdr::result<NationLandStrength> from_canonical(
                          cdr::converter& conv,
                          cdr::value const& v,
-                         cdr::tag_t<Unknown36ab> ) {
+                         cdr::tag_t<NationLandStrength> ) {
   UNWRAP_RETURN( tbl, conv.ensure_type<cdr::table>( v ) );
-  Unknown36ab res = {};
+  NationLandStrength res = {};
   std::set<std::string> used_keys;
   CONV_FROM_FIELD( "english", english );
   CONV_FROM_FIELD( "french", french );
@@ -6953,7 +7022,7 @@ cdr::result<Unknown36ab> from_canonical(
 void to_str( ForeignAffairsReport const& o, std::string& out, base::tag<ForeignAffairsReport> ) {
   out += "ForeignAffairsReport{";
   out += "population="; base::to_str( o.population, out ); out += ',';
-  out += "unknown36ab="; base::to_str( o.unknown36ab, out ); out += ',';
+  out += "nation_land_strength="; base::to_str( o.nation_land_strength, out ); out += ',';
   out += "merchant_marine="; base::to_str( o.merchant_marine, out ); out += ',';
   out += "ship_counts="; base::to_str( o.ship_counts, out );
   out += '}';
@@ -6963,7 +7032,7 @@ void to_str( ForeignAffairsReport const& o, std::string& out, base::tag<ForeignA
 bool read_binary( base::IBinaryIO& b, ForeignAffairsReport& o ) {
   return true
     && read_binary( b, o.population )
-    && read_binary( b, o.unknown36ab )
+    && read_binary( b, o.nation_land_strength )
     && read_binary( b, o.merchant_marine )
     && read_binary( b, o.ship_counts )
     ;
@@ -6972,7 +7041,7 @@ bool read_binary( base::IBinaryIO& b, ForeignAffairsReport& o ) {
 bool write_binary( base::IBinaryIO& b, ForeignAffairsReport const& o ) {
   return true
     && write_binary( b, o.population )
-    && write_binary( b, o.unknown36ab )
+    && write_binary( b, o.nation_land_strength )
     && write_binary( b, o.merchant_marine )
     && write_binary( b, o.ship_counts )
     ;
@@ -6983,12 +7052,12 @@ cdr::value to_canonical( cdr::converter& conv,
                          cdr::tag_t<ForeignAffairsReport> ) {
   cdr::table tbl;
   conv.to_field( tbl, "population", o.population );
-  conv.to_field( tbl, "unknown36ab", o.unknown36ab );
+  conv.to_field( tbl, "nation_land_strength", o.nation_land_strength );
   conv.to_field( tbl, "merchant_marine", o.merchant_marine );
   conv.to_field( tbl, "ship_counts", o.ship_counts );
   tbl["__key_order"] = cdr::list{
     "population",
-    "unknown36ab",
+    "nation_land_strength",
     "merchant_marine",
     "ship_counts",
   };
@@ -7003,7 +7072,7 @@ cdr::result<ForeignAffairsReport> from_canonical(
   ForeignAffairsReport res = {};
   std::set<std::string> used_keys;
   CONV_FROM_FIELD( "population", population );
-  CONV_FROM_FIELD( "unknown36ab", unknown36ab );
+  CONV_FROM_FIELD( "nation_land_strength", nation_land_strength );
   CONV_FROM_FIELD( "merchant_marine", merchant_marine );
   CONV_FROM_FIELD( "ship_counts", ship_counts );
   GOOD_OR_RETURN( conv.end_field_tracking( tbl, used_keys ) );
@@ -7011,10 +7080,10 @@ cdr::result<ForeignAffairsReport> from_canonical(
 }
 
 /****************************************************************
-** UnknownTribeData1
+** TribeStrength
 *****************************************************************/
-void to_str( UnknownTribeData1 const& o, std::string& out, base::tag<UnknownTribeData1> ) {
-  out += "UnknownTribeData1{";
+void to_str( TribeStrength const& o, std::string& out, base::tag<TribeStrength> ) {
+  out += "TribeStrength{";
   out += "inca="; base::to_str( o.inca, out ); out += ',';
   out += "aztec="; base::to_str( o.aztec, out ); out += ',';
   out += "arawak="; base::to_str( o.arawak, out ); out += ',';
@@ -7027,7 +7096,7 @@ void to_str( UnknownTribeData1 const& o, std::string& out, base::tag<UnknownTrib
 }
 
 // Binary conversion.
-bool read_binary( base::IBinaryIO& b, UnknownTribeData1& o ) {
+bool read_binary( base::IBinaryIO& b, TribeStrength& o ) {
   return true
     && read_binary( b, o.inca )
     && read_binary( b, o.aztec )
@@ -7040,7 +7109,7 @@ bool read_binary( base::IBinaryIO& b, UnknownTribeData1& o ) {
     ;
 }
 
-bool write_binary( base::IBinaryIO& b, UnknownTribeData1 const& o ) {
+bool write_binary( base::IBinaryIO& b, TribeStrength const& o ) {
   return true
     && write_binary( b, o.inca )
     && write_binary( b, o.aztec )
@@ -7054,8 +7123,8 @@ bool write_binary( base::IBinaryIO& b, UnknownTribeData1 const& o ) {
 }
 
 cdr::value to_canonical( cdr::converter& conv,
-                         UnknownTribeData1 const& o,
-                         cdr::tag_t<UnknownTribeData1> ) {
+                         TribeStrength const& o,
+                         cdr::tag_t<TribeStrength> ) {
   cdr::table tbl;
   conv.to_field( tbl, "inca", o.inca );
   conv.to_field( tbl, "aztec", o.aztec );
@@ -7078,12 +7147,12 @@ cdr::value to_canonical( cdr::converter& conv,
   return tbl;
 }
 
-cdr::result<UnknownTribeData1> from_canonical(
+cdr::result<TribeStrength> from_canonical(
                          cdr::converter& conv,
                          cdr::value const& v,
-                         cdr::tag_t<UnknownTribeData1> ) {
+                         cdr::tag_t<TribeStrength> ) {
   UNWRAP_RETURN( tbl, conv.ensure_type<cdr::table>( v ) );
-  UnknownTribeData1 res = {};
+  TribeStrength res = {};
   std::set<std::string> used_keys;
   CONV_FROM_FIELD( "inca", inca );
   CONV_FROM_FIELD( "aztec", aztec );
@@ -7098,10 +7167,10 @@ cdr::result<UnknownTribeData1> from_canonical(
 }
 
 /****************************************************************
-** UnknownTribeData2
+** TribePopulation
 *****************************************************************/
-void to_str( UnknownTribeData2 const& o, std::string& out, base::tag<UnknownTribeData2> ) {
-  out += "UnknownTribeData2{";
+void to_str( TribePopulation const& o, std::string& out, base::tag<TribePopulation> ) {
+  out += "TribePopulation{";
   out += "inca="; base::to_str( o.inca, out ); out += ',';
   out += "aztec="; base::to_str( o.aztec, out ); out += ',';
   out += "arawak="; base::to_str( o.arawak, out ); out += ',';
@@ -7114,7 +7183,7 @@ void to_str( UnknownTribeData2 const& o, std::string& out, base::tag<UnknownTrib
 }
 
 // Binary conversion.
-bool read_binary( base::IBinaryIO& b, UnknownTribeData2& o ) {
+bool read_binary( base::IBinaryIO& b, TribePopulation& o ) {
   return true
     && read_binary( b, o.inca )
     && read_binary( b, o.aztec )
@@ -7127,7 +7196,7 @@ bool read_binary( base::IBinaryIO& b, UnknownTribeData2& o ) {
     ;
 }
 
-bool write_binary( base::IBinaryIO& b, UnknownTribeData2 const& o ) {
+bool write_binary( base::IBinaryIO& b, TribePopulation const& o ) {
   return true
     && write_binary( b, o.inca )
     && write_binary( b, o.aztec )
@@ -7141,8 +7210,8 @@ bool write_binary( base::IBinaryIO& b, UnknownTribeData2 const& o ) {
 }
 
 cdr::value to_canonical( cdr::converter& conv,
-                         UnknownTribeData2 const& o,
-                         cdr::tag_t<UnknownTribeData2> ) {
+                         TribePopulation const& o,
+                         cdr::tag_t<TribePopulation> ) {
   cdr::table tbl;
   conv.to_field( tbl, "inca", o.inca );
   conv.to_field( tbl, "aztec", o.aztec );
@@ -7165,12 +7234,12 @@ cdr::value to_canonical( cdr::converter& conv,
   return tbl;
 }
 
-cdr::result<UnknownTribeData2> from_canonical(
+cdr::result<TribePopulation> from_canonical(
                          cdr::converter& conv,
                          cdr::value const& v,
-                         cdr::tag_t<UnknownTribeData2> ) {
+                         cdr::tag_t<TribePopulation> ) {
   UNWRAP_RETURN( tbl, conv.ensure_type<cdr::table>( v ) );
-  UnknownTribeData2 res = {};
+  TribePopulation res = {};
   std::set<std::string> used_keys;
   CONV_FROM_FIELD( "inca", inca );
   CONV_FROM_FIELD( "aztec", aztec );
@@ -7272,291 +7341,38 @@ cdr::result<TribeDwellingCount> from_canonical(
 }
 
 /****************************************************************
-** UnknownTribeData4
-*****************************************************************/
-void to_str( UnknownTribeData4 const& o, std::string& out, base::tag<UnknownTribeData4> ) {
-  out += "UnknownTribeData4{";
-  out += "inca="; base::to_str( o.inca, out ); out += ',';
-  out += "aztec="; base::to_str( o.aztec, out ); out += ',';
-  out += "arawak="; base::to_str( o.arawak, out ); out += ',';
-  out += "iroquois="; base::to_str( o.iroquois, out ); out += ',';
-  out += "cherokee="; base::to_str( o.cherokee, out ); out += ',';
-  out += "apache="; base::to_str( o.apache, out ); out += ',';
-  out += "sioux="; base::to_str( o.sioux, out ); out += ',';
-  out += "tupi="; base::to_str( o.tupi, out );
-  out += '}';
-}
-
-// Binary conversion.
-bool read_binary( base::IBinaryIO& b, UnknownTribeData4& o ) {
-  return true
-    && read_binary( b, o.inca )
-    && read_binary( b, o.aztec )
-    && read_binary( b, o.arawak )
-    && read_binary( b, o.iroquois )
-    && read_binary( b, o.cherokee )
-    && read_binary( b, o.apache )
-    && read_binary( b, o.sioux )
-    && read_binary( b, o.tupi )
-    ;
-}
-
-bool write_binary( base::IBinaryIO& b, UnknownTribeData4 const& o ) {
-  return true
-    && write_binary( b, o.inca )
-    && write_binary( b, o.aztec )
-    && write_binary( b, o.arawak )
-    && write_binary( b, o.iroquois )
-    && write_binary( b, o.cherokee )
-    && write_binary( b, o.apache )
-    && write_binary( b, o.sioux )
-    && write_binary( b, o.tupi )
-    ;
-}
-
-cdr::value to_canonical( cdr::converter& conv,
-                         UnknownTribeData4 const& o,
-                         cdr::tag_t<UnknownTribeData4> ) {
-  cdr::table tbl;
-  conv.to_field( tbl, "inca", o.inca );
-  conv.to_field( tbl, "aztec", o.aztec );
-  conv.to_field( tbl, "arawak", o.arawak );
-  conv.to_field( tbl, "iroquois", o.iroquois );
-  conv.to_field( tbl, "cherokee", o.cherokee );
-  conv.to_field( tbl, "apache", o.apache );
-  conv.to_field( tbl, "sioux", o.sioux );
-  conv.to_field( tbl, "tupi", o.tupi );
-  tbl["__key_order"] = cdr::list{
-    "inca",
-    "aztec",
-    "arawak",
-    "iroquois",
-    "cherokee",
-    "apache",
-    "sioux",
-    "tupi",
-  };
-  return tbl;
-}
-
-cdr::result<UnknownTribeData4> from_canonical(
-                         cdr::converter& conv,
-                         cdr::value const& v,
-                         cdr::tag_t<UnknownTribeData4> ) {
-  UNWRAP_RETURN( tbl, conv.ensure_type<cdr::table>( v ) );
-  UnknownTribeData4 res = {};
-  std::set<std::string> used_keys;
-  CONV_FROM_FIELD( "inca", inca );
-  CONV_FROM_FIELD( "aztec", aztec );
-  CONV_FROM_FIELD( "arawak", arawak );
-  CONV_FROM_FIELD( "iroquois", iroquois );
-  CONV_FROM_FIELD( "cherokee", cherokee );
-  CONV_FROM_FIELD( "apache", apache );
-  CONV_FROM_FIELD( "sioux", sioux );
-  CONV_FROM_FIELD( "tupi", tupi );
-  GOOD_OR_RETURN( conv.end_field_tracking( tbl, used_keys ) );
-  return res;
-}
-
-/****************************************************************
-** UnknownTribeData5
-*****************************************************************/
-void to_str( UnknownTribeData5 const& o, std::string& out, base::tag<UnknownTribeData5> ) {
-  out += "UnknownTribeData5{";
-  out += "inca="; base::to_str( o.inca, out ); out += ',';
-  out += "aztec="; base::to_str( o.aztec, out ); out += ',';
-  out += "arawak="; base::to_str( o.arawak, out ); out += ',';
-  out += "iroquois="; base::to_str( o.iroquois, out ); out += ',';
-  out += "cherokee="; base::to_str( o.cherokee, out ); out += ',';
-  out += "apache="; base::to_str( o.apache, out ); out += ',';
-  out += "sioux="; base::to_str( o.sioux, out ); out += ',';
-  out += "tupi="; base::to_str( o.tupi, out );
-  out += '}';
-}
-
-// Binary conversion.
-bool read_binary( base::IBinaryIO& b, UnknownTribeData5& o ) {
-  return true
-    && read_binary( b, o.inca )
-    && read_binary( b, o.aztec )
-    && read_binary( b, o.arawak )
-    && read_binary( b, o.iroquois )
-    && read_binary( b, o.cherokee )
-    && read_binary( b, o.apache )
-    && read_binary( b, o.sioux )
-    && read_binary( b, o.tupi )
-    ;
-}
-
-bool write_binary( base::IBinaryIO& b, UnknownTribeData5 const& o ) {
-  return true
-    && write_binary( b, o.inca )
-    && write_binary( b, o.aztec )
-    && write_binary( b, o.arawak )
-    && write_binary( b, o.iroquois )
-    && write_binary( b, o.cherokee )
-    && write_binary( b, o.apache )
-    && write_binary( b, o.sioux )
-    && write_binary( b, o.tupi )
-    ;
-}
-
-cdr::value to_canonical( cdr::converter& conv,
-                         UnknownTribeData5 const& o,
-                         cdr::tag_t<UnknownTribeData5> ) {
-  cdr::table tbl;
-  conv.to_field( tbl, "inca", o.inca );
-  conv.to_field( tbl, "aztec", o.aztec );
-  conv.to_field( tbl, "arawak", o.arawak );
-  conv.to_field( tbl, "iroquois", o.iroquois );
-  conv.to_field( tbl, "cherokee", o.cherokee );
-  conv.to_field( tbl, "apache", o.apache );
-  conv.to_field( tbl, "sioux", o.sioux );
-  conv.to_field( tbl, "tupi", o.tupi );
-  tbl["__key_order"] = cdr::list{
-    "inca",
-    "aztec",
-    "arawak",
-    "iroquois",
-    "cherokee",
-    "apache",
-    "sioux",
-    "tupi",
-  };
-  return tbl;
-}
-
-cdr::result<UnknownTribeData5> from_canonical(
-                         cdr::converter& conv,
-                         cdr::value const& v,
-                         cdr::tag_t<UnknownTribeData5> ) {
-  UNWRAP_RETURN( tbl, conv.ensure_type<cdr::table>( v ) );
-  UnknownTribeData5 res = {};
-  std::set<std::string> used_keys;
-  CONV_FROM_FIELD( "inca", inca );
-  CONV_FROM_FIELD( "aztec", aztec );
-  CONV_FROM_FIELD( "arawak", arawak );
-  CONV_FROM_FIELD( "iroquois", iroquois );
-  CONV_FROM_FIELD( "cherokee", cherokee );
-  CONV_FROM_FIELD( "apache", apache );
-  CONV_FROM_FIELD( "sioux", sioux );
-  CONV_FROM_FIELD( "tupi", tupi );
-  GOOD_OR_RETURN( conv.end_field_tracking( tbl, used_keys ) );
-  return res;
-}
-
-/****************************************************************
-** UnknownTribeData6
-*****************************************************************/
-void to_str( UnknownTribeData6 const& o, std::string& out, base::tag<UnknownTribeData6> ) {
-  out += "UnknownTribeData6{";
-  out += "inca="; base::to_str( o.inca, out ); out += ',';
-  out += "aztec="; base::to_str( o.aztec, out ); out += ',';
-  out += "arawak="; base::to_str( o.arawak, out ); out += ',';
-  out += "iroquois="; base::to_str( o.iroquois, out ); out += ',';
-  out += "cherokee="; base::to_str( o.cherokee, out ); out += ',';
-  out += "apache="; base::to_str( o.apache, out ); out += ',';
-  out += "sioux="; base::to_str( o.sioux, out ); out += ',';
-  out += "tupi="; base::to_str( o.tupi, out );
-  out += '}';
-}
-
-// Binary conversion.
-bool read_binary( base::IBinaryIO& b, UnknownTribeData6& o ) {
-  return true
-    && read_binary( b, o.inca )
-    && read_binary( b, o.aztec )
-    && read_binary( b, o.arawak )
-    && read_binary( b, o.iroquois )
-    && read_binary( b, o.cherokee )
-    && read_binary( b, o.apache )
-    && read_binary( b, o.sioux )
-    && read_binary( b, o.tupi )
-    ;
-}
-
-bool write_binary( base::IBinaryIO& b, UnknownTribeData6 const& o ) {
-  return true
-    && write_binary( b, o.inca )
-    && write_binary( b, o.aztec )
-    && write_binary( b, o.arawak )
-    && write_binary( b, o.iroquois )
-    && write_binary( b, o.cherokee )
-    && write_binary( b, o.apache )
-    && write_binary( b, o.sioux )
-    && write_binary( b, o.tupi )
-    ;
-}
-
-cdr::value to_canonical( cdr::converter& conv,
-                         UnknownTribeData6 const& o,
-                         cdr::tag_t<UnknownTribeData6> ) {
-  cdr::table tbl;
-  conv.to_field( tbl, "inca", o.inca );
-  conv.to_field( tbl, "aztec", o.aztec );
-  conv.to_field( tbl, "arawak", o.arawak );
-  conv.to_field( tbl, "iroquois", o.iroquois );
-  conv.to_field( tbl, "cherokee", o.cherokee );
-  conv.to_field( tbl, "apache", o.apache );
-  conv.to_field( tbl, "sioux", o.sioux );
-  conv.to_field( tbl, "tupi", o.tupi );
-  tbl["__key_order"] = cdr::list{
-    "inca",
-    "aztec",
-    "arawak",
-    "iroquois",
-    "cherokee",
-    "apache",
-    "sioux",
-    "tupi",
-  };
-  return tbl;
-}
-
-cdr::result<UnknownTribeData6> from_canonical(
-                         cdr::converter& conv,
-                         cdr::value const& v,
-                         cdr::tag_t<UnknownTribeData6> ) {
-  UNWRAP_RETURN( tbl, conv.ensure_type<cdr::table>( v ) );
-  UnknownTribeData6 res = {};
-  std::set<std::string> used_keys;
-  CONV_FROM_FIELD( "inca", inca );
-  CONV_FROM_FIELD( "aztec", aztec );
-  CONV_FROM_FIELD( "arawak", arawak );
-  CONV_FROM_FIELD( "iroquois", iroquois );
-  CONV_FROM_FIELD( "cherokee", cherokee );
-  CONV_FROM_FIELD( "apache", apache );
-  CONV_FROM_FIELD( "sioux", sioux );
-  CONV_FROM_FIELD( "tupi", tupi );
-  GOOD_OR_RETURN( conv.end_field_tracking( tbl, used_keys ) );
-  return res;
-}
-
-/****************************************************************
 ** STUFF
 *****************************************************************/
 void to_str( STUFF const& o, std::string& out, base::tag<STUFF> ) {
   out += "STUFF{";
-  out += "unknown34="; base::to_str( o.unknown34, out ); out += ',';
+  out += "leader_traits="; base::to_str( o.leader_traits, out ); out += ',';
   out += "nation_unit_count="; base::to_str( o.nation_unit_count, out ); out += ',';
   out += "nation_colony_count="; base::to_str( o.nation_colony_count, out ); out += ',';
-  out += "unknown34a="; base::to_str( o.unknown34a, out ); out += ',';
+  out += "nation_free_colonists="; base::to_str( o.nation_free_colonists, out ); out += ',';
   out += "total_colonies_population="; base::to_str( o.total_colonies_population, out ); out += ',';
   out += "foreign_affairs_report="; base::to_str( o.foreign_affairs_report, out ); out += ',';
-  out += "unknown36ac="; base::to_str( o.unknown36ac, out ); out += ',';
-  out += "unknown36ad="; base::to_str( o.unknown36ad, out ); out += ',';
+  out += "military_power="; base::to_str( o.military_power, out ); out += ',';
+  out += "armed_ship_count="; base::to_str( o.armed_ship_count, out ); out += ',';
+  out += "ai_military_target="; base::to_str( o.ai_military_target, out ); out += ',';
+  out += "nation_strength="; base::to_str( o.nation_strength, out ); out += ',';
+  out += "unit_tally="; base::to_str( o.unit_tally, out ); out += ',';
+  out += "region_settlement_count="; base::to_str( o.region_settlement_count, out ); out += ',';
+  out += "region_flags="; base::to_str( o.region_flags, out ); out += ',';
+  out += "region_unit_count="; base::to_str( o.region_unit_count, out ); out += ',';
+  out += "region_colony_count="; base::to_str( o.region_colony_count, out ); out += ',';
+  out += "region_available_strength="; base::to_str( o.region_available_strength, out ); out += ',';
+  out += "region_population="; base::to_str( o.region_population, out ); out += ',';
+  out += "region_defensive_strength="; base::to_str( o.region_defensive_strength, out ); out += ',';
+  out += "region_offensive_strength="; base::to_str( o.region_offensive_strength, out ); out += ',';
+  out += "average_colony_size="; base::to_str( o.average_colony_size, out ); out += ',';
   out += "show_colony_prod_quantities="; base::to_str( o.show_colony_prod_quantities, out ); out += ',';
-  out += "unknown_tribe_data_1="; base::to_str( o.unknown_tribe_data_1, out ); out += ',';
-  out += "unknown_tribe_data_2="; base::to_str( o.unknown_tribe_data_2, out ); out += ',';
+  out += "tribe_strength="; base::to_str( o.tribe_strength, out ); out += ',';
+  out += "tribe_population="; base::to_str( o.tribe_population, out ); out += ',';
   out += "tribe_dwelling_count="; base::to_str( o.tribe_dwelling_count, out ); out += ',';
-  out += "unknown_tribe_data_4="; base::to_str( o.unknown_tribe_data_4, out ); out += ',';
-  out += "unknown_tribe_data_5="; base::to_str( o.unknown_tribe_data_5, out ); out += ',';
-  out += "unknown_tribe_data_6="; base::to_str( o.unknown_tribe_data_6, out ); out += ',';
-  out += "unknown36b="; base::to_str( o.unknown36b, out ); out += ',';
+  out += "tribe_region_strength="; base::to_str( o.tribe_region_strength, out ); out += ',';
   out += "white_box_x="; base::to_str( o.white_box_x, out ); out += ',';
   out += "white_box_y="; base::to_str( o.white_box_y, out ); out += ',';
   out += "zoom_level="; base::to_str( o.zoom_level, out ); out += ',';
-  out += "unknown37="; base::to_str( o.unknown37, out ); out += ',';
   out += "viewport_x="; base::to_str( o.viewport_x, out ); out += ',';
   out += "viewport_y="; base::to_str( o.viewport_y, out );
   out += '}';
@@ -7565,26 +7381,34 @@ void to_str( STUFF const& o, std::string& out, base::tag<STUFF> ) {
 // Binary conversion.
 bool read_binary( base::IBinaryIO& b, STUFF& o ) {
   return true
-    && read_binary( b, o.unknown34 )
+    && read_binary( b, o.leader_traits )
     && read_binary( b, o.nation_unit_count )
     && read_binary( b, o.nation_colony_count )
-    && read_binary( b, o.unknown34a )
+    && read_binary( b, o.nation_free_colonists )
     && read_binary( b, o.total_colonies_population )
     && read_binary( b, o.foreign_affairs_report )
-    && read_binary( b, o.unknown36ac )
-    && read_binary( b, o.unknown36ad )
+    && read_binary( b, o.military_power )
+    && read_binary( b, o.armed_ship_count )
+    && read_binary( b, o.ai_military_target )
+    && read_binary( b, o.nation_strength )
+    && read_binary( b, o.unit_tally )
+    && read_binary( b, o.region_settlement_count )
+    && read_binary( b, o.region_flags )
+    && read_binary( b, o.region_unit_count )
+    && read_binary( b, o.region_colony_count )
+    && read_binary( b, o.region_available_strength )
+    && read_binary( b, o.region_population )
+    && read_binary( b, o.region_defensive_strength )
+    && read_binary( b, o.region_offensive_strength )
+    && read_binary( b, o.average_colony_size )
     && read_binary( b, o.show_colony_prod_quantities )
-    && read_binary( b, o.unknown_tribe_data_1 )
-    && read_binary( b, o.unknown_tribe_data_2 )
+    && read_binary( b, o.tribe_strength )
+    && read_binary( b, o.tribe_population )
     && read_binary( b, o.tribe_dwelling_count )
-    && read_binary( b, o.unknown_tribe_data_4 )
-    && read_binary( b, o.unknown_tribe_data_5 )
-    && read_binary( b, o.unknown_tribe_data_6 )
-    && read_binary( b, o.unknown36b )
+    && read_binary( b, o.tribe_region_strength )
     && read_binary( b, o.white_box_x )
     && read_binary( b, o.white_box_y )
     && read_binary( b, o.zoom_level )
-    && read_binary( b, o.unknown37 )
     && read_binary( b, o.viewport_x )
     && read_binary( b, o.viewport_y )
     ;
@@ -7592,26 +7416,34 @@ bool read_binary( base::IBinaryIO& b, STUFF& o ) {
 
 bool write_binary( base::IBinaryIO& b, STUFF const& o ) {
   return true
-    && write_binary( b, o.unknown34 )
+    && write_binary( b, o.leader_traits )
     && write_binary( b, o.nation_unit_count )
     && write_binary( b, o.nation_colony_count )
-    && write_binary( b, o.unknown34a )
+    && write_binary( b, o.nation_free_colonists )
     && write_binary( b, o.total_colonies_population )
     && write_binary( b, o.foreign_affairs_report )
-    && write_binary( b, o.unknown36ac )
-    && write_binary( b, o.unknown36ad )
+    && write_binary( b, o.military_power )
+    && write_binary( b, o.armed_ship_count )
+    && write_binary( b, o.ai_military_target )
+    && write_binary( b, o.nation_strength )
+    && write_binary( b, o.unit_tally )
+    && write_binary( b, o.region_settlement_count )
+    && write_binary( b, o.region_flags )
+    && write_binary( b, o.region_unit_count )
+    && write_binary( b, o.region_colony_count )
+    && write_binary( b, o.region_available_strength )
+    && write_binary( b, o.region_population )
+    && write_binary( b, o.region_defensive_strength )
+    && write_binary( b, o.region_offensive_strength )
+    && write_binary( b, o.average_colony_size )
     && write_binary( b, o.show_colony_prod_quantities )
-    && write_binary( b, o.unknown_tribe_data_1 )
-    && write_binary( b, o.unknown_tribe_data_2 )
+    && write_binary( b, o.tribe_strength )
+    && write_binary( b, o.tribe_population )
     && write_binary( b, o.tribe_dwelling_count )
-    && write_binary( b, o.unknown_tribe_data_4 )
-    && write_binary( b, o.unknown_tribe_data_5 )
-    && write_binary( b, o.unknown_tribe_data_6 )
-    && write_binary( b, o.unknown36b )
+    && write_binary( b, o.tribe_region_strength )
     && write_binary( b, o.white_box_x )
     && write_binary( b, o.white_box_y )
     && write_binary( b, o.zoom_level )
-    && write_binary( b, o.unknown37 )
     && write_binary( b, o.viewport_x )
     && write_binary( b, o.viewport_y )
     ;
@@ -7621,49 +7453,65 @@ cdr::value to_canonical( cdr::converter& conv,
                          STUFF const& o,
                          cdr::tag_t<STUFF> ) {
   cdr::table tbl;
-  conv.to_field( tbl, "unknown34", o.unknown34 );
+  conv.to_field( tbl, "leader_traits", o.leader_traits );
   conv.to_field( tbl, "nation_unit_count", o.nation_unit_count );
   conv.to_field( tbl, "nation_colony_count", o.nation_colony_count );
-  conv.to_field( tbl, "unknown34a", o.unknown34a );
+  conv.to_field( tbl, "nation_free_colonists", o.nation_free_colonists );
   conv.to_field( tbl, "total_colonies_population", o.total_colonies_population );
   conv.to_field( tbl, "foreign_affairs_report", o.foreign_affairs_report );
-  conv.to_field( tbl, "unknown36ac", o.unknown36ac );
-  conv.to_field( tbl, "unknown36ad", o.unknown36ad );
+  conv.to_field( tbl, "military_power", o.military_power );
+  conv.to_field( tbl, "armed_ship_count", o.armed_ship_count );
+  conv.to_field( tbl, "ai_military_target", o.ai_military_target );
+  conv.to_field( tbl, "nation_strength", o.nation_strength );
+  conv.to_field( tbl, "unit_tally", o.unit_tally );
+  conv.to_field( tbl, "region_settlement_count", o.region_settlement_count );
+  conv.to_field( tbl, "region_flags", o.region_flags );
+  conv.to_field( tbl, "region_unit_count", o.region_unit_count );
+  conv.to_field( tbl, "region_colony_count", o.region_colony_count );
+  conv.to_field( tbl, "region_available_strength", o.region_available_strength );
+  conv.to_field( tbl, "region_population", o.region_population );
+  conv.to_field( tbl, "region_defensive_strength", o.region_defensive_strength );
+  conv.to_field( tbl, "region_offensive_strength", o.region_offensive_strength );
+  conv.to_field( tbl, "average_colony_size", o.average_colony_size );
   conv.to_field( tbl, "show_colony_prod_quantities", o.show_colony_prod_quantities );
-  conv.to_field( tbl, "unknown_tribe_data_1", o.unknown_tribe_data_1 );
-  conv.to_field( tbl, "unknown_tribe_data_2", o.unknown_tribe_data_2 );
+  conv.to_field( tbl, "tribe_strength", o.tribe_strength );
+  conv.to_field( tbl, "tribe_population", o.tribe_population );
   conv.to_field( tbl, "tribe_dwelling_count", o.tribe_dwelling_count );
-  conv.to_field( tbl, "unknown_tribe_data_4", o.unknown_tribe_data_4 );
-  conv.to_field( tbl, "unknown_tribe_data_5", o.unknown_tribe_data_5 );
-  conv.to_field( tbl, "unknown_tribe_data_6", o.unknown_tribe_data_6 );
-  conv.to_field( tbl, "unknown36b", o.unknown36b );
+  conv.to_field( tbl, "tribe_region_strength", o.tribe_region_strength );
   conv.to_field( tbl, "white_box_x", o.white_box_x );
   conv.to_field( tbl, "white_box_y", o.white_box_y );
   conv.to_field( tbl, "zoom_level", o.zoom_level );
-  conv.to_field( tbl, "unknown37", o.unknown37 );
   conv.to_field( tbl, "viewport_x", o.viewport_x );
   conv.to_field( tbl, "viewport_y", o.viewport_y );
   tbl["__key_order"] = cdr::list{
-    "unknown34",
+    "leader_traits",
     "nation_unit_count",
     "nation_colony_count",
-    "unknown34a",
+    "nation_free_colonists",
     "total_colonies_population",
     "foreign_affairs_report",
-    "unknown36ac",
-    "unknown36ad",
+    "military_power",
+    "armed_ship_count",
+    "ai_military_target",
+    "nation_strength",
+    "unit_tally",
+    "region_settlement_count",
+    "region_flags",
+    "region_unit_count",
+    "region_colony_count",
+    "region_available_strength",
+    "region_population",
+    "region_defensive_strength",
+    "region_offensive_strength",
+    "average_colony_size",
     "show_colony_prod_quantities",
-    "unknown_tribe_data_1",
-    "unknown_tribe_data_2",
+    "tribe_strength",
+    "tribe_population",
     "tribe_dwelling_count",
-    "unknown_tribe_data_4",
-    "unknown_tribe_data_5",
-    "unknown_tribe_data_6",
-    "unknown36b",
+    "tribe_region_strength",
     "white_box_x",
     "white_box_y",
     "zoom_level",
-    "unknown37",
     "viewport_x",
     "viewport_y",
   };
@@ -7677,26 +7525,34 @@ cdr::result<STUFF> from_canonical(
   UNWRAP_RETURN( tbl, conv.ensure_type<cdr::table>( v ) );
   STUFF res = {};
   std::set<std::string> used_keys;
-  CONV_FROM_FIELD( "unknown34", unknown34 );
+  CONV_FROM_FIELD( "leader_traits", leader_traits );
   CONV_FROM_FIELD( "nation_unit_count", nation_unit_count );
   CONV_FROM_FIELD( "nation_colony_count", nation_colony_count );
-  CONV_FROM_FIELD( "unknown34a", unknown34a );
+  CONV_FROM_FIELD( "nation_free_colonists", nation_free_colonists );
   CONV_FROM_FIELD( "total_colonies_population", total_colonies_population );
   CONV_FROM_FIELD( "foreign_affairs_report", foreign_affairs_report );
-  CONV_FROM_FIELD( "unknown36ac", unknown36ac );
-  CONV_FROM_FIELD( "unknown36ad", unknown36ad );
+  CONV_FROM_FIELD( "military_power", military_power );
+  CONV_FROM_FIELD( "armed_ship_count", armed_ship_count );
+  CONV_FROM_FIELD( "ai_military_target", ai_military_target );
+  CONV_FROM_FIELD( "nation_strength", nation_strength );
+  CONV_FROM_FIELD( "unit_tally", unit_tally );
+  CONV_FROM_FIELD( "region_settlement_count", region_settlement_count );
+  CONV_FROM_FIELD( "region_flags", region_flags );
+  CONV_FROM_FIELD( "region_unit_count", region_unit_count );
+  CONV_FROM_FIELD( "region_colony_count", region_colony_count );
+  CONV_FROM_FIELD( "region_available_strength", region_available_strength );
+  CONV_FROM_FIELD( "region_population", region_population );
+  CONV_FROM_FIELD( "region_defensive_strength", region_defensive_strength );
+  CONV_FROM_FIELD( "region_offensive_strength", region_offensive_strength );
+  CONV_FROM_FIELD( "average_colony_size", average_colony_size );
   CONV_FROM_FIELD( "show_colony_prod_quantities", show_colony_prod_quantities );
-  CONV_FROM_FIELD( "unknown_tribe_data_1", unknown_tribe_data_1 );
-  CONV_FROM_FIELD( "unknown_tribe_data_2", unknown_tribe_data_2 );
+  CONV_FROM_FIELD( "tribe_strength", tribe_strength );
+  CONV_FROM_FIELD( "tribe_population", tribe_population );
   CONV_FROM_FIELD( "tribe_dwelling_count", tribe_dwelling_count );
-  CONV_FROM_FIELD( "unknown_tribe_data_4", unknown_tribe_data_4 );
-  CONV_FROM_FIELD( "unknown_tribe_data_5", unknown_tribe_data_5 );
-  CONV_FROM_FIELD( "unknown_tribe_data_6", unknown_tribe_data_6 );
-  CONV_FROM_FIELD( "unknown36b", unknown36b );
+  CONV_FROM_FIELD( "tribe_region_strength", tribe_region_strength );
   CONV_FROM_FIELD( "white_box_x", white_box_x );
   CONV_FROM_FIELD( "white_box_y", white_box_y );
   CONV_FROM_FIELD( "zoom_level", zoom_level );
-  CONV_FROM_FIELD( "unknown37", unknown37 );
   CONV_FROM_FIELD( "viewport_x", viewport_x );
   CONV_FROM_FIELD( "viewport_y", viewport_y );
   GOOD_OR_RETURN( conv.end_field_tracking( tbl, used_keys ) );
@@ -7905,12 +7761,11 @@ void to_str( ColonySAV const& o, std::string& out, base::tag<ColonySAV> ) {
   out += "path="; base::to_str( o.path, out ); out += ',';
   out += "seen="; base::to_str( o.seen, out ); out += ',';
   out += "connectivity="; base::to_str( o.connectivity, out ); out += ',';
-  out += "unknown_map38c2="; base::to_str( o.unknown_map38c2, out ); out += ',';
-  out += "unknown_map38c3="; base::to_str( o.unknown_map38c3, out ); out += ',';
-  out += "strategy="; base::to_str( o.strategy, out ); out += ',';
-  out += "unknown_map38d="; base::to_str( o.unknown_map38d, out ); out += ',';
+  out += "region_farmland="; base::to_str( o.region_farmland, out ); out += ',';
+  out += "region_size="; base::to_str( o.region_size, out ); out += ',';
+  out += "random_state="; base::to_str( o.random_state, out ); out += ',';
+  out += "seed_base="; base::to_str( o.seed_base, out ); out += ',';
   out += "prime_resource_seed="; base::to_str( o.prime_resource_seed, out ); out += ',';
-  out += "unknown39d="; base::to_str( o.unknown39d, out ); out += ',';
   out += "trade_route="; base::to_str( o.trade_route, out );
   out += '}';
 }
@@ -7935,12 +7790,11 @@ cdr::value to_canonical( cdr::converter& conv,
   conv.to_field( tbl, "PATH", o.path );
   conv.to_field( tbl, "SEEN", o.seen );
   conv.to_field( tbl, "CONNECTIVITY", o.connectivity );
-  conv.to_field( tbl, "unknown_map38c2", o.unknown_map38c2 );
-  conv.to_field( tbl, "unknown_map38c3", o.unknown_map38c3 );
-  conv.to_field( tbl, "strategy", o.strategy );
-  conv.to_field( tbl, "unknown_map38d", o.unknown_map38d );
+  conv.to_field( tbl, "region_farmland", o.region_farmland );
+  conv.to_field( tbl, "region_size", o.region_size );
+  conv.to_field( tbl, "random_state", o.random_state );
+  conv.to_field( tbl, "seed_base", o.seed_base );
   conv.to_field( tbl, "prime_resource_seed", o.prime_resource_seed );
-  conv.to_field( tbl, "unknown39d", o.unknown39d );
   conv.to_field( tbl, "TRADE_ROUTE", o.trade_route );
   tbl["__key_order"] = cdr::list{
     "HEADER",
@@ -7957,12 +7811,11 @@ cdr::value to_canonical( cdr::converter& conv,
     "PATH",
     "SEEN",
     "CONNECTIVITY",
-    "unknown_map38c2",
-    "unknown_map38c3",
-    "strategy",
-    "unknown_map38d",
+    "region_farmland",
+    "region_size",
+    "random_state",
+    "seed_base",
     "prime_resource_seed",
-    "unknown39d",
     "TRADE_ROUTE",
   };
   return tbl;
@@ -7989,12 +7842,11 @@ cdr::result<ColonySAV> from_canonical(
   CONV_FROM_FIELD( "PATH", path );
   CONV_FROM_FIELD( "SEEN", seen );
   CONV_FROM_FIELD( "CONNECTIVITY", connectivity );
-  CONV_FROM_FIELD( "unknown_map38c2", unknown_map38c2 );
-  CONV_FROM_FIELD( "unknown_map38c3", unknown_map38c3 );
-  CONV_FROM_FIELD( "strategy", strategy );
-  CONV_FROM_FIELD( "unknown_map38d", unknown_map38d );
+  CONV_FROM_FIELD( "region_farmland", region_farmland );
+  CONV_FROM_FIELD( "region_size", region_size );
+  CONV_FROM_FIELD( "random_state", random_state );
+  CONV_FROM_FIELD( "seed_base", seed_base );
   CONV_FROM_FIELD( "prime_resource_seed", prime_resource_seed );
-  CONV_FROM_FIELD( "unknown39d", unknown39d );
   CONV_FROM_FIELD( "TRADE_ROUTE", trade_route );
   GOOD_OR_RETURN( conv.end_field_tracking( tbl, used_keys ) );
   return res;
