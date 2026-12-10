@@ -35,6 +35,27 @@ struct IBinaryIO;
 namespace sav {
 
 /****************************************************************
+** america_map_type
+*****************************************************************/
+enum class america_map_type : uint16_t {
+  random_map = 0x0000,
+  america    = 0x0001,
+};
+
+// String conversion.
+void to_str( america_map_type const& o, std::string& out, base::tag<america_map_type> );
+
+// Cdr conversions.
+cdr::value to_canonical( cdr::converter& conv,
+                         america_map_type const& o,
+                         cdr::tag_t<america_map_type> );
+
+cdr::result<america_map_type> from_canonical(
+                         cdr::converter& conv,
+                         cdr::value const& v,
+                         cdr::tag_t<america_map_type> );
+
+/****************************************************************
 ** cargo_4bit_type
 *****************************************************************/
 enum class cargo_4bit_type : uint8_t {
@@ -187,6 +208,42 @@ cdr::result<fortification_level_type> from_canonical(
                          cdr::converter& conv,
                          cdr::value const& v,
                          cdr::tag_t<fortification_level_type> );
+
+/****************************************************************
+** goods_type
+*****************************************************************/
+enum class goods_type : uint8_t {
+  food    = 0x00,
+  sugar   = 0x01,
+  tobacco = 0x02,
+  cotton  = 0x03,
+  furs    = 0x04,
+  lumber  = 0x05,
+  ore     = 0x06,
+  silver  = 0x07,
+  horses  = 0x08,
+  rum     = 0x09,
+  cigars  = 0x0A,
+  cloth   = 0x0B,
+  coats   = 0x0C,
+  goods   = 0x0D,
+  tools   = 0x0E,
+  muskets = 0x0F,
+  none    = 0xFF,
+};
+
+// String conversion.
+void to_str( goods_type const& o, std::string& out, base::tag<goods_type> );
+
+// Cdr conversions.
+cdr::value to_canonical( cdr::converter& conv,
+                         goods_type const& o,
+                         cdr::tag_t<goods_type> );
+
+cdr::result<goods_type> from_canonical(
+                         cdr::converter& conv,
+                         cdr::value const& v,
+                         cdr::tag_t<goods_type> );
 
 /****************************************************************
 ** has_city_1bit_type
@@ -802,6 +859,27 @@ cdr::result<terrain_5bit_type> from_canonical(
                          cdr::tag_t<terrain_5bit_type> );
 
 /****************************************************************
+** tile_selection_mode_type
+*****************************************************************/
+enum class tile_selection_mode_type : uint16_t {
+  unit_mode = 0x0000,
+  view_mode = 0x0001,
+};
+
+// String conversion.
+void to_str( tile_selection_mode_type const& o, std::string& out, base::tag<tile_selection_mode_type> );
+
+// Cdr conversions.
+cdr::value to_canonical( cdr::converter& conv,
+                         tile_selection_mode_type const& o,
+                         cdr::tag_t<tile_selection_mode_type> );
+
+cdr::result<tile_selection_mode_type> from_canonical(
+                         cdr::converter& conv,
+                         cdr::value const& v,
+                         cdr::tag_t<tile_selection_mode_type> );
+
+/****************************************************************
 ** trade_route_type
 *****************************************************************/
 enum class trade_route_type : uint8_t {
@@ -968,6 +1046,29 @@ cdr::result<yes_no_byte> from_canonical(
                          cdr::converter& conv,
                          cdr::value const& v,
                          cdr::tag_t<yes_no_byte> );
+
+/****************************************************************
+** zoom_level_type
+*****************************************************************/
+enum class zoom_level_type : uint16_t {
+  _100%  = 0x0000,
+  _50%   = 0x0001,
+  _25%   = 0x0002,
+  _12.5% = 0x0003,
+};
+
+// String conversion.
+void to_str( zoom_level_type const& o, std::string& out, base::tag<zoom_level_type> );
+
+// Cdr conversions.
+cdr::value to_canonical( cdr::converter& conv,
+                         zoom_level_type const& o,
+                         cdr::tag_t<zoom_level_type> );
+
+cdr::result<zoom_level_type> from_canonical(
+                         cdr::converter& conv,
+                         cdr::value const& v,
+                         cdr::tag_t<zoom_level_type> );
 
 /****************************************************************
 ** TutorialHelp
@@ -2119,11 +2220,11 @@ struct HEADER {
   GameFlags1 game_flags_1 = {};
   ColonyReportOptionsToDisable colony_report_options_to_disable = {};
   GameFlags2 game_flags_2 = {};
-  int16_t america_map = {};
+  america_map_type america_map = {};
   uint16_t year = {};
   season_type season = {};
   uint16_t turn = {};
-  int16_t tile_selection_mode = {};
+  tile_selection_mode_type tile_selection_mode = {};
   int16_t active_unit = {};
   nation_2byte_type nation_turn = {};
   nation_2byte_type curr_nation_map_view = {};
@@ -2137,7 +2238,7 @@ struct HEADER {
   difficulty_type difficulty = {};
   int8_t year_high = {};
   int8_t year_low = {};
-  std::array<int8_t, 25> founding_father = {};
+  std::array<nation_type, 25> founding_father = {};
   int16_t game_in_progress = {};
   int16_t human_turn_active = {};
   end_of_turn_sign_type end_of_turn_sign = {};
@@ -2211,7 +2312,7 @@ cdr::result<PLAYER> from_canonical(
 struct OTHER {
   int16_t map_center_x = {};
   int16_t map_center_y = {};
-  int16_t zoom = {};
+  zoom_level_type zoom = {};
 
   bool operator==( OTHER const& ) const = default;
 };
@@ -2390,7 +2491,7 @@ struct COLONY {
   Buildings buildings = {};
   CustomHouseFlags custom_house_flags = {};
   int8_t ai_idle_turns = {};
-  int8_t wanted_goods = {};
+  goods_type wanted_goods = {};
   int8_t desired_defenders = {};
   int8_t turns_since_ship = {};
   int16_t colony_changed = {};
@@ -3052,7 +3153,7 @@ struct STUFF {
   std::array<uint8_t, 128> tribe_region_strength = {};
   uint16_t white_box_x = {};
   uint16_t white_box_y = {};
-  int16_t zoom_level = {};
+  zoom_level_type zoom_level = {};
   uint16_t viewport_x = {};
   uint16_t viewport_y = {};
 

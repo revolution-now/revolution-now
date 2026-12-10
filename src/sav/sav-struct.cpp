@@ -41,6 +41,42 @@
 namespace sav {
 
 /****************************************************************
+** america_map_type
+*****************************************************************/
+void to_str( america_map_type const& o, std::string& out, base::tag<america_map_type> ) {
+  switch( o ) {
+    case america_map_type::random_map: out += "Random map"; return;
+    case america_map_type::america: out += "America"; return;
+  }
+  out += "<unrecognized>";
+}
+
+cdr::value to_canonical( cdr::converter&,
+                         america_map_type const& o,
+                         cdr::tag_t<america_map_type> ) {
+  switch( o ) {
+    case america_map_type::random_map: return "Random map";
+    case america_map_type::america: return "America";
+  }
+  return cdr::null;
+}
+
+cdr::result<america_map_type> from_canonical(
+                         cdr::converter& conv,
+                         cdr::value const& v,
+                         cdr::tag_t<america_map_type> ) {
+  UNWRAP_RETURN( str, conv.ensure_type<std::string>( v ) );
+  static std::map<std::string, america_map_type> const m{
+    { "Random map", america_map_type::random_map },
+    { "America", america_map_type::america },
+  };
+  if( auto it = m.find( str ); it != m.end() )
+    return it->second;
+  else
+    return BAD_ENUM_STR_VALUE( "america_map_type", str );
+}
+
+/****************************************************************
 ** cargo_4bit_type
 *****************************************************************/
 void to_str( cargo_4bit_type const& o, std::string& out, base::tag<cargo_4bit_type> ) {
@@ -338,6 +374,87 @@ cdr::result<fortification_level_type> from_canonical(
     return it->second;
   else
     return BAD_ENUM_STR_VALUE( "fortification_level_type", str );
+}
+
+/****************************************************************
+** goods_type
+*****************************************************************/
+void to_str( goods_type const& o, std::string& out, base::tag<goods_type> ) {
+  switch( o ) {
+    case goods_type::food: out += "food"; return;
+    case goods_type::sugar: out += "sugar"; return;
+    case goods_type::tobacco: out += "tobacco"; return;
+    case goods_type::cotton: out += "cotton"; return;
+    case goods_type::furs: out += "furs"; return;
+    case goods_type::lumber: out += "lumber"; return;
+    case goods_type::ore: out += "ore"; return;
+    case goods_type::silver: out += "silver"; return;
+    case goods_type::horses: out += "horses"; return;
+    case goods_type::rum: out += "rum"; return;
+    case goods_type::cigars: out += "cigars"; return;
+    case goods_type::cloth: out += "cloth"; return;
+    case goods_type::coats: out += "coats"; return;
+    case goods_type::goods: out += "goods"; return;
+    case goods_type::tools: out += "tools"; return;
+    case goods_type::muskets: out += "muskets"; return;
+    case goods_type::none: out += "None"; return;
+  }
+  out += "<unrecognized>";
+}
+
+cdr::value to_canonical( cdr::converter&,
+                         goods_type const& o,
+                         cdr::tag_t<goods_type> ) {
+  switch( o ) {
+    case goods_type::food: return "food";
+    case goods_type::sugar: return "sugar";
+    case goods_type::tobacco: return "tobacco";
+    case goods_type::cotton: return "cotton";
+    case goods_type::furs: return "furs";
+    case goods_type::lumber: return "lumber";
+    case goods_type::ore: return "ore";
+    case goods_type::silver: return "silver";
+    case goods_type::horses: return "horses";
+    case goods_type::rum: return "rum";
+    case goods_type::cigars: return "cigars";
+    case goods_type::cloth: return "cloth";
+    case goods_type::coats: return "coats";
+    case goods_type::goods: return "goods";
+    case goods_type::tools: return "tools";
+    case goods_type::muskets: return "muskets";
+    case goods_type::none: return "None";
+  }
+  return cdr::null;
+}
+
+cdr::result<goods_type> from_canonical(
+                         cdr::converter& conv,
+                         cdr::value const& v,
+                         cdr::tag_t<goods_type> ) {
+  UNWRAP_RETURN( str, conv.ensure_type<std::string>( v ) );
+  static std::map<std::string, goods_type> const m{
+    { "food", goods_type::food },
+    { "sugar", goods_type::sugar },
+    { "tobacco", goods_type::tobacco },
+    { "cotton", goods_type::cotton },
+    { "furs", goods_type::furs },
+    { "lumber", goods_type::lumber },
+    { "ore", goods_type::ore },
+    { "silver", goods_type::silver },
+    { "horses", goods_type::horses },
+    { "rum", goods_type::rum },
+    { "cigars", goods_type::cigars },
+    { "cloth", goods_type::cloth },
+    { "coats", goods_type::coats },
+    { "goods", goods_type::goods },
+    { "tools", goods_type::tools },
+    { "muskets", goods_type::muskets },
+    { "None", goods_type::none },
+  };
+  if( auto it = m.find( str ); it != m.end() )
+    return it->second;
+  else
+    return BAD_ENUM_STR_VALUE( "goods_type", str );
 }
 
 /****************************************************************
@@ -1586,6 +1703,42 @@ cdr::result<terrain_5bit_type> from_canonical(
 }
 
 /****************************************************************
+** tile_selection_mode_type
+*****************************************************************/
+void to_str( tile_selection_mode_type const& o, std::string& out, base::tag<tile_selection_mode_type> ) {
+  switch( o ) {
+    case tile_selection_mode_type::unit_mode: out += "Unit mode"; return;
+    case tile_selection_mode_type::view_mode: out += "View mode"; return;
+  }
+  out += "<unrecognized>";
+}
+
+cdr::value to_canonical( cdr::converter&,
+                         tile_selection_mode_type const& o,
+                         cdr::tag_t<tile_selection_mode_type> ) {
+  switch( o ) {
+    case tile_selection_mode_type::unit_mode: return "Unit mode";
+    case tile_selection_mode_type::view_mode: return "View mode";
+  }
+  return cdr::null;
+}
+
+cdr::result<tile_selection_mode_type> from_canonical(
+                         cdr::converter& conv,
+                         cdr::value const& v,
+                         cdr::tag_t<tile_selection_mode_type> ) {
+  UNWRAP_RETURN( str, conv.ensure_type<std::string>( v ) );
+  static std::map<std::string, tile_selection_mode_type> const m{
+    { "Unit mode", tile_selection_mode_type::unit_mode },
+    { "View mode", tile_selection_mode_type::view_mode },
+  };
+  if( auto it = m.find( str ); it != m.end() )
+    return it->second;
+  else
+    return BAD_ENUM_STR_VALUE( "tile_selection_mode_type", str );
+}
+
+/****************************************************************
 ** trade_route_type
 *****************************************************************/
 void to_str( trade_route_type const& o, std::string& out, base::tag<trade_route_type> ) {
@@ -1898,6 +2051,48 @@ cdr::result<yes_no_byte> from_canonical(
     return it->second;
   else
     return BAD_ENUM_STR_VALUE( "yes_no_byte", str );
+}
+
+/****************************************************************
+** zoom_level_type
+*****************************************************************/
+void to_str( zoom_level_type const& o, std::string& out, base::tag<zoom_level_type> ) {
+  switch( o ) {
+    case zoom_level_type::_100%: out += "100%"; return;
+    case zoom_level_type::_50%: out += "50%"; return;
+    case zoom_level_type::_25%: out += "25%"; return;
+    case zoom_level_type::_12.5%: out += "12.5%"; return;
+  }
+  out += "<unrecognized>";
+}
+
+cdr::value to_canonical( cdr::converter&,
+                         zoom_level_type const& o,
+                         cdr::tag_t<zoom_level_type> ) {
+  switch( o ) {
+    case zoom_level_type::_100%: return "100%";
+    case zoom_level_type::_50%: return "50%";
+    case zoom_level_type::_25%: return "25%";
+    case zoom_level_type::_12.5%: return "12.5%";
+  }
+  return cdr::null;
+}
+
+cdr::result<zoom_level_type> from_canonical(
+                         cdr::converter& conv,
+                         cdr::value const& v,
+                         cdr::tag_t<zoom_level_type> ) {
+  UNWRAP_RETURN( str, conv.ensure_type<std::string>( v ) );
+  static std::map<std::string, zoom_level_type> const m{
+    { "100%", zoom_level_type::_100% },
+    { "50%", zoom_level_type::_50% },
+    { "25%", zoom_level_type::_25% },
+    { "12.5%", zoom_level_type::_12.5% },
+  };
+  if( auto it = m.find( str ); it != m.end() )
+    return it->second;
+  else
+    return BAD_ENUM_STR_VALUE( "zoom_level_type", str );
 }
 
 /****************************************************************

@@ -64,11 +64,11 @@
       "hint_ship_valuable": false,
       "hint_ship_in_colony": false
     },
-    "america_map": 0,
+    "america_map": "Random map",
     "year": 1492,
     "season": "spring",
     "turn": 0,
-    "tile_selection_mode": 0,
+    "tile_selection_mode": "Unit mode",
     "active_unit": 9,
     "nation_turn": "Netherlands",
     "curr_nation_map_view": "Netherlands",
@@ -83,31 +83,31 @@
     "year_high": 0,
     "year_low": 7,
     "founding_father": [
-      -1,
-      -1,
-      -1,
-      -1,
-      -1,
-      -1,
-      -1,
-      -1,
-      -1,
-      -1,
-      -1,
-      -1,
-      -1,
-      -1,
-      -1,
-      -1,
-      -1,
-      -1,
-      -1,
-      -1,
-      -1,
-      -1,
-      -1,
-      -1,
-      -1
+      "None",
+      "None",
+      "None",
+      "None",
+      "None",
+      "None",
+      "None",
+      "None",
+      "None",
+      "None",
+      "None",
+      "None",
+      "None",
+      "None",
+      "None",
+      "None",
+      "None",
+      "None",
+      "None",
+      "None",
+      "None",
+      "None",
+      "None",
+      "None",
+      "None"
     ],
     "game_in_progress": 1,
     "human_turn_active": 1,
@@ -209,22 +209,22 @@
     {
       "map_center_x": 0,
       "map_center_y": 0,
-      "zoom": 0
+      "zoom": "100%"
     },
     {
       "map_center_x": 0,
       "map_center_y": 0,
-      "zoom": 0
+      "zoom": "100%"
     },
     {
       "map_center_x": 0,
       "map_center_y": 0,
-      "zoom": 0
+      "zoom": "100%"
     },
     {
       "map_center_x": 0,
       "map_center_y": 0,
-      "zoom": 0
+      "zoom": "100%"
     }
   ],
   "COLONY": [],
@@ -10592,7 +10592,7 @@
     ],
     "white_box_x": 49,
     "white_box_y": 28,
-    "zoom_level": 0,
+    "zoom_level": "100%",
     "viewport_x": 49,
     "viewport_y": 28
   },

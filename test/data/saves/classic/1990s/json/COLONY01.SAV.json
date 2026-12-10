@@ -64,11 +64,11 @@
       "hint_ship_valuable": false,
       "hint_ship_in_colony": false
     },
-    "america_map": 0,
+    "america_map": "Random map",
     "year": 1756,
     "season": "autumn",
     "turn": 421,
-    "tile_selection_mode": 0,
+    "tile_selection_mode": "Unit mode",
     "active_unit": 116,
     "nation_turn": "Netherlands",
     "curr_nation_map_view": "Netherlands",
@@ -83,31 +83,31 @@
     "year_high": 17,
     "year_low": 44,
     "founding_father": [
-      3,
-      3,
-      3,
-      3,
-      0,
-      3,
-      3,
-      2,
-      3,
-      0,
-      3,
-      3,
-      3,
-      3,
-      0,
-      3,
-      0,
-      3,
-      3,
-      3,
-      0,
-      3,
-      3,
-      0,
-      3
+      "Netherlands",
+      "Netherlands",
+      "Netherlands",
+      "Netherlands",
+      "England",
+      "Netherlands",
+      "Netherlands",
+      "Spain",
+      "Netherlands",
+      "England",
+      "Netherlands",
+      "Netherlands",
+      "Netherlands",
+      "Netherlands",
+      "England",
+      "Netherlands",
+      "England",
+      "Netherlands",
+      "Netherlands",
+      "Netherlands",
+      "England",
+      "Netherlands",
+      "Netherlands",
+      "England",
+      "Netherlands"
     ],
     "game_in_progress": 1,
     "human_turn_active": 1,
@@ -209,22 +209,22 @@
     {
       "map_center_x": 0,
       "map_center_y": 0,
-      "zoom": 0
+      "zoom": "100%"
     },
     {
       "map_center_x": 0,
       "map_center_y": 0,
-      "zoom": 0
+      "zoom": "100%"
     },
     {
       "map_center_x": 0,
       "map_center_y": 0,
-      "zoom": 0
+      "zoom": "100%"
     },
     {
       "map_center_x": 34,
       "map_center_y": 20,
-      "zoom": 0
+      "zoom": "100%"
     }
   ],
   "COLONY": [
@@ -447,7 +447,7 @@
         "muskets": false
       },
       "ai_idle_turns": 127,
-      "wanted_goods": -1,
+      "wanted_goods": "None",
       "desired_defenders": 0,
       "turns_since_ship": 0,
       "colony_changed": 4368,
@@ -709,7 +709,7 @@
         "muskets": false
       },
       "ai_idle_turns": 0,
-      "wanted_goods": 15,
+      "wanted_goods": "muskets",
       "desired_defenders": 2,
       "turns_since_ship": 22,
       "colony_changed": 273,
@@ -971,7 +971,7 @@
         "muskets": false
       },
       "ai_idle_turns": 92,
-      "wanted_goods": -1,
+      "wanted_goods": "None",
       "desired_defenders": 0,
       "turns_since_ship": 10,
       "colony_changed": -32493,
@@ -1233,7 +1233,7 @@
         "muskets": false
       },
       "ai_idle_turns": 127,
-      "wanted_goods": -1,
+      "wanted_goods": "None",
       "desired_defenders": 0,
       "turns_since_ship": 47,
       "colony_changed": 2385,
@@ -1495,7 +1495,7 @@
         "muskets": false
       },
       "ai_idle_turns": 0,
-      "wanted_goods": -1,
+      "wanted_goods": "None",
       "desired_defenders": 0,
       "turns_since_ship": 0,
       "colony_changed": 513,
@@ -1757,7 +1757,7 @@
         "muskets": false
       },
       "ai_idle_turns": 3,
-      "wanted_goods": 15,
+      "wanted_goods": "muskets",
       "desired_defenders": 4,
       "turns_since_ship": 20,
       "colony_changed": 273,
@@ -2019,7 +2019,7 @@
         "muskets": false
       },
       "ai_idle_turns": 28,
-      "wanted_goods": 15,
+      "wanted_goods": "muskets",
       "desired_defenders": 0,
       "turns_since_ship": 25,
       "colony_changed": 273,
@@ -2281,7 +2281,7 @@
         "muskets": false
       },
       "ai_idle_turns": 2,
-      "wanted_goods": 14,
+      "wanted_goods": "tools",
       "desired_defenders": 2,
       "turns_since_ship": 4,
       "colony_changed": -32447,
@@ -2543,7 +2543,7 @@
         "muskets": false
       },
       "ai_idle_turns": 78,
-      "wanted_goods": 15,
+      "wanted_goods": "muskets",
       "desired_defenders": 0,
       "turns_since_ship": 25,
       "colony_changed": 2328,
@@ -2805,7 +2805,7 @@
         "muskets": false
       },
       "ai_idle_turns": 2,
-      "wanted_goods": 15,
+      "wanted_goods": "muskets",
       "desired_defenders": 0,
       "turns_since_ship": 1,
       "colony_changed": 4357,
@@ -3067,7 +3067,7 @@
         "muskets": false
       },
       "ai_idle_turns": 0,
-      "wanted_goods": 15,
+      "wanted_goods": "muskets",
       "desired_defenders": 0,
       "turns_since_ship": 12,
       "colony_changed": 337,
@@ -3329,7 +3329,7 @@
         "muskets": false
       },
       "ai_idle_turns": 127,
-      "wanted_goods": 15,
+      "wanted_goods": "muskets",
       "desired_defenders": 0,
       "turns_since_ship": 14,
       "colony_changed": 4353,
@@ -3591,7 +3591,7 @@
         "muskets": false
       },
       "ai_idle_turns": 6,
-      "wanted_goods": -1,
+      "wanted_goods": "None",
       "desired_defenders": 3,
       "turns_since_ship": 0,
       "colony_changed": -32431,
@@ -3853,7 +3853,7 @@
         "muskets": false
       },
       "ai_idle_turns": 0,
-      "wanted_goods": -1,
+      "wanted_goods": "None",
       "desired_defenders": 0,
       "turns_since_ship": 0,
       "colony_changed": -32765,
@@ -4115,7 +4115,7 @@
         "muskets": false
       },
       "ai_idle_turns": 12,
-      "wanted_goods": -1,
+      "wanted_goods": "None",
       "desired_defenders": 0,
       "turns_since_ship": 0,
       "colony_changed": -32445,
@@ -4377,7 +4377,7 @@
         "muskets": false
       },
       "ai_idle_turns": 0,
-      "wanted_goods": -1,
+      "wanted_goods": "None",
       "desired_defenders": 0,
       "turns_since_ship": 0,
       "colony_changed": -16285,
@@ -4639,7 +4639,7 @@
         "muskets": false
       },
       "ai_idle_turns": 4,
-      "wanted_goods": -1,
+      "wanted_goods": "None",
       "desired_defenders": 2,
       "turns_since_ship": 2,
       "colony_changed": 4450,
@@ -4901,7 +4901,7 @@
         "muskets": false
       },
       "ai_idle_turns": 127,
-      "wanted_goods": 8,
+      "wanted_goods": "horses",
       "desired_defenders": 0,
       "turns_since_ship": 11,
       "colony_changed": 6144,
@@ -5163,7 +5163,7 @@
         "muskets": false
       },
       "ai_idle_turns": 127,
-      "wanted_goods": 15,
+      "wanted_goods": "muskets",
       "desired_defenders": 0,
       "turns_since_ship": 86,
       "colony_changed": 275,
@@ -5425,7 +5425,7 @@
         "muskets": false
       },
       "ai_idle_turns": 0,
-      "wanted_goods": -1,
+      "wanted_goods": "None",
       "desired_defenders": 0,
       "turns_since_ship": 0,
       "colony_changed": 35,
@@ -5687,7 +5687,7 @@
         "muskets": false
       },
       "ai_idle_turns": 0,
-      "wanted_goods": -1,
+      "wanted_goods": "None",
       "desired_defenders": 0,
       "turns_since_ship": 0,
       "colony_changed": 37,
@@ -5949,7 +5949,7 @@
         "muskets": false
       },
       "ai_idle_turns": 0,
-      "wanted_goods": -1,
+      "wanted_goods": "None",
       "desired_defenders": 0,
       "turns_since_ship": 0,
       "colony_changed": 33,
@@ -6211,7 +6211,7 @@
         "muskets": false
       },
       "ai_idle_turns": 1,
-      "wanted_goods": 14,
+      "wanted_goods": "tools",
       "desired_defenders": 4,
       "turns_since_ship": 3,
       "colony_changed": -32419,
@@ -6473,7 +6473,7 @@
         "muskets": false
       },
       "ai_idle_turns": 0,
-      "wanted_goods": -1,
+      "wanted_goods": "None",
       "desired_defenders": 3,
       "turns_since_ship": 0,
       "colony_changed": -32427,
@@ -6735,7 +6735,7 @@
         "muskets": false
       },
       "ai_idle_turns": 0,
-      "wanted_goods": -1,
+      "wanted_goods": "None",
       "desired_defenders": 0,
       "turns_since_ship": 0,
       "colony_changed": 4099,
@@ -6997,7 +6997,7 @@
         "muskets": false
       },
       "ai_idle_turns": 0,
-      "wanted_goods": -1,
+      "wanted_goods": "None",
       "desired_defenders": 0,
       "turns_since_ship": 0,
       "colony_changed": 289,
@@ -7259,7 +7259,7 @@
         "muskets": false
       },
       "ai_idle_turns": 17,
-      "wanted_goods": -1,
+      "wanted_goods": "None",
       "desired_defenders": 0,
       "turns_since_ship": 64,
       "colony_changed": 279,
@@ -7521,7 +7521,7 @@
         "muskets": false
       },
       "ai_idle_turns": 13,
-      "wanted_goods": 15,
+      "wanted_goods": "muskets",
       "desired_defenders": 0,
       "turns_since_ship": 47,
       "colony_changed": 336,
@@ -7783,7 +7783,7 @@
         "muskets": false
       },
       "ai_idle_turns": 28,
-      "wanted_goods": -1,
+      "wanted_goods": "None",
       "desired_defenders": 0,
       "turns_since_ship": 23,
       "colony_changed": 2307,
@@ -8045,7 +8045,7 @@
         "muskets": false
       },
       "ai_idle_turns": 2,
-      "wanted_goods": 15,
+      "wanted_goods": "muskets",
       "desired_defenders": 2,
       "turns_since_ship": 0,
       "colony_changed": 281,
@@ -8307,7 +8307,7 @@
         "muskets": false
       },
       "ai_idle_turns": 19,
-      "wanted_goods": 15,
+      "wanted_goods": "muskets",
       "desired_defenders": 0,
       "turns_since_ship": 50,
       "colony_changed": 273,
@@ -8569,7 +8569,7 @@
         "muskets": false
       },
       "ai_idle_turns": 27,
-      "wanted_goods": -1,
+      "wanted_goods": "None",
       "desired_defenders": 0,
       "turns_since_ship": 25,
       "colony_changed": 4353,
@@ -8831,7 +8831,7 @@
         "muskets": false
       },
       "ai_idle_turns": 2,
-      "wanted_goods": -1,
+      "wanted_goods": "None",
       "desired_defenders": 0,
       "turns_since_ship": 28,
       "colony_changed": 281,
@@ -9093,7 +9093,7 @@
         "muskets": false
       },
       "ai_idle_turns": 9,
-      "wanted_goods": 8,
+      "wanted_goods": "horses",
       "desired_defenders": 0,
       "turns_since_ship": 12,
       "colony_changed": 17,
@@ -9355,7 +9355,7 @@
         "muskets": false
       },
       "ai_idle_turns": 7,
-      "wanted_goods": 15,
+      "wanted_goods": "muskets",
       "desired_defenders": 1,
       "turns_since_ship": 22,
       "colony_changed": 4384,
@@ -9617,7 +9617,7 @@
         "muskets": false
       },
       "ai_idle_turns": 5,
-      "wanted_goods": 15,
+      "wanted_goods": "muskets",
       "desired_defenders": 0,
       "turns_since_ship": 0,
       "colony_changed": 2081,
@@ -23769,7 +23769,7 @@
     ],
     "white_box_x": 33,
     "white_box_y": 19,
-    "zoom_level": 0,
+    "zoom_level": "100%",
     "viewport_x": 34,
     "viewport_y": 20
   },

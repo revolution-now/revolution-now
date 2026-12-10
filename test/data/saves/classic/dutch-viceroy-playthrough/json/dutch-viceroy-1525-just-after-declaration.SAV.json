@@ -64,11 +64,11 @@
       "hint_ship_valuable": false,
       "hint_ship_in_colony": false
     },
-    "america_map": 0,
+    "america_map": "Random map",
     "year": 1525,
     "season": "spring",
     "turn": 33,
-    "tile_selection_mode": 1,
+    "tile_selection_mode": "View mode",
     "active_unit": -1,
     "nation_turn": "Netherlands",
     "curr_nation_map_view": "Netherlands",
@@ -83,31 +83,31 @@
     "year_high": 15,
     "year_low": 25,
     "founding_father": [
-      -1,
-      -1,
-      -1,
-      -1,
-      -1,
-      0,
-      -1,
-      -1,
-      -1,
-      -1,
-      3,
-      -1,
-      3,
-      3,
-      -1,
-      -1,
-      3,
-      -1,
-      -1,
-      3,
-      -1,
-      -1,
-      -1,
-      -1,
-      -1
+      "None",
+      "None",
+      "None",
+      "None",
+      "None",
+      "England",
+      "None",
+      "None",
+      "None",
+      "None",
+      "Netherlands",
+      "None",
+      "Netherlands",
+      "Netherlands",
+      "None",
+      "None",
+      "Netherlands",
+      "None",
+      "None",
+      "Netherlands",
+      "None",
+      "None",
+      "None",
+      "None",
+      "None"
     ],
     "game_in_progress": 1,
     "human_turn_active": 1,
@@ -209,22 +209,22 @@
     {
       "map_center_x": 0,
       "map_center_y": 0,
-      "zoom": 0
+      "zoom": "100%"
     },
     {
       "map_center_x": 0,
       "map_center_y": 0,
-      "zoom": 0
+      "zoom": "100%"
     },
     {
       "map_center_x": 0,
       "map_center_y": 0,
-      "zoom": 0
+      "zoom": "100%"
     },
     {
       "map_center_x": 41,
       "map_center_y": 31,
-      "zoom": 0
+      "zoom": "100%"
     }
   ],
   "COLONY": [
@@ -447,7 +447,7 @@
         "muskets": false
       },
       "ai_idle_turns": 0,
-      "wanted_goods": -1,
+      "wanted_goods": "None",
       "desired_defenders": 0,
       "turns_since_ship": 0,
       "colony_changed": 197,
@@ -709,7 +709,7 @@
         "muskets": false
       },
       "ai_idle_turns": 9,
-      "wanted_goods": 15,
+      "wanted_goods": "muskets",
       "desired_defenders": 0,
       "turns_since_ship": 1,
       "colony_changed": 144,
@@ -971,7 +971,7 @@
         "muskets": false
       },
       "ai_idle_turns": 0,
-      "wanted_goods": 15,
+      "wanted_goods": "muskets",
       "desired_defenders": 1,
       "turns_since_ship": 23,
       "colony_changed": 81,
@@ -1233,7 +1233,7 @@
         "muskets": false
       },
       "ai_idle_turns": 16,
-      "wanted_goods": 15,
+      "wanted_goods": "muskets",
       "desired_defenders": 0,
       "turns_since_ship": 1,
       "colony_changed": 49,
@@ -1495,7 +1495,7 @@
         "muskets": false
       },
       "ai_idle_turns": 6,
-      "wanted_goods": 8,
+      "wanted_goods": "horses",
       "desired_defenders": 0,
       "turns_since_ship": 9,
       "colony_changed": 17,
@@ -1757,7 +1757,7 @@
         "muskets": false
       },
       "ai_idle_turns": 0,
-      "wanted_goods": -1,
+      "wanted_goods": "None",
       "desired_defenders": 0,
       "turns_since_ship": 0,
       "colony_changed": 17,
@@ -2019,7 +2019,7 @@
         "muskets": false
       },
       "ai_idle_turns": 3,
-      "wanted_goods": 8,
+      "wanted_goods": "horses",
       "desired_defenders": 0,
       "turns_since_ship": 3,
       "colony_changed": 17,
@@ -14395,7 +14395,7 @@
     ],
     "white_box_x": 44,
     "white_box_y": 32,
-    "zoom_level": 0,
+    "zoom_level": "100%",
     "viewport_x": 44,
     "viewport_y": 32
   },

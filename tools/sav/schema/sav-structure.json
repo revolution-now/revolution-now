@@ -411,6 +411,43 @@
             "Not shown": "00 00",
             "Flashing": "01 00"
         },
+        "america_map_type":
+        {
+            "Random map": "00 00",
+            "America": "01 00"
+        },
+        "tile_selection_mode_type":
+        {
+            "Unit mode": "00 00",
+            "View mode": "01 00"
+        },
+        "zoom_level_type":
+        {
+            "100%": "00 00",
+            "50%": "01 00",
+            "25%": "02 00",
+            "12.5%": "03 00"
+        },
+        "goods_type":
+        {
+            "food": "00",
+            "sugar": "01",
+            "tobacco": "02",
+            "cotton": "03",
+            "furs": "04",
+            "lumber": "05",
+            "ore": "06",
+            "silver": "07",
+            "horses": "08",
+            "rum": "09",
+            "cigars": "0A",
+            "cloth": "0B",
+            "coats": "0C",
+            "goods": "0D",
+            "tools": "0E",
+            "muskets": "0F",
+            "None": "FF"
+        },
         "yes_no_byte":
         {
             "no": "00",
@@ -608,11 +645,11 @@
                     "hint_ship_in_colony": {"size": 1, "type": "bit_bool", "__hint": "Message about cargo the first time a ship arrives in a colony."}
                 }
             },
-            "america_map": {"size": 2, "type": "int"},
+            "america_map": {"size": 2, "type": "america_map_type"},
             "year": {"size": 2, "type": "uint"},
             "season": {"size": 2, "type": "season_type"},
             "turn": {"size": 2, "type": "uint"},
-            "tile_selection_mode": {"size": 2, "type": "int"},
+            "tile_selection_mode": {"size": 2, "type": "tile_selection_mode_type"},
             "active_unit": {"size": 2, "type": "int", "__hint": "index of an active unit in UNITs section, or -1 if none."},
             "nation_turn": {"size": 2, "type": "nation_2byte_type"},
             "curr_nation_map_view": {"size": 2, "type": "nation_2byte_type"},
@@ -626,7 +663,7 @@
             "difficulty": {"size": 1, "type": "difficulty_type"},
             "year_high": {"size": 1, "type": "int", "__hint": "Political event state before independence; century of declaration afterwards."},
             "year_low": {"size": 1, "type": "int", "__hint": "Political event state before independence; year within century of declaration afterwards."},
-            "founding_father": {"size": 1, "type": "int", "cols": 25, "__hint": "Owning nation for each Founding Father."},
+            "founding_father": {"size": 1, "type": "nation_type", "cols": 25, "__hint": "Owning nation for each Founding Father."},
             "game_in_progress": {"size": 2, "type": "int"},
             "human_turn_active": {"size": 2, "type": "int"},
             "end_of_turn_sign": {"size": 2, "type": "end_of_turn_sign_type"},
@@ -752,7 +789,7 @@
             "__key_order": ["map_center_x", "map_center_y", "zoom"],
             "map_center_x": {"size": 2, "type": "int"},
             "map_center_y": {"size": 2, "type": "int"},
-            "zoom": {"size": 2, "type": "int"}
+            "zoom": {"size": 2, "type": "zoom_level_type"}
         }
     },
     "COLONY":
@@ -953,7 +990,7 @@
                 }
             },
             "ai_idle_turns": {"size": 1, "type": "int"},
-            "wanted_goods": {"size": 1, "type": "int"},
+            "wanted_goods": {"size": 1, "type": "goods_type"},
             "desired_defenders": {"size": 1, "type": "int"},
             "turns_since_ship": {"size": 1, "type": "int"},
             "colony_changed": {"size": 2, "type": "int"},
@@ -1735,7 +1772,7 @@
             "tribe_region_strength": {"size": 1, "type": "uint", "count": 8, "cols": 16},
             "white_box_x": {"size": 2, "type": "uint", "__hint": "white selector square x (though it is not always visible)."},
             "white_box_y": {"size": 2, "type": "uint", "__hint": "white selector square y (though it is not always visible)."},
-            "zoom_level": {"size": 2, "type": "int"},
+            "zoom_level": {"size": 2, "type": "zoom_level_type"},
             "viewport_x": {"size": 2, "type": "uint"},
             "viewport_y": {"size": 2, "type": "uint"}
         }
