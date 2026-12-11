@@ -299,9 +299,9 @@ TEST_CASE( "[teaching] evolve_teachers" ) {
       .teachers = {
         { .teacher_unit_id = teacher1,
           .action          = TeacherAction::taught_unit{
-                     .taught_id = UnitId{ 1 },
-                     .from_type = e_unit_type::petty_criminal,
-                     .to_type   = e_unit_type::indentured_servant } } } };
+            .taught_id = UnitId{ 1 },
+            .from_type = e_unit_type::petty_criminal,
+            .to_type   = e_unit_type::indentured_servant } } } };
     REQUIRE( f() == expected );
     REQUIRE( colony.teachers == TM{ { teacher1, 0 } } );
     // Second round goes to free colonist.
@@ -319,9 +319,9 @@ TEST_CASE( "[teaching] evolve_teachers" ) {
       .teachers = {
         { .teacher_unit_id = teacher1,
           .action          = TeacherAction::taught_unit{
-                     .taught_id = UnitId{ 1 },
-                     .from_type = e_unit_type::indentured_servant,
-                     .to_type   = e_unit_type::free_colonist } } } };
+            .taught_id = UnitId{ 1 },
+            .from_type = e_unit_type::indentured_servant,
+            .to_type   = e_unit_type::free_colonist } } } };
     REQUIRE( f() == expected );
     REQUIRE( colony.teachers == TM{ { teacher1, 0 } } );
     // Third round goes to master carpenter.
@@ -339,9 +339,9 @@ TEST_CASE( "[teaching] evolve_teachers" ) {
       .teachers = {
         { .teacher_unit_id = teacher1,
           .action          = TeacherAction::taught_unit{
-                     .taught_id = UnitId{ 1 },
-                     .from_type = e_unit_type::free_colonist,
-                     .to_type   = e_unit_type::master_carpenter } } } };
+            .taught_id = UnitId{ 1 },
+            .from_type = e_unit_type::free_colonist,
+            .to_type   = e_unit_type::master_carpenter } } } };
     REQUIRE( f() == expected );
     REQUIRE( colony.teachers == TM{ { teacher1, 0 } } );
     // Last round does nothing.
@@ -449,9 +449,9 @@ TEST_CASE( "[teaching] evolve_teachers" ) {
                 .to_type   = e_unit_type::master_carpenter } },
         { .teacher_unit_id = teacher2,
           .action          = TeacherAction::taught_unit{
-                     .taught_id = teachable1,
-                     .from_type = e_unit_type::free_colonist,
-                     .to_type   = e_unit_type::elder_statesman } } } };
+            .taught_id = teachable1,
+            .from_type = e_unit_type::free_colonist,
+            .to_type   = e_unit_type::elder_statesman } } } };
     // We want teachable3, teachable1, teachable2, and then it
     // takes from the back.
     expect_shuffle( W.rand(), { 2, 0, 1 } );

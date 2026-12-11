@@ -283,9 +283,9 @@ TEST_CASE( "[depletion] advance_depletion_state" ) {
   W.rand().EXPECT__bernoulli( .5 ).returns( true );
   W.rand().EXPECT__bernoulli( .5 ).returns( true );
   expected           = { DepletionEvent{
-              .tile          = { .x = 1, .y = 3 },
-              .resource_from = e_natural_resource::minerals,
-              .resource_to   = nothing } };
+    .tile          = { .x = 1, .y = 3 },
+    .resource_from = e_natural_resource::minerals,
+    .resource_to   = nothing } };
   expected_depletion = { .counters = {
                            { { .x = 3, .y = 1 }, 6 },
                            { { .x = 4, .y = 1 }, 2 },
@@ -301,9 +301,9 @@ TEST_CASE( "[depletion] advance_depletion_state" ) {
   W.rand().EXPECT__bernoulli( .5 ).returns( true );
   W.rand().EXPECT__bernoulli( .5 ).returns( true );
   expected           = { DepletionEvent{
-              .tile          = { .x = 3, .y = 2 },
-              .resource_from = e_natural_resource::silver,
-              .resource_to   = e_natural_resource::silver_depleted } };
+    .tile          = { .x = 3, .y = 2 },
+    .resource_from = e_natural_resource::silver,
+    .resource_to   = e_natural_resource::silver_depleted } };
   expected_depletion = { .counters = {
                            { { .x = 3, .y = 1 }, 6 },
                            { { .x = 4, .y = 1 }, 2 },

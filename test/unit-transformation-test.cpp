@@ -96,23 +96,23 @@ TEST_CASE(
   res      = possible_unit_transformations( comp, comms );
   expected = {
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/e_unit_type::free_colonist,
-                      /*inventory=*/{} )
-                      .value(),
+      .new_comp         = UnitComposition::create(
+                              /*type=*/e_unit_type::free_colonist,
+                              /*inventory=*/{} )
+                              .value(),
       .modifier_deltas  = {},
       .commodity_deltas = {},
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::missionary,
-                          e_unit_type::free_colonist )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::blessing,
-                              e_unit_type_modifier_delta::add } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/UnitType::create(
+                                 e_unit_type::missionary,
+                                 e_unit_type::free_colonist )
+                                 .value(),
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::blessing,
+                             e_unit_type_modifier_delta::add } },
       .commodity_deltas = {},
     } };
   sort_by_new_type( res );
@@ -125,22 +125,22 @@ TEST_CASE(
   res      = possible_unit_transformations( comp, comms );
   expected = {
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/e_unit_type::free_colonist,
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::blessing,
-                              e_unit_type_modifier_delta::del } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/e_unit_type::free_colonist,
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::blessing,
+                             e_unit_type_modifier_delta::del } },
       .commodity_deltas = {},
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::missionary,
-                          e_unit_type::free_colonist )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
+      .new_comp         = UnitComposition::create(
+                              /*type=*/UnitType::create(
+                                  e_unit_type::missionary,
+                                  e_unit_type::free_colonist )
+                                  .value(),
+                              /*inventory=*/{} )
+                              .value(),
       .modifier_deltas  = {},
       .commodity_deltas = {},
     } };
@@ -154,19 +154,19 @@ TEST_CASE(
   res      = possible_unit_transformations( comp, comms );
   expected = {
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/e_unit_type::jesuit_colonist,
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::blessing,
-                              e_unit_type_modifier_delta::del } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/e_unit_type::jesuit_colonist,
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::blessing,
+                             e_unit_type_modifier_delta::del } },
       .commodity_deltas = {},
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/e_unit_type::jesuit_missionary,
-                      /*inventory=*/{} )
-                      .value(),
+      .new_comp         = UnitComposition::create(
+                              /*type=*/e_unit_type::jesuit_missionary,
+                              /*inventory=*/{} )
+                              .value(),
       .modifier_deltas  = {},
       .commodity_deltas = {},
     } };
@@ -176,47 +176,47 @@ TEST_CASE(
            FmtVerticalJsonList{ expected } );
 
   // Pioneer/indentured_servant with 100 tools.
-  comp = UnitComposition::create(
-             UnitType::create( e_unit_type::pioneer,
-                               e_unit_type::indentured_servant )
-                 .value(),
-             /*inventory=*/{ { e_unit_inventory::tools, 100 } } )
-             .value();
+  comp     = UnitComposition::create(
+                 UnitType::create( e_unit_type::pioneer,
+                                   e_unit_type::indentured_servant )
+                     .value(),
+                 /*inventory=*/{ { e_unit_inventory::tools, 100 } } )
+                 .value();
   res      = possible_unit_transformations( comp, comms );
   expected = {
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/e_unit_type::indentured_servant,
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::tools,
-                              e_unit_type_modifier_delta::del } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/e_unit_type::indentured_servant,
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::tools,
+                             e_unit_type_modifier_delta::del } },
       .commodity_deltas = { { e_commodity::tools, 100 } },
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::pioneer,
-                          e_unit_type::indentured_servant )
-                          .value(),
-                      /*inventory=*/{ { e_unit_inventory::tools,
-                                        100 } } )
-                      .value(),
+      .new_comp         = UnitComposition::create(
+                              /*type=*/UnitType::create(
+                                  e_unit_type::pioneer,
+                                  e_unit_type::indentured_servant )
+                                  .value(),
+                              /*inventory=*/{ { e_unit_inventory::tools,
+                                                100 } } )
+                              .value(),
       .modifier_deltas  = {},
       .commodity_deltas = {},
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::missionary,
-                          e_unit_type::indentured_servant )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::blessing,
-                              e_unit_type_modifier_delta::add },
-                            { e_unit_type_modifier::tools,
-                              e_unit_type_modifier_delta::del } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/UnitType::create(
+                                 e_unit_type::missionary,
+                                 e_unit_type::indentured_servant )
+                                 .value(),
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::blessing,
+                             e_unit_type_modifier_delta::add },
+                           { e_unit_type_modifier::tools,
+                             e_unit_type_modifier_delta::del } },
       .commodity_deltas = { { e_commodity::tools, 100 } },
     } };
   sort_by_new_type( res );
@@ -225,21 +225,21 @@ TEST_CASE(
            FmtVerticalJsonList{ expected } );
 
   // Hardy Pioneer with 80 tools.
-  comp = UnitComposition::create(
-             UnitType::create( e_unit_type::hardy_pioneer,
-                               e_unit_type::hardy_colonist )
-                 .value(),
-             /*inventory=*/{ { e_unit_inventory::tools, 80 } } )
-             .value();
+  comp     = UnitComposition::create(
+                 UnitType::create( e_unit_type::hardy_pioneer,
+                                   e_unit_type::hardy_colonist )
+                     .value(),
+                 /*inventory=*/{ { e_unit_inventory::tools, 80 } } )
+                 .value();
   res      = possible_unit_transformations( comp, comms );
   expected = {
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/e_unit_type::hardy_colonist,
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::tools,
-                              e_unit_type_modifier_delta::del } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/e_unit_type::hardy_colonist,
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::tools,
+                             e_unit_type_modifier_delta::del } },
       .commodity_deltas = { { e_commodity::tools, 80 } },
     },
     UnitTransformation{
@@ -255,17 +255,17 @@ TEST_CASE(
       .commodity_deltas = {},
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::missionary,
-                          e_unit_type::hardy_colonist )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::blessing,
-                              e_unit_type_modifier_delta::add },
-                            { e_unit_type_modifier::tools,
-                              e_unit_type_modifier_delta::del } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/UnitType::create(
+                                 e_unit_type::missionary,
+                                 e_unit_type::hardy_colonist )
+                                 .value(),
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::blessing,
+                             e_unit_type_modifier_delta::add },
+                           { e_unit_type_modifier::tools,
+                             e_unit_type_modifier_delta::del } },
       .commodity_deltas = { { e_commodity::tools, 80 } },
     } };
   sort_by_new_type( res );
@@ -277,37 +277,37 @@ TEST_CASE(
   res      = possible_unit_transformations( comp, comms );
   expected = {
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/e_unit_type::free_colonist,
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::muskets,
-                              e_unit_type_modifier_delta::del } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/e_unit_type::free_colonist,
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::muskets,
+                             e_unit_type_modifier_delta::del } },
       .commodity_deltas = { { e_commodity::muskets, 50 } },
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::soldier,
-                          e_unit_type::free_colonist )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
+      .new_comp         = UnitComposition::create(
+                              /*type=*/UnitType::create(
+                                  e_unit_type::soldier,
+                                  e_unit_type::free_colonist )
+                                  .value(),
+                              /*inventory=*/{} )
+                              .value(),
       .modifier_deltas  = {},
       .commodity_deltas = {},
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::missionary,
-                          e_unit_type::free_colonist )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::blessing,
-                              e_unit_type_modifier_delta::add },
-                            { e_unit_type_modifier::muskets,
-                              e_unit_type_modifier_delta::del } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/UnitType::create(
+                                 e_unit_type::missionary,
+                                 e_unit_type::free_colonist )
+                                 .value(),
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::blessing,
+                             e_unit_type_modifier_delta::add },
+                           { e_unit_type_modifier::muskets,
+                             e_unit_type_modifier_delta::del } },
       .commodity_deltas = { { e_commodity::muskets, 50 } },
     } };
   sort_by_new_type( res );
@@ -323,37 +323,37 @@ TEST_CASE(
   res      = possible_unit_transformations( comp, comms );
   expected = {
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/e_unit_type::petty_criminal,
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::muskets,
-                              e_unit_type_modifier_delta::del } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/e_unit_type::petty_criminal,
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::muskets,
+                             e_unit_type_modifier_delta::del } },
       .commodity_deltas = { { e_commodity::muskets, 50 } },
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::soldier,
-                          e_unit_type::petty_criminal )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
+      .new_comp         = UnitComposition::create(
+                              /*type=*/UnitType::create(
+                                  e_unit_type::soldier,
+                                  e_unit_type::petty_criminal )
+                                  .value(),
+                              /*inventory=*/{} )
+                              .value(),
       .modifier_deltas  = {},
       .commodity_deltas = {},
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::missionary,
-                          e_unit_type::petty_criminal )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::blessing,
-                              e_unit_type_modifier_delta::add },
-                            { e_unit_type_modifier::muskets,
-                              e_unit_type_modifier_delta::del } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/UnitType::create(
+                                 e_unit_type::missionary,
+                                 e_unit_type::petty_criminal )
+                                 .value(),
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::blessing,
+                             e_unit_type_modifier_delta::add },
+                           { e_unit_type_modifier::muskets,
+                             e_unit_type_modifier_delta::del } },
       .commodity_deltas = { { e_commodity::muskets, 50 } },
     } };
   sort_by_new_type( res );
@@ -366,93 +366,93 @@ TEST_CASE(
   res      = possible_unit_transformations( comp, comms );
   expected = {
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::missionary,
-                          e_unit_type::veteran_colonist )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::blessing,
-                              e_unit_type_modifier_delta::add },
-                            { e_unit_type_modifier::horses,
-                              e_unit_type_modifier_delta::del },
-                            { e_unit_type_modifier::muskets,
-                              e_unit_type_modifier_delta::del } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/UnitType::create(
+                                 e_unit_type::missionary,
+                                 e_unit_type::veteran_colonist )
+                                 .value(),
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::blessing,
+                             e_unit_type_modifier_delta::add },
+                           { e_unit_type_modifier::horses,
+                             e_unit_type_modifier_delta::del },
+                           { e_unit_type_modifier::muskets,
+                             e_unit_type_modifier_delta::del } },
       .commodity_deltas = { { e_commodity::horses, 50 },
                             { e_commodity::muskets, 50 } },
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::scout,
-                          e_unit_type::veteran_colonist )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::muskets,
-                              e_unit_type_modifier_delta::del } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/UnitType::create(
+                                 e_unit_type::scout,
+                                 e_unit_type::veteran_colonist )
+                                 .value(),
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::muskets,
+                             e_unit_type_modifier_delta::del } },
       .commodity_deltas = { { e_commodity::muskets, 50 } },
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/e_unit_type::veteran_colonist,
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::horses,
-                              e_unit_type_modifier_delta::del },
-                            { e_unit_type_modifier::muskets,
-                              e_unit_type_modifier_delta::del } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/e_unit_type::veteran_colonist,
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::horses,
+                             e_unit_type_modifier_delta::del },
+                           { e_unit_type_modifier::muskets,
+                             e_unit_type_modifier_delta::del } },
       .commodity_deltas = { { e_commodity::horses, 50 },
                             { e_commodity::muskets, 50 } },
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::veteran_soldier,
-                          e_unit_type::veteran_colonist )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::horses,
-                              e_unit_type_modifier_delta::del } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/UnitType::create(
+                                 e_unit_type::veteran_soldier,
+                                 e_unit_type::veteran_colonist )
+                                 .value(),
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::horses,
+                             e_unit_type_modifier_delta::del } },
       .commodity_deltas = { { e_commodity::horses, 50 } },
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::veteran_dragoon,
-                          e_unit_type::veteran_colonist )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
+      .new_comp         = UnitComposition::create(
+                              /*type=*/UnitType::create(
+                                  e_unit_type::veteran_dragoon,
+                                  e_unit_type::veteran_colonist )
+                                  .value(),
+                              /*inventory=*/{} )
+                              .value(),
       .modifier_deltas  = {},
       .commodity_deltas = {},
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::continental_army,
-                          e_unit_type::veteran_colonist )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::independence,
-                              e_unit_type_modifier_delta::add },
-                            { e_unit_type_modifier::horses,
-                              e_unit_type_modifier_delta::del } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/UnitType::create(
+                                 e_unit_type::continental_army,
+                                 e_unit_type::veteran_colonist )
+                                 .value(),
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::independence,
+                             e_unit_type_modifier_delta::add },
+                           { e_unit_type_modifier::horses,
+                             e_unit_type_modifier_delta::del } },
       .commodity_deltas = { { e_commodity::horses, 50 } },
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::continental_cavalry,
-                          e_unit_type::veteran_colonist )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::independence,
-                              e_unit_type_modifier_delta::add } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/UnitType::create(
+                                 e_unit_type::continental_cavalry,
+                                 e_unit_type::veteran_colonist )
+                                 .value(),
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::independence,
+                             e_unit_type_modifier_delta::add } },
       .commodity_deltas = {},
     },
   };
@@ -479,75 +479,75 @@ TEST_CASE(
   res      = possible_unit_transformations( comp, comms );
   expected = {
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/e_unit_type::free_colonist,
-                      /*inventory=*/{} )
-                      .value(),
+      .new_comp         = UnitComposition::create(
+                              /*type=*/e_unit_type::free_colonist,
+                              /*inventory=*/{} )
+                              .value(),
       .modifier_deltas  = {},
       .commodity_deltas = {},
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::soldier,
-                          e_unit_type::free_colonist )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::muskets,
-                              e_unit_type_modifier_delta::add } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/UnitType::create(
+                                 e_unit_type::soldier,
+                                 e_unit_type::free_colonist )
+                                 .value(),
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::muskets,
+                             e_unit_type_modifier_delta::add } },
       .commodity_deltas = { { e_commodity::muskets, -50 } },
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::dragoon,
-                          e_unit_type::free_colonist )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::muskets,
-                              e_unit_type_modifier_delta::add },
-                            { e_unit_type_modifier::horses,
-                              e_unit_type_modifier_delta::add } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/UnitType::create(
+                                 e_unit_type::dragoon,
+                                 e_unit_type::free_colonist )
+                                 .value(),
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::muskets,
+                             e_unit_type_modifier_delta::add },
+                           { e_unit_type_modifier::horses,
+                             e_unit_type_modifier_delta::add } },
       .commodity_deltas = { { e_commodity::muskets, -50 },
                             { e_commodity::horses, -50 } },
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::pioneer,
-                          e_unit_type::free_colonist )
-                          .value(),
-                      /*inventory=*/{ { e_unit_inventory::tools,
-                                        100 } } )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::tools,
-                              e_unit_type_modifier_delta::add } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/UnitType::create(
+                                 e_unit_type::pioneer,
+                                 e_unit_type::free_colonist )
+                                 .value(),
+                             /*inventory=*/{ { e_unit_inventory::tools,
+                                               100 } } )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::tools,
+                             e_unit_type_modifier_delta::add } },
       .commodity_deltas = { { e_commodity::tools, -100 } },
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::missionary,
-                          e_unit_type::free_colonist )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::blessing,
-                              e_unit_type_modifier_delta::add } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/UnitType::create(
+                                 e_unit_type::missionary,
+                                 e_unit_type::free_colonist )
+                                 .value(),
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::blessing,
+                             e_unit_type_modifier_delta::add } },
       .commodity_deltas = {},
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::scout,
-                          e_unit_type::free_colonist )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::horses,
-                              e_unit_type_modifier_delta::add } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/UnitType::create(
+                                 e_unit_type::scout,
+                                 e_unit_type::free_colonist )
+                                 .value(),
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::horses,
+                             e_unit_type_modifier_delta::add } },
       .commodity_deltas = { { e_commodity::horses, -50 } },
     },
   };
@@ -561,83 +561,83 @@ TEST_CASE(
   res      = possible_unit_transformations( comp, comms );
   expected = {
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/e_unit_type::free_colonist,
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::blessing,
-                              e_unit_type_modifier_delta::del } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/e_unit_type::free_colonist,
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::blessing,
+                             e_unit_type_modifier_delta::del } },
       .commodity_deltas = {},
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::soldier,
-                          e_unit_type::free_colonist )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::blessing,
-                              e_unit_type_modifier_delta::del },
-                            { e_unit_type_modifier::muskets,
-                              e_unit_type_modifier_delta::add } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/UnitType::create(
+                                 e_unit_type::soldier,
+                                 e_unit_type::free_colonist )
+                                 .value(),
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::blessing,
+                             e_unit_type_modifier_delta::del },
+                           { e_unit_type_modifier::muskets,
+                             e_unit_type_modifier_delta::add } },
       .commodity_deltas = { { e_commodity::muskets, -50 } },
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::dragoon,
-                          e_unit_type::free_colonist )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::muskets,
-                              e_unit_type_modifier_delta::add },
-                            { e_unit_type_modifier::blessing,
-                              e_unit_type_modifier_delta::del },
-                            { e_unit_type_modifier::horses,
-                              e_unit_type_modifier_delta::add } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/UnitType::create(
+                                 e_unit_type::dragoon,
+                                 e_unit_type::free_colonist )
+                                 .value(),
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::muskets,
+                             e_unit_type_modifier_delta::add },
+                           { e_unit_type_modifier::blessing,
+                             e_unit_type_modifier_delta::del },
+                           { e_unit_type_modifier::horses,
+                             e_unit_type_modifier_delta::add } },
       .commodity_deltas = { { e_commodity::muskets, -50 },
                             { e_commodity::horses, -50 } },
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::pioneer,
-                          e_unit_type::free_colonist )
-                          .value(),
-                      /*inventory=*/{ { e_unit_inventory::tools,
-                                        100 } } )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::blessing,
-                              e_unit_type_modifier_delta::del },
-                            { e_unit_type_modifier::tools,
-                              e_unit_type_modifier_delta::add } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/UnitType::create(
+                                 e_unit_type::pioneer,
+                                 e_unit_type::free_colonist )
+                                 .value(),
+                             /*inventory=*/{ { e_unit_inventory::tools,
+                                               100 } } )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::blessing,
+                             e_unit_type_modifier_delta::del },
+                           { e_unit_type_modifier::tools,
+                             e_unit_type_modifier_delta::add } },
       .commodity_deltas = { { e_commodity::tools, -100 } },
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::missionary,
-                          e_unit_type::free_colonist )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
+      .new_comp         = UnitComposition::create(
+                              /*type=*/UnitType::create(
+                                  e_unit_type::missionary,
+                                  e_unit_type::free_colonist )
+                                  .value(),
+                              /*inventory=*/{} )
+                              .value(),
       .modifier_deltas  = {},
       .commodity_deltas = {},
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::scout,
-                          e_unit_type::free_colonist )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::blessing,
-                              e_unit_type_modifier_delta::del },
-                            { e_unit_type_modifier::horses,
-                              e_unit_type_modifier_delta::add } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/UnitType::create(
+                                 e_unit_type::scout,
+                                 e_unit_type::free_colonist )
+                                 .value(),
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::blessing,
+                             e_unit_type_modifier_delta::del },
+                           { e_unit_type_modifier::horses,
+                             e_unit_type_modifier_delta::add } },
       .commodity_deltas = { { e_commodity::horses, -50 } },
     },
   };
@@ -651,83 +651,83 @@ TEST_CASE(
   res      = possible_unit_transformations( comp, comms );
   expected = {
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/e_unit_type::jesuit_colonist,
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::blessing,
-                              e_unit_type_modifier_delta::del } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/e_unit_type::jesuit_colonist,
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::blessing,
+                             e_unit_type_modifier_delta::del } },
       .commodity_deltas = {},
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::soldier,
-                          e_unit_type::jesuit_colonist )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::blessing,
-                              e_unit_type_modifier_delta::del },
-                            { e_unit_type_modifier::muskets,
-                              e_unit_type_modifier_delta::add } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/UnitType::create(
+                                 e_unit_type::soldier,
+                                 e_unit_type::jesuit_colonist )
+                                 .value(),
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::blessing,
+                             e_unit_type_modifier_delta::del },
+                           { e_unit_type_modifier::muskets,
+                             e_unit_type_modifier_delta::add } },
       .commodity_deltas = { { e_commodity::muskets, -50 } },
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::dragoon,
-                          e_unit_type::jesuit_colonist )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::muskets,
-                              e_unit_type_modifier_delta::add },
-                            { e_unit_type_modifier::blessing,
-                              e_unit_type_modifier_delta::del },
-                            { e_unit_type_modifier::horses,
-                              e_unit_type_modifier_delta::add } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/UnitType::create(
+                                 e_unit_type::dragoon,
+                                 e_unit_type::jesuit_colonist )
+                                 .value(),
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::muskets,
+                             e_unit_type_modifier_delta::add },
+                           { e_unit_type_modifier::blessing,
+                             e_unit_type_modifier_delta::del },
+                           { e_unit_type_modifier::horses,
+                             e_unit_type_modifier_delta::add } },
       .commodity_deltas = { { e_commodity::muskets, -50 },
                             { e_commodity::horses, -50 } },
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::pioneer,
-                          e_unit_type::jesuit_colonist )
-                          .value(),
-                      /*inventory=*/{ { e_unit_inventory::tools,
-                                        100 } } )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::blessing,
-                              e_unit_type_modifier_delta::del },
-                            { e_unit_type_modifier::tools,
-                              e_unit_type_modifier_delta::add } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/UnitType::create(
+                                 e_unit_type::pioneer,
+                                 e_unit_type::jesuit_colonist )
+                                 .value(),
+                             /*inventory=*/{ { e_unit_inventory::tools,
+                                               100 } } )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::blessing,
+                             e_unit_type_modifier_delta::del },
+                           { e_unit_type_modifier::tools,
+                             e_unit_type_modifier_delta::add } },
       .commodity_deltas = { { e_commodity::tools, -100 } },
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::jesuit_missionary,
-                          e_unit_type::jesuit_colonist )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
+      .new_comp         = UnitComposition::create(
+                              /*type=*/UnitType::create(
+                                  e_unit_type::jesuit_missionary,
+                                  e_unit_type::jesuit_colonist )
+                                  .value(),
+                              /*inventory=*/{} )
+                              .value(),
       .modifier_deltas  = {},
       .commodity_deltas = {},
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::scout,
-                          e_unit_type::jesuit_colonist )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::blessing,
-                              e_unit_type_modifier_delta::del },
-                            { e_unit_type_modifier::horses,
-                              e_unit_type_modifier_delta::add } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/UnitType::create(
+                                 e_unit_type::scout,
+                                 e_unit_type::jesuit_colonist )
+                                 .value(),
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::blessing,
+                             e_unit_type_modifier_delta::del },
+                           { e_unit_type_modifier::horses,
+                             e_unit_type_modifier_delta::add } },
       .commodity_deltas = { { e_commodity::horses, -50 } },
     },
   };
@@ -737,21 +737,21 @@ TEST_CASE(
            FmtVerticalJsonList{ expected } );
 
   // Pioneer/indentured_servant with 100 tools.
-  comp = UnitComposition::create(
-             UnitType::create( e_unit_type::pioneer,
-                               e_unit_type::indentured_servant )
-                 .value(),
-             /*inventory=*/{ { e_unit_inventory::tools, 100 } } )
-             .value();
+  comp     = UnitComposition::create(
+                 UnitType::create( e_unit_type::pioneer,
+                                   e_unit_type::indentured_servant )
+                     .value(),
+                 /*inventory=*/{ { e_unit_inventory::tools, 100 } } )
+                 .value();
   res      = possible_unit_transformations( comp, comms );
   expected = {
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/e_unit_type::indentured_servant,
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::tools,
-                              e_unit_type_modifier_delta::del } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/e_unit_type::indentured_servant,
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::tools,
+                             e_unit_type_modifier_delta::del } },
       .commodity_deltas = { { e_commodity::tools, 100 } },
     },
     UnitTransformation{
@@ -763,10 +763,10 @@ TEST_CASE(
                   .value(),
               /*inventory=*/{} )
               .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::tools,
-                              e_unit_type_modifier_delta::del },
-                            { e_unit_type_modifier::muskets,
-                              e_unit_type_modifier_delta::add } },
+      .modifier_deltas = { { e_unit_type_modifier::tools,
+                             e_unit_type_modifier_delta::del },
+                           { e_unit_type_modifier::muskets,
+                             e_unit_type_modifier_delta::add } },
       .commodity_deltas = { { e_commodity::muskets, -50 },
                             { e_commodity::tools, 100 } },
     },
@@ -779,40 +779,40 @@ TEST_CASE(
                   .value(),
               /*inventory=*/{} )
               .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::tools,
-                              e_unit_type_modifier_delta::del },
-                            { e_unit_type_modifier::muskets,
-                              e_unit_type_modifier_delta::add },
-                            { e_unit_type_modifier::horses,
-                              e_unit_type_modifier_delta::add } },
+      .modifier_deltas = { { e_unit_type_modifier::tools,
+                             e_unit_type_modifier_delta::del },
+                           { e_unit_type_modifier::muskets,
+                             e_unit_type_modifier_delta::add },
+                           { e_unit_type_modifier::horses,
+                             e_unit_type_modifier_delta::add } },
       .commodity_deltas = { { e_commodity::muskets, -50 },
                             { e_commodity::tools, 100 },
                             { e_commodity::horses, -50 } },
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::pioneer,
-                          e_unit_type::indentured_servant )
-                          .value(),
-                      /*inventory=*/{ { e_unit_inventory::tools,
-                                        100 } } )
-                      .value(),
+      .new_comp         = UnitComposition::create(
+                              /*type=*/UnitType::create(
+                                  e_unit_type::pioneer,
+                                  e_unit_type::indentured_servant )
+                                  .value(),
+                              /*inventory=*/{ { e_unit_inventory::tools,
+                                                100 } } )
+                              .value(),
       .modifier_deltas  = {},
       .commodity_deltas = {},
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::missionary,
-                          e_unit_type::indentured_servant )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::blessing,
-                              e_unit_type_modifier_delta::add },
-                            { e_unit_type_modifier::tools,
-                              e_unit_type_modifier_delta::del } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/UnitType::create(
+                                 e_unit_type::missionary,
+                                 e_unit_type::indentured_servant )
+                                 .value(),
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::blessing,
+                             e_unit_type_modifier_delta::add },
+                           { e_unit_type_modifier::tools,
+                             e_unit_type_modifier_delta::del } },
       .commodity_deltas = { { e_commodity::tools, 100 } },
     },
     UnitTransformation{
@@ -840,12 +840,12 @@ TEST_CASE(
            FmtVerticalJsonList{ expected } );
 
   // Hardy Pioneer with 80 tools.
-  comp = UnitComposition::create(
-             UnitType::create( e_unit_type::hardy_pioneer,
-                               e_unit_type::hardy_colonist )
-                 .value(),
-             /*inventory=*/{ { e_unit_inventory::tools, 80 } } )
-             .value();
+  comp     = UnitComposition::create(
+                 UnitType::create( e_unit_type::hardy_pioneer,
+                                   e_unit_type::hardy_colonist )
+                     .value(),
+                 /*inventory=*/{ { e_unit_inventory::tools, 80 } } )
+                 .value();
   res      = possible_unit_transformations( comp, comms );
   expected = {
     UnitTransformation{
@@ -857,10 +857,10 @@ TEST_CASE(
                   .value(),
               /*inventory=*/{} )
               .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::tools,
-                              e_unit_type_modifier_delta::del },
-                            { e_unit_type_modifier::muskets,
-                              e_unit_type_modifier_delta::add } },
+      .modifier_deltas = { { e_unit_type_modifier::tools,
+                             e_unit_type_modifier_delta::del },
+                           { e_unit_type_modifier::muskets,
+                             e_unit_type_modifier_delta::add } },
       .commodity_deltas = { { e_commodity::muskets, -50 },
                             { e_commodity::tools, 80 } },
     },
@@ -873,28 +873,28 @@ TEST_CASE(
                   .value(),
               /*inventory=*/{} )
               .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::tools,
-                              e_unit_type_modifier_delta::del },
-                            { e_unit_type_modifier::muskets,
-                              e_unit_type_modifier_delta::add },
-                            { e_unit_type_modifier::horses,
-                              e_unit_type_modifier_delta::add } },
+      .modifier_deltas = { { e_unit_type_modifier::tools,
+                             e_unit_type_modifier_delta::del },
+                           { e_unit_type_modifier::muskets,
+                             e_unit_type_modifier_delta::add },
+                           { e_unit_type_modifier::horses,
+                             e_unit_type_modifier_delta::add } },
       .commodity_deltas = { { e_commodity::muskets, -50 },
                             { e_commodity::tools, 80 },
                             { e_commodity::horses, -50 } },
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::missionary,
-                          e_unit_type::hardy_colonist )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::blessing,
-                              e_unit_type_modifier_delta::add },
-                            { e_unit_type_modifier::tools,
-                              e_unit_type_modifier_delta::del } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/UnitType::create(
+                                 e_unit_type::missionary,
+                                 e_unit_type::hardy_colonist )
+                                 .value(),
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::blessing,
+                             e_unit_type_modifier_delta::add },
+                           { e_unit_type_modifier::tools,
+                             e_unit_type_modifier_delta::del } },
       .commodity_deltas = { { e_commodity::tools, 80 } },
     },
     UnitTransformation{
@@ -916,23 +916,23 @@ TEST_CASE(
                             { e_commodity::horses, -50 } },
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/e_unit_type::hardy_colonist,
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::tools,
-                              e_unit_type_modifier_delta::del } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/e_unit_type::hardy_colonist,
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::tools,
+                             e_unit_type_modifier_delta::del } },
       .commodity_deltas = { { e_commodity::tools, 80 } },
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::hardy_pioneer,
-                          e_unit_type::hardy_colonist )
-                          .value(),
-                      /*inventory=*/{ { e_unit_inventory::tools,
-                                        100 } } )
-                      .value(),
+      .new_comp         = UnitComposition::create(
+                              /*type=*/UnitType::create(
+                                  e_unit_type::hardy_pioneer,
+                                  e_unit_type::hardy_colonist )
+                                  .value(),
+                              /*inventory=*/{ { e_unit_inventory::tools,
+                                                100 } } )
+                              .value(),
       .modifier_deltas  = {},
       .commodity_deltas = { { e_commodity::tools, -20 } },
     },
@@ -946,80 +946,80 @@ TEST_CASE(
   res      = possible_unit_transformations( comp, comms );
   expected = {
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/e_unit_type::free_colonist,
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::muskets,
-                              e_unit_type_modifier_delta::del } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/e_unit_type::free_colonist,
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::muskets,
+                             e_unit_type_modifier_delta::del } },
       .commodity_deltas = { { e_commodity::muskets, 50 } },
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::dragoon,
-                          e_unit_type::free_colonist )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::horses,
-                              e_unit_type_modifier_delta::add } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/UnitType::create(
+                                 e_unit_type::dragoon,
+                                 e_unit_type::free_colonist )
+                                 .value(),
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::horses,
+                             e_unit_type_modifier_delta::add } },
       .commodity_deltas = { { e_commodity::horses, -50 } },
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::soldier,
-                          e_unit_type::free_colonist )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
+      .new_comp         = UnitComposition::create(
+                              /*type=*/UnitType::create(
+                                  e_unit_type::soldier,
+                                  e_unit_type::free_colonist )
+                                  .value(),
+                              /*inventory=*/{} )
+                              .value(),
       .modifier_deltas  = {},
       .commodity_deltas = {},
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::pioneer,
-                          e_unit_type::free_colonist )
-                          .value(),
-                      /*inventory=*/{ { e_unit_inventory::tools,
-                                        100 } } )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::tools,
-                              e_unit_type_modifier_delta::add },
-                            { e_unit_type_modifier::muskets,
-                              e_unit_type_modifier_delta::del } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/UnitType::create(
+                                 e_unit_type::pioneer,
+                                 e_unit_type::free_colonist )
+                                 .value(),
+                             /*inventory=*/{ { e_unit_inventory::tools,
+                                               100 } } )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::tools,
+                             e_unit_type_modifier_delta::add },
+                           { e_unit_type_modifier::muskets,
+                             e_unit_type_modifier_delta::del } },
       .commodity_deltas = { { e_commodity::tools, -100 },
                             { e_commodity::muskets, 50 } },
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::scout,
-                          e_unit_type::free_colonist )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::horses,
-                              e_unit_type_modifier_delta::add },
-                            { e_unit_type_modifier::muskets,
-                              e_unit_type_modifier_delta::del } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/UnitType::create(
+                                 e_unit_type::scout,
+                                 e_unit_type::free_colonist )
+                                 .value(),
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::horses,
+                             e_unit_type_modifier_delta::add },
+                           { e_unit_type_modifier::muskets,
+                             e_unit_type_modifier_delta::del } },
       .commodity_deltas = { { e_commodity::muskets, 50 },
                             { e_commodity::horses, -50 } },
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::missionary,
-                          e_unit_type::free_colonist )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::blessing,
-                              e_unit_type_modifier_delta::add },
-                            { e_unit_type_modifier::muskets,
-                              e_unit_type_modifier_delta::del } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/UnitType::create(
+                                 e_unit_type::missionary,
+                                 e_unit_type::free_colonist )
+                                 .value(),
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::blessing,
+                             e_unit_type_modifier_delta::add },
+                           { e_unit_type_modifier::muskets,
+                             e_unit_type_modifier_delta::del } },
       .commodity_deltas = { { e_commodity::muskets, 50 } },
     } };
   sort_by_new_type( res );
@@ -1035,80 +1035,80 @@ TEST_CASE(
   res      = possible_unit_transformations( comp, comms );
   expected = {
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/e_unit_type::petty_criminal,
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::muskets,
-                              e_unit_type_modifier_delta::del } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/e_unit_type::petty_criminal,
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::muskets,
+                             e_unit_type_modifier_delta::del } },
       .commodity_deltas = { { e_commodity::muskets, 50 } },
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::dragoon,
-                          e_unit_type::petty_criminal )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::horses,
-                              e_unit_type_modifier_delta::add } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/UnitType::create(
+                                 e_unit_type::dragoon,
+                                 e_unit_type::petty_criminal )
+                                 .value(),
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::horses,
+                             e_unit_type_modifier_delta::add } },
       .commodity_deltas = { { e_commodity::horses, -50 } },
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::soldier,
-                          e_unit_type::petty_criminal )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
+      .new_comp         = UnitComposition::create(
+                              /*type=*/UnitType::create(
+                                  e_unit_type::soldier,
+                                  e_unit_type::petty_criminal )
+                                  .value(),
+                              /*inventory=*/{} )
+                              .value(),
       .modifier_deltas  = {},
       .commodity_deltas = {},
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::pioneer,
-                          e_unit_type::petty_criminal )
-                          .value(),
-                      /*inventory=*/{ { e_unit_inventory::tools,
-                                        100 } } )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::tools,
-                              e_unit_type_modifier_delta::add },
-                            { e_unit_type_modifier::muskets,
-                              e_unit_type_modifier_delta::del } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/UnitType::create(
+                                 e_unit_type::pioneer,
+                                 e_unit_type::petty_criminal )
+                                 .value(),
+                             /*inventory=*/{ { e_unit_inventory::tools,
+                                               100 } } )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::tools,
+                             e_unit_type_modifier_delta::add },
+                           { e_unit_type_modifier::muskets,
+                             e_unit_type_modifier_delta::del } },
       .commodity_deltas = { { e_commodity::tools, -100 },
                             { e_commodity::muskets, 50 } },
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::scout,
-                          e_unit_type::petty_criminal )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::horses,
-                              e_unit_type_modifier_delta::add },
-                            { e_unit_type_modifier::muskets,
-                              e_unit_type_modifier_delta::del } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/UnitType::create(
+                                 e_unit_type::scout,
+                                 e_unit_type::petty_criminal )
+                                 .value(),
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::horses,
+                             e_unit_type_modifier_delta::add },
+                           { e_unit_type_modifier::muskets,
+                             e_unit_type_modifier_delta::del } },
       .commodity_deltas = { { e_commodity::muskets, 50 },
                             { e_commodity::horses, -50 } },
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::missionary,
-                          e_unit_type::petty_criminal )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::blessing,
-                              e_unit_type_modifier_delta::add },
-                            { e_unit_type_modifier::muskets,
-                              e_unit_type_modifier_delta::del } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/UnitType::create(
+                                 e_unit_type::missionary,
+                                 e_unit_type::petty_criminal )
+                                 .value(),
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::blessing,
+                             e_unit_type_modifier_delta::add },
+                           { e_unit_type_modifier::muskets,
+                             e_unit_type_modifier_delta::del } },
       .commodity_deltas = { { e_commodity::muskets, 50 } },
     } };
 
@@ -1117,112 +1117,112 @@ TEST_CASE(
   res      = possible_unit_transformations( comp, comms );
   expected = {
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::pioneer,
-                          e_unit_type::veteran_colonist )
-                          .value(),
-                      /*inventory=*/{ { e_unit_inventory::tools,
-                                        100 } } )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::horses,
-                              e_unit_type_modifier_delta::del },
-                            { e_unit_type_modifier::muskets,
-                              e_unit_type_modifier_delta::del },
-                            { e_unit_type_modifier::tools,
-                              e_unit_type_modifier_delta::add } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/UnitType::create(
+                                 e_unit_type::pioneer,
+                                 e_unit_type::veteran_colonist )
+                                 .value(),
+                             /*inventory=*/{ { e_unit_inventory::tools,
+                                               100 } } )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::horses,
+                             e_unit_type_modifier_delta::del },
+                           { e_unit_type_modifier::muskets,
+                             e_unit_type_modifier_delta::del },
+                           { e_unit_type_modifier::tools,
+                             e_unit_type_modifier_delta::add } },
       .commodity_deltas = { { e_commodity::muskets, 50 },
                             { e_commodity::horses, 50 },
                             { e_commodity::tools, -100 } },
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::missionary,
-                          e_unit_type::veteran_colonist )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::blessing,
-                              e_unit_type_modifier_delta::add },
-                            { e_unit_type_modifier::horses,
-                              e_unit_type_modifier_delta::del },
-                            { e_unit_type_modifier::muskets,
-                              e_unit_type_modifier_delta::del } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/UnitType::create(
+                                 e_unit_type::missionary,
+                                 e_unit_type::veteran_colonist )
+                                 .value(),
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::blessing,
+                             e_unit_type_modifier_delta::add },
+                           { e_unit_type_modifier::horses,
+                             e_unit_type_modifier_delta::del },
+                           { e_unit_type_modifier::muskets,
+                             e_unit_type_modifier_delta::del } },
       .commodity_deltas = { { e_commodity::horses, 50 },
                             { e_commodity::muskets, 50 } },
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::scout,
-                          e_unit_type::veteran_colonist )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::muskets,
-                              e_unit_type_modifier_delta::del } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/UnitType::create(
+                                 e_unit_type::scout,
+                                 e_unit_type::veteran_colonist )
+                                 .value(),
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::muskets,
+                             e_unit_type_modifier_delta::del } },
       .commodity_deltas = { { e_commodity::muskets, 50 } },
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/e_unit_type::veteran_colonist,
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::horses,
-                              e_unit_type_modifier_delta::del },
-                            { e_unit_type_modifier::muskets,
-                              e_unit_type_modifier_delta::del } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/e_unit_type::veteran_colonist,
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::horses,
+                             e_unit_type_modifier_delta::del },
+                           { e_unit_type_modifier::muskets,
+                             e_unit_type_modifier_delta::del } },
       .commodity_deltas = { { e_commodity::horses, 50 },
                             { e_commodity::muskets, 50 } },
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::veteran_soldier,
-                          e_unit_type::veteran_colonist )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::horses,
-                              e_unit_type_modifier_delta::del } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/UnitType::create(
+                                 e_unit_type::veteran_soldier,
+                                 e_unit_type::veteran_colonist )
+                                 .value(),
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::horses,
+                             e_unit_type_modifier_delta::del } },
       .commodity_deltas = { { e_commodity::horses, 50 } },
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::veteran_dragoon,
-                          e_unit_type::veteran_colonist )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
+      .new_comp         = UnitComposition::create(
+                              /*type=*/UnitType::create(
+                                  e_unit_type::veteran_dragoon,
+                                  e_unit_type::veteran_colonist )
+                                  .value(),
+                              /*inventory=*/{} )
+                              .value(),
       .modifier_deltas  = {},
       .commodity_deltas = {},
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::continental_army,
-                          e_unit_type::veteran_colonist )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::independence,
-                              e_unit_type_modifier_delta::add },
-                            { e_unit_type_modifier::horses,
-                              e_unit_type_modifier_delta::del } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/UnitType::create(
+                                 e_unit_type::continental_army,
+                                 e_unit_type::veteran_colonist )
+                                 .value(),
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::independence,
+                             e_unit_type_modifier_delta::add },
+                           { e_unit_type_modifier::horses,
+                             e_unit_type_modifier_delta::del } },
       .commodity_deltas = { { e_commodity::horses, 50 } },
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::continental_cavalry,
-                          e_unit_type::veteran_colonist )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::independence,
-                              e_unit_type_modifier_delta::add } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/UnitType::create(
+                                 e_unit_type::continental_cavalry,
+                                 e_unit_type::veteran_colonist )
+                                 .value(),
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::independence,
+                             e_unit_type_modifier_delta::add } },
       .commodity_deltas = {},
     },
   };
@@ -1249,10 +1249,10 @@ TEST_CASE(
   res      = possible_unit_transformations( comp, comms );
   expected = {
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/e_unit_type::free_colonist,
-                      /*inventory=*/{} )
-                      .value(),
+      .new_comp         = UnitComposition::create(
+                              /*type=*/e_unit_type::free_colonist,
+                              /*inventory=*/{} )
+                              .value(),
       .modifier_deltas  = {},
       .commodity_deltas = {},
     },
@@ -1265,20 +1265,20 @@ TEST_CASE(
                   .value(),
               /*inventory=*/{ { e_unit_inventory::tools, 40 } } )
               .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::tools,
-                              e_unit_type_modifier_delta::add } },
+      .modifier_deltas = { { e_unit_type_modifier::tools,
+                             e_unit_type_modifier_delta::add } },
       .commodity_deltas = { { e_commodity::tools, -40 } },
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::missionary,
-                          e_unit_type::free_colonist )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::blessing,
-                              e_unit_type_modifier_delta::add } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/UnitType::create(
+                                 e_unit_type::missionary,
+                                 e_unit_type::free_colonist )
+                                 .value(),
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::blessing,
+                             e_unit_type_modifier_delta::add } },
       .commodity_deltas = {},
     },
   };
@@ -1292,12 +1292,12 @@ TEST_CASE(
   res      = possible_unit_transformations( comp, comms );
   expected = {
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/e_unit_type::free_colonist,
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::blessing,
-                              e_unit_type_modifier_delta::del } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/e_unit_type::free_colonist,
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::blessing,
+                             e_unit_type_modifier_delta::del } },
       .commodity_deltas = {},
     },
     UnitTransformation{
@@ -1309,20 +1309,20 @@ TEST_CASE(
                   .value(),
               /*inventory=*/{ { e_unit_inventory::tools, 40 } } )
               .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::blessing,
-                              e_unit_type_modifier_delta::del },
-                            { e_unit_type_modifier::tools,
-                              e_unit_type_modifier_delta::add } },
+      .modifier_deltas = { { e_unit_type_modifier::blessing,
+                             e_unit_type_modifier_delta::del },
+                           { e_unit_type_modifier::tools,
+                             e_unit_type_modifier_delta::add } },
       .commodity_deltas = { { e_commodity::tools, -40 } },
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::missionary,
-                          e_unit_type::free_colonist )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
+      .new_comp         = UnitComposition::create(
+                              /*type=*/UnitType::create(
+                                  e_unit_type::missionary,
+                                  e_unit_type::free_colonist )
+                                  .value(),
+                              /*inventory=*/{} )
+                              .value(),
       .modifier_deltas  = {},
       .commodity_deltas = {},
     },
@@ -1337,12 +1337,12 @@ TEST_CASE(
   res      = possible_unit_transformations( comp, comms );
   expected = {
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/e_unit_type::jesuit_colonist,
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::blessing,
-                              e_unit_type_modifier_delta::del } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/e_unit_type::jesuit_colonist,
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::blessing,
+                             e_unit_type_modifier_delta::del } },
       .commodity_deltas = {},
     },
     UnitTransformation{
@@ -1354,20 +1354,20 @@ TEST_CASE(
                   .value(),
               /*inventory=*/{ { e_unit_inventory::tools, 40 } } )
               .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::blessing,
-                              e_unit_type_modifier_delta::del },
-                            { e_unit_type_modifier::tools,
-                              e_unit_type_modifier_delta::add } },
+      .modifier_deltas = { { e_unit_type_modifier::blessing,
+                             e_unit_type_modifier_delta::del },
+                           { e_unit_type_modifier::tools,
+                             e_unit_type_modifier_delta::add } },
       .commodity_deltas = { { e_commodity::tools, -40 } },
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::jesuit_missionary,
-                          e_unit_type::jesuit_colonist )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
+      .new_comp         = UnitComposition::create(
+                              /*type=*/UnitType::create(
+                                  e_unit_type::jesuit_missionary,
+                                  e_unit_type::jesuit_colonist )
+                                  .value(),
+                              /*inventory=*/{} )
+                              .value(),
       .modifier_deltas  = {},
       .commodity_deltas = {},
     },
@@ -1378,47 +1378,47 @@ TEST_CASE(
            FmtVerticalJsonList{ expected } );
 
   // Pioneer/indentured_servant with 100 tools.
-  comp = UnitComposition::create(
-             UnitType::create( e_unit_type::pioneer,
-                               e_unit_type::indentured_servant )
-                 .value(),
-             /*inventory=*/{ { e_unit_inventory::tools, 100 } } )
-             .value();
+  comp     = UnitComposition::create(
+                 UnitType::create( e_unit_type::pioneer,
+                                   e_unit_type::indentured_servant )
+                     .value(),
+                 /*inventory=*/{ { e_unit_inventory::tools, 100 } } )
+                 .value();
   res      = possible_unit_transformations( comp, comms );
   expected = {
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/e_unit_type::indentured_servant,
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::tools,
-                              e_unit_type_modifier_delta::del } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/e_unit_type::indentured_servant,
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::tools,
+                             e_unit_type_modifier_delta::del } },
       .commodity_deltas = { { e_commodity::tools, 100 } },
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::pioneer,
-                          e_unit_type::indentured_servant )
-                          .value(),
-                      /*inventory=*/{ { e_unit_inventory::tools,
-                                        100 } } )
-                      .value(),
+      .new_comp         = UnitComposition::create(
+                              /*type=*/UnitType::create(
+                                  e_unit_type::pioneer,
+                                  e_unit_type::indentured_servant )
+                                  .value(),
+                              /*inventory=*/{ { e_unit_inventory::tools,
+                                                100 } } )
+                              .value(),
       .modifier_deltas  = {},
       .commodity_deltas = {},
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::missionary,
-                          e_unit_type::indentured_servant )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::blessing,
-                              e_unit_type_modifier_delta::add },
-                            { e_unit_type_modifier::tools,
-                              e_unit_type_modifier_delta::del } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/UnitType::create(
+                                 e_unit_type::missionary,
+                                 e_unit_type::indentured_servant )
+                                 .value(),
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::blessing,
+                             e_unit_type_modifier_delta::add },
+                           { e_unit_type_modifier::tools,
+                             e_unit_type_modifier_delta::del } },
       .commodity_deltas = { { e_commodity::tools, 100 } },
     },
   };
@@ -1428,46 +1428,46 @@ TEST_CASE(
            FmtVerticalJsonList{ expected } );
 
   // Hardy Pioneer with 80 tools.
-  comp = UnitComposition::create(
-             UnitType::create( e_unit_type::hardy_pioneer,
-                               e_unit_type::hardy_colonist )
-                 .value(),
-             /*inventory=*/{ { e_unit_inventory::tools, 80 } } )
-             .value();
+  comp     = UnitComposition::create(
+                 UnitType::create( e_unit_type::hardy_pioneer,
+                                   e_unit_type::hardy_colonist )
+                     .value(),
+                 /*inventory=*/{ { e_unit_inventory::tools, 80 } } )
+                 .value();
   res      = possible_unit_transformations( comp, comms );
   expected = {
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::missionary,
-                          e_unit_type::hardy_colonist )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::blessing,
-                              e_unit_type_modifier_delta::add },
-                            { e_unit_type_modifier::tools,
-                              e_unit_type_modifier_delta::del } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/UnitType::create(
+                                 e_unit_type::missionary,
+                                 e_unit_type::hardy_colonist )
+                                 .value(),
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::blessing,
+                             e_unit_type_modifier_delta::add },
+                           { e_unit_type_modifier::tools,
+                             e_unit_type_modifier_delta::del } },
       .commodity_deltas = { { e_commodity::tools, 80 } },
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/e_unit_type::hardy_colonist,
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::tools,
-                              e_unit_type_modifier_delta::del } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/e_unit_type::hardy_colonist,
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::tools,
+                             e_unit_type_modifier_delta::del } },
       .commodity_deltas = { { e_commodity::tools, 80 } },
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::hardy_pioneer,
-                          e_unit_type::hardy_colonist )
-                          .value(),
-                      /*inventory=*/{ { e_unit_inventory::tools,
-                                        100 } } )
-                      .value(),
+      .new_comp         = UnitComposition::create(
+                              /*type=*/UnitType::create(
+                                  e_unit_type::hardy_pioneer,
+                                  e_unit_type::hardy_colonist )
+                                  .value(),
+                              /*inventory=*/{ { e_unit_inventory::tools,
+                                                100 } } )
+                              .value(),
       .modifier_deltas  = {},
       .commodity_deltas = { { e_commodity::tools, -20 } },
     },
@@ -1482,22 +1482,22 @@ TEST_CASE(
   res      = possible_unit_transformations( comp, comms );
   expected = {
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/e_unit_type::free_colonist,
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::muskets,
-                              e_unit_type_modifier_delta::del } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/e_unit_type::free_colonist,
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::muskets,
+                             e_unit_type_modifier_delta::del } },
       .commodity_deltas = { { e_commodity::muskets, 50 } },
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::soldier,
-                          e_unit_type::free_colonist )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
+      .new_comp         = UnitComposition::create(
+                              /*type=*/UnitType::create(
+                                  e_unit_type::soldier,
+                                  e_unit_type::free_colonist )
+                                  .value(),
+                              /*inventory=*/{} )
+                              .value(),
       .modifier_deltas  = {},
       .commodity_deltas = {},
     },
@@ -1510,25 +1510,25 @@ TEST_CASE(
                   .value(),
               /*inventory=*/{ { e_unit_inventory::tools, 40 } } )
               .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::tools,
-                              e_unit_type_modifier_delta::add },
-                            { e_unit_type_modifier::muskets,
-                              e_unit_type_modifier_delta::del } },
+      .modifier_deltas = { { e_unit_type_modifier::tools,
+                             e_unit_type_modifier_delta::add },
+                           { e_unit_type_modifier::muskets,
+                             e_unit_type_modifier_delta::del } },
       .commodity_deltas = { { e_commodity::tools, -40 },
                             { e_commodity::muskets, 50 } },
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::missionary,
-                          e_unit_type::free_colonist )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::blessing,
-                              e_unit_type_modifier_delta::add },
-                            { e_unit_type_modifier::muskets,
-                              e_unit_type_modifier_delta::del } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/UnitType::create(
+                                 e_unit_type::missionary,
+                                 e_unit_type::free_colonist )
+                                 .value(),
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::blessing,
+                             e_unit_type_modifier_delta::add },
+                           { e_unit_type_modifier::muskets,
+                             e_unit_type_modifier_delta::del } },
       .commodity_deltas = { { e_commodity::muskets, 50 } },
     } };
   sort_by_new_type( res );
@@ -1544,22 +1544,22 @@ TEST_CASE(
   res      = possible_unit_transformations( comp, comms );
   expected = {
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/e_unit_type::petty_criminal,
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::muskets,
-                              e_unit_type_modifier_delta::del } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/e_unit_type::petty_criminal,
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::muskets,
+                             e_unit_type_modifier_delta::del } },
       .commodity_deltas = { { e_commodity::muskets, 50 } },
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::soldier,
-                          e_unit_type::petty_criminal )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
+      .new_comp         = UnitComposition::create(
+                              /*type=*/UnitType::create(
+                                  e_unit_type::soldier,
+                                  e_unit_type::petty_criminal )
+                                  .value(),
+                              /*inventory=*/{} )
+                              .value(),
       .modifier_deltas  = {},
       .commodity_deltas = {},
     },
@@ -1572,25 +1572,25 @@ TEST_CASE(
                   .value(),
               /*inventory=*/{ { e_unit_inventory::tools, 40 } } )
               .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::tools,
-                              e_unit_type_modifier_delta::add },
-                            { e_unit_type_modifier::muskets,
-                              e_unit_type_modifier_delta::del } },
+      .modifier_deltas = { { e_unit_type_modifier::tools,
+                             e_unit_type_modifier_delta::add },
+                           { e_unit_type_modifier::muskets,
+                             e_unit_type_modifier_delta::del } },
       .commodity_deltas = { { e_commodity::tools, -40 },
                             { e_commodity::muskets, 50 } },
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::missionary,
-                          e_unit_type::petty_criminal )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::blessing,
-                              e_unit_type_modifier_delta::add },
-                            { e_unit_type_modifier::muskets,
-                              e_unit_type_modifier_delta::del } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/UnitType::create(
+                                 e_unit_type::missionary,
+                                 e_unit_type::petty_criminal )
+                                 .value(),
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::blessing,
+                             e_unit_type_modifier_delta::add },
+                           { e_unit_type_modifier::muskets,
+                             e_unit_type_modifier_delta::del } },
       .commodity_deltas = { { e_commodity::muskets, 50 } },
     } };
 
@@ -1607,104 +1607,104 @@ TEST_CASE(
                   .value(),
               /*inventory=*/{ { e_unit_inventory::tools, 40 } } )
               .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::horses,
-                              e_unit_type_modifier_delta::del },
-                            { e_unit_type_modifier::muskets,
-                              e_unit_type_modifier_delta::del },
-                            { e_unit_type_modifier::tools,
-                              e_unit_type_modifier_delta::add } },
+      .modifier_deltas = { { e_unit_type_modifier::horses,
+                             e_unit_type_modifier_delta::del },
+                           { e_unit_type_modifier::muskets,
+                             e_unit_type_modifier_delta::del },
+                           { e_unit_type_modifier::tools,
+                             e_unit_type_modifier_delta::add } },
       .commodity_deltas = { { e_commodity::muskets, 50 },
                             { e_commodity::horses, 50 },
                             { e_commodity::tools, -40 } },
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::missionary,
-                          e_unit_type::veteran_colonist )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::blessing,
-                              e_unit_type_modifier_delta::add },
-                            { e_unit_type_modifier::horses,
-                              e_unit_type_modifier_delta::del },
-                            { e_unit_type_modifier::muskets,
-                              e_unit_type_modifier_delta::del } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/UnitType::create(
+                                 e_unit_type::missionary,
+                                 e_unit_type::veteran_colonist )
+                                 .value(),
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::blessing,
+                             e_unit_type_modifier_delta::add },
+                           { e_unit_type_modifier::horses,
+                             e_unit_type_modifier_delta::del },
+                           { e_unit_type_modifier::muskets,
+                             e_unit_type_modifier_delta::del } },
       .commodity_deltas = { { e_commodity::horses, 50 },
                             { e_commodity::muskets, 50 } },
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::scout,
-                          e_unit_type::veteran_colonist )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::muskets,
-                              e_unit_type_modifier_delta::del } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/UnitType::create(
+                                 e_unit_type::scout,
+                                 e_unit_type::veteran_colonist )
+                                 .value(),
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::muskets,
+                             e_unit_type_modifier_delta::del } },
       .commodity_deltas = { { e_commodity::muskets, 50 } },
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/e_unit_type::veteran_colonist,
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::horses,
-                              e_unit_type_modifier_delta::del },
-                            { e_unit_type_modifier::muskets,
-                              e_unit_type_modifier_delta::del } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/e_unit_type::veteran_colonist,
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::horses,
+                             e_unit_type_modifier_delta::del },
+                           { e_unit_type_modifier::muskets,
+                             e_unit_type_modifier_delta::del } },
       .commodity_deltas = { { e_commodity::horses, 50 },
                             { e_commodity::muskets, 50 } },
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::veteran_soldier,
-                          e_unit_type::veteran_colonist )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::horses,
-                              e_unit_type_modifier_delta::del } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/UnitType::create(
+                                 e_unit_type::veteran_soldier,
+                                 e_unit_type::veteran_colonist )
+                                 .value(),
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::horses,
+                             e_unit_type_modifier_delta::del } },
       .commodity_deltas = { { e_commodity::horses, 50 } },
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::veteran_dragoon,
-                          e_unit_type::veteran_colonist )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
+      .new_comp         = UnitComposition::create(
+                              /*type=*/UnitType::create(
+                                  e_unit_type::veteran_dragoon,
+                                  e_unit_type::veteran_colonist )
+                                  .value(),
+                              /*inventory=*/{} )
+                              .value(),
       .modifier_deltas  = {},
       .commodity_deltas = {},
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::continental_army,
-                          e_unit_type::veteran_colonist )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::independence,
-                              e_unit_type_modifier_delta::add },
-                            { e_unit_type_modifier::horses,
-                              e_unit_type_modifier_delta::del } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/UnitType::create(
+                                 e_unit_type::continental_army,
+                                 e_unit_type::veteran_colonist )
+                                 .value(),
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::independence,
+                             e_unit_type_modifier_delta::add },
+                           { e_unit_type_modifier::horses,
+                             e_unit_type_modifier_delta::del } },
       .commodity_deltas = { { e_commodity::horses, 50 } },
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::continental_cavalry,
-                          e_unit_type::veteran_colonist )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::independence,
-                              e_unit_type_modifier_delta::add } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/UnitType::create(
+                                 e_unit_type::continental_cavalry,
+                                 e_unit_type::veteran_colonist )
+                                 .value(),
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::independence,
+                             e_unit_type_modifier_delta::add } },
       .commodity_deltas = {},
     },
   };
@@ -1731,10 +1731,10 @@ TEST_CASE(
   res      = possible_unit_transformations( comp, comms );
   expected = {
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/e_unit_type::regular,
-                      /*inventory=*/{} )
-                      .value(),
+      .new_comp         = UnitComposition::create(
+                              /*type=*/e_unit_type::regular,
+                              /*inventory=*/{} )
+                              .value(),
       .modifier_deltas  = {},
       .commodity_deltas = {},
     },
@@ -1746,8 +1746,8 @@ TEST_CASE(
                   .value(),
               /*inventory=*/{} )
               .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::horses,
-                              e_unit_type_modifier_delta::add } },
+      .modifier_deltas = { { e_unit_type_modifier::horses,
+                             e_unit_type_modifier_delta::add } },
       .commodity_deltas = { { e_commodity::horses, -50 } },
     },
   };
@@ -1761,12 +1761,12 @@ TEST_CASE(
   res      = possible_unit_transformations( comp, comms );
   expected = {
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/e_unit_type::regular,
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::horses,
-                              e_unit_type_modifier_delta::del } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/e_unit_type::regular,
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::horses,
+                             e_unit_type_modifier_delta::del } },
       .commodity_deltas = { { e_commodity::horses, 50 } },
     },
     UnitTransformation{
@@ -1791,23 +1791,23 @@ TEST_CASE(
   res      = possible_unit_transformations( comp, comms );
   expected = {
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::artillery,
-                          e_unit_type::damaged_artillery )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
+      .new_comp         = UnitComposition::create(
+                              /*type=*/UnitType::create(
+                                  e_unit_type::artillery,
+                                  e_unit_type::damaged_artillery )
+                                  .value(),
+                              /*inventory=*/{} )
+                              .value(),
       .modifier_deltas  = {},
       .commodity_deltas = {},
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/e_unit_type::damaged_artillery,
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::strength,
-                              e_unit_type_modifier_delta::del } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/e_unit_type::damaged_artillery,
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::strength,
+                             e_unit_type_modifier_delta::del } },
       .commodity_deltas = {},
     },
   };
@@ -1821,22 +1821,22 @@ TEST_CASE(
   res      = possible_unit_transformations( comp, comms );
   expected = {
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::artillery,
-                          e_unit_type::damaged_artillery )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
-      .modifier_deltas  = { { e_unit_type_modifier::strength,
-                              e_unit_type_modifier_delta::add } },
+      .new_comp        = UnitComposition::create(
+                             /*type=*/UnitType::create(
+                                 e_unit_type::artillery,
+                                 e_unit_type::damaged_artillery )
+                                 .value(),
+                             /*inventory=*/{} )
+                             .value(),
+      .modifier_deltas = { { e_unit_type_modifier::strength,
+                             e_unit_type_modifier_delta::add } },
       .commodity_deltas = {},
     },
     UnitTransformation{
-      .new_comp = UnitComposition::create(
-                      /*type=*/e_unit_type::damaged_artillery,
-                      /*inventory=*/{} )
-                      .value(),
+      .new_comp         = UnitComposition::create(
+                              /*type=*/e_unit_type::damaged_artillery,
+                              /*inventory=*/{} )
+                              .value(),
       .modifier_deltas  = {},
       .commodity_deltas = {},
     },
@@ -1869,13 +1869,13 @@ TEST_CASE( "[unit-transformation] unit_receive_commodity" ) {
   res      = unit_receive_commodity( comp, comm );
   expected = {
     UnitTransformationFromCommodity{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::soldier,
-                          e_unit_type::free_colonist )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
+      .new_comp        = UnitComposition::create(
+                             /*type=*/UnitType::create(
+                                 e_unit_type::soldier,
+                                 e_unit_type::free_colonist )
+                                 .value(),
+                             /*inventory=*/{} )
+                             .value(),
       .modifier_deltas = { { e_unit_type_modifier::muskets,
                              e_unit_type_modifier_delta::add } },
       .quantity_used   = 50,
@@ -1912,13 +1912,13 @@ TEST_CASE( "[unit-transformation] unit_receive_commodity" ) {
   res      = unit_receive_commodity( comp, comm );
   expected = {
     UnitTransformationFromCommodity{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::scout,
-                          e_unit_type::indentured_servant )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
+      .new_comp        = UnitComposition::create(
+                             /*type=*/UnitType::create(
+                                 e_unit_type::scout,
+                                 e_unit_type::indentured_servant )
+                                 .value(),
+                             /*inventory=*/{} )
+                             .value(),
       .modifier_deltas = { { e_unit_type_modifier::horses,
                              e_unit_type_modifier_delta::add } },
       .quantity_used   = 50,
@@ -1959,14 +1959,14 @@ TEST_CASE( "[unit-transformation] unit_receive_commodity" ) {
   res      = unit_receive_commodity( comp, comm );
   expected = {
     UnitTransformationFromCommodity{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::hardy_pioneer,
-                          e_unit_type::hardy_colonist )
-                          .value(),
-                      /*inventory=*/{ { e_unit_inventory::tools,
-                                        100 } } )
-                      .value(),
+      .new_comp        = UnitComposition::create(
+                             /*type=*/UnitType::create(
+                                 e_unit_type::hardy_pioneer,
+                                 e_unit_type::hardy_colonist )
+                                 .value(),
+                             /*inventory=*/{ { e_unit_inventory::tools,
+                                               100 } } )
+                             .value(),
       .modifier_deltas = { { e_unit_type_modifier::tools,
                              e_unit_type_modifier_delta::add } },
       .quantity_used   = 100,
@@ -1978,10 +1978,10 @@ TEST_CASE( "[unit-transformation] unit_receive_commodity" ) {
            FmtVerticalJsonList{ expected } );
 
   // hardy_pioneer with 20 tools + 20 tools.
-  comp = UnitComposition::create(
-             e_unit_type::hardy_pioneer,
-             /*inventory=*/{ { e_unit_inventory::tools, 20 } } )
-             .value();
+  comp     = UnitComposition::create(
+                 e_unit_type::hardy_pioneer,
+                 /*inventory=*/{ { e_unit_inventory::tools, 20 } } )
+                 .value();
   comm     = { .type = e_commodity::tools, .quantity = 20 };
   res      = unit_receive_commodity( comp, comm );
   expected = {
@@ -2004,22 +2004,22 @@ TEST_CASE( "[unit-transformation] unit_receive_commodity" ) {
            FmtVerticalJsonList{ expected } );
 
   // hardy_pioneer with 80 tools + 45 tools.
-  comp = UnitComposition::create(
-             e_unit_type::hardy_pioneer,
-             /*inventory=*/{ { e_unit_inventory::tools, 80 } } )
-             .value();
+  comp     = UnitComposition::create(
+                 e_unit_type::hardy_pioneer,
+                 /*inventory=*/{ { e_unit_inventory::tools, 80 } } )
+                 .value();
   comm     = { .type = e_commodity::tools, .quantity = 45 };
   res      = unit_receive_commodity( comp, comm );
   expected = {
     UnitTransformationFromCommodity{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::hardy_pioneer,
-                          e_unit_type::hardy_colonist )
-                          .value(),
-                      /*inventory=*/{ { e_unit_inventory::tools,
-                                        100 } } )
-                      .value(),
+      .new_comp        = UnitComposition::create(
+                             /*type=*/UnitType::create(
+                                 e_unit_type::hardy_pioneer,
+                                 e_unit_type::hardy_colonist )
+                                 .value(),
+                             /*inventory=*/{ { e_unit_inventory::tools,
+                                               100 } } )
+                             .value(),
       .modifier_deltas = {},
       .quantity_used   = 20,
     },
@@ -2030,10 +2030,10 @@ TEST_CASE( "[unit-transformation] unit_receive_commodity" ) {
            FmtVerticalJsonList{ expected } );
 
   // hardy_pioneer with 100 tools + 20 tools.
-  comp = UnitComposition::create(
-             e_unit_type::hardy_pioneer,
-             /*inventory=*/{ { e_unit_inventory::tools, 100 } } )
-             .value();
+  comp     = UnitComposition::create(
+                 e_unit_type::hardy_pioneer,
+                 /*inventory=*/{ { e_unit_inventory::tools, 100 } } )
+                 .value();
   comm     = { .type = e_commodity::tools, .quantity = 20 };
   res      = unit_receive_commodity( comp, comm );
   expected = {};
@@ -2313,10 +2313,10 @@ TEST_CASE( "[unit-transformation] strip_to_base_type " ) {
   comp     = UnitComposition( e_unit_type::free_colonist );
   res      = strip_to_base_type( comp );
   expected = UnitTransformation{
-    .new_comp = UnitComposition::create(
-                    /*type=*/e_unit_type::free_colonist,
-                    /*inventory=*/{} )
-                    .value(),
+    .new_comp         = UnitComposition::create(
+                            /*type=*/e_unit_type::free_colonist,
+                            /*inventory=*/{} )
+                            .value(),
     .modifier_deltas  = {},
     .commodity_deltas = {},
   };
@@ -2325,10 +2325,10 @@ TEST_CASE( "[unit-transformation] strip_to_base_type " ) {
   comp     = UnitComposition( e_unit_type::expert_farmer );
   res      = strip_to_base_type( comp );
   expected = UnitTransformation{
-    .new_comp = UnitComposition::create(
-                    /*type=*/e_unit_type::expert_farmer,
-                    /*inventory=*/{} )
-                    .value(),
+    .new_comp         = UnitComposition::create(
+                            /*type=*/e_unit_type::expert_farmer,
+                            /*inventory=*/{} )
+                            .value(),
     .modifier_deltas  = {},
     .commodity_deltas = {},
   };
@@ -2340,10 +2340,10 @@ TEST_CASE( "[unit-transformation] strip_to_base_type " ) {
           .value() );
   res      = strip_to_base_type( comp );
   expected = UnitTransformation{
-    .new_comp = UnitComposition::create(
-                    /*type=*/e_unit_type::indentured_servant,
-                    /*inventory=*/{} )
-                    .value(),
+    .new_comp         = UnitComposition::create(
+                            /*type=*/e_unit_type::indentured_servant,
+                            /*inventory=*/{} )
+                            .value(),
     .modifier_deltas  = { { e_unit_type_modifier::horses,
                             e_unit_type_modifier_delta::del },
                           { e_unit_type_modifier::muskets,
@@ -2356,10 +2356,10 @@ TEST_CASE( "[unit-transformation] strip_to_base_type " ) {
   comp     = UnitComposition( e_unit_type::veteran_dragoon );
   res      = strip_to_base_type( comp );
   expected = UnitTransformation{
-    .new_comp = UnitComposition::create(
-                    /*type=*/e_unit_type::veteran_colonist,
-                    /*inventory=*/{} )
-                    .value(),
+    .new_comp         = UnitComposition::create(
+                            /*type=*/e_unit_type::veteran_colonist,
+                            /*inventory=*/{} )
+                            .value(),
     .modifier_deltas  = { { e_unit_type_modifier::horses,
                             e_unit_type_modifier_delta::del },
                           { e_unit_type_modifier::muskets,
@@ -2369,34 +2369,34 @@ TEST_CASE( "[unit-transformation] strip_to_base_type " ) {
   };
   REQUIRE( res == expected );
 
-  comp = UnitComposition::create(
-             UnitType::create( e_unit_type::pioneer,
-                               e_unit_type::free_colonist )
-                 .value(),
-             /*inventory=*/{ { e_unit_inventory::tools, 80 } } )
-             .value();
+  comp     = UnitComposition::create(
+                 UnitType::create( e_unit_type::pioneer,
+                                   e_unit_type::free_colonist )
+                     .value(),
+                 /*inventory=*/{ { e_unit_inventory::tools, 80 } } )
+                 .value();
   res      = strip_to_base_type( comp );
   expected = UnitTransformation{
-    .new_comp = UnitComposition::create(
-                    /*type=*/e_unit_type::free_colonist,
-                    /*inventory=*/{} )
-                    .value(),
+    .new_comp         = UnitComposition::create(
+                            /*type=*/e_unit_type::free_colonist,
+                            /*inventory=*/{} )
+                            .value(),
     .modifier_deltas  = { { e_unit_type_modifier::tools,
                             e_unit_type_modifier_delta::del } },
     .commodity_deltas = { { e_commodity::tools, 80 } },
   };
   REQUIRE( res == expected );
 
-  comp = UnitComposition::create(
-             e_unit_type::hardy_pioneer,
-             /*inventory=*/{ { e_unit_inventory::tools, 100 } } )
-             .value();
+  comp     = UnitComposition::create(
+                 e_unit_type::hardy_pioneer,
+                 /*inventory=*/{ { e_unit_inventory::tools, 100 } } )
+                 .value();
   res      = strip_to_base_type( comp );
   expected = UnitTransformation{
-    .new_comp = UnitComposition::create(
-                    /*type=*/e_unit_type::hardy_colonist,
-                    /*inventory=*/{} )
-                    .value(),
+    .new_comp         = UnitComposition::create(
+                            /*type=*/e_unit_type::hardy_colonist,
+                            /*inventory=*/{} )
+                            .value(),
     .modifier_deltas  = { { e_unit_type_modifier::tools,
                             e_unit_type_modifier_delta::del } },
     .commodity_deltas = { { e_commodity::tools, 100 } },
@@ -2459,9 +2459,9 @@ TEST_CASE( "[unit-transformation] query_unit_transformation" ) {
     to       = UnitComposition( e_unit_type::missionary );
     res      = query_unit_transformation( from, to );
     expected = UnitTransformation{
-      .new_comp         = to,
-      .modifier_deltas  = { { e_unit_type_modifier::blessing,
-                              e_unit_type_modifier_delta::add } },
+      .new_comp        = to,
+      .modifier_deltas = { { e_unit_type_modifier::blessing,
+                             e_unit_type_modifier_delta::add } },
       .commodity_deltas = {},
     };
     REQUIRE( res == expected );
@@ -2470,9 +2470,9 @@ TEST_CASE( "[unit-transformation] query_unit_transformation" ) {
 
     res      = query_unit_transformation( from, to );
     expected = UnitTransformation{
-      .new_comp         = to,
-      .modifier_deltas  = { { e_unit_type_modifier::blessing,
-                              e_unit_type_modifier_delta::del } },
+      .new_comp        = to,
+      .modifier_deltas = { { e_unit_type_modifier::blessing,
+                             e_unit_type_modifier_delta::del } },
       .commodity_deltas = {},
     };
     REQUIRE( res == expected );
@@ -2483,11 +2483,11 @@ TEST_CASE( "[unit-transformation] query_unit_transformation" ) {
     to       = UnitComposition( e_unit_type::missionary );
     res      = query_unit_transformation( from, to );
     expected = UnitTransformation{
-      .new_comp         = to,
-      .modifier_deltas  = { { e_unit_type_modifier::muskets,
-                              e_unit_type_modifier_delta::del },
-                            { e_unit_type_modifier::blessing,
-                              e_unit_type_modifier_delta::add } },
+      .new_comp        = to,
+      .modifier_deltas = { { e_unit_type_modifier::muskets,
+                             e_unit_type_modifier_delta::del },
+                           { e_unit_type_modifier::blessing,
+                             e_unit_type_modifier_delta::add } },
       .commodity_deltas = { { e_commodity::muskets, 50 } },
     };
     REQUIRE( res == expected );
@@ -2507,11 +2507,11 @@ TEST_CASE( "[unit-transformation] query_unit_transformation" ) {
     to  = UnitComposition( e_unit_type::indentured_servant );
     res = query_unit_transformation( from, to );
     expected = UnitTransformation{
-      .new_comp         = to,
-      .modifier_deltas  = { { e_unit_type_modifier::horses,
-                              e_unit_type_modifier_delta::del },
-                            { e_unit_type_modifier::muskets,
-                              e_unit_type_modifier_delta::del } },
+      .new_comp        = to,
+      .modifier_deltas = { { e_unit_type_modifier::horses,
+                             e_unit_type_modifier_delta::del },
+                           { e_unit_type_modifier::muskets,
+                             e_unit_type_modifier_delta::del } },
       .commodity_deltas = { { e_commodity::horses, 50 },
                             { e_commodity::muskets, 50 } },
     };
@@ -2583,9 +2583,9 @@ TEST_CASE( "[unit-transformation] query_unit_transformation" ) {
             .value() );
     res      = query_unit_transformation( from, to );
     expected = UnitTransformation{
-      .new_comp         = to,
-      .modifier_deltas  = { { e_unit_type_modifier::horses,
-                              e_unit_type_modifier_delta::del } },
+      .new_comp        = to,
+      .modifier_deltas = { { e_unit_type_modifier::horses,
+                             e_unit_type_modifier_delta::del } },
       .commodity_deltas = { { e_commodity::horses, 50 } },
     };
     REQUIRE( res == expected );
@@ -2608,9 +2608,9 @@ TEST_CASE( "[unit-transformation] query_unit_transformation" ) {
             .value() );
     res      = query_unit_transformation( from, to );
     expected = UnitTransformation{
-      .new_comp         = to,
-      .modifier_deltas  = { { e_unit_type_modifier::muskets,
-                              e_unit_type_modifier_delta::del } },
+      .new_comp        = to,
+      .modifier_deltas = { { e_unit_type_modifier::muskets,
+                             e_unit_type_modifier_delta::del } },
       .commodity_deltas = { { e_commodity::muskets, 50 } },
     };
     REQUIRE( res == expected );
@@ -2627,11 +2627,11 @@ TEST_CASE( "[unit-transformation] query_unit_transformation" ) {
     to       = UnitComposition( e_unit_type::veteran_colonist );
     res      = query_unit_transformation( from, to );
     expected = UnitTransformation{
-      .new_comp         = to,
-      .modifier_deltas  = { { e_unit_type_modifier::horses,
-                              e_unit_type_modifier_delta::del },
-                            { e_unit_type_modifier::muskets,
-                              e_unit_type_modifier_delta::del } },
+      .new_comp        = to,
+      .modifier_deltas = { { e_unit_type_modifier::horses,
+                             e_unit_type_modifier_delta::del },
+                           { e_unit_type_modifier::muskets,
+                             e_unit_type_modifier_delta::del } },
       .commodity_deltas = { { e_commodity::horses, 50 },
                             { e_commodity::muskets, 50 } },
     };
@@ -2655,9 +2655,9 @@ TEST_CASE( "[unit-transformation] query_unit_transformation" ) {
     to       = UnitComposition( e_unit_type::free_colonist );
     res      = query_unit_transformation( from, to );
     expected = UnitTransformation{
-      .new_comp         = to,
-      .modifier_deltas  = { { e_unit_type_modifier::tools,
-                              e_unit_type_modifier_delta::del } },
+      .new_comp        = to,
+      .modifier_deltas = { { e_unit_type_modifier::tools,
+                             e_unit_type_modifier_delta::del } },
       .commodity_deltas = { { e_commodity::tools, 80 } },
     };
     REQUIRE( res == expected );
@@ -2677,12 +2677,12 @@ TEST_CASE( "[unit-transformation] query_unit_transformation" ) {
                 .value(),
             /*inventory=*/{ { e_unit_inventory::tools, 80 } } )
             .value();
-    to = UnitComposition::create(
-             UnitType::create( e_unit_type::pioneer,
-                               e_unit_type::free_colonist )
-                 .value(),
-             /*inventory=*/{ { e_unit_inventory::tools, 80 } } )
-             .value();
+    to       = UnitComposition::create(
+                   UnitType::create( e_unit_type::pioneer,
+                                     e_unit_type::free_colonist )
+                       .value(),
+                   /*inventory=*/{ { e_unit_inventory::tools, 80 } } )
+                   .value();
     res      = query_unit_transformation( from, to );
     expected = UnitTransformation{
       .new_comp         = to,
@@ -2729,9 +2729,9 @@ TEST_CASE( "[unit-transformation] query_unit_transformation" ) {
     to       = UnitComposition( e_unit_type::hardy_colonist );
     res      = query_unit_transformation( from, to );
     expected = UnitTransformation{
-      .new_comp         = to,
-      .modifier_deltas  = { { e_unit_type_modifier::tools,
-                              e_unit_type_modifier_delta::del } },
+      .new_comp        = to,
+      .modifier_deltas = { { e_unit_type_modifier::tools,
+                             e_unit_type_modifier_delta::del } },
       .commodity_deltas = { { e_commodity::tools, 100 } },
     };
     REQUIRE( res == expected );
@@ -2760,13 +2760,13 @@ TEST_CASE( "[unit-transformation] unit_lose_commodity" ) {
 
   expected = {
     UnitTransformationFromCommodity{
-      .new_comp = UnitComposition::create(
-                      /*type=*/UnitType::create(
-                          e_unit_type::hardy_colonist,
-                          e_unit_type::hardy_colonist )
-                          .value(),
-                      /*inventory=*/{} )
-                      .value(),
+      .new_comp        = UnitComposition::create(
+                             /*type=*/UnitType::create(
+                                 e_unit_type::hardy_colonist,
+                                 e_unit_type::hardy_colonist )
+                                 .value(),
+                             /*inventory=*/{} )
+                             .value(),
       .modifier_deltas = { { e_unit_type_modifier::tools,
                              e_unit_type_modifier_delta::del } },
       .quantity_used   = -20,
@@ -2778,10 +2778,10 @@ TEST_CASE( "[unit-transformation] unit_lose_commodity" ) {
            FmtVerticalJsonList{ expected } );
 
   // hardy_pioneer with 80 tools - 20 tools.
-  comp = UnitComposition::create(
-             e_unit_type::hardy_pioneer,
-             /*inventory=*/{ { e_unit_inventory::tools, 80 } } )
-             .value();
+  comp     = UnitComposition::create(
+                 e_unit_type::hardy_pioneer,
+                 /*inventory=*/{ { e_unit_inventory::tools, 80 } } )
+                 .value();
   comm     = { .type = e_commodity::tools, .quantity = 20 };
   res      = unit_lose_commodity( comp, comm );
   expected = {

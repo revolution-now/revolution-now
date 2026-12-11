@@ -24,7 +24,7 @@
 #include "src/ss/root.hpp"
 
 // gfx
-#include "src/gfx/coord.hpp"
+#include "src/gfx/cartesian.hpp"
 
 // luapp
 #include "src/luapp/as.hpp"

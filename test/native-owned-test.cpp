@@ -603,8 +603,8 @@ TEST_CASE( "[native-owned] price_for_native_owned_land" ) {
 
     // With relationship at war.
     relationship.at_war = true;
-    expected            = LandPrice{ .owner = e_tribe::aztec,
-                                     .price = int( 65 + 32.5 * 2 ) };
+    expected = LandPrice{ .owner = e_tribe::aztec,
+                          .price = int( 65 + 32.5 * 2 ) };
     REQUIRE( f() == expected );
 
     tile     = { .x = 4, .y = 2 };
@@ -779,14 +779,14 @@ TEST_CASE( "[native-owned] price_for_native_owned_land" ) {
 
     // With relationship.
     relationship.encountered = true;
-    expected                 = LandPrice{ .owner = e_tribe::inca,
-                                          .price = int( 65 + 32.5 * 3 ) };
+    expected = LandPrice{ .owner = e_tribe::inca,
+                          .price = int( 65 + 32.5 * 3 ) };
     REQUIRE( f() == expected );
 
     // With relationship at war.
     relationship.at_war = true;
-    expected            = LandPrice{ .owner = e_tribe::inca,
-                                     .price = int( 65 + 32.5 * 3 ) };
+    expected = LandPrice{ .owner = e_tribe::inca,
+                          .price = int( 65 + 32.5 * 3 ) };
     REQUIRE( f() == expected );
 
     tile     = { .x = 4, .y = 2 };

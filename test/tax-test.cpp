@@ -531,8 +531,8 @@ TEST_CASE( "[tax] compute_tax_change" ) {
             SECTION( "larger than zero" ) {
               W.old_world( player ).taxes.tax_rate = 5;
               expected                             = {
-                                            .next_tax_event_turn = 51,
-                                            .proposed_tax_change =
+                .next_tax_event_turn = 51,
+                .proposed_tax_change =
                     TaxChangeProposal::decrease{ .amount = 4 } };
               REQUIRE( f() == expected );
             }
@@ -540,8 +540,8 @@ TEST_CASE( "[tax] compute_tax_change" ) {
             SECTION( "capped" ) {
               W.old_world( player ).taxes.tax_rate = 3;
               expected                             = {
-                                            .next_tax_event_turn = 51,
-                                            .proposed_tax_change =
+                .next_tax_event_turn = 51,
+                .proposed_tax_change =
                     TaxChangeProposal::decrease{ .amount = 3 } };
               REQUIRE( f() == expected );
             }

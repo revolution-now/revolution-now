@@ -57,8 +57,8 @@ struct World : testing::World {
 TEST_CASE( "[command-dump] galleon" ) {
   World w;
   MockIAgent& agent = w.agent();
-  UnitId id         = w.add_unit_on_map( e_unit_type::galleon,
-                                         Coord{ .x = 0, .y = 0 } )
+  UnitId id = w.add_unit_on_map( e_unit_type::galleon,
+                                 Coord{ .x = 0, .y = 0 } )
                   .id();
   unique_ptr<CommandHandler> handler =
       handle_command( w.engine(), w.ss(), w.ts(), agent,

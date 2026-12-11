@@ -455,10 +455,10 @@ TEST_CASE( "[combat] euro_attack_undefended_colony" ) {
                      .outcome =
                          EuroUnitCombatOutcome::no_change{} },
       .defender  = {
-         .id              = defender.id(),
-         .base_weight     = 1.0,
-         .modified_weight = 1.0,
-         .outcome = EuroColonyWorkerCombatOutcome::defeated{} } };
+        .id              = defender.id(),
+        .base_weight     = 1.0,
+        .modified_weight = 1.0,
+        .outcome = EuroColonyWorkerCombatOutcome::defeated{} } };
     REQUIRE( f() == expected );
   }
 
@@ -477,10 +477,10 @@ TEST_CASE( "[combat] euro_attack_undefended_colony" ) {
                          EuroUnitCombatOutcome::demoted{
                            .to = e_unit_type::free_colonist } },
       .defender  = {
-         .id              = defender.id(),
-         .base_weight     = 1.0,
-         .modified_weight = 1.0,
-         .outcome =
+        .id              = defender.id(),
+        .base_weight     = 1.0,
+        .modified_weight = 1.0,
+        .outcome =
             EuroColonyWorkerCombatOutcome::no_change{} } };
     REQUIRE( f() == expected );
   }
@@ -574,7 +574,7 @@ TEST_CASE( "[combat] euro_attack_brave" ) {
         .base_weight     = 2.0,
         .modified_weight = 2.0,
         .outcome         = NativeUnitCombatOutcome::destroyed{
-                  .tribe_retains_muskets = true } } };
+          .tribe_retains_muskets = true } } };
     REQUIRE( f() == expected );
   }
 
@@ -602,7 +602,7 @@ TEST_CASE( "[combat] euro_attack_brave" ) {
         .base_weight     = 2.0,
         .modified_weight = 2.0,
         .outcome         = NativeUnitCombatOutcome::destroyed{
-                  .tribe_retains_horses = true } } };
+          .tribe_retains_horses = true } } };
     REQUIRE( f() == expected );
   }
 
@@ -632,8 +632,8 @@ TEST_CASE( "[combat] euro_attack_brave" ) {
         .base_weight     = 3.0,
         .modified_weight = 3.0,
         .outcome         = NativeUnitCombatOutcome::destroyed{
-                  .tribe_retains_horses  = true,
-                  .tribe_retains_muskets = true } } };
+          .tribe_retains_horses  = true,
+          .tribe_retains_muskets = true } } };
     REQUIRE( f() == expected );
   }
 
@@ -1213,11 +1213,11 @@ TEST_CASE( "[combat] brave_attack_colony" ) {
                      .outcome =
                          NativeUnitCombatOutcome::destroyed{} },
       .defender  = {
-         .id              = defender->id(),
-         .modifiers       = {},
-         .base_weight     = 1.0,
-         .modified_weight = 1.0,
-         .outcome = EuroUnitCombatOutcome::no_change{} } };
+        .id              = defender->id(),
+        .modifiers       = {},
+        .base_weight     = 1.0,
+        .modified_weight = 1.0,
+        .outcome = EuroUnitCombatOutcome::no_change{} } };
     REQUIRE( f() == expected );
   }
 
@@ -1238,11 +1238,11 @@ TEST_CASE( "[combat] brave_attack_colony" ) {
                      .outcome =
                          NativeUnitCombatOutcome::destroyed{} },
       .defender  = {
-         .id              = defender->id(),
-         .modifiers       = {},
-         .base_weight     = 2.0,
-         .modified_weight = 2.0,
-         .outcome = EuroUnitCombatOutcome::no_change{} } };
+        .id              = defender->id(),
+        .modifiers       = {},
+        .base_weight     = 2.0,
+        .modified_weight = 2.0,
+        .outcome = EuroUnitCombatOutcome::no_change{} } };
     REQUIRE( f() == expected );
   }
 
@@ -1288,11 +1288,11 @@ TEST_CASE( "[combat] brave_attack_colony" ) {
                      .outcome =
                          NativeUnitCombatOutcome::destroyed{} },
       .defender  = {
-         .id              = defender->id(),
-         .modifiers       = {},
-         .base_weight     = 1.0,
-         .modified_weight = 1.0,
-         .outcome = EuroUnitCombatOutcome::no_change{} } };
+        .id              = defender->id(),
+        .modifiers       = {},
+        .base_weight     = 1.0,
+        .modified_weight = 1.0,
+        .outcome = EuroUnitCombatOutcome::no_change{} } };
     REQUIRE( f() == expected );
   }
 
@@ -1316,13 +1316,13 @@ TEST_CASE( "[combat] brave_attack_colony" ) {
                          NativeUnitCombatOutcome::destroyed{
                            .tribe_retains_horses  = false,
                            .tribe_retains_muskets = false,
-                        } },
+                         } },
       .defender  = {
-         .id              = defender->id(),
-         .modifiers       = {},
-         .base_weight     = 1.0,
-         .modified_weight = 1.0,
-         .outcome = EuroUnitCombatOutcome::no_change{} } };
+        .id              = defender->id(),
+        .modifiers       = {},
+        .base_weight     = 1.0,
+        .modified_weight = 1.0,
+        .outcome = EuroUnitCombatOutcome::no_change{} } };
     REQUIRE( f() == expected );
   }
 
@@ -1346,13 +1346,13 @@ TEST_CASE( "[combat] brave_attack_colony" ) {
                          NativeUnitCombatOutcome::destroyed{
                            .tribe_retains_horses  = false,
                            .tribe_retains_muskets = true,
-                        } },
+                         } },
       .defender  = {
-         .id              = defender->id(),
-         .modifiers       = {},
-         .base_weight     = 1.0,
-         .modified_weight = 1.0,
-         .outcome = EuroUnitCombatOutcome::no_change{} } };
+        .id              = defender->id(),
+        .modifiers       = {},
+        .base_weight     = 1.0,
+        .modified_weight = 1.0,
+        .outcome = EuroUnitCombatOutcome::no_change{} } };
     REQUIRE( f() == expected );
   }
 
@@ -1375,11 +1375,11 @@ TEST_CASE( "[combat] brave_attack_colony" ) {
                      .outcome =
                          NativeUnitCombatOutcome::destroyed{} },
       .defender  = {
-         .id              = defender->id(),
-         .modifiers       = {},
-         .base_weight     = 1.0,
-         .modified_weight = 1.0,
-         .outcome = EuroUnitCombatOutcome::no_change{} } };
+        .id              = defender->id(),
+        .modifiers       = {},
+        .base_weight     = 1.0,
+        .modified_weight = 1.0,
+        .outcome = EuroUnitCombatOutcome::no_change{} } };
     REQUIRE( f() == expected );
   }
 
@@ -1404,11 +1404,11 @@ TEST_CASE( "[combat] brave_attack_colony" ) {
                            .tribe_retains_horses  = true,
                            .tribe_retains_muskets = false } },
       .defender  = {
-         .id              = defender->id(),
-         .modifiers       = {},
-         .base_weight     = 1.0,
-         .modified_weight = 1.0,
-         .outcome = EuroUnitCombatOutcome::no_change{} } };
+        .id              = defender->id(),
+        .modifiers       = {},
+        .base_weight     = 1.0,
+        .modified_weight = 1.0,
+        .outcome = EuroUnitCombatOutcome::no_change{} } };
     REQUIRE( f() == expected );
   }
 
@@ -1423,18 +1423,18 @@ TEST_CASE( "[combat] brave_attack_colony" ) {
       .winner           = e_combat_winner::attacker,
       .colony_id        = colony.id,
       .colony_destroyed = true,
-      .attacker         = { .id              = attacker->id,
-                            .modifiers       = {},
-                            .base_weight     = 1.0,
-                            .modified_weight = 1.0,
-                            .outcome =
-                                NativeUnitCombatOutcome::no_change{} },
-      .defender         = {
-                .id              = defender->id(),
-                .modifiers       = {},
-                .base_weight     = 1.0,
-                .modified_weight = 1.0,
-                .outcome = EuroUnitCombatOutcome::destroyed{} } };
+      .attacker = { .id              = attacker->id,
+                    .modifiers       = {},
+                    .base_weight     = 1.0,
+                    .modified_weight = 1.0,
+                    .outcome =
+                        NativeUnitCombatOutcome::no_change{} },
+      .defender = {
+        .id              = defender->id(),
+        .modifiers       = {},
+        .base_weight     = 1.0,
+        .modified_weight = 1.0,
+        .outcome = EuroUnitCombatOutcome::destroyed{} } };
     REQUIRE( f() == expected );
   }
 
@@ -1451,18 +1451,18 @@ TEST_CASE( "[combat] brave_attack_colony" ) {
       .winner           = e_combat_winner::attacker,
       .colony_id        = colony.id,
       .colony_destroyed = false,
-      .attacker         = { .id              = attacker->id,
-                            .modifiers       = {},
-                            .base_weight     = 1.0,
-                            .modified_weight = 1.0,
-                            .outcome =
-                                NativeUnitCombatOutcome::destroyed{} },
-      .defender         = {
-                .id              = defender->id(),
-                .modifiers       = {},
-                .base_weight     = 1.0,
-                .modified_weight = 1.0,
-                .outcome = EuroUnitCombatOutcome::destroyed{} } };
+      .attacker = { .id              = attacker->id,
+                    .modifiers       = {},
+                    .base_weight     = 1.0,
+                    .modified_weight = 1.0,
+                    .outcome =
+                        NativeUnitCombatOutcome::destroyed{} },
+      .defender = {
+        .id              = defender->id(),
+        .modifiers       = {},
+        .base_weight     = 1.0,
+        .modified_weight = 1.0,
+        .outcome = EuroUnitCombatOutcome::destroyed{} } };
     REQUIRE( f() == expected );
   }
 
@@ -1479,18 +1479,18 @@ TEST_CASE( "[combat] brave_attack_colony" ) {
       .winner           = e_combat_winner::defender,
       .colony_id        = colony.id,
       .colony_destroyed = false,
-      .attacker         = { .id              = attacker->id,
-                            .modifiers       = {},
-                            .base_weight     = 1.0,
-                            .modified_weight = 1.0,
-                            .outcome =
-                                NativeUnitCombatOutcome::destroyed{} },
-      .defender         = {
-                .id              = defender->id(),
-                .modifiers       = {},
-                .base_weight     = 2.0,
-                .modified_weight = 2.0,
-                .outcome = EuroUnitCombatOutcome::no_change{} } };
+      .attacker = { .id              = attacker->id,
+                    .modifiers       = {},
+                    .base_weight     = 1.0,
+                    .modified_weight = 1.0,
+                    .outcome =
+                        NativeUnitCombatOutcome::destroyed{} },
+      .defender = {
+        .id              = defender->id(),
+        .modifiers       = {},
+        .base_weight     = 2.0,
+        .modified_weight = 2.0,
+        .outcome = EuroUnitCombatOutcome::no_change{} } };
     REQUIRE( f() == expected );
   }
 
@@ -1507,18 +1507,18 @@ TEST_CASE( "[combat] brave_attack_colony" ) {
       .winner           = e_combat_winner::defender,
       .colony_id        = colony.id,
       .colony_destroyed = false,
-      .attacker         = { .id              = attacker->id,
-                            .modifiers       = {},
-                            .base_weight     = 1.0,
-                            .modified_weight = 1.0,
-                            .outcome =
-                                NativeUnitCombatOutcome::destroyed{} },
-      .defender         = { .id              = defender->id(),
-                            .modifiers       = {},
-                            .base_weight     = 2.0,
-                            .modified_weight = 2.0,
-                            .outcome = EuroUnitCombatOutcome::promoted{
-                              .to = e_unit_type::veteran_soldier } } };
+      .attacker = { .id              = attacker->id,
+                    .modifiers       = {},
+                    .base_weight     = 1.0,
+                    .modified_weight = 1.0,
+                    .outcome =
+                        NativeUnitCombatOutcome::destroyed{} },
+      .defender = { .id              = defender->id(),
+                    .modifiers       = {},
+                    .base_weight     = 2.0,
+                    .modified_weight = 2.0,
+                    .outcome = EuroUnitCombatOutcome::promoted{
+                      .to = e_unit_type::veteran_soldier } } };
     REQUIRE( f() == expected );
   }
 
@@ -1534,18 +1534,18 @@ TEST_CASE( "[combat] brave_attack_colony" ) {
       .winner           = e_combat_winner::defender,
       .colony_id        = colony.id,
       .colony_destroyed = false,
-      .attacker         = { .id              = attacker->id,
-                            .modifiers       = {},
-                            .base_weight     = 1.0,
-                            .modified_weight = 1.0,
-                            .outcome =
-                                NativeUnitCombatOutcome::destroyed{} },
-      .defender         = {
-                .id              = defender->id(),
-                .modifiers       = {},
-                .base_weight     = 2.0,
-                .modified_weight = 2.0,
-                .outcome = EuroUnitCombatOutcome::no_change{} } };
+      .attacker = { .id              = attacker->id,
+                    .modifiers       = {},
+                    .base_weight     = 1.0,
+                    .modified_weight = 1.0,
+                    .outcome =
+                        NativeUnitCombatOutcome::destroyed{} },
+      .defender = {
+        .id              = defender->id(),
+        .modifiers       = {},
+        .base_weight     = 2.0,
+        .modified_weight = 2.0,
+        .outcome = EuroUnitCombatOutcome::no_change{} } };
     REQUIRE( f() == expected );
   }
 
@@ -1565,20 +1565,20 @@ TEST_CASE( "[combat] brave_attack_colony" ) {
       .winner           = e_combat_winner::defender,
       .colony_id        = colony.id,
       .colony_destroyed = false,
-      .attacker         = { .id              = attacker->id,
-                            .modifiers       = {},
-                            .base_weight     = 3.0,
-                            .modified_weight = 3.0,
-                            .outcome =
-                                NativeUnitCombatOutcome::destroyed{
-                                  .tribe_retains_horses  = true,
-                                  .tribe_retains_muskets = true } },
-      .defender         = {
-                .id              = defender->id(),
-                .modifiers       = {},
-                .base_weight     = 2.0,
-                .modified_weight = 2.0,
-                .outcome = EuroUnitCombatOutcome::no_change{} } };
+      .attacker = { .id              = attacker->id,
+                    .modifiers       = {},
+                    .base_weight     = 3.0,
+                    .modified_weight = 3.0,
+                    .outcome =
+                        NativeUnitCombatOutcome::destroyed{
+                          .tribe_retains_horses  = true,
+                          .tribe_retains_muskets = true } },
+      .defender = {
+        .id              = defender->id(),
+        .modifiers       = {},
+        .base_weight     = 2.0,
+        .modified_weight = 2.0,
+        .outcome = EuroUnitCombatOutcome::no_change{} } };
     REQUIRE( f() == expected );
   }
 
@@ -1596,20 +1596,20 @@ TEST_CASE( "[combat] brave_attack_colony" ) {
       .winner           = e_combat_winner::attacker,
       .colony_id        = colony.id,
       .colony_destroyed = false,
-      .attacker         = { .id              = attacker->id,
-                            .modifiers       = {},
-                            .base_weight     = 3.0,
-                            .modified_weight = 3.0,
-                            .outcome =
-                                NativeUnitCombatOutcome::destroyed{
-                                  .tribe_retains_horses  = false,
-                                  .tribe_retains_muskets = true } },
-      .defender         = { .id              = defender->id(),
-                            .modifiers       = {},
-                            .base_weight     = 2.0,
-                            .modified_weight = 2.0,
-                            .outcome = EuroUnitCombatOutcome::demoted{
-                              .to = e_unit_type::veteran_colonist } } };
+      .attacker = { .id              = attacker->id,
+                    .modifiers       = {},
+                    .base_weight     = 3.0,
+                    .modified_weight = 3.0,
+                    .outcome =
+                        NativeUnitCombatOutcome::destroyed{
+                          .tribe_retains_horses  = false,
+                          .tribe_retains_muskets = true } },
+      .defender = { .id              = defender->id(),
+                    .modifiers       = {},
+                    .base_weight     = 2.0,
+                    .modified_weight = 2.0,
+                    .outcome = EuroUnitCombatOutcome::demoted{
+                      .to = e_unit_type::veteran_colonist } } };
     REQUIRE( f() == expected );
   }
 }
@@ -1669,17 +1669,17 @@ TEST_CASE( "[combat] euro_attack_dwelling no-burn" ) {
     expected = {
       .winner          = e_combat_winner::defender,
       .missions_burned = false,
-      .attacker        = { .id              = attacker->id(),
-                           .base_weight     = 2.0,
-                           .modified_weight = 2.0,
-                           .outcome =
-                               EuroUnitCombatOutcome::demoted{
-                                 .to = e_unit_type::free_colonist } },
-      .defender        = {
-               .id              = dwelling.id,
-               .base_weight     = 1.0,
-               .modified_weight = 1.0,
-               .outcome = DwellingCombatOutcome::no_change{} } };
+      .attacker = { .id              = attacker->id(),
+                    .base_weight     = 2.0,
+                    .modified_weight = 2.0,
+                    .outcome =
+                        EuroUnitCombatOutcome::demoted{
+                          .to = e_unit_type::free_colonist } },
+      .defender = {
+        .id              = dwelling.id,
+        .base_weight     = 1.0,
+        .modified_weight = 1.0,
+        .outcome = DwellingCombatOutcome::no_change{} } };
     REQUIRE( f() == expected );
   }
 
@@ -1692,17 +1692,17 @@ TEST_CASE( "[combat] euro_attack_dwelling no-burn" ) {
     expected = {
       .winner          = e_combat_winner::defender,
       .missions_burned = false,
-      .attacker        = { .id              = attacker->id(),
-                           .base_weight     = 2.0,
-                           .modified_weight = 2.0,
-                           .outcome =
-                               EuroUnitCombatOutcome::demoted{
-                                 .to = e_unit_type::free_colonist } },
-      .defender        = {
-               .id              = dwelling.id,
-               .base_weight     = 1.0,
-               .modified_weight = 1.0,
-               .outcome = DwellingCombatOutcome::no_change{} } };
+      .attacker = { .id              = attacker->id(),
+                    .base_weight     = 2.0,
+                    .modified_weight = 2.0,
+                    .outcome =
+                        EuroUnitCombatOutcome::demoted{
+                          .to = e_unit_type::free_colonist } },
+      .defender = {
+        .id              = dwelling.id,
+        .base_weight     = 1.0,
+        .modified_weight = 1.0,
+        .outcome = DwellingCombatOutcome::no_change{} } };
     REQUIRE( f() == expected );
   }
 
@@ -1716,17 +1716,17 @@ TEST_CASE( "[combat] euro_attack_dwelling no-burn" ) {
     expected = {
       .winner          = e_combat_winner::defender,
       .missions_burned = false,
-      .attacker        = { .id              = attacker->id(),
-                           .base_weight     = 2.0,
-                           .modified_weight = 2.0,
-                           .outcome =
-                               EuroUnitCombatOutcome::demoted{
-                                 .to = e_unit_type::free_colonist } },
-      .defender        = {
-               .id              = dwelling.id,
-               .base_weight     = 1.0,
-               .modified_weight = 1.0,
-               .outcome = DwellingCombatOutcome::no_change{} } };
+      .attacker = { .id              = attacker->id(),
+                    .base_weight     = 2.0,
+                    .modified_weight = 2.0,
+                    .outcome =
+                        EuroUnitCombatOutcome::demoted{
+                          .to = e_unit_type::free_colonist } },
+      .defender = {
+        .id              = dwelling.id,
+        .base_weight     = 1.0,
+        .modified_weight = 1.0,
+        .outcome = DwellingCombatOutcome::no_change{} } };
     REQUIRE( f() == expected );
   }
 
@@ -1804,17 +1804,17 @@ TEST_CASE( "[combat] euro_attack_dwelling no-burn" ) {
     expected = {
       .winner          = e_combat_winner::defender,
       .missions_burned = false,
-      .attacker        = { .id              = attacker->id(),
-                           .base_weight     = 2.0,
-                           .modified_weight = 2.0,
-                           .outcome =
-                               EuroUnitCombatOutcome::demoted{
-                                 .to = e_unit_type::free_colonist } },
-      .defender        = {
-               .id              = dwelling.id,
-               .base_weight     = 1.0,
-               .modified_weight = 1.0,
-               .outcome = DwellingCombatOutcome::no_change{} } };
+      .attacker = { .id              = attacker->id(),
+                    .base_weight     = 2.0,
+                    .modified_weight = 2.0,
+                    .outcome =
+                        EuroUnitCombatOutcome::demoted{
+                          .to = e_unit_type::free_colonist } },
+      .defender = {
+        .id              = dwelling.id,
+        .base_weight     = 1.0,
+        .modified_weight = 1.0,
+        .outcome = DwellingCombatOutcome::no_change{} } };
     REQUIRE( f() == expected );
   }
 
@@ -1832,17 +1832,17 @@ TEST_CASE( "[combat] euro_attack_dwelling no-burn" ) {
     expected = {
       .winner          = e_combat_winner::defender,
       .missions_burned = true,
-      .attacker        = { .id              = attacker->id(),
-                           .base_weight     = 2.0,
-                           .modified_weight = 2.0,
-                           .outcome =
-                               EuroUnitCombatOutcome::demoted{
-                                 .to = e_unit_type::free_colonist } },
-      .defender        = {
-               .id              = dwelling.id,
-               .base_weight     = 1.0,
-               .modified_weight = 1.0,
-               .outcome = DwellingCombatOutcome::no_change{} } };
+      .attacker = { .id              = attacker->id(),
+                    .base_weight     = 2.0,
+                    .modified_weight = 2.0,
+                    .outcome =
+                        EuroUnitCombatOutcome::demoted{
+                          .to = e_unit_type::free_colonist } },
+      .defender = {
+        .id              = dwelling.id,
+        .base_weight     = 1.0,
+        .modified_weight = 1.0,
+        .outcome = DwellingCombatOutcome::no_change{} } };
     REQUIRE( f() == expected );
   }
 
@@ -1931,11 +1931,11 @@ TEST_CASE( "[combat] euro_attack_dwelling village-burn" ) {
         .base_weight     = 1.0,
         .modified_weight = 1.0,
         .outcome         = DwellingCombatOutcome::destruction{
-                  .braves_to_kill        = { brave1_id, brave2_id },
-                  .missionary_to_release = nothing,
-                  .treasure_amount       = nothing,
-                  .tribe_destroyed       = e_tribe::arawak,
-                  .convert_produced      = false } } };
+          .braves_to_kill        = { brave1_id, brave2_id },
+          .missionary_to_release = nothing,
+          .treasure_amount       = nothing,
+          .tribe_destroyed       = e_tribe::arawak,
+          .convert_produced      = false } } };
     REQUIRE( f() == expected );
   }
 
@@ -1962,11 +1962,11 @@ TEST_CASE( "[combat] euro_attack_dwelling village-burn" ) {
         .base_weight     = 1.0,
         .modified_weight = 1.0,
         .outcome         = DwellingCombatOutcome::destruction{
-                  .braves_to_kill        = { brave1_id, brave2_id },
-                  .missionary_to_release = nothing,
-                  .treasure_amount       = nothing,
-                  .tribe_destroyed       = e_tribe::arawak,
-                  .convert_produced      = false } } };
+          .braves_to_kill        = { brave1_id, brave2_id },
+          .missionary_to_release = nothing,
+          .treasure_amount       = nothing,
+          .tribe_destroyed       = e_tribe::arawak,
+          .convert_produced      = false } } };
     REQUIRE( f() == expected );
   }
 
@@ -1997,11 +1997,11 @@ TEST_CASE( "[combat] euro_attack_dwelling village-burn" ) {
         .base_weight     = 1.0,
         .modified_weight = 1.0,
         .outcome         = DwellingCombatOutcome::destruction{
-                  .braves_to_kill        = { brave1_id, brave2_id },
-                  .missionary_to_release = nothing,
-                  .treasure_amount       = 600,
-                  .tribe_destroyed       = e_tribe::arawak,
-                  .convert_produced      = false } } };
+          .braves_to_kill        = { brave1_id, brave2_id },
+          .missionary_to_release = nothing,
+          .treasure_amount       = 600,
+          .tribe_destroyed       = e_tribe::arawak,
+          .convert_produced      = false } } };
     REQUIRE( f() == expected );
   }
 
@@ -2032,11 +2032,11 @@ TEST_CASE( "[combat] euro_attack_dwelling village-burn" ) {
         .base_weight     = 1.0,
         .modified_weight = 1.0,
         .outcome         = DwellingCombatOutcome::destruction{
-                  .braves_to_kill        = { brave1_id, brave2_id },
-                  .missionary_to_release = nothing,
-                  .treasure_amount       = 500,
-                  .tribe_destroyed       = e_tribe::arawak,
-                  .convert_produced      = false } } };
+          .braves_to_kill        = { brave1_id, brave2_id },
+          .missionary_to_release = nothing,
+          .treasure_amount       = 500,
+          .tribe_destroyed       = e_tribe::arawak,
+          .convert_produced      = false } } };
     REQUIRE( f() == expected );
   }
 
@@ -2064,11 +2064,11 @@ TEST_CASE( "[combat] euro_attack_dwelling village-burn" ) {
         .base_weight     = 1.0,
         .modified_weight = 1.0,
         .outcome         = DwellingCombatOutcome::destruction{
-                  .braves_to_kill        = { brave1_id, brave2_id },
-                  .missionary_to_release = nothing,
-                  .treasure_amount       = 300,
-                  .tribe_destroyed       = e_tribe::arawak,
-                  .convert_produced      = false } } };
+          .braves_to_kill        = { brave1_id, brave2_id },
+          .missionary_to_release = nothing,
+          .treasure_amount       = 300,
+          .tribe_destroyed       = e_tribe::arawak,
+          .convert_produced      = false } } };
     REQUIRE( f() == expected );
   }
 
@@ -2099,11 +2099,11 @@ TEST_CASE( "[combat] euro_attack_dwelling village-burn" ) {
         .base_weight     = 1.0,
         .modified_weight = 1.0,
         .outcome         = DwellingCombatOutcome::destruction{
-                  .braves_to_kill        = {},
-                  .missionary_to_release = nothing,
-                  .treasure_amount       = nothing,
-                  .tribe_destroyed       = nothing,
-                  .convert_produced      = false } } };
+          .braves_to_kill        = {},
+          .missionary_to_release = nothing,
+          .treasure_amount       = nothing,
+          .tribe_destroyed       = nothing,
+          .convert_produced      = false } } };
     REQUIRE( f() == expected );
   }
 
@@ -2139,11 +2139,11 @@ TEST_CASE( "[combat] euro_attack_dwelling village-burn" ) {
         .base_weight     = 1.0,
         .modified_weight = 1.0,
         .outcome         = DwellingCombatOutcome::destruction{
-                  .braves_to_kill        = { brave1_id, brave2_id },
-                  .missionary_to_release = missionary_id,
-                  .treasure_amount       = nothing,
-                  .tribe_destroyed       = e_tribe::arawak,
-                  .convert_produced      = true } } };
+          .braves_to_kill        = { brave1_id, brave2_id },
+          .missionary_to_release = missionary_id,
+          .treasure_amount       = nothing,
+          .tribe_destroyed       = e_tribe::arawak,
+          .convert_produced      = true } } };
     REQUIRE( f() == expected );
   }
 
@@ -2176,11 +2176,11 @@ TEST_CASE( "[combat] euro_attack_dwelling village-burn" ) {
         .base_weight     = 1.0,
         .modified_weight = 1.0,
         .outcome         = DwellingCombatOutcome::destruction{
-                  .braves_to_kill        = { brave1_id, brave2_id },
-                  .missionary_to_release = nothing,
-                  .treasure_amount       = nothing,
-                  .tribe_destroyed       = e_tribe::arawak,
-                  .convert_produced      = false } } };
+          .braves_to_kill        = { brave1_id, brave2_id },
+          .missionary_to_release = nothing,
+          .treasure_amount       = nothing,
+          .tribe_destroyed       = e_tribe::arawak,
+          .convert_produced      = false } } };
     REQUIRE( f() == expected );
   }
 
@@ -2215,11 +2215,11 @@ TEST_CASE( "[combat] euro_attack_dwelling village-burn" ) {
         .base_weight     = 1.0,
         .modified_weight = 1.0,
         .outcome         = DwellingCombatOutcome::destruction{
-                  .braves_to_kill        = { brave1_id, brave2_id },
-                  .missionary_to_release = nothing,
-                  .treasure_amount       = nothing,
-                  .tribe_destroyed       = e_tribe::arawak,
-                  .convert_produced      = false } } };
+          .braves_to_kill        = { brave1_id, brave2_id },
+          .missionary_to_release = nothing,
+          .treasure_amount       = nothing,
+          .tribe_destroyed       = e_tribe::arawak,
+          .convert_produced      = false } } };
     REQUIRE( f() == expected );
   }
 }
@@ -2365,12 +2365,12 @@ TEST_CASE( "[combat] ship_attack_ship" ) {
                         .outcome =
                             EuroNavalUnitCombatOutcome::sunk{} },
       .defender     = {
-            .id                     = defender->id(),
-            .modifiers              = {},
-            .evade_weight           = 5 + 1,
-            .base_combat_weight     = 6,
-            .modified_combat_weight = 6,
-            .outcome = EuroNavalUnitCombatOutcome::no_change{} } };
+        .id                     = defender->id(),
+        .modifiers              = {},
+        .evade_weight           = 5 + 1,
+        .base_combat_weight     = 6,
+        .modified_combat_weight = 6,
+        .outcome = EuroNavalUnitCombatOutcome::no_change{} } };
     REQUIRE( f() == expected );
   }
 
@@ -2397,13 +2397,13 @@ TEST_CASE( "[combat] ship_attack_ship" ) {
                             EuroNavalUnitCombatOutcome::moved{
                               .to = { .x = 1, .y = 3 } } },
       .defender     = {
-            .id                     = defender->id(),
-            .modifiers              = {},
-            .evade_weight           = 6 + 1,
-            .base_combat_weight     = 10,
-            .modified_combat_weight = 10,
-            .outcome = EuroNavalUnitCombatOutcome::damaged{
-              .port = ShipRepairPort::european_harbor{} } } };
+        .id                     = defender->id(),
+        .modifiers              = {},
+        .evade_weight           = 6 + 1,
+        .base_combat_weight     = 10,
+        .modified_combat_weight = 10,
+        .outcome = EuroNavalUnitCombatOutcome::damaged{
+          .port = ShipRepairPort::european_harbor{} } } };
     REQUIRE( f() == expected );
   }
 
@@ -2429,12 +2429,12 @@ TEST_CASE( "[combat] ship_attack_ship" ) {
                             EuroNavalUnitCombatOutcome::moved{
                               .to = { .x = 1, .y = 3 } } },
       .defender     = {
-            .id                     = defender->id(),
-            .modifiers              = {},
-            .evade_weight           = 6 + 1,
-            .base_combat_weight     = 10,
-            .modified_combat_weight = 10,
-            .outcome = EuroNavalUnitCombatOutcome::sunk{} } };
+        .id                     = defender->id(),
+        .modifiers              = {},
+        .evade_weight           = 6 + 1,
+        .base_combat_weight     = 10,
+        .modified_combat_weight = 10,
+        .outcome = EuroNavalUnitCombatOutcome::sunk{} } };
     REQUIRE( f() == expected );
   }
 
@@ -2521,12 +2521,12 @@ TEST_CASE( "[combat] ship_attack_ship" ) {
                         .outcome =
                             EuroNavalUnitCombatOutcome::sunk{} },
       .defender     = {
-            .id                     = defender->id(),
-            .modifiers              = {},
-            .evade_weight           = 8 + 1 + 8 + 1,
-            .base_combat_weight     = 8,
-            .modified_combat_weight = 8,
-            .outcome = EuroNavalUnitCombatOutcome::no_change{} } };
+        .id                     = defender->id(),
+        .modifiers              = {},
+        .evade_weight           = 8 + 1 + 8 + 1,
+        .base_combat_weight     = 8,
+        .modified_combat_weight = 8,
+        .outcome = EuroNavalUnitCombatOutcome::no_change{} } };
     REQUIRE( f() == expected );
   }
 
@@ -2553,13 +2553,13 @@ TEST_CASE( "[combat] ship_attack_ship" ) {
                             EuroNavalUnitCombatOutcome::moved{
                               .to = { .x = 1, .y = 3 } } },
       .defender     = {
-            .id                     = defender->id(),
-            .modifiers              = {},
-            .evade_weight           = 8 + 1 + 8 + 1,
-            .base_combat_weight     = 8,
-            .modified_combat_weight = 8,
-            .outcome = EuroNavalUnitCombatOutcome::damaged{
-              .port = ShipRepairPort::european_harbor{} } } };
+        .id                     = defender->id(),
+        .modifiers              = {},
+        .evade_weight           = 8 + 1 + 8 + 1,
+        .base_combat_weight     = 8,
+        .modified_combat_weight = 8,
+        .outcome = EuroNavalUnitCombatOutcome::damaged{
+          .port = ShipRepairPort::european_harbor{} } } };
     REQUIRE( f() == expected );
   }
 
@@ -2585,12 +2585,12 @@ TEST_CASE( "[combat] ship_attack_ship" ) {
                             EuroNavalUnitCombatOutcome::moved{
                               .to = { .x = 1, .y = 3 } } },
       .defender     = {
-            .id                     = defender->id(),
-            .modifiers              = {},
-            .evade_weight           = 8 + 1 + 8 + 1,
-            .base_combat_weight     = 8,
-            .modified_combat_weight = 8,
-            .outcome = EuroNavalUnitCombatOutcome::sunk{} } };
+        .id                     = defender->id(),
+        .modifiers              = {},
+        .evade_weight           = 8 + 1 + 8 + 1,
+        .base_combat_weight     = 8,
+        .modified_combat_weight = 8,
+        .outcome = EuroNavalUnitCombatOutcome::sunk{} } };
     REQUIRE( f() == expected );
   }
 
@@ -2649,12 +2649,12 @@ TEST_CASE( "[combat] ship_attack_ship" ) {
                         .outcome =
                             EuroNavalUnitCombatOutcome::sunk{} },
       .defender     = {
-            .id                     = defender->id(),
-            .modifiers              = {},
-            .evade_weight           = 5 + 1,
-            .base_combat_weight     = 24,
-            .modified_combat_weight = 24,
-            .outcome = EuroNavalUnitCombatOutcome::no_change{} } };
+        .id                     = defender->id(),
+        .modifiers              = {},
+        .evade_weight           = 5 + 1,
+        .base_combat_weight     = 24,
+        .modified_combat_weight = 24,
+        .outcome = EuroNavalUnitCombatOutcome::no_change{} } };
     REQUIRE( f() == expected );
   }
 
@@ -2681,13 +2681,13 @@ TEST_CASE( "[combat] ship_attack_ship" ) {
                             EuroNavalUnitCombatOutcome::moved{
                               .to = { .x = 1, .y = 3 } } },
       .defender     = {
-            .id                     = defender->id(),
-            .modifiers              = {},
-            .evade_weight           = 5 + 1,
-            .base_combat_weight     = 24,
-            .modified_combat_weight = 24,
-            .outcome = EuroNavalUnitCombatOutcome::damaged{
-              .port = ShipRepairPort::european_harbor{} } } };
+        .id                     = defender->id(),
+        .modifiers              = {},
+        .evade_weight           = 5 + 1,
+        .base_combat_weight     = 24,
+        .modified_combat_weight = 24,
+        .outcome = EuroNavalUnitCombatOutcome::damaged{
+          .port = ShipRepairPort::european_harbor{} } } };
     REQUIRE( f() == expected );
   }
 
@@ -2714,12 +2714,12 @@ TEST_CASE( "[combat] ship_attack_ship" ) {
                             EuroNavalUnitCombatOutcome::moved{
                               .to = { .x = 1, .y = 3 } } },
       .defender     = {
-            .id                     = defender->id(),
-            .modifiers              = {},
-            .evade_weight           = 5 + 1,
-            .base_combat_weight     = 24,
-            .modified_combat_weight = 24,
-            .outcome = EuroNavalUnitCombatOutcome::sunk{} } };
+        .id                     = defender->id(),
+        .modifiers              = {},
+        .evade_weight           = 5 + 1,
+        .base_combat_weight     = 24,
+        .modified_combat_weight = 24,
+        .outcome = EuroNavalUnitCombatOutcome::sunk{} } };
     REQUIRE( f() == expected );
   }
 
@@ -2778,12 +2778,12 @@ TEST_CASE( "[combat] ship_attack_ship" ) {
                         .outcome =
                             EuroNavalUnitCombatOutcome::sunk{} },
       .defender     = {
-            .id                     = defender->id(),
-            .modifiers              = {},
-            .evade_weight           = 6 + 1,
-            .base_combat_weight     = 16,
-            .modified_combat_weight = 16,
-            .outcome = EuroNavalUnitCombatOutcome::no_change{} } };
+        .id                     = defender->id(),
+        .modifiers              = {},
+        .evade_weight           = 6 + 1,
+        .base_combat_weight     = 16,
+        .modified_combat_weight = 16,
+        .outcome = EuroNavalUnitCombatOutcome::no_change{} } };
     REQUIRE( f() == expected );
   }
 
@@ -2810,13 +2810,13 @@ TEST_CASE( "[combat] ship_attack_ship" ) {
                             EuroNavalUnitCombatOutcome::moved{
                               .to = { .x = 1, .y = 3 } } },
       .defender     = {
-            .id                     = defender->id(),
-            .modifiers              = {},
-            .evade_weight           = 6 + 1,
-            .base_combat_weight     = 16,
-            .modified_combat_weight = 16,
-            .outcome = EuroNavalUnitCombatOutcome::damaged{
-              .port = ShipRepairPort::european_harbor{} } } };
+        .id                     = defender->id(),
+        .modifiers              = {},
+        .evade_weight           = 6 + 1,
+        .base_combat_weight     = 16,
+        .modified_combat_weight = 16,
+        .outcome = EuroNavalUnitCombatOutcome::damaged{
+          .port = ShipRepairPort::european_harbor{} } } };
     REQUIRE( f() == expected );
   }
 
@@ -2843,12 +2843,12 @@ TEST_CASE( "[combat] ship_attack_ship" ) {
                             EuroNavalUnitCombatOutcome::moved{
                               .to = { .x = 1, .y = 3 } } },
       .defender     = {
-            .id                     = defender->id(),
-            .modifiers              = {},
-            .evade_weight           = 6 + 1,
-            .base_combat_weight     = 16,
-            .modified_combat_weight = 16,
-            .outcome = EuroNavalUnitCombatOutcome::sunk{} } };
+        .id                     = defender->id(),
+        .modifiers              = {},
+        .evade_weight           = 6 + 1,
+        .base_combat_weight     = 16,
+        .modified_combat_weight = 16,
+        .outcome = EuroNavalUnitCombatOutcome::sunk{} } };
     REQUIRE( f() == expected );
   }
 
@@ -3064,12 +3064,12 @@ TEST_CASE(
                         .outcome =
                             EuroNavalUnitCombatOutcome::sunk{} },
       .defender     = {
-            .id                     = defender->id(),
-            .modifiers              = {},
-            .evade_weight           = 4 + 1,
-            .base_combat_weight     = 2,
-            .modified_combat_weight = 2,
-            .outcome = EuroNavalUnitCombatOutcome::no_change{} } };
+        .id                     = defender->id(),
+        .modifiers              = {},
+        .evade_weight           = 4 + 1,
+        .base_combat_weight     = 2,
+        .modified_combat_weight = 2,
+        .outcome = EuroNavalUnitCombatOutcome::no_change{} } };
     REQUIRE( f() == expected );
   }
 
@@ -3132,15 +3132,15 @@ TEST_CASE(
                         .outcome =
                             EuroNavalUnitCombatOutcome::damaged{
                               .port =
-                              ShipRepairPort::colony{
-                                colony.id } } },
+                                  ShipRepairPort::colony{
+                                    colony.id } } },
       .defender     = {
-            .id                     = defender->id(),
-            .modifiers              = {},
-            .evade_weight           = 4 + 1,
-            .base_combat_weight     = 2,
-            .modified_combat_weight = 2,
-            .outcome = EuroNavalUnitCombatOutcome::no_change{} } };
+        .id                     = defender->id(),
+        .modifiers              = {},
+        .evade_weight           = 4 + 1,
+        .base_combat_weight     = 2,
+        .modified_combat_weight = 2,
+        .outcome = EuroNavalUnitCombatOutcome::no_change{} } };
     REQUIRE( f() == expected );
   }
 
@@ -3171,15 +3171,15 @@ TEST_CASE(
                         .outcome =
                             EuroNavalUnitCombatOutcome::damaged{
                               .port =
-                              ShipRepairPort::colony{
-                                colony.id } } },
+                                  ShipRepairPort::colony{
+                                    colony.id } } },
       .defender     = {
-            .id                     = defender->id(),
-            .modifiers              = {},
-            .evade_weight           = 4 + 1,
-            .base_combat_weight     = 2,
-            .modified_combat_weight = 2,
-            .outcome = EuroNavalUnitCombatOutcome::no_change{} } };
+        .id                     = defender->id(),
+        .modifiers              = {},
+        .evade_weight           = 4 + 1,
+        .base_combat_weight     = 2,
+        .modified_combat_weight = 2,
+        .outcome = EuroNavalUnitCombatOutcome::no_change{} } };
     REQUIRE( f() == expected );
   }
 

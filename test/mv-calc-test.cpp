@@ -274,10 +274,10 @@ TEST_CASE(
     unit.movement_points = 0;
     needed               = MovementPoints( 0 );
     expected             = MovementPointsAnalysis{
-                  .has                           = unit.movement_points,
-                  .needed                        = needed,
-                  .using_start_of_turn_exemption = false,
-                  .using_overdraw_allowance      = false };
+      .has                           = unit.movement_points,
+      .needed                        = needed,
+      .using_start_of_turn_exemption = false,
+      .using_overdraw_allowance      = false };
     res = f();
     REQUIRE( res == expected );
     REQUIRE( res.allowed() );

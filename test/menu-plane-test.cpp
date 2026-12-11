@@ -79,11 +79,11 @@ TEST_CASE( "[menu-plane] registration/handlers" ) {
   engine.EXPECT__window().returns( wh );
   gfx::Resolutions resolutions{
     .scored   = { gfx::ScoredResolution{
-        .resolution =
+      .resolution =
           gfx::Resolution{
-              .physical_window = { .w = 1280, .h = 720 },
-              .logical         = { .w = 640, .h = 360 },
-              .scale           = 2 } } },
+            .physical_window = { .w = 1280, .h = 720 },
+            .logical         = { .w = 640, .h = 360 },
+            .scale           = 2 } } },
     .selected = 0 };
   engine.EXPECT__resolutions().returns( resolutions );
   rr::MockTextometer textometer;
@@ -147,11 +147,11 @@ TEST_CASE( "[menu-plane] open_menu" ) {
   engine.EXPECT__window().by_default().returns( wh );
   gfx::Resolutions resolutions{
     .scored   = { gfx::ScoredResolution{
-        .resolution =
+      .resolution =
           gfx::Resolution{
-              .physical_window = { .w = 1280, .h = 720 },
-              .logical         = { .w = 640, .h = 360 },
-              .scale           = 2 } } },
+            .physical_window = { .w = 1280, .h = 720 },
+            .logical         = { .w = 640, .h = 360 },
+            .scale           = 2 } } },
     .selected = 0 };
   engine.EXPECT__resolutions().by_default().returns(
       resolutions );

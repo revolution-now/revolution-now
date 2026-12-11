@@ -57,13 +57,13 @@ TEST_CASE(
           .id();
   CargoHold& ship = W.units().unit_for( ship_id ).cargo();
   auto food_full  = Commodity{ /*type=*/e_commodity::food,
-                              /*quantity=*/100 };
+                               /*quantity=*/100 };
   auto sugar_full = Commodity{ /*type=*/e_commodity::sugar,
                                /*quantity=*/100 };
   auto food_part  = Commodity{ /*type=*/e_commodity::food,
-                              /*quantity=*/30 };
+                               /*quantity=*/30 };
   auto food_10    = Commodity{ /*type=*/e_commodity::food,
-                            /*quantity=*/10 };
+                               /*quantity=*/10 };
   auto sugar_part = Commodity{ /*type=*/e_commodity::sugar,
                                /*quantity=*/30 };
 
@@ -285,7 +285,7 @@ TEST_CASE(
   auto sugar_full = Commodity{ /*type=*/e_commodity::sugar,
                                /*quantity=*/100 };
   auto food_part  = Commodity{ /*type=*/e_commodity::food,
-                              /*quantity=*/30 };
+                               /*quantity=*/30 };
   auto sugar_part = Commodity{ /*type=*/e_commodity::sugar,
                                /*quantity=*/30 };
 

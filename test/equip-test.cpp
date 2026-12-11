@@ -684,7 +684,7 @@ TEST_CASE( "[equip] colony_equip_options" ) {
                               { e_commodity::horses, -50 } },
         .new_comp         = UnitComposition(
             UnitType::create( e_unit_type::dragoon,
-                                      e_unit_type::seasoned_colonist )
+                              e_unit_type::seasoned_colonist )
                 .value() ) },
       ColonyEquipOption{
         .commodity_deltas = {},

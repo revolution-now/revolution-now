@@ -127,8 +127,8 @@ TEST_CASE( "[unit-flag] euro_unit_type_orders_flag_info" ) {
   expected          = baseline;
   expected.in_front = true;
   expected.offsets  = {
-     .offset_first   = { .w = 32 - 14, .h = 0 },
-     .offset_stacked = { .w = 32 - 2 - 14, .h = 2 } };
+    .offset_first   = { .w = 32 - 14, .h = 0 },
+    .offset_stacked = { .w = 32 - 2 - 14, .h = 2 } };
   REQUIRE( f() == expected );
 }
 
@@ -200,8 +200,8 @@ TEST_CASE( "[unit-flag] euro_unit_flag_render_info" ) {
   expected          = baseline;
   expected.in_front = true;
   expected.offsets  = {
-     .offset_first   = { .w = 32 - 14, .h = 0 },
-     .offset_stacked = { .w = 32 - 2 - 14, .h = 2 } };
+    .offset_first   = { .w = 32 - 14, .h = 0 },
+    .offset_stacked = { .w = 32 - 2 - 14, .h = 2 } };
   REQUIRE( f() == expected );
 
   // Privateer / visible.
@@ -225,10 +225,10 @@ TEST_CASE( "[unit-flag] euro_unit_flag_render_info" ) {
   REQUIRE( f() == expected );
 
   // Privateer / hidden.
-  viewer                 = e_player::french;
-  expected               = baseline;
-  expected.offsets       = { .offset_first   = { .w = 0, .h = 0 },
-                             .offset_stacked = { .w = 2, .h = 2 } };
+  viewer           = e_player::french;
+  expected         = baseline;
+  expected.offsets = { .offset_first   = { .w = 0, .h = 0 },
+                       .offset_stacked = { .w = 2, .h = 2 } };
   expected.outline_color = {
     .r = 0x1b, .g = 0x1b, .b = 0x1b, .a = 0xff };
   expected.background_color = {

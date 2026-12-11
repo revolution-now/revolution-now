@@ -355,10 +355,10 @@ TEST_CASE( "[market] evolve_player_prices (non-dutch)" ) {
   // Set each price to its middle value.
   for( e_commodity c : refl::enum_values<e_commodity> ) {
     if( is_in_processed_goods_price_group( c ) ) continue;
-    int const min = config_market.price_behavior[c]
-                        .price_limits.bid_price_min;
-    int const max = config_market.price_behavior[c]
-                        .price_limits.bid_price_max;
+    int const min    = config_market.price_behavior[c]
+                           .price_limits.bid_price_min;
+    int const max    = config_market.price_behavior[c]
+                           .price_limits.bid_price_max;
     int const middle = ( min + max ) / 2;
     W.set_stable_bid_price( c, middle );
   }
@@ -693,10 +693,10 @@ TEST_CASE( "[market] evolve_player_prices (dutch)" ) {
   // Set each price to its middle value.
   for( e_commodity c : refl::enum_values<e_commodity> ) {
     if( is_in_processed_goods_price_group( c ) ) continue;
-    int const min = config_market.price_behavior[c]
-                        .price_limits.bid_price_min;
-    int const max = config_market.price_behavior[c]
-                        .price_limits.bid_price_max;
+    int const min    = config_market.price_behavior[c]
+                           .price_limits.bid_price_min;
+    int const max    = config_market.price_behavior[c]
+                           .price_limits.bid_price_max;
     int const middle = ( min + max ) / 2;
     W.set_stable_bid_price( c, middle );
   }
@@ -2291,10 +2291,10 @@ TEST_CASE(
                                              { ref_french, 0 },
                                              { ref_spanish, 0 },
                                              { ref_dutch, 0 } },
-               .price_change             = { .type  = sugar,
-                                             .from  = { .bid = 0, .ask = 2 },
-                                             .to    = { .bid = 0, .ask = 2 },
-                                             .delta = 0 } };
+               .price_change = { .type  = sugar,
+                                 .from  = { .bid = 0, .ask = 2 },
+                                 .to    = { .bid = 0, .ask = 2 },
+                                 .delta = 0 } };
   REQUIRE( f() == expected );
 }
 

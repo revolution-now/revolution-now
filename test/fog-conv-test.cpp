@@ -84,7 +84,7 @@ TEST_CASE( "[fog-conv] colony_to_frozen_colony" ) {
   colony.indoor_jobs[e_indoor_job::bells] = { UnitId{ 1 },
                                               UnitId{ 2 } };
   colony.outdoor_jobs[e_direction::nw]    = OutdoorUnit{
-       .unit_id = UnitId{ 3 }, .job = e_outdoor_job::food };
+    .unit_id = UnitId{ 3 }, .job = e_outdoor_job::food };
 
   expected =
       FrozenColony{ .sons_of_liberty_integral_percent = 67 };
@@ -123,8 +123,8 @@ TEST_CASE( "[fog-conv] dwelling_to_frozen_dwelling" ) {
   expected = { .tribe    = e_tribe::cherokee,
                .location = { .x = 1, .y = 0 },
                .mission  = FrozenMission{
-                  .player = e_player::spanish,
-                  .level  = e_missionary_type::jesuit } };
+                 .player = e_player::spanish,
+                 .level  = e_missionary_type::jesuit } };
   REQUIRE( f() == expected );
 
   change_unit_type( W.ss(), W.ts(), missionary,
@@ -132,8 +132,8 @@ TEST_CASE( "[fog-conv] dwelling_to_frozen_dwelling" ) {
   expected = { .tribe    = e_tribe::cherokee,
                .location = { .x = 1, .y = 0 },
                .mission  = FrozenMission{
-                  .player = e_player::spanish,
-                  .level  = e_missionary_type::normal } };
+                 .player = e_player::spanish,
+                 .level  = e_missionary_type::normal } };
   REQUIRE( f() == expected );
 
   change_unit_player( W.ss(), W.ts(), missionary,
@@ -141,8 +141,8 @@ TEST_CASE( "[fog-conv] dwelling_to_frozen_dwelling" ) {
   expected = { .tribe    = e_tribe::cherokee,
                .location = { .x = 1, .y = 0 },
                .mission  = FrozenMission{
-                  .player = e_player::french,
-                  .level  = e_missionary_type::normal } };
+                 .player = e_player::french,
+                 .level  = e_missionary_type::normal } };
   REQUIRE( f() == expected );
 }
 
@@ -177,8 +177,8 @@ TEST_CASE( "[visibility] copy_real_square_to_frozen_square" ) {
     .dwelling = Dwelling{ .id         = 0,
                           .population = 5,
                           .frozen     = FrozenDwelling{
-                                .tribe    = e_tribe::cherokee,
-                                .location = { .x = 1, .y = 0 } } } };
+                            .tribe    = e_tribe::cherokee,
+                            .location = { .x = 1, .y = 0 } } } };
   f();
   REQUIRE( output == expected );
 
@@ -193,8 +193,8 @@ TEST_CASE( "[visibility] copy_real_square_to_frozen_square" ) {
                           .is_capital = true,
                           .population = 5,
                           .frozen     = FrozenDwelling{
-                                .tribe    = e_tribe::cherokee,
-                                .location = { .x = 1, .y = 0 } } } };
+                            .tribe    = e_tribe::cherokee,
+                            .location = { .x = 1, .y = 0 } } } };
   f();
   REQUIRE( output == expected );
 
@@ -243,8 +243,8 @@ TEST_CASE( "[visibility] copy_real_square_to_frozen_square" ) {
                           .is_capital = true,
                           .population = 5,
                           .frozen     = FrozenDwelling{
-                                .tribe    = e_tribe::cherokee,
-                                .location = { .x = 1, .y = 0 } } } };
+                            .tribe    = e_tribe::cherokee,
+                            .location = { .x = 1, .y = 0 } } } };
   f();
   REQUIRE( output == expected );
 
@@ -257,8 +257,8 @@ TEST_CASE( "[visibility] copy_real_square_to_frozen_square" ) {
                           .is_capital = true,
                           .population = 5,
                           .frozen     = FrozenDwelling{
-                                .tribe    = e_tribe::cherokee,
-                                .location = { .x = 1, .y = 0 } } } };
+                            .tribe    = e_tribe::cherokee,
+                            .location = { .x = 1, .y = 0 } } } };
   f();
   REQUIRE( output == expected );
 }

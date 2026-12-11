@@ -55,8 +55,8 @@ TEST_CASE( "[tiles] burrowed_sprite_plan_for" ) {
 
   tile_offset = { .w = -1, .h = 1 };
   expected    = {
-       .reference_atlas_id    = 5,
-       .offset_into_reference = { .w = 6 - 32, .h = 6 + 32 } };
+    .reference_atlas_id    = 5,
+    .offset_into_reference = { .w = 6 - 32, .h = 6 + 32 } };
   REQUIRE( f() == expected );
 }
 

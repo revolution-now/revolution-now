@@ -189,8 +189,8 @@ TEST_CASE(
                          "[Dutch] Soldier defeats [French] in "
                          "the wilderness!" },
       .defender  = {
-         .for_both = { "[French] [Soldier] routed! Unit "
-                        "demoted to colonist status." } } };
+        .for_both = { "[French] [Soldier] routed! Unit "
+                      "demoted to colonist status." } } };
     REQUIRE( run() == expected );
   }
 
@@ -213,8 +213,8 @@ TEST_CASE(
                          "[Rebel] Soldier defeats [French] in "
                          "the wilderness!" },
       .defender  = {
-         .for_both = { "[French] [Soldier] routed! Unit "
-                        "demoted to colonist status." } } };
+        .for_both = { "[French] [Soldier] routed! Unit "
+                      "demoted to colonist status." } } };
     REQUIRE( run() == expected );
   }
 
@@ -237,8 +237,8 @@ TEST_CASE(
                          "[Dutch] Soldier defeats [French] in "
                          "the wilderness!" },
       .defender  = {
-         .for_both = { "[French] [Soldier] routed! Unit "
-                        "demoted to colonist status." } } };
+        .for_both = { "[French] [Soldier] routed! Unit "
+                      "demoted to colonist status." } } };
     REQUIRE( run() == expected );
   }
 
@@ -262,9 +262,9 @@ TEST_CASE(
                          "[Dutch] Soldier defeats [French] in "
                          "the wilderness!" },
       .defender  = {
-         .for_other = { "Veteran status lost upon capture." },
-         .for_both  = { "[French] [Veteran Colonist] captured "
-                          "by the [Dutch]!" } } };
+        .for_other = { "Veteran status lost upon capture." },
+        .for_both  = { "[French] [Veteran Colonist] captured "
+                       "by the [Dutch]!" } } };
     REQUIRE( run() == expected );
   }
 
@@ -285,8 +285,8 @@ TEST_CASE(
                          "[Dutch] Soldier defeats [French] in "
                          "the wilderness!" },
       .defender  = {
-         .for_both = { "[French] [Free Colonist] captured by "
-                        "the [Dutch]!" } } };
+        .for_both = { "[French] [Free Colonist] captured by "
+                      "the [Dutch]!" } } };
     REQUIRE( run() == expected );
   }
 
@@ -309,9 +309,9 @@ TEST_CASE(
                          "[Dutch] Soldier defeats [French] "
                          "near defender colony!" },
       .defender  = {
-         .for_both = {
+        .for_both = {
           "[French] Artillery [damaged]. Further damage "
-           "will destroy it." } } };
+          "will destroy it." } } };
     REQUIRE( run() == expected );
   }
 
@@ -337,8 +337,8 @@ TEST_CASE(
                          "[Dutch] Soldier defeats [Rebels] "
                          "near defender colony!" },
       .defender  = {
-         .for_both = { "[Rebel] Artillery [damaged]. Further "
-                        "damage will destroy it." } } };
+        .for_both = { "[Rebel] Artillery [damaged]. Further "
+                      "damage will destroy it." } } };
     REQUIRE( run() == expected );
   }
 
@@ -360,13 +360,13 @@ TEST_CASE(
                      .defender =
                          "[Dutch] Soldier defeats [French] in "
                          "the wilderness!" },
-      .attacker  = { .for_owner =
-                         { "[Dutch] Soldier promoted to [Veteran "
-                            "Soldier] for victory in combat!" } },
-      .defender  = {
-         .for_both = {
+      .attacker = { .for_owner =
+                        { "[Dutch] Soldier promoted to [Veteran "
+                          "Soldier] for victory in combat!" } },
+      .defender = {
+        .for_both = {
           "[French] Artillery [damaged]. Further damage "
-           "will destroy it." } } };
+          "will destroy it." } } };
     REQUIRE( run() == expected );
   }
 
@@ -388,8 +388,8 @@ TEST_CASE(
                          "the wilderness!" },
       .attacker  = { .for_owner = {} },
       .defender  = {
-         .for_both = { "[French] [Veteran Dragoon] routed! Unit "
-                        "demoted to [Veteran Soldier]." } } };
+        .for_both = { "[French] [Veteran Dragoon] routed! Unit "
+                      "demoted to [Veteran Soldier]." } } };
     REQUIRE( run() == expected );
   }
 
@@ -410,11 +410,11 @@ TEST_CASE(
                      .defender =
                          "[Dutch] Soldier defeats [French] in "
                          "the wilderness!" },
-      .attacker  = { .for_owner =
-                         { "[Dutch] Soldier promoted to [Veteran "
-                            "Soldier] for victory in combat!" } },
-      .defender  = {
-         .for_owner = { "[French] [Scout] lost in battle." } } };
+      .attacker = { .for_owner =
+                        { "[Dutch] Soldier promoted to [Veteran "
+                          "Soldier] for victory in combat!" } },
+      .defender = {
+        .for_owner = { "[French] [Scout] lost in battle." } } };
     REQUIRE( run() == expected );
   }
 
@@ -435,11 +435,11 @@ TEST_CASE(
                      .defender =
                          "[Dutch] Soldier defeats [French] in "
                          "the wilderness!" },
-      .attacker  = { .for_owner =
-                         { "[Dutch] Soldier promoted to [Veteran "
-                            "Soldier] for victory in combat!" } },
-      .defender  = {
-         .for_owner = {
+      .attacker = { .for_owner =
+                        { "[Dutch] Soldier promoted to [Veteran "
+                          "Soldier] for victory in combat!" } },
+      .defender = {
+        .for_owner = {
           "[French] [Missionary] lost in battle." } } };
     REQUIRE( run() == expected );
   }
@@ -461,11 +461,11 @@ TEST_CASE(
                      .defender =
                          "[Dutch] Soldier defeats [French] in "
                          "the wilderness!" },
-      .attacker  = { .for_owner =
-                         { "[Dutch] Soldier promoted to [Veteran "
-                            "Soldier] for victory in combat!" } },
-      .defender  = {
-         .for_owner = {
+      .attacker = { .for_owner =
+                        { "[Dutch] Soldier promoted to [Veteran "
+                          "Soldier] for victory in combat!" } },
+      .defender = {
+        .for_owner = {
           "[French] [Hardy Pioneer] lost in battle." } } };
     REQUIRE( run() == expected );
   }
@@ -491,9 +491,9 @@ TEST_CASE(
                          "[Dutch] Soldier defeats [French] in "
                          "the wilderness!" },
       .defender  = {
-         .for_other = { "Unit demoted upon capture." },
-         .for_both  = { "[French] [Hardy Colonist] captured "
-                          "by the [Dutch]!" } } };
+        .for_other = { "Unit demoted upon capture." },
+        .for_both  = { "[French] [Hardy Colonist] captured "
+                       "by the [Dutch]!" } } };
     REQUIRE( run() == expected );
   }
 
@@ -513,9 +513,9 @@ TEST_CASE(
                          "[Dutch] Soldier defeats [French] in "
                          "the wilderness!" },
       .defender  = {
-         .for_both = {
+        .for_both = {
           "[French] [Treasure Train] worth [1000\x7f] "
-           "captured by the [Dutch]!" } } };
+          "captured by the [Dutch]!" } } };
     REQUIRE( run() == expected );
   }
 
@@ -589,8 +589,8 @@ TEST_CASE(
                          "[Dutch] Regular defeats [French] in "
                          "the wilderness!" },
       .defender  = {
-         .for_both = { "[French] [Free Colonist] captured by "
-                        "the [Dutch]!" } } };
+        .for_both = { "[French] [Free Colonist] captured by "
+                      "the [Dutch]!" } } };
     REQUIRE( run() == expected );
   }
 
@@ -614,8 +614,8 @@ TEST_CASE(
                          "[Dutch] Regular defeats [Rebels] in "
                          "the wilderness!" },
       .defender  = {
-         .for_both = { "[Rebel] [Free Colonist] captured by "
-                        "the [Dutch]!" } } };
+        .for_both = { "[Rebel] [Free Colonist] captured by "
+                      "the [Dutch]!" } } };
     REQUIRE( run() == expected );
   }
 
@@ -636,8 +636,8 @@ TEST_CASE(
                          "[Dutch] Dragoon defeats [French] in "
                          "the wilderness!" },
       .defender  = {
-         .for_both = { "[French] [Native Convert] captured "
-                        "by the [Dutch]!" } } };
+        .for_both = { "[French] [Native Convert] captured "
+                      "by the [Dutch]!" } } };
     REQUIRE( run() == expected );
   }
 
@@ -659,8 +659,8 @@ TEST_CASE(
                          "[French] Artillery defeats [Dutch] "
                          "in the wilderness!" },
       .attacker  = {
-         .for_both = { "[Dutch] Artillery [damaged]. Further "
-                        "damage will destroy it." } } };
+        .for_both = { "[Dutch] Artillery [damaged]. Further "
+                      "damage will destroy it." } } };
     REQUIRE( run() == expected );
   }
 
@@ -683,8 +683,8 @@ TEST_CASE(
                          "[French] Artillery defeats [Dutch] "
                          "in the wilderness!" },
       .attacker  = {
-         .for_both = { "[Dutch] [Soldier] routed! Unit "
-                        "demoted to colonist status." } } };
+        .for_both = { "[Dutch] [Soldier] routed! Unit "
+                      "demoted to colonist status." } } };
     REQUIRE( run() == expected );
   }
 
@@ -732,7 +732,7 @@ TEST_CASE(
                          "[French] Seasoned Scout defeats "
                          "[Dutch] in the wilderness!" },
       .attacker  = {
-         .for_owner = { "[Dutch] [Scout] lost in battle." } } };
+        .for_owner = { "[Dutch] [Scout] lost in battle." } } };
     REQUIRE( run() == expected );
   }
 
@@ -756,8 +756,8 @@ TEST_CASE(
                          "[Dutch] Dragoon defeats [French] in "
                          "the wilderness!" },
       .defender  = {
-         .for_both = { "[French] [Hardy Pioneer] captured by "
-                        "the [Dutch]!" } } };
+        .for_both = { "[French] [Hardy Pioneer] captured by "
+                      "the [Dutch]!" } } };
     REQUIRE( run() == expected );
   }
 
@@ -782,8 +782,8 @@ TEST_CASE(
                          "[Dutch] Dragoon defeats [French] "
                          "near attacker colony!" },
       .defender  = {
-         .for_both = { "[French] [Expert Fisherman] captured "
-                        "by the [Dutch]!" } } };
+        .for_both = { "[French] [Expert Fisherman] captured "
+                      "by the [Dutch]!" } } };
     REQUIRE( run() == expected );
   }
 
@@ -804,8 +804,8 @@ TEST_CASE(
                          "[French] Expert Farmer defeats "
                          "[Dutch] in the wilderness!" },
       .attacker  = {
-         .for_both = { "Damaged [Dutch] Artillery has been "
-                        "[destroyed]." } } };
+        .for_both = { "Damaged [Dutch] Artillery has been "
+                      "[destroyed]." } } };
     REQUIRE( run() == expected );
   }
 
@@ -828,12 +828,12 @@ TEST_CASE(
                      .defender =
                          "[Dutch] Dragoon defeats [French] in "
                          "the wilderness!" },
-      .attacker  = { .for_owner =
-                         { "[Dutch] Dragoon promoted to [Veteran "
-                            "Dragoon] for victory in combat!" } },
-      .defender  = {
-         .for_both = { "[French] [Wagon Train] captured by "
-                        "the [Dutch]!" } } };
+      .attacker = { .for_owner =
+                        { "[Dutch] Dragoon promoted to [Veteran "
+                          "Dragoon] for victory in combat!" } },
+      .defender = {
+        .for_both = { "[French] [Wagon Train] captured by "
+                      "the [Dutch]!" } } };
     REQUIRE( run() == expected );
   }
 
@@ -850,7 +850,7 @@ TEST_CASE(
                      .defender = "[French] Wagon Train defeats "
                                  "[Dutch] in the wilderness!" },
       .attacker  = {
-         .for_owner = { "[Dutch] [Scout] lost in battle." } } };
+        .for_owner = { "[Dutch] [Scout] lost in battle." } } };
     REQUIRE( run() == expected );
   }
 
@@ -1014,7 +1014,7 @@ TEST_CASE(
                          "[Sioux] ambush [French] [Free "
                          "Colonist] in the wilderness!" },
       .defender  = {
-         .for_owner = {
+        .for_owner = {
           "[French] [Free Colonist] lost in battle." } } };
     REQUIRE( run() == expected );
   }
@@ -1033,7 +1033,7 @@ TEST_CASE(
                          "[Sioux] ambush [French] [Treasure "
                          "Train] near defender colony!" },
       .defender  = { .for_owner = { "[French] [Treasure Train] "
-                                     "lost in battle." } } };
+                                    "lost in battle." } } };
     REQUIRE( run() == expected );
   }
 
@@ -1050,7 +1050,7 @@ TEST_CASE(
                          "[Sioux] ambush [French] [Wagon "
                          "Train] in the wilderness!" },
       .defender  = {
-         .for_owner = {
+        .for_owner = {
           "[French] [Wagon Train] lost in battle." } } };
     REQUIRE( run() == expected );
   }
@@ -1180,9 +1180,9 @@ TEST_CASE(
                          "[Sioux] ambush [French] [Artillery] "
                          "in the wilderness!" },
       .defender  = {
-         .for_both = {
+        .for_both = {
           "[French] Artillery [damaged]. Further damage "
-           "will destroy it." } } };
+          "will destroy it." } } };
     REQUIRE( run() == expected );
   }
 
@@ -1246,9 +1246,9 @@ TEST_CASE(
                          "[French] Soldier defeats [Sioux] "
                          "Mounted Brave in the wilderness!" },
       .defender  = {
-         .for_owner = {
+        .for_owner = {
           "[French] Soldier promoted to [Veteran Soldier] "
-           "for victory in combat!" } } };
+          "for victory in combat!" } } };
     REQUIRE( run() == expected );
   }
 
@@ -1271,9 +1271,9 @@ TEST_CASE(
                          "[Rebel] Soldier defeats [Sioux] "
                          "Mounted Brave in the wilderness!" },
       .defender  = {
-         .for_owner = {
+        .for_owner = {
           "[Rebel] Soldier promoted to [Veteran Soldier] "
-           "for victory in combat!" } } };
+          "for victory in combat!" } } };
     REQUIRE( run() == expected );
   }
 }
@@ -1363,11 +1363,11 @@ TEST_CASE(
       W.add_unit_in_cargo( e_unit_type::free_colonist,
                            defender.id() );
     CombatShipAttackShip const combat{
-      .winner                  = params.winner,
-      .attacker                = { .id      = attacker.id(),
-                                   .outcome = params.attacker_outcome },
-      .defender                = { .id      = defender.id(),
-                                   .outcome = params.defender_outcome },
+      .winner   = params.winner,
+      .attacker = { .id      = attacker.id(),
+                    .outcome = params.attacker_outcome },
+      .defender = { .id      = defender.id(),
+                    .outcome = params.defender_outcome },
       .affected_defender_units = std::move( affected ) };
     return combat_effects_msg( W.ss(), combat );
   };
@@ -1395,15 +1395,15 @@ TEST_CASE(
   }
 
   SECTION( "(privateer,caravel[2]) -> (privateer,[damaged])" ) {
-    params   = { .attacker = e_unit_type::privateer,
-                 .defender = e_unit_type::caravel,
-                 .winner   = e_combat_winner::attacker,
-                 .attacker_outcome =
-                     EuroNavalUnitCombatOutcome::no_change{},
-                 .defender_outcome =
-                     EuroNavalUnitCombatOutcome::damaged{
-                       .port = ShipRepairPort::european_harbor{} },
-                 .units_on_defender = 2 };
+    params = { .attacker = e_unit_type::privateer,
+               .defender = e_unit_type::caravel,
+               .winner   = e_combat_winner::attacker,
+               .attacker_outcome =
+                   EuroNavalUnitCombatOutcome::no_change{},
+               .defender_outcome =
+                   EuroNavalUnitCombatOutcome::damaged{
+                     .port = ShipRepairPort::european_harbor{} },
+               .units_on_defender = 2 };
     expected = {
       .summaries =
           { .attacker =
@@ -1414,7 +1414,7 @@ TEST_CASE(
         .for_owner = { "[Two] units onboard have been lost." },
         .for_both  = {
           "[French] [Caravel] damaged in battle! Ship "
-           "sent to [La Rochelle] for repairs." } } };
+          "sent to [La Rochelle] for repairs." } } };
     REQUIRE( run() == expected );
   }
 
@@ -1447,7 +1447,7 @@ TEST_CASE(
                      .defender = { "[Dutch] Privateer defeats "
                                    "[French] at sea!" } },
       .defender  = { .for_both = { "[French] [Frigate] sunk by "
-                                    "[Dutch] [Privateer]." } } };
+                                   "[Dutch] [Privateer]." } } };
     REQUIRE( run() == expected );
   }
 
@@ -1467,9 +1467,9 @@ TEST_CASE(
                      .defender = { "[Dutch] Privateer defeats "
                                    "[French] at sea!" } },
       .defender  = {
-         .for_owner = { "[One] unit onboard has been lost." },
-         .for_both  = { "[French] [Frigate] sunk by "
-                          "[Dutch] [Privateer]." } } };
+        .for_owner = { "[One] unit onboard has been lost." },
+        .for_both  = { "[French] [Frigate] sunk by "
+                       "[Dutch] [Privateer]." } } };
     REQUIRE( run() == expected );
   }
 
@@ -1495,7 +1495,7 @@ TEST_CASE(
         .for_owner = { "[Two] units onboard have been lost." },
         .for_both  = {
           "[Dutch] [Privateer] damaged in battle! Ship "
-           "sent to [Amsterdam] for repairs." } } };
+          "sent to [Amsterdam] for repairs." } } };
     REQUIRE( run() == expected );
   }
 
@@ -1523,7 +1523,7 @@ TEST_CASE(
         .for_owner = { "[Two] units onboard have been lost." },
         .for_both  = {
           "[Dutch] [Privateer] damaged in battle! Ship "
-           "sent to [defender colony] for repairs." } } };
+          "sent to [defender colony] for repairs." } } };
     REQUIRE( run() == expected );
   }
 
@@ -1546,24 +1546,24 @@ TEST_CASE(
       .attacker = {
         .for_owner = { "[Two] units onboard have been lost." },
         .for_both  = { "[Dutch] [Privateer] sunk by [French] "
-                        "[Frigate]." } } };
+                       "[Frigate]." } } };
     REQUIRE( run() == expected );
   }
 
   SECTION(
       "(privateer,caravel+merchantman) -> "
       "(privateer,[damaged])" ) {
-    params   = { .attacker = e_unit_type::privateer,
-                 .defender = e_unit_type::caravel,
-                 .winner   = e_combat_winner::attacker,
-                 .attacker_outcome =
-                     EuroNavalUnitCombatOutcome::no_change{},
-                 .defender_outcome =
-                     EuroNavalUnitCombatOutcome::damaged{
-                       .port = ShipRepairPort::european_harbor{} },
-                 .affected_defenders = {
+    params = { .attacker = e_unit_type::privateer,
+               .defender = e_unit_type::caravel,
+               .winner   = e_combat_winner::attacker,
+               .attacker_outcome =
+                   EuroNavalUnitCombatOutcome::no_change{},
+               .defender_outcome =
+                   EuroNavalUnitCombatOutcome::damaged{
+                     .port = ShipRepairPort::european_harbor{} },
+               .affected_defenders = {
                  { e_unit_type::merchantman,
-                     EuroNavalUnitCombatOutcome::sunk{} } } };
+                   EuroNavalUnitCombatOutcome::sunk{} } } };
     expected = {
       .summaries =
           { .attacker =
@@ -1682,9 +1682,9 @@ TEST_CASE(
                          "[Dutch] coastal fortification defeats "
                          "[French] in colony-with-guns!" },
       .defender  = {
-         .for_both = {
+        .for_both = {
           "[French] [Caravel] damaged in battle! Ship "
-           "sent to [La Rochelle] for repairs." } } };
+          "sent to [La Rochelle] for repairs." } } };
     REQUIRE( run() == expected );
   }
 
@@ -1706,10 +1706,10 @@ TEST_CASE(
                          "[Dutch] coastal fortification defeats "
                          "[French] in colony-with-guns!" },
       .defender  = {
-         .for_owner = { "[Two] units onboard have been lost." },
-         .for_both  = {
+        .for_owner = { "[Two] units onboard have been lost." },
+        .for_both  = {
           "[French] [Caravel] damaged in battle! Ship "
-            "sent to [La Rochelle] for repairs." } } };
+          "sent to [La Rochelle] for repairs." } } };
     REQUIRE( run() == expected );
   }
 
@@ -1728,7 +1728,7 @@ TEST_CASE(
                          "[Dutch] coastal fortification defeats "
                          "[French] in colony-with-guns!" },
       .defender  = { .for_both = { "[French] [Frigate] sunk by "
-                                    "[Dutch] [Fort]." } } };
+                                   "[Dutch] [Fort]." } } };
     REQUIRE( run() == expected );
   }
 
@@ -1748,9 +1748,9 @@ TEST_CASE(
                          "[Dutch] coastal fortification defeats "
                          "[French] in colony-with-guns!" },
       .defender  = {
-         .for_owner = { "[One] unit onboard has been lost." },
-         .for_both  = { "[French] [Frigate] sunk by [Dutch] "
-                          "[Fortress]." } } };
+        .for_owner = { "[One] unit onboard has been lost." },
+        .for_both  = { "[French] [Frigate] sunk by [Dutch] "
+                       "[Fortress]." } } };
     REQUIRE( run() == expected );
   }
 
@@ -1925,8 +1925,8 @@ TEST_CASE(
                          "[Sioux] ambush [French] [Soldier] "
                          "in [raided-colony]!" },
       .defender  = {
-         .for_both = { "[French] [Soldier] routed! Unit "
-                        "demoted to colonist status." } } };
+        .for_both = { "[French] [Soldier] routed! Unit "
+                      "demoted to colonist status." } } };
     REQUIRE( run() == expected );
   }
 
@@ -1943,7 +1943,7 @@ TEST_CASE(
                          "[Sioux] ambush [French] [Scout] in "
                          "[raided-colony]!" },
       .defender  = {
-         .for_owner = { "[French] [Scout] lost in battle." } } };
+        .for_owner = { "[French] [Scout] lost in battle." } } };
     REQUIRE( run() == expected );
   }
 
@@ -1964,7 +1964,7 @@ TEST_CASE(
                          "[Sioux] ambush [Rebel] [Scout] in "
                          "[raided-colony]!" },
       .defender  = {
-         .for_owner = { "[Rebel] [Scout] lost in battle." } } };
+        .for_owner = { "[Rebel] [Scout] lost in battle." } } };
     REQUIRE( run() == expected );
   }
 
@@ -2105,9 +2105,9 @@ TEST_CASE(
                          "[Dutch] Soldier defeats [Sioux] "
                          "Mounted Brave in the wilderness!" },
       .attacker  = {
-         .for_owner = {
+        .for_owner = {
           "[Dutch] Soldier promoted to [Veteran Soldier] "
-           "for victory in combat!" } } };
+          "for victory in combat!" } } };
     REQUIRE( run() == expected );
   }
 
@@ -2179,7 +2179,7 @@ TEST_CASE(
                          "[Sioux] defeat [Dutch] [Seasoned "
                          "Scout] in the wilderness!" },
       .attacker  = { .for_owner = { "[Dutch] [Seasoned Scout] "
-                                     "lost in battle." } },
+                                    "lost in battle." } },
       .defender =
           { .for_both =
                 { "[Sioux] Braves have acquired [horses] upon "
@@ -2256,8 +2256,8 @@ TEST_CASE(
                          "[Sioux] defeat [Dutch] [Soldier] "
                          "near a Sioux camp!" },
       .attacker  = {
-         .for_both = { "[Dutch] [Soldier] routed! Unit "
-                        "demoted to colonist status." } } };
+        .for_both = { "[Dutch] [Soldier] routed! Unit "
+                      "demoted to colonist status." } } };
     REQUIRE( run() == expected );
   }
 
@@ -2373,14 +2373,14 @@ TEST_CASE(
   SECTION(
       "(artillery,free_colonist) -> "
       "(damaged_artillery,free_colonist)" ) {
-    params   = { .attacker = e_unit_type::artillery,
-                 .defender = e_unit_type::free_colonist,
-                 .winner   = e_combat_winner::defender,
-                 .attacker_outcome =
-                     EuroUnitCombatOutcome::demoted{
-                       .to = e_unit_type::damaged_artillery },
-                 .defender_outcome =
-                     EuroColonyWorkerCombatOutcome::no_change{} };
+    params = { .attacker = e_unit_type::artillery,
+               .defender = e_unit_type::free_colonist,
+               .winner   = e_combat_winner::defender,
+               .attacker_outcome =
+                   EuroUnitCombatOutcome::demoted{
+                     .to = e_unit_type::damaged_artillery },
+               .defender_outcome =
+                   EuroColonyWorkerCombatOutcome::no_change{} };
     expected = {
       .summaries = { .attacker =
                          "[French] Free Colonist defeats "
@@ -2389,8 +2389,8 @@ TEST_CASE(
                          "[French] Free Colonist defeats "
                          "[Dutch] in defender colony!" },
       .attacker  = {
-         .for_both = { "[Dutch] Artillery [damaged]. Further "
-                        "damage will destroy it." } } };
+        .for_both = { "[Dutch] Artillery [damaged]. Further "
+                      "damage will destroy it." } } };
     REQUIRE( run() == expected );
   }
 
@@ -2895,7 +2895,7 @@ TEST_CASE(
         e_player::french );
     opponent_unit_id = opponent_unit.id();
     outcome          = EuroNavalUnitCombatOutcome::moved{
-               .to = { .x = 0, .y = 2 } };
+      .to = { .x = 0, .y = 2 } };
     f();
     REQUIRE( W.units().exists( unit_id ) );
     REQUIRE( unit.type() == e_unit_type::privateer );
@@ -2922,7 +2922,7 @@ TEST_CASE(
         e_player::french );
     opponent_unit_id = opponent_unit.id();
     outcome          = EuroNavalUnitCombatOutcome::damaged{
-               .port = ShipRepairPort::european_harbor{} };
+      .port = ShipRepairPort::european_harbor{} };
     f();
     REQUIRE( W.units().exists( unit_id ) );
     REQUIRE( unit.type() == e_unit_type::privateer );
@@ -2951,7 +2951,7 @@ TEST_CASE(
         e_player::french );
     opponent_unit_id = opponent_unit.id();
     outcome          = EuroNavalUnitCombatOutcome::damaged{
-               .port = ShipRepairPort::colony{ .id = colony.id } };
+      .port = ShipRepairPort::colony{ .id = colony.id } };
     f();
     REQUIRE( W.units().exists( unit_id ) );
     REQUIRE( unit.type() == e_unit_type::privateer );
@@ -2981,7 +2981,7 @@ TEST_CASE(
         e_player::french );
     opponent_unit_id = opponent_unit.id();
     outcome          = EuroNavalUnitCombatOutcome::damaged{
-               .port = ShipRepairPort::colony{ .id = colony.id } };
+      .port = ShipRepairPort::colony{ .id = colony.id } };
     f();
     REQUIRE( W.units().exists( unit_id ) );
     REQUIRE( unit.type() == e_unit_type::privateer );

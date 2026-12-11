@@ -50,30 +50,30 @@ TEST_CASE( "[unit-classes] missionary_type" ) {
   auto f = [&] { return missionary_type( in ); };
 
   // petty criminal.
-  in = UnitType::create( e_unit_type::missionary,
-                         e_unit_type::petty_criminal )
-           .value();
+  in       = UnitType::create( e_unit_type::missionary,
+                               e_unit_type::petty_criminal )
+                 .value();
   expected = e_missionary_type::criminal;
   REQUIRE( f() == expected );
 
   // indentured servant.
-  in = UnitType::create( e_unit_type::missionary,
-                         e_unit_type::indentured_servant )
-           .value();
+  in       = UnitType::create( e_unit_type::missionary,
+                               e_unit_type::indentured_servant )
+                 .value();
   expected = e_missionary_type::indentured;
   REQUIRE( f() == expected );
 
   // free colonist.
-  in = UnitType::create( e_unit_type::missionary,
-                         e_unit_type::free_colonist )
-           .value();
+  in       = UnitType::create( e_unit_type::missionary,
+                               e_unit_type::free_colonist )
+                 .value();
   expected = e_missionary_type::normal;
   REQUIRE( f() == expected );
 
   // expert_farmer.
-  in = UnitType::create( e_unit_type::missionary,
-                         e_unit_type::expert_farmer )
-           .value();
+  in       = UnitType::create( e_unit_type::missionary,
+                               e_unit_type::expert_farmer )
+                 .value();
   expected = e_missionary_type::normal;
   REQUIRE( f() == expected );
 

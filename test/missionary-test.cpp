@@ -130,54 +130,54 @@ TEST_CASE( "[missionary] bless_as_missionary" ) {
   };
 
   // free_colonist/free_colonist.
-  input = UnitType::create( e_unit_type::free_colonist,
-                            e_unit_type::free_colonist )
-              .value();
+  input    = UnitType::create( e_unit_type::free_colonist,
+                               e_unit_type::free_colonist )
+                 .value();
   expected = UnitType::create( e_unit_type::missionary,
                                e_unit_type::free_colonist )
                  .value();
   REQUIRE( f( input ) == expected );
 
   // missionary/petty_criminal.
-  input = UnitType::create( e_unit_type::missionary,
-                            e_unit_type::petty_criminal )
-              .value();
+  input    = UnitType::create( e_unit_type::missionary,
+                               e_unit_type::petty_criminal )
+                 .value();
   expected = UnitType::create( e_unit_type::missionary,
                                e_unit_type::petty_criminal )
                  .value();
   REQUIRE( f( input ) == expected );
 
   // petty_criminal/petty_criminal.
-  input = UnitType::create( e_unit_type::petty_criminal,
-                            e_unit_type::petty_criminal )
-              .value();
+  input    = UnitType::create( e_unit_type::petty_criminal,
+                               e_unit_type::petty_criminal )
+                 .value();
   expected = UnitType::create( e_unit_type::missionary,
                                e_unit_type::petty_criminal )
                  .value();
   REQUIRE( f( input ) == expected );
 
   // expert_farmer/expert_farmer.
-  input = UnitType::create( e_unit_type::expert_farmer,
-                            e_unit_type::expert_farmer )
-              .value();
+  input    = UnitType::create( e_unit_type::expert_farmer,
+                               e_unit_type::expert_farmer )
+                 .value();
   expected = UnitType::create( e_unit_type::missionary,
                                e_unit_type::expert_farmer )
                  .value();
   REQUIRE( f( input ) == expected );
 
   // jesuit_colonist/jesuit_colonist.
-  input = UnitType::create( e_unit_type::jesuit_colonist,
-                            e_unit_type::jesuit_colonist )
-              .value();
+  input    = UnitType::create( e_unit_type::jesuit_colonist,
+                               e_unit_type::jesuit_colonist )
+                 .value();
   expected = UnitType::create( e_unit_type::jesuit_missionary,
                                e_unit_type::jesuit_colonist )
                  .value();
   REQUIRE( f( input ) == expected );
 
   // jesuit_missionary/jesuit_colonist.
-  input = UnitType::create( e_unit_type::jesuit_missionary,
-                            e_unit_type::jesuit_colonist )
-              .value();
+  input    = UnitType::create( e_unit_type::jesuit_missionary,
+                               e_unit_type::jesuit_colonist )
+                 .value();
   expected = UnitType::create( e_unit_type::jesuit_missionary,
                                e_unit_type::jesuit_colonist )
                  .value();
@@ -189,9 +189,9 @@ TEST_CASE( "[missionary] bless_as_missionary" ) {
   }
 
   // dragoon/jesuit_colonist.
-  input = UnitType::create( e_unit_type::dragoon,
-                            e_unit_type::jesuit_colonist )
-              .value();
+  input    = UnitType::create( e_unit_type::dragoon,
+                               e_unit_type::jesuit_colonist )
+                 .value();
   expected = UnitType::create( e_unit_type::jesuit_missionary,
                                e_unit_type::jesuit_colonist )
                  .value();

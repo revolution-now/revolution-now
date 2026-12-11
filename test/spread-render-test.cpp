@@ -373,18 +373,18 @@ TEST_CASE( "[spread] render_plan_for_tile_spread" ) {
     .bounds = { .w = 28, .h = 32 },
     .plans  = {
       TileSpreadRenderPlan{
-         .bounds = { .origin = {}, .size = { .w = 28, .h = 32 } },
-         .tiles  = { { .tile  = e_tile::dragoon,
-                       .where = { -2, 0 } } },
-         .labels = { SpreadLabelRenderPlan{
-           .options =
+        .bounds = { .origin = {}, .size = { .w = 28, .h = 32 } },
+        .tiles  = { { .tile  = e_tile::dragoon,
+                      .where = { -2, 0 } } },
+        .labels = { SpreadLabelRenderPlan{
+          .options =
               SpreadLabelOptions{
-                 .placement =
+                .placement =
                     SpreadLabelPlacement::in_first_tile{
-                       .placement = e_cdirection::sw } },
-           .text   = "1",
-           .bounds = { .origin = { .x = 0, .y = 32 - 8 - 4 },
-                       .size   = { .w = 10, .h = 12 } },
+                      .placement = e_cdirection::sw } },
+          .text   = "1",
+          .bounds = { .origin = { .x = 0, .y = 32 - 8 - 4 },
+                      .size   = { .w = 10, .h = 12 } },
         } } },
     } };
   textometer.EXPECT__dimensions_for_line( rr::TextLayout{}, "1" )
@@ -406,13 +406,13 @@ TEST_CASE( "[spread] render_plan_for_tile_spread" ) {
     .bounds = { .w = 28, .h = 32 },
     .plans  = {
       TileSpreadRenderPlan{
-         .bounds = { .origin = {}, .size = { .w = 28, .h = 32 } },
-         .tiles  = { { .tile  = e_tile::dragoon,
-                       .where = { -2, 0 } } },
-         .labels = { SpreadLabelRenderPlan{
-           .text   = "2",
-           .bounds = { .origin = { .x = 0, .y = 0 },
-                       .size   = { .w = 10, .h = 12 } },
+        .bounds = { .origin = {}, .size = { .w = 28, .h = 32 } },
+        .tiles  = { { .tile  = e_tile::dragoon,
+                      .where = { -2, 0 } } },
+        .labels = { SpreadLabelRenderPlan{
+          .text   = "2",
+          .bounds = { .origin = { .x = 0, .y = 0 },
+                      .size   = { .w = 10, .h = 12 } },
         } } },
     } };
   textometer.EXPECT__dimensions_for_line( rr::TextLayout{}, "2" )
@@ -458,28 +458,28 @@ TEST_CASE( "[spread] render_plan_for_tile_spread" ) {
     .bounds = { .w = 28 + 1 + 16, .h = 32 },
     .plans  = {
       TileSpreadRenderPlan{
-         .bounds = { .origin = {}, .size = { .w = 28, .h = 32 } },
-         .tiles =
-             {
+        .bounds = { .origin = {}, .size = { .w = 28, .h = 32 } },
+        .tiles =
+            {
               { .tile = e_tile::dragoon, .where = { -2, 0 } },
             },
-         .labels = { SpreadLabelRenderPlan{
-           .text   = "1",
-           .bounds = { .origin = { .x = 0, .y = 0 },
-                       .size   = { .w = 10, .h = 12 } },
+        .labels = { SpreadLabelRenderPlan{
+          .text   = "1",
+          .bounds = { .origin = { .x = 0, .y = 0 },
+                      .size   = { .w = 10, .h = 12 } },
         } } },
       TileSpreadRenderPlan{
-         .bounds = { .origin = { .x = 28 + 1 },
-                     .size   = { .w = 13 + 3, .h = 32 } },
-         .tiles =
-             {
+        .bounds = { .origin = { .x = 28 + 1 },
+                    .size   = { .w = 13 + 3, .h = 32 } },
+        .tiles =
+            {
               { .tile = e_tile::soldier, .where = { 18, 0 } },
               { .tile = e_tile::soldier, .where = { 21, 0 } },
             },
-         .labels = { SpreadLabelRenderPlan{
-           .text   = "2",
-           .bounds = { .origin = { .x = 29, .y = 0 },
-                       .size   = { .w = 10, .h = 12 } },
+        .labels = { SpreadLabelRenderPlan{
+          .text   = "2",
+          .bounds = { .origin = { .x = 29, .y = 0 },
+                      .size   = { .w = 10, .h = 12 } },
         } },
       } } };
   textometer.EXPECT__dimensions_for_line( rr::TextLayout{}, "1" )
@@ -493,19 +493,19 @@ TEST_CASE( "[spread] render_plan_for_tile_spread" ) {
       e_tile::red_x_12, rect{ .origin = { .x = 2, .y = 2 },
                               .size   = { .w = 14, .h = 14 } } );
   in = {
-    .spreads       = { { .algo_spec =
-                             SpreadSpec{
-                               .count   = 1,
-                               .trimmed = { .start = 2, .len = 28 } },
-                         .tile_spec =
-                             {
-                               .icon_spread = { .rendered_count = 1,
-                                                .spacing        = 1 },
-                               .tile        = e_tile::dragoon,
-                               .overlay_tile =
+    .spreads = { { .algo_spec =
+                       SpreadSpec{
+                         .count   = 1,
+                         .trimmed = { .start = 2, .len = 28 } },
+                   .tile_spec =
+                       {
+                         .icon_spread = { .rendered_count = 1,
+                                          .spacing        = 1 },
+                         .tile        = e_tile::dragoon,
+                         .overlay_tile =
                              TileOverlay{
-                                     .tile = e_tile::red_x_12,
-                                     .starting_position = 0 },
+                               .tile = e_tile::red_x_12,
+                               .starting_position = 0 },
                        } } },
     .group_spacing = 1,
     .label_policy  = {} };
@@ -513,35 +513,35 @@ TEST_CASE( "[spread] render_plan_for_tile_spread" ) {
     .bounds = { .w = 28, .h = 32 },
     .plans  = {
       TileSpreadRenderPlan{
-         .bounds = { .origin = {}, .size = { .w = 28, .h = 32 } },
-         .tiles =
-             {
+        .bounds = { .origin = {}, .size = { .w = 28, .h = 32 } },
+        .tiles =
+            {
               { .tile       = e_tile::dragoon,
-                 .where      = { -2, 0 },
-                 .is_overlay = false },
+                .where      = { -2, 0 },
+                .is_overlay = false },
               { .tile       = e_tile::red_x_12,
-                 .where      = { 6, 8 },
-                 .is_overlay = true },
+                .where      = { 6, 8 },
+                .is_overlay = true },
             },
-         .labels = {} },
+        .labels = {} },
     } };
   REQUIRE( f() == ex );
 
   // One spread, two tiles, with overlay, no label, no overlap.
   in = {
-    .spreads       = { { .algo_spec =
-                             SpreadSpec{
-                               .count   = 2,
-                               .trimmed = { .start = 2, .len = 28 } },
-                         .tile_spec =
-                             {
-                               .icon_spread = { .rendered_count = 2,
-                                                .spacing        = 28 },
-                               .tile        = e_tile::dragoon,
-                               .overlay_tile =
+    .spreads = { { .algo_spec =
+                       SpreadSpec{
+                         .count   = 2,
+                         .trimmed = { .start = 2, .len = 28 } },
+                   .tile_spec =
+                       {
+                         .icon_spread = { .rendered_count = 2,
+                                          .spacing        = 28 },
+                         .tile        = e_tile::dragoon,
+                         .overlay_tile =
                              TileOverlay{
-                                     .tile = e_tile::red_x_12,
-                                     .starting_position = 1 },
+                               .tile = e_tile::red_x_12,
+                               .starting_position = 1 },
                        } } },
     .group_spacing = 1,
     .label_policy  = {} };
@@ -549,38 +549,38 @@ TEST_CASE( "[spread] render_plan_for_tile_spread" ) {
     .bounds = { .w = 56, .h = 32 },
     .plans  = {
       TileSpreadRenderPlan{
-         .bounds = { .origin = {}, .size = { .w = 56, .h = 32 } },
-         .tiles =
-             {
+        .bounds = { .origin = {}, .size = { .w = 56, .h = 32 } },
+        .tiles =
+            {
               { .tile       = e_tile::dragoon,
-                 .where      = { -2, 0 },
-                 .is_overlay = false },
+                .where      = { -2, 0 },
+                .is_overlay = false },
               { .tile       = e_tile::dragoon,
-                 .where      = { 26, 0 },
-                 .is_overlay = false },
+                .where      = { 26, 0 },
+                .is_overlay = false },
               { .tile       = e_tile::red_x_12,
-                 .where      = { 28 + 6, 8 },
-                 .is_overlay = true },
+                .where      = { 28 + 6, 8 },
+                .is_overlay = true },
             },
-         .labels = {} },
+        .labels = {} },
     } };
   REQUIRE( f() == ex );
 
   // One spread, two tiles, with overlay, no label, with overlap.
   in = {
-    .spreads       = { { .algo_spec =
-                             SpreadSpec{
-                               .count   = 2,
-                               .trimmed = { .start = 2, .len = 28 } },
-                         .tile_spec =
-                             {
-                               .icon_spread = { .rendered_count = 2,
-                                                .spacing        = 27 },
-                               .tile        = e_tile::dragoon,
-                               .overlay_tile =
+    .spreads = { { .algo_spec =
+                       SpreadSpec{
+                         .count   = 2,
+                         .trimmed = { .start = 2, .len = 28 } },
+                   .tile_spec =
+                       {
+                         .icon_spread = { .rendered_count = 2,
+                                          .spacing        = 27 },
+                         .tile        = e_tile::dragoon,
+                         .overlay_tile =
                              TileOverlay{
-                                     .tile = e_tile::red_x_12,
-                                     .starting_position = 1 },
+                               .tile = e_tile::red_x_12,
+                               .starting_position = 1 },
                        } } },
     .group_spacing = 1,
     .label_policy  = {} };
@@ -588,20 +588,20 @@ TEST_CASE( "[spread] render_plan_for_tile_spread" ) {
     .bounds = { .w = 55, .h = 32 },
     .plans  = {
       TileSpreadRenderPlan{
-         .bounds = { .origin = {}, .size = { .w = 55, .h = 32 } },
-         .tiles =
-             {
+        .bounds = { .origin = {}, .size = { .w = 55, .h = 32 } },
+        .tiles =
+            {
               { .tile       = e_tile::dragoon,
-                 .where      = { -2, 0 },
-                 .is_overlay = false },
+                .where      = { -2, 0 },
+                .is_overlay = false },
               { .tile       = e_tile::dragoon,
-                 .where      = { 25, 0 },
-                 .is_overlay = false },
+                .where      = { 25, 0 },
+                .is_overlay = false },
               { .tile       = e_tile::red_x_12,
-                 .where      = { 25 + 2 - 2, 8 },
-                 .is_overlay = true },
+                .where      = { 25 + 2 - 2, 8 },
+                .is_overlay = true },
             },
-         .labels = {} },
+        .labels = {} },
     } };
   REQUIRE( f() == ex );
 
@@ -630,21 +630,21 @@ TEST_CASE( "[spread] render_plan_for_tile_spread" ) {
   ex = {
     .bounds = { .w = 28, .h = 32 },
     .plans  = { TileSpreadRenderPlan{
-       .bounds = { .origin = {}, .size = { .w = 28, .h = 32 } },
-       .tiles =
-           {
+      .bounds = { .origin = {}, .size = { .w = 28, .h = 32 } },
+      .tiles =
+          {
             { .tile       = e_tile::dragoon,
-               .where      = { -2, 0 },
-               .is_overlay = false },
+              .where      = { -2, 0 },
+              .is_overlay = false },
             { .tile       = e_tile::red_x_12,
-               .where      = { 6, 8 },
-               .is_overlay = true },
+              .where      = { 6, 8 },
+              .is_overlay = true },
           },
-       .labels = { SpreadLabelRenderPlan{
-         .options = SpreadLabelOptions{ .placement = nothing },
-         .text    = "1",
-         .bounds  = { .origin = { .x = 0, .y = 0 },
-                      .size   = { .w = 16, .h = 12 } } } },
+      .labels = { SpreadLabelRenderPlan{
+        .options = SpreadLabelOptions{ .placement = nothing },
+        .text    = "1",
+        .bounds  = { .origin = { .x = 0, .y = 0 },
+                     .size   = { .w = 16, .h = 12 } } } },
     } } };
   textometer.EXPECT__dimensions_for_line( rr::TextLayout{}, "1" )
       .returns( size{ .w = 6 * 2, .h = 8 } );
@@ -675,39 +675,39 @@ TEST_CASE( "[spread] render_plan_for_tile_spread" ) {
     .bounds = { .w = 55, .h = 20 },
     .plans  = {
       TileSpreadRenderPlan{
-         .bounds = { .origin = {}, .size = { .w = 55, .h = 20 } },
-         .tiles =
-             {
+        .bounds = { .origin = {}, .size = { .w = 55, .h = 20 } },
+        .tiles =
+            {
               { .tile  = e_tile::commodity_food_20,
-                 .where = { -2, 0 } },
+                .where = { -2, 0 } },
               { .tile  = e_tile::commodity_food_20,
-                 .where = { 3, 0 } },
+                .where = { 3, 0 } },
               { .tile  = e_tile::commodity_food_20,
-                 .where = { 8, 0 } },
+                .where = { 8, 0 } },
               { .tile  = e_tile::commodity_food_20,
-                 .where = { 13, 0 } },
+                .where = { 13, 0 } },
               { .tile  = e_tile::commodity_food_20,
-                 .where = { 18, 0 } },
+                .where = { 18, 0 } },
               { .tile  = e_tile::commodity_food_20,
-                 .where = { 23, 0 } },
+                .where = { 23, 0 } },
               { .tile  = e_tile::commodity_food_20,
-                 .where = { 28, 0 } },
+                .where = { 28, 0 } },
               { .tile  = e_tile::commodity_food_20,
-                 .where = { 33, 0 } },
+                .where = { 33, 0 } },
               { .tile  = e_tile::commodity_food_20,
-                 .where = { 38, 0 } },
+                .where = { 38, 0 } },
               { .tile  = e_tile::commodity_food_20,
-                 .where = { 43, 0 } },
+                .where = { 43, 0 } },
             },
-         .labels = { SpreadLabelRenderPlan{
-           .options =
+        .labels = { SpreadLabelRenderPlan{
+          .options =
               SpreadLabelOptions{
-                 .placement =
+                .placement =
                     SpreadLabelPlacement::in_first_tile{
-                       .placement = e_cdirection::sw } },
-           .text   = "10",
-           .bounds = { .origin = { .x = 0, .y = 20 - 12 },
-                       .size   = { .w = 16, .h = 12 } },
+                      .placement = e_cdirection::sw } },
+          .text   = "10",
+          .bounds = { .origin = { .x = 0, .y = 20 - 12 },
+                      .size   = { .w = 16, .h = 12 } },
         } } },
     } };
   textometer
@@ -901,10 +901,10 @@ TEST_CASE( "[spread] render_plan_for_tile_progress_spread" ) {
   ex.tiles[1].tile  = e_tile::indentured_servant;
   ex.tiles[1].where = point{ .x = -1, .y = 0 };
   ex.labels         = { SpreadLabelRenderPlan{
-            .options = SpreadLabelOptions{ .placement = nothing },
-            .text    = "2",
-            .bounds  = { .origin = { .x = 0, .y = 0 },
-                         .size   = { .w = 16, .h = 12 } },
+    .options = SpreadLabelOptions{ .placement = nothing },
+    .text    = "2",
+    .bounds  = { .origin = { .x = 0, .y = 0 },
+                 .size   = { .w = 16, .h = 12 } },
   } };
   textometer.EXPECT__dimensions_for_line( rr::TextLayout{}, "2" )
       .returns( size{ .w = 6 * 2, .h = 8 } );

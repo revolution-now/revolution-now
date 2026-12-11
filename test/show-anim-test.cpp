@@ -82,8 +82,8 @@ TEST_CASE( "[show-anim] should_animate_tile" ) {
   anim_tile = { .tile = { .x = 0, .y = 0 }, .inhabitants = {} };
   REQUIRE_FALSE( f() );
 
-  anim_tile                  = { .tile        = { .x = 0, .y = 0 },
-                                 .inhabitants = { Society::native{} } };
+  anim_tile = { .tile        = { .x = 0, .y = 0 },
+                .inhabitants = { Society::native{} } };
   options[show_indian_moves] = false;
   REQUIRE_FALSE( f() );
   options[show_indian_moves] = true;
@@ -97,9 +97,9 @@ TEST_CASE( "[show-anim] should_animate_tile" ) {
   options[show_foreign_moves] = true;
   REQUIRE_FALSE( f() );
 
-  anim_tile                   = { .tile        = { .x = 0, .y = 0 },
-                                  .inhabitants = { Society::european{
-                                    .player = e_player::spanish } } };
+  anim_tile = { .tile        = { .x = 0, .y = 0 },
+                .inhabitants = { Society::european{
+                  .player = e_player::spanish } } };
   options[show_foreign_moves] = false;
   REQUIRE_FALSE( f() );
   options[show_foreign_moves] = true;
@@ -112,8 +112,8 @@ TEST_CASE( "[show-anim] should_animate_tile" ) {
   anim_tile = { .tile = { .x = 0, .y = 0 }, .inhabitants = {} };
   REQUIRE_FALSE( f() );
 
-  anim_tile                  = { .tile        = { .x = 0, .y = 0 },
-                                 .inhabitants = { Society::native{} } };
+  anim_tile = { .tile        = { .x = 0, .y = 0 },
+                .inhabitants = { Society::native{} } };
   options[show_indian_moves] = false;
   REQUIRE_FALSE( f() );
   options[show_indian_moves] = true;
@@ -127,9 +127,9 @@ TEST_CASE( "[show-anim] should_animate_tile" ) {
   options[show_foreign_moves] = true;
   REQUIRE( f() );
 
-  anim_tile                   = { .tile        = { .x = 0, .y = 0 },
-                                  .inhabitants = { Society::european{
-                                    .player = e_player::spanish } } };
+  anim_tile = { .tile        = { .x = 0, .y = 0 },
+                .inhabitants = { Society::european{
+                  .player = e_player::spanish } } };
   options[show_foreign_moves] = false;
   REQUIRE_FALSE( f() );
   options[show_foreign_moves] = true;
@@ -144,8 +144,8 @@ TEST_CASE( "[show-anim] should_animate_tile" ) {
   anim_tile = { .tile = { .x = 0, .y = 0 }, .inhabitants = {} };
   REQUIRE_FALSE( f() );
 
-  anim_tile                  = { .tile        = { .x = 0, .y = 0 },
-                                 .inhabitants = { Society::native{} } };
+  anim_tile = { .tile        = { .x = 0, .y = 0 },
+                .inhabitants = { Society::native{} } };
   options[show_indian_moves] = false;
   REQUIRE_FALSE( f() );
   options[show_indian_moves] = true;
@@ -159,9 +159,9 @@ TEST_CASE( "[show-anim] should_animate_tile" ) {
   options[show_foreign_moves] = true;
   REQUIRE( f() );
 
-  anim_tile                   = { .tile        = { .x = 0, .y = 0 },
-                                  .inhabitants = { Society::european{
-                                    .player = e_player::spanish } } };
+  anim_tile = { .tile        = { .x = 0, .y = 0 },
+                .inhabitants = { Society::european{
+                  .player = e_player::spanish } } };
   options[show_foreign_moves] = false;
   REQUIRE_FALSE( f() );
   options[show_foreign_moves] = true;

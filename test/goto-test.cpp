@@ -3243,7 +3243,7 @@ TEST_CASE( "[goto] evolve_goto_human" ) {
       TurnCycle::player{ .type = w.default_player_type() };
   w.land_view().map_revealed = MapRevealed::no_special_view{};
   unit.orders()              = unit_orders::go_to{
-                 .target = goto_target::map{ .tile = kTargetTile } };
+    .target = goto_target::map{ .tile = kTargetTile } };
   expected = EvolveGoto::move{ .to = e_direction::se };
   REQUIRE( f() == expected );
 
@@ -3251,7 +3251,7 @@ TEST_CASE( "[goto] evolve_goto_human" ) {
   // path finding config, thus the path should always fail.
   w.land_view().map_revealed = MapRevealed::entire{};
   unit.orders()              = unit_orders::go_to{
-                 .target = goto_target::map{ .tile = kTargetTile } };
+    .target = goto_target::map{ .tile = kTargetTile } };
   expected = EvolveGoto::abort{};
   REQUIRE( f() == expected );
 }

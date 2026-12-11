@@ -196,7 +196,7 @@ TEST_CASE( "[colony-mgr] found_colony strips unit" ) {
     Coord const coord = { .x = 1, .y = 1 };
     Unit& founder     = W.add_unit_on_map(
         UnitType::create( e_unit_type::dragoon,
-                              e_unit_type::petty_criminal )
+                          e_unit_type::petty_criminal )
             .value(),
         coord );
     REQUIRE( founder.type() == e_unit_type::dragoon );

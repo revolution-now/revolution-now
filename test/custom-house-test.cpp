@@ -127,13 +127,13 @@ TEST_CASE( "[custom-house] apply_custom_house_sales" ) {
     Invoice{
       .what = Commodity{ .type     = e_commodity::sugar,
                          .quantity = 100 },
-      .money_delta_before_taxes       = 100,
-      .tax_rate                       = 7,
-      .tax_amount                     = 7,
-      .money_delta_final              = 93,
-      .player_volume_delta            = 100,
-      .intrinsic_volume_delta         = { { e_player::dutch, 1 },
-                                          { e_player::french, 1 } },
+      .money_delta_before_taxes = 100,
+      .tax_rate                 = 7,
+      .tax_amount               = 7,
+      .money_delta_final        = 93,
+      .player_volume_delta      = 100,
+      .intrinsic_volume_delta   = { { e_player::dutch, 1 },
+                                    { e_player::french, 1 } },
       .global_intrinsic_volume_deltas = { { e_commodity::sugar,
                                             2 } },
       .price_change                   = create_price_change(
@@ -142,13 +142,13 @@ TEST_CASE( "[custom-house] apply_custom_house_sales" ) {
     Invoice{
       .what =
           Commodity{ .type = e_commodity::rum, .quantity = 200 },
-      .money_delta_before_taxes       = 200,
-      .tax_rate                       = 14,
-      .tax_amount                     = 14,
-      .money_delta_final              = 186,
-      .player_volume_delta            = 200,
-      .intrinsic_volume_delta         = { { e_player::dutch, 2 },
-                                          { e_player::french, 2 } },
+      .money_delta_before_taxes = 200,
+      .tax_rate                 = 14,
+      .tax_amount               = 14,
+      .money_delta_final        = 186,
+      .player_volume_delta      = 200,
+      .intrinsic_volume_delta   = { { e_player::dutch, 2 },
+                                    { e_player::french, 2 } },
       .global_intrinsic_volume_deltas = { { e_commodity::rum,
                                             4 } },
       .price_change                   = create_price_change(
@@ -438,8 +438,8 @@ TEST_CASE(
         .tax_amount               = 0,
         .money_delta_final        = 1900,
         .player_volume_delta      = 100,
-        .intrinsic_volume_delta   = { { e_player::dutch, 266 },
-                                      { e_player::french, 400 } },
+        .intrinsic_volume_delta = { { e_player::dutch, 266 },
+                                    { e_player::french, 400 } },
         .global_intrinsic_volume_deltas = {
           /*only processed goods*/ },
         .price_change = create_price_change(
@@ -524,8 +524,8 @@ TEST_CASE(
         .tax_amount               = 0,
         .money_delta_final        = 1900,
         .player_volume_delta      = 100,
-        .intrinsic_volume_delta   = { { e_player::dutch, 266 },
-                                      { e_player::french, 400 } },
+        .intrinsic_volume_delta = { { e_player::dutch, 266 },
+                                    { e_player::french, 400 } },
         .global_intrinsic_volume_deltas = {
           /*only processed goods*/ },
         .price_change = create_price_change(

@@ -403,12 +403,12 @@ TEST_CASE( "[raid] raid_colony" ) {
       .winner           = e_combat_winner::attacker,
       .colony_id        = colony.id,
       .colony_destroyed = false,
-      .attacker         = { .id = attacker.id,
-                            .outcome =
-                                NativeUnitCombatOutcome::destroyed{} },
-      .defender         = { .id      = defender_id,
-                            .outcome = EuroUnitCombatOutcome::demoted{
-                              .to = e_unit_type::free_colonist } } };
+      .attacker = { .id = attacker.id,
+                    .outcome =
+                        NativeUnitCombatOutcome::destroyed{} },
+      .defender = { .id      = defender_id,
+                    .outcome = EuroUnitCombatOutcome::demoted{
+                      .to = e_unit_type::free_colonist } } };
     W.combat()
         .EXPECT__brave_attack_colony( attacker, defender,
                                       colony )
@@ -503,12 +503,12 @@ TEST_CASE( "[raid] raid_colony" ) {
       .winner           = e_combat_winner::defender,
       .colony_id        = colony.id,
       .colony_destroyed = false,
-      .attacker         = { .id = attacker.id,
-                            .outcome =
-                                NativeUnitCombatOutcome::destroyed{} },
-      .defender         = { .id      = defender_id,
-                            .outcome = EuroUnitCombatOutcome::promoted{
-                              .to = e_unit_type::veteran_soldier } } };
+      .attacker = { .id = attacker.id,
+                    .outcome =
+                        NativeUnitCombatOutcome::destroyed{} },
+      .defender = { .id      = defender_id,
+                    .outcome = EuroUnitCombatOutcome::promoted{
+                      .to = e_unit_type::veteran_soldier } } };
     W.combat()
         .EXPECT__brave_attack_colony( attacker, defender,
                                       colony )
@@ -592,12 +592,12 @@ TEST_CASE( "[raid] raid_colony" ) {
       .winner           = e_combat_winner::defender,
       .colony_id        = colony.id,
       .colony_destroyed = false,
-      .attacker         = { .id = attacker.id,
-                            .outcome =
-                                NativeUnitCombatOutcome::destroyed{} },
-      .defender         = {
-                .id      = defender_id,
-                .outcome = EuroUnitCombatOutcome::no_change{} } };
+      .attacker = { .id = attacker.id,
+                    .outcome =
+                        NativeUnitCombatOutcome::destroyed{} },
+      .defender = {
+        .id      = defender_id,
+        .outcome = EuroUnitCombatOutcome::no_change{} } };
     // Select which colony worker to be the defender. In this
     // case there is only one. This is done because there are not
     // military units.
@@ -667,12 +667,12 @@ TEST_CASE( "[raid] raid_colony" ) {
       .winner           = e_combat_winner::attacker,
       .colony_id        = colony.id,
       .colony_destroyed = true,
-      .attacker         = { .id = attacker.id,
-                            .outcome =
-                                NativeUnitCombatOutcome::no_change{} },
-      .defender         = {
-                .id      = defender_id,
-                .outcome = EuroUnitCombatOutcome::destroyed{} } };
+      .attacker = { .id = attacker.id,
+                    .outcome =
+                        NativeUnitCombatOutcome::no_change{} },
+      .defender = {
+        .id      = defender_id,
+        .outcome = EuroUnitCombatOutcome::destroyed{} } };
     // Select which colony worker to be the defender. In this
     // case there is only one. This is done because there are not
     // military units.
@@ -752,12 +752,12 @@ TEST_CASE( "[raid] raid_colony" ) {
       .winner           = e_combat_winner::attacker,
       .colony_id        = colony.id,
       .colony_destroyed = true,
-      .attacker         = { .id = attacker.id,
-                            .outcome =
-                                NativeUnitCombatOutcome::no_change{} },
-      .defender         = {
-                .id      = defender_id,
-                .outcome = EuroUnitCombatOutcome::destroyed{} } };
+      .attacker = { .id = attacker.id,
+                    .outcome =
+                        NativeUnitCombatOutcome::no_change{} },
+      .defender = {
+        .id      = defender_id,
+        .outcome = EuroUnitCombatOutcome::destroyed{} } };
     // Select which colony worker to be the defender. In this
     // case there is only one. This is done because there are not
     // military units.

@@ -779,13 +779,13 @@ TEST_CASE( "[production] lumber+hammers [discoverer]" ) {
 TEST_CASE( "[production] silver [discoverer]" ) {
   World W;
   W.create_default_map();
-  MapSquare& has_silver      = W.square( World::kGrasslandTile -
-                                         Delta{ .w = 1, .h = 0 } );
-  has_silver.overlay         = e_land_overlay::mountains;
+  MapSquare& has_silver = W.square( World::kGrasslandTile -
+                                    Delta{ .w = 1, .h = 0 } );
+  has_silver.overlay    = e_land_overlay::mountains;
   has_silver.ground_resource = e_natural_resource::silver;
-  MapSquare& has_silver2     = W.square( World::kGrasslandTile +
-                                         Delta{ .w = 0, .h = 1 } );
-  has_silver2.overlay        = e_land_overlay::mountains;
+  MapSquare& has_silver2 = W.square( World::kGrasslandTile +
+                                     Delta{ .w = 0, .h = 1 } );
+  has_silver2.overlay    = e_land_overlay::mountains;
   has_silver2.ground_resource =
       e_natural_resource::silver_depleted;
 
