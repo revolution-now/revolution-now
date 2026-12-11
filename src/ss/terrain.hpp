@@ -14,7 +14,7 @@
 #include "ss/terrain.rds.hpp"
 
 // gfx
-#include "gfx/coord.hpp"
+#include "gfx/cartesian.hpp"
 
 // luapp
 #include "luapp/ext-usertype.hpp"

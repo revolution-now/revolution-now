@@ -254,10 +254,10 @@ struct Responder<RetT, std::tuple<Args...>,
   using args_refs_t = std::tuple<Args const&...>;
   using matchers_t  = std::tuple<MatcherWrapper<Args>...>;
   using setters_t   = std::tuple<
-        std::conditional_t<Settable<Args>,
-                           base::maybe<std::remove_reference_t<
-                               std::remove_pointer_t<Args>>>,
-                           None>...>;
+      std::conditional_t<Settable<Args>,
+                         base::maybe<std::remove_reference_t<
+                             std::remove_pointer_t<Args>>>,
+                         None>...>;
   using array_setters_t = std::tuple<
       std::conditional_t<SettablePointer<Args>,
                          std::vector<std::remove_reference_t<

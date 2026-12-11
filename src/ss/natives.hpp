@@ -18,7 +18,7 @@
 #include "luapp/ext-usertype.hpp"
 
 // gfx
-#include "gfx/coord.hpp"
+#include "gfx/cartesian.hpp"
 
 // C++ standard library
 #include <unordered_set>

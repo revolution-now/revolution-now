@@ -12,7 +12,6 @@
 
 // gfx
 #include "cartesian.hpp"
-#include "coord.hpp" // FIXME: remove
 
 // base
 #include "base/generator.hpp"

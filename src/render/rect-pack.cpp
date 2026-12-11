@@ -83,8 +83,8 @@ struct packer {
       (void)pack_cols( rect{
         .origin = allowed.origin,
         .size   = {
-            .w = allowed.size.w,
-            .h = std::min( first.size.h, allowed.size.h ) } } );
+          .w = allowed.size.w,
+          .h = std::min( first.size.h, allowed.size.h ) } } );
 
       // Move to the remainder of this allowed region (i.e. sub-
       // sequent rows).

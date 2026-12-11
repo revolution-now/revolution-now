@@ -183,7 +183,7 @@ struct callable_traits<R( Arg... ) const>
 
 // Function ref-qualified (abominable function type).
 template<typename R, typename... Arg>
-struct callable_traits<R( Arg... )&>
+struct callable_traits<R( Arg... ) &>
   : public detail::callable_traits_impl<R( Arg... )> {};
 
 // Function refref-qualified (abominable function type).

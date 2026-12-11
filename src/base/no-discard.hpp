@@ -34,7 +34,7 @@ namespace base {
 template<typename T>
 struct [[nodiscard]] NoDiscard {
   template<typename U>
-  NoDiscard( U&& val_ ) : val( std::forward<U>( val_ ) ){};
+  NoDiscard( U&& val_ ) : val( std::forward<U>( val_ ) ) {};
   operator T&() { return val; }
   operator T const&() const { return val; }
   T const& get() const { return val; }

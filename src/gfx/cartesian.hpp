@@ -927,3 +927,16 @@ struct hash<::gfx::size> {
 };
 
 } // namespace std
+
+// TODO: remove after symbols are renamed.
+namespace rn {
+using Delta = ::gfx::size;
+using Coord = ::gfx::point;
+using Rect  = ::gfx::rect;
+using X     = int;
+using Y     = int;
+using W     = int;
+using H     = int;
+using SX    = int;
+using SY    = int;
+} // namespace rn
