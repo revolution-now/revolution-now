@@ -1202,10 +1202,10 @@ TEST_CASE( "[render/painter] mod reposition" ) {
     .depixelate = {},
     .alpha      = {},
     .repos      = RepositionInfo{
-           .translation1 = dsize{ .w = 4, .h = 1 },
-           .scale        = 2.0,
-           .translation2 = dsize{ .w = 5, .h = 3 },
-           .use_camera   = false,
+      .translation1 = dsize{ .w = 4, .h = 1 },
+      .scale        = 2.0,
+      .translation2 = dsize{ .w = 5, .h = 3 },
+      .use_camera   = false,
     } };
 
   Painter painter = unmodded_painter.with_mods( mods );
@@ -1328,7 +1328,7 @@ TEST_CASE( "[render/painter] mod txdpxl draw_sprite_section" ) {
     // Adjust for the section.
     atlas_rect.origin = atlas_rect.origin +
                         section.origin.distance_from_origin();
-    atlas_rect.size = section.size;
+    atlas_rect.size   = section.size;
     auto vert = SpriteVertex( p, atlas_p, atlas_rect, txdpxl );
     vert.set_textured_depixelation( txdpxl );
     return vert.generic();

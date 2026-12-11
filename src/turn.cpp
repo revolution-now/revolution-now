@@ -1292,7 +1292,7 @@ wait<> advance_unit( IEngine& engine, SS& ss, TS& ts,
       LumberYield const& yield = *o->yield;
       string const msg         = fmt::format(
           "Forest cleared near [{}].  [{}] lumber "
-                  "added to colony's stockpile.",
+          "added to colony's stockpile.",
           ss.colonies.colony_for( yield.colony_id ).name,
           yield.yield_to_add_to_colony );
       co_await agent.signal(

@@ -19,7 +19,7 @@
 #include "render/stencil.rds.hpp"
 
 // gfx
-#include "gfx/coord.hpp"
+#include "gfx/cartesian.hpp"
 #include "gfx/pixel.hpp"
 
 // C++ standard library

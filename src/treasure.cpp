@@ -105,7 +105,7 @@ wait<maybe<TreasureReceipt>> treasure_enter_colony(
       .original_worth = treasure.composition()
                             .inventory()[e_unit_inventory::gold],
       .kings_cut_percent = 0,
-      .net_received      = treasure.composition()
+      .net_received = treasure.composition()
                           .inventory()[e_unit_inventory::gold],
     };
   }

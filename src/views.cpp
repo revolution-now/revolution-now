@@ -32,7 +32,7 @@
 #include "render/renderer.hpp"
 
 // gfx
-#include "gfx/coord.hpp"
+#include "gfx/cartesian.hpp"
 
 // base
 #include "base/lambda.hpp"

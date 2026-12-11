@@ -19,7 +19,7 @@
 #include "render/fwd.hpp"
 
 // gfx
-#include "gfx/coord.hpp"
+#include "gfx/cartesian.hpp"
 
 namespace rn {
 

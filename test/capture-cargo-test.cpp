@@ -113,8 +113,8 @@ TEST_CASE( "[capture-cargo] capturable_cargo_items" ) {
     expected = {
       .items    = { .commodities =
                         {
-                       { .type = food, .quantity = 40 },
-                     } },
+                          { .type = food, .quantity = 40 },
+                        } },
       .max_take = 1 };
     REQUIRE( f() == expected );
   }
@@ -127,8 +127,8 @@ TEST_CASE( "[capture-cargo] capturable_cargo_items" ) {
     expected = {
       .items    = { .commodities =
                         {
-                       { .type = food, .quantity = 40 },
-                     } },
+                          { .type = food, .quantity = 40 },
+                        } },
       .max_take = 0 };
     REQUIRE( f() == expected );
   }
@@ -144,8 +144,8 @@ TEST_CASE( "[capture-cargo] capturable_cargo_items" ) {
     expected = {
       .items    = { .commodities =
                         {
-                       { .type = silver, .quantity = 80 },
-                     } },
+                          { .type = silver, .quantity = 80 },
+                        } },
       .max_take = 1 };
     REQUIRE( f() == expected );
   }
@@ -160,9 +160,9 @@ TEST_CASE( "[capture-cargo] capturable_cargo_items" ) {
     expected = {
       .items    = { .commodities =
                         {
-                       { .type = ore, .quantity = 30 },
-                       { .type = silver, .quantity = 40 },
-                     } },
+                          { .type = ore, .quantity = 30 },
+                          { .type = silver, .quantity = 40 },
+                        } },
       .max_take = 1 };
     REQUIRE( f() == expected );
   }
@@ -179,9 +179,9 @@ TEST_CASE( "[capture-cargo] capturable_cargo_items" ) {
     expected = {
       .items    = { .commodities =
                         {
-                       { .type = ore, .quantity = 30 },
-                       { .type = silver, .quantity = 40 },
-                     } },
+                          { .type = ore, .quantity = 30 },
+                          { .type = silver, .quantity = 40 },
+                        } },
       .max_take = 3 };
     REQUIRE( f() == expected );
   }
@@ -199,9 +199,9 @@ TEST_CASE( "[capture-cargo] capturable_cargo_items" ) {
     expected = {
       .items    = { .commodities =
                         {
-                       { .type = ore, .quantity = 30 },
-                       { .type = silver, .quantity = 40 },
-                     } },
+                          { .type = ore, .quantity = 30 },
+                          { .type = silver, .quantity = 40 },
+                        } },
       .max_take = 2 };
     REQUIRE( f() == expected );
   }
@@ -232,9 +232,9 @@ TEST_CASE( "[capture-cargo] capturable_cargo_items" ) {
     expected = {
       .items    = { .commodities =
                         {
-                       { .type = ore, .quantity = 30 },
-                       { .type = silver, .quantity = 40 },
-                     } },
+                          { .type = ore, .quantity = 30 },
+                          { .type = silver, .quantity = 40 },
+                        } },
       .max_take = 1 };
     REQUIRE( f() == expected );
   }
@@ -254,8 +254,8 @@ TEST_CASE( "[capture-cargo] capturable_cargo_items" ) {
     expected = {
       .items    = { .commodities =
                         {
-                       { .type = silver, .quantity = 40 },
-                     } },
+                          { .type = silver, .quantity = 40 },
+                        } },
       .max_take = 2 };
     REQUIRE( f() == expected );
   }
@@ -407,8 +407,8 @@ TEST_CASE( "[capture-cargo] select_items_to_capture_ui" ) {
 
   SECTION( "can take all" ) {
     capturable = {
-      .items    = { .commodities =
-                        {
+      .items = { .commodities =
+                     {
                        { .type = furs, .quantity = 30 },
                        { .type = coats, .quantity = 40 },
                        { .type = trade_goods, .quantity = 50 },
@@ -440,8 +440,8 @@ TEST_CASE( "[capture-cargo] select_items_to_capture_ui" ) {
 
   SECTION( "can take some, cancels" ) {
     capturable = {
-      .items    = { .commodities =
-                        {
+      .items = { .commodities =
+                     {
                        { .type = furs, .quantity = 30 },
                        { .type = coats, .quantity = 40 },
                        { .type = trade_goods, .quantity = 50 },
@@ -467,8 +467,8 @@ TEST_CASE( "[capture-cargo] select_items_to_capture_ui" ) {
 
   SECTION( "can take some, chooses 2" ) {
     capturable = {
-      .items    = { .commodities =
-                        {
+      .items = { .commodities =
+                     {
                        { .type = furs, .quantity = 30 },
                        { .type = coats, .quantity = 40 },
                        { .type = trade_goods, .quantity = 50 },

@@ -47,7 +47,7 @@
 #include "ss/units.hpp"
 
 // gfx
-#include "gfx/coord.hpp"
+#include "gfx/cartesian.hpp"
 
 // rds
 #include "rds/switch-macro.hpp"

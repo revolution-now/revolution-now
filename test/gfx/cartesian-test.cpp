@@ -16,9 +16,6 @@
 // testing
 #include "test/luapp/common.hpp"
 
-// gfx
-#include "src/gfx/coord.hpp" // FIXME: temporary
-
 // refl
 #include "refl/to-str.hpp"
 

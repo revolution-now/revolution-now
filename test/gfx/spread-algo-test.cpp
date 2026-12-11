@@ -48,27 +48,27 @@ TEST_CASE( "[spread] compute_icon_spread" ) {
   REQUIRE( f() == expected );
 
   // One empty spread.
-  specs    = { .bounds        = 10,
-               .specs         = { { .count   = 0,
-                                    .trimmed = { .start = 6, .len = 9 } } },
-               .group_spacing = 4 };
+  specs = { .bounds = 10,
+            .specs = { { .count   = 0,
+                         .trimmed = { .start = 6, .len = 9 } } },
+            .group_spacing = 4 };
   expected = Spreads{
     .spreads = { { .rendered_count = 0, .spacing = 1 } } };
   REQUIRE( f() == expected );
 
   // One spread with one count that doesn't fit.
   specs = {
-    .bounds        = 10,
-    .specs         = { { .count   = 1,
-                         .trimmed = { .start = 6, .len = 11 } } },
+    .bounds = 10,
+    .specs  = { { .count   = 1,
+                  .trimmed = { .start = 6, .len = 11 } } },
     .group_spacing = 4 };
   REQUIRE( f() == nothing );
 
   // One spread with one count that perfectly fits.
   specs = {
-    .bounds        = 10,
-    .specs         = { { .count   = 1,
-                         .trimmed = { .start = 6, .len = 10 } } },
+    .bounds = 10,
+    .specs  = { { .count   = 1,
+                  .trimmed = { .start = 6, .len = 10 } } },
     .group_spacing = 4 };
   expected = Spreads{
     .spreads = { { .rendered_count = 1, .spacing = 1 } } };
@@ -76,18 +76,18 @@ TEST_CASE( "[spread] compute_icon_spread" ) {
 
   // One spread with two count that doesn't fit.
   specs = {
-    .bounds        = 10,
-    .specs         = { { .count   = 2,
-                         .trimmed = { .start = 6, .len = 10 } } },
+    .bounds = 10,
+    .specs  = { { .count   = 2,
+                  .trimmed = { .start = 6, .len = 10 } } },
     .group_spacing = 4 };
   REQUIRE( f() == nothing );
 
   // One spread with two count that perfectly fits with one spac-
   // ing.
   specs = {
-    .bounds        = 11,
-    .specs         = { { .count   = 2,
-                         .trimmed = { .start = 6, .len = 10 } } },
+    .bounds = 11,
+    .specs  = { { .count   = 2,
+                  .trimmed = { .start = 6, .len = 10 } } },
     .group_spacing = 4 };
   expected = Spreads{
     .spreads = { { .rendered_count = 2, .spacing = 1 } } };
@@ -95,9 +95,9 @@ TEST_CASE( "[spread] compute_icon_spread" ) {
 
   // One spread with two count that fits with two spacing.
   specs = {
-    .bounds        = 12,
-    .specs         = { { .count   = 2,
-                         .trimmed = { .start = 6, .len = 10 } } },
+    .bounds = 12,
+    .specs  = { { .count   = 2,
+                  .trimmed = { .start = 6, .len = 10 } } },
     .group_spacing = 4 };
   expected = Spreads{
     .spreads = { { .rendered_count = 2, .spacing = 2 } } };
@@ -105,9 +105,9 @@ TEST_CASE( "[spread] compute_icon_spread" ) {
 
   // One spread with two count that fits with 8 spacing.
   specs = {
-    .bounds        = 18,
-    .specs         = { { .count   = 2,
-                         .trimmed = { .start = 6, .len = 10 } } },
+    .bounds = 18,
+    .specs  = { { .count   = 2,
+                  .trimmed = { .start = 6, .len = 10 } } },
     .group_spacing = 4 };
   expected = Spreads{
     .spreads = { { .rendered_count = 2, .spacing = 8 } } };
@@ -115,9 +115,9 @@ TEST_CASE( "[spread] compute_icon_spread" ) {
 
   // One spread with two count that fits with max spacing.
   specs = {
-    .bounds        = 21,
-    .specs         = { { .count   = 2,
-                         .trimmed = { .start = 6, .len = 10 } } },
+    .bounds = 21,
+    .specs  = { { .count   = 2,
+                  .trimmed = { .start = 6, .len = 10 } } },
     .group_spacing = 4 };
   expected = Spreads{
     .spreads = { { .rendered_count = 2, .spacing = 11 } } };
@@ -125,9 +125,9 @@ TEST_CASE( "[spread] compute_icon_spread" ) {
 
   // One spread with two count that fits with capped max spacing.
   specs = {
-    .bounds        = 30,
-    .specs         = { { .count   = 2,
-                         .trimmed = { .start = 6, .len = 10 } } },
+    .bounds = 30,
+    .specs  = { { .count   = 2,
+                  .trimmed = { .start = 6, .len = 10 } } },
     .group_spacing = 4 };
   expected = Spreads{
     .spreads = { { .rendered_count = 2, .spacing = 11 } } };
@@ -135,9 +135,9 @@ TEST_CASE( "[spread] compute_icon_spread" ) {
 
   // One spread with three count.
   specs = {
-    .bounds        = 30,
-    .specs         = { { .count   = 3,
-                         .trimmed = { .start = 6, .len = 10 } } },
+    .bounds = 30,
+    .specs  = { { .count   = 3,
+                  .trimmed = { .start = 6, .len = 10 } } },
     .group_spacing = 4 };
   expected = Spreads{
     .spreads = { { .rendered_count = 3, .spacing = 10 } } };
@@ -145,9 +145,9 @@ TEST_CASE( "[spread] compute_icon_spread" ) {
 
   // One spread with three count with almost max spacing.
   specs = {
-    .bounds        = 31,
-    .specs         = { { .count   = 3,
-                         .trimmed = { .start = 6, .len = 10 } } },
+    .bounds = 31,
+    .specs  = { { .count   = 3,
+                  .trimmed = { .start = 6, .len = 10 } } },
     .group_spacing = 4 };
   expected = Spreads{
     .spreads = { { .rendered_count = 3, .spacing = 10 } } };
@@ -155,9 +155,9 @@ TEST_CASE( "[spread] compute_icon_spread" ) {
 
   // One spread with three count with max spacing.
   specs = {
-    .bounds        = 32,
-    .specs         = { { .count   = 3,
-                         .trimmed = { .start = 6, .len = 10 } } },
+    .bounds = 32,
+    .specs  = { { .count   = 3,
+                  .trimmed = { .start = 6, .len = 10 } } },
     .group_spacing = 4 };
   expected = Spreads{
     .spreads = { { .rendered_count = 3, .spacing = 11 } } };
@@ -165,9 +165,9 @@ TEST_CASE( "[spread] compute_icon_spread" ) {
 
   // One spread with three count with capped max spacing.
   specs = {
-    .bounds        = 33,
-    .specs         = { { .count   = 3,
-                         .trimmed = { .start = 6, .len = 10 } } },
+    .bounds = 33,
+    .specs  = { { .count   = 3,
+                  .trimmed = { .start = 6, .len = 10 } } },
     .group_spacing = 4 };
   expected = Spreads{
     .spreads = { { .rendered_count = 3, .spacing = 11 } } };
@@ -175,9 +175,9 @@ TEST_CASE( "[spread] compute_icon_spread" ) {
 
   // One spread with 10 count.
   specs = {
-    .bounds        = 33,
-    .specs         = { { .count   = 10,
-                         .trimmed = { .start = 6, .len = 10 } } },
+    .bounds = 33,
+    .specs  = { { .count   = 10,
+                  .trimmed = { .start = 6, .len = 10 } } },
     .group_spacing = 4 };
   expected = Spreads{
     .spreads = { { .rendered_count = 10, .spacing = 2 } } };
@@ -185,9 +185,9 @@ TEST_CASE( "[spread] compute_icon_spread" ) {
 
   // One spread with 10 count.
   specs = {
-    .bounds        = 30,
-    .specs         = { { .count   = 10,
-                         .trimmed = { .start = 6, .len = 10 } } },
+    .bounds = 30,
+    .specs  = { { .count   = 10,
+                  .trimmed = { .start = 6, .len = 10 } } },
     .group_spacing = 4 };
   expected = Spreads{
     .spreads = { { .rendered_count = 10, .spacing = 2 } } };
@@ -195,9 +195,9 @@ TEST_CASE( "[spread] compute_icon_spread" ) {
 
   // One spread with 10 count.
   specs = {
-    .bounds        = 29,
-    .specs         = { { .count   = 10,
-                         .trimmed = { .start = 6, .len = 10 } } },
+    .bounds = 29,
+    .specs  = { { .count   = 10,
+                  .trimmed = { .start = 6, .len = 10 } } },
     .group_spacing = 4 };
   expected = Spreads{
     .spreads = { { .rendered_count = 10, .spacing = 2 } } };
@@ -205,9 +205,9 @@ TEST_CASE( "[spread] compute_icon_spread" ) {
 
   // One spread with 10 count.
   specs = {
-    .bounds        = 28,
-    .specs         = { { .count   = 10,
-                         .trimmed = { .start = 6, .len = 10 } } },
+    .bounds = 28,
+    .specs  = { { .count   = 10,
+                  .trimmed = { .start = 6, .len = 10 } } },
     .group_spacing = 4 };
   expected = Spreads{
     .spreads = { { .rendered_count = 10, .spacing = 2 } } };
@@ -215,9 +215,9 @@ TEST_CASE( "[spread] compute_icon_spread" ) {
 
   // One spread with 10 count.
   specs = {
-    .bounds        = 27,
-    .specs         = { { .count   = 10,
-                         .trimmed = { .start = 6, .len = 10 } } },
+    .bounds = 27,
+    .specs  = { { .count   = 10,
+                  .trimmed = { .start = 6, .len = 10 } } },
     .group_spacing = 4 };
   expected = Spreads{
     .spreads = { { .rendered_count = 10, .spacing = 1 } } };
@@ -225,9 +225,9 @@ TEST_CASE( "[spread] compute_icon_spread" ) {
 
   // One spread with 10 count.
   specs = {
-    .bounds        = 19,
-    .specs         = { { .count   = 10,
-                         .trimmed = { .start = 6, .len = 10 } } },
+    .bounds = 19,
+    .specs  = { { .count   = 10,
+                  .trimmed = { .start = 6, .len = 10 } } },
     .group_spacing = 4 };
   expected = Spreads{
     .spreads = { { .rendered_count = 10, .spacing = 1 } } };
@@ -235,9 +235,9 @@ TEST_CASE( "[spread] compute_icon_spread" ) {
 
   // One spread with 10 count.
   specs = {
-    .bounds        = 18,
-    .specs         = { { .count   = 10,
-                         .trimmed = { .start = 6, .len = 10 } } },
+    .bounds = 18,
+    .specs  = { { .count   = 10,
+                  .trimmed = { .start = 6, .len = 10 } } },
     .group_spacing = 4 };
   REQUIRE( f() == nothing );
 
@@ -1245,22 +1245,22 @@ TEST_CASE( "[spread] compute_icon_spread_progress_bar" ) {
   // ============================================================
 
   // Zero bounds with non-zero count.
-  spec     = { .bounds      = 0,
-               .spread_spec = { .count = 1, .trimmed = trimmed } };
+  spec = { .bounds      = 0,
+           .spread_spec = { .count = 1, .trimmed = trimmed } };
   expected = { .spacings = {
                  { .mod = 1, .spacing = 1 },
                } };
   REQUIRE( f() == expected );
 
-  spec     = { .bounds      = 1,
-               .spread_spec = { .count = 2, .trimmed = trimmed } };
+  spec = { .bounds      = 1,
+           .spread_spec = { .count = 2, .trimmed = trimmed } };
   expected = { .spacings = {
                  { .mod = 1, .spacing = 1 },
                } };
   REQUIRE( f() == expected );
 
-  spec     = { .bounds      = 4,
-               .spread_spec = { .count = 5, .trimmed = trimmed } };
+  spec = { .bounds      = 4,
+           .spread_spec = { .count = 5, .trimmed = trimmed } };
   expected = { .spacings = {
                  { .mod = 1, .spacing = 1 },
                } };
@@ -1281,8 +1281,8 @@ TEST_CASE( "[spread] compute_icon_spread_progress_bar" ) {
   REQUIRE( f() == nothing );
 
   // Just enough space.
-  spec     = { .bounds      = 5,
-               .spread_spec = { .count = 1, .trimmed = trimmed } };
+  spec = { .bounds      = 5,
+           .spread_spec = { .count = 1, .trimmed = trimmed } };
   expected = { .spacings = {
                  { .mod = 1, .spacing = 6 },
                } };
@@ -1306,63 +1306,63 @@ TEST_CASE( "[spread] compute_icon_spread_progress_bar" ) {
            .spread_spec = { .count = 27, .trimmed = trimmed } };
   REQUIRE( f() == nothing );
 
-  spec     = { .bounds      = 30,
-               .spread_spec = { .count = 26, .trimmed = trimmed } };
+  spec = { .bounds      = 30,
+           .spread_spec = { .count = 26, .trimmed = trimmed } };
   expected = { .spacings = {
                  { .mod = 1, .spacing = 1 },
                } };
   REQUIRE( f() == expected );
 
-  spec     = { .bounds      = 30,
-               .spread_spec = { .count = 25, .trimmed = trimmed } };
+  spec = { .bounds      = 30,
+           .spread_spec = { .count = 25, .trimmed = trimmed } };
   expected = { .spacings = {
                  { .mod = 1, .spacing = 1 },
                  { .mod = 13, .spacing = 1 },
                } };
   REQUIRE( f() == expected );
 
-  spec     = { .bounds      = 30,
-               .spread_spec = { .count = 24, .trimmed = trimmed } };
+  spec = { .bounds      = 30,
+           .spread_spec = { .count = 24, .trimmed = trimmed } };
   expected = { .spacings = {
                  { .mod = 1, .spacing = 1 },
                  { .mod = 8, .spacing = 1 },
                } };
   REQUIRE( f() == expected );
 
-  spec     = { .bounds      = 30,
-               .spread_spec = { .count = 23, .trimmed = trimmed } };
+  spec = { .bounds      = 30,
+           .spread_spec = { .count = 23, .trimmed = trimmed } };
   expected = { .spacings = {
                  { .mod = 1, .spacing = 1 },
                  { .mod = 6, .spacing = 1 },
                } };
   REQUIRE( f() == expected );
 
-  spec     = { .bounds      = 30,
-               .spread_spec = { .count = 22, .trimmed = trimmed } };
+  spec = { .bounds      = 30,
+           .spread_spec = { .count = 22, .trimmed = trimmed } };
   expected = { .spacings = {
                  { .mod = 1, .spacing = 1 },
                  { .mod = 5, .spacing = 1 },
                } };
   REQUIRE( f() == expected );
 
-  spec     = { .bounds      = 30,
-               .spread_spec = { .count = 21, .trimmed = trimmed } };
+  spec = { .bounds      = 30,
+           .spread_spec = { .count = 21, .trimmed = trimmed } };
   expected = { .spacings = {
                  { .mod = 1, .spacing = 1 },
                  { .mod = 4, .spacing = 1 },
                } };
   REQUIRE( f() == expected );
 
-  spec     = { .bounds      = 30,
-               .spread_spec = { .count = 20, .trimmed = trimmed } };
+  spec = { .bounds      = 30,
+           .spread_spec = { .count = 20, .trimmed = trimmed } };
   expected = { .spacings = {
                  { .mod = 1, .spacing = 1 },
                  { .mod = 3, .spacing = 1 },
                } };
   REQUIRE( f() == expected );
 
-  spec     = { .bounds      = 30,
-               .spread_spec = { .count = 19, .trimmed = trimmed } };
+  spec = { .bounds      = 30,
+           .spread_spec = { .count = 19, .trimmed = trimmed } };
   expected = { .spacings = {
                  { .mod = 1, .spacing = 1 },
                  { .mod = 3, .spacing = 1 },
@@ -1370,16 +1370,16 @@ TEST_CASE( "[spread] compute_icon_spread_progress_bar" ) {
                } };
   REQUIRE( f() == expected );
 
-  spec     = { .bounds      = 30,
-               .spread_spec = { .count = 18, .trimmed = trimmed } };
+  spec = { .bounds      = 30,
+           .spread_spec = { .count = 18, .trimmed = trimmed } };
   expected = { .spacings = {
                  { .mod = 1, .spacing = 1 },
                  { .mod = 2, .spacing = 1 },
                } };
   REQUIRE( f() == expected );
 
-  spec     = { .bounds      = 30,
-               .spread_spec = { .count = 17, .trimmed = trimmed } };
+  spec = { .bounds      = 30,
+           .spread_spec = { .count = 17, .trimmed = trimmed } };
   expected = { .spacings = {
                  { .mod = 1, .spacing = 1 },
                  { .mod = 2, .spacing = 1 },
@@ -1387,8 +1387,8 @@ TEST_CASE( "[spread] compute_icon_spread_progress_bar" ) {
                } };
   REQUIRE( f() == expected );
 
-  spec     = { .bounds      = 30,
-               .spread_spec = { .count = 16, .trimmed = trimmed } };
+  spec = { .bounds      = 30,
+           .spread_spec = { .count = 16, .trimmed = trimmed } };
   expected = { .spacings = {
                  { .mod = 1, .spacing = 1 },
                  { .mod = 2, .spacing = 1 },
@@ -1396,8 +1396,8 @@ TEST_CASE( "[spread] compute_icon_spread_progress_bar" ) {
                } };
   REQUIRE( f() == expected );
 
-  spec     = { .bounds      = 30,
-               .spread_spec = { .count = 15, .trimmed = trimmed } };
+  spec = { .bounds      = 30,
+           .spread_spec = { .count = 15, .trimmed = trimmed } };
   expected = { .spacings = {
                  { .mod = 1, .spacing = 1 },
                  { .mod = 2, .spacing = 1 },
@@ -1405,40 +1405,40 @@ TEST_CASE( "[spread] compute_icon_spread_progress_bar" ) {
                } };
   REQUIRE( f() == expected );
 
-  spec     = { .bounds      = 30,
-               .spread_spec = { .count = 14, .trimmed = trimmed } };
+  spec = { .bounds      = 30,
+           .spread_spec = { .count = 14, .trimmed = trimmed } };
   expected = { .spacings = {
                  { .mod = 1, .spacing = 1 },
                  { .mod = 2, .spacing = 2 },
                } };
   REQUIRE( f() == expected );
 
-  spec     = { .bounds      = 30,
-               .spread_spec = { .count = 13, .trimmed = trimmed } };
+  spec = { .bounds      = 30,
+           .spread_spec = { .count = 13, .trimmed = trimmed } };
   expected = { .spacings = {
                  { .mod = 1, .spacing = 2 },
                  { .mod = 7, .spacing = 1 },
                } };
   REQUIRE( f() == expected );
 
-  spec     = { .bounds      = 30,
-               .spread_spec = { .count = 12, .trimmed = trimmed } };
+  spec = { .bounds      = 30,
+           .spread_spec = { .count = 12, .trimmed = trimmed } };
   expected = { .spacings = {
                  { .mod = 1, .spacing = 2 },
                  { .mod = 3, .spacing = 1 },
                } };
   REQUIRE( f() == expected );
 
-  spec     = { .bounds      = 30,
-               .spread_spec = { .count = 11, .trimmed = trimmed } };
+  spec = { .bounds      = 30,
+           .spread_spec = { .count = 11, .trimmed = trimmed } };
   expected = { .spacings = {
                  { .mod = 1, .spacing = 2 },
                  { .mod = 2, .spacing = 1 },
                } };
   REQUIRE( f() == expected );
 
-  spec     = { .bounds      = 30,
-               .spread_spec = { .count = 10, .trimmed = trimmed } };
+  spec = { .bounds      = 30,
+           .spread_spec = { .count = 10, .trimmed = trimmed } };
   expected = { .spacings = {
                  { .mod = 1, .spacing = 2 },
                  { .mod = 2, .spacing = 1 },
@@ -1446,16 +1446,16 @@ TEST_CASE( "[spread] compute_icon_spread_progress_bar" ) {
                } };
   REQUIRE( f() == expected );
 
-  spec     = { .bounds      = 30,
-               .spread_spec = { .count = 9, .trimmed = trimmed } };
+  spec = { .bounds      = 30,
+           .spread_spec = { .count = 9, .trimmed = trimmed } };
   expected = { .spacings = {
                  { .mod = 1, .spacing = 3 },
                  { .mod = 5, .spacing = 1 },
                } };
   REQUIRE( f() == expected );
 
-  spec     = { .bounds      = 30,
-               .spread_spec = { .count = 8, .trimmed = trimmed } };
+  spec = { .bounds      = 30,
+           .spread_spec = { .count = 8, .trimmed = trimmed } };
   expected = { .spacings = {
                  { .mod = 1, .spacing = 3 },
                  { .mod = 2, .spacing = 1 },
@@ -1463,64 +1463,64 @@ TEST_CASE( "[spread] compute_icon_spread_progress_bar" ) {
                } };
   REQUIRE( f() == expected );
 
-  spec     = { .bounds      = 30,
-               .spread_spec = { .count = 7, .trimmed = trimmed } };
+  spec = { .bounds      = 30,
+           .spread_spec = { .count = 7, .trimmed = trimmed } };
   expected = { .spacings = {
                  { .mod = 1, .spacing = 4 },
                  { .mod = 4, .spacing = 1 },
                } };
   REQUIRE( f() == expected );
 
-  spec     = { .bounds      = 30,
-               .spread_spec = { .count = 6, .trimmed = trimmed } };
+  spec = { .bounds      = 30,
+           .spread_spec = { .count = 6, .trimmed = trimmed } };
   expected = { .spacings = {
                  { .mod = 1, .spacing = 5 },
                } };
   REQUIRE( f() == expected );
 
   // Hits max spacing.
-  spec     = { .bounds      = 30,
-               .spread_spec = { .count = 5, .trimmed = trimmed } };
+  spec = { .bounds      = 30,
+           .spread_spec = { .count = 5, .trimmed = trimmed } };
   expected = { .spacings = {
                  { .mod = 1, .spacing = 6 },
                } };
   REQUIRE( f() == expected );
 
-  spec     = { .bounds      = 30,
-               .spread_spec = { .count = 4, .trimmed = trimmed } };
+  spec = { .bounds      = 30,
+           .spread_spec = { .count = 4, .trimmed = trimmed } };
   expected = { .spacings = {
                  { .mod = 1, .spacing = 6 },
                } };
   REQUIRE( f() == expected );
 
-  spec     = { .bounds      = 30,
-               .spread_spec = { .count = 3, .trimmed = trimmed } };
+  spec = { .bounds      = 30,
+           .spread_spec = { .count = 3, .trimmed = trimmed } };
   expected = { .spacings = {
                  { .mod = 1, .spacing = 6 },
                } };
   REQUIRE( f() == expected );
 
-  spec     = { .bounds      = 30,
-               .spread_spec = { .count = 2, .trimmed = trimmed } };
+  spec = { .bounds      = 30,
+           .spread_spec = { .count = 2, .trimmed = trimmed } };
   expected = { .spacings = {
                  { .mod = 1, .spacing = 6 },
                } };
   REQUIRE( f() == expected );
 
-  spec     = { .bounds      = 30,
-               .spread_spec = { .count = 1, .trimmed = trimmed } };
+  spec = { .bounds      = 30,
+           .spread_spec = { .count = 1, .trimmed = trimmed } };
   expected = { .spacings = {
                  { .mod = 1, .spacing = 6 },
                } };
   REQUIRE( f() == expected );
 
-  spec     = { .bounds      = 30,
-               .spread_spec = { .count = 0, .trimmed = trimmed } };
+  spec = { .bounds      = 30,
+           .spread_spec = { .count = 0, .trimmed = trimmed } };
   expected = { .spacings = {} };
   REQUIRE( f() == expected );
 
-  spec     = { .bounds      = 30,
-               .spread_spec = { .count = -1, .trimmed = trimmed } };
+  spec = { .bounds      = 30,
+           .spread_spec = { .count = -1, .trimmed = trimmed } };
   expected = { .spacings = {} };
   REQUIRE( f() == expected );
 
@@ -1529,46 +1529,46 @@ TEST_CASE( "[spread] compute_icon_spread_progress_bar" ) {
   // ============================================================
 
   // count=0
-  spec     = { .bounds      = 626,
-               .spread_spec = { .count = 0, .trimmed = trimmed } };
+  spec = { .bounds      = 626,
+           .spread_spec = { .count = 0, .trimmed = trimmed } };
   expected = { .spacings = {} };
   REQUIRE( f() == expected );
 
   // count=1
-  spec     = { .bounds      = 626,
-               .spread_spec = { .count = 1, .trimmed = trimmed } };
+  spec = { .bounds      = 626,
+           .spread_spec = { .count = 1, .trimmed = trimmed } };
   expected = { .spacings = {
                  { .mod = 1, .spacing = 17 },
                } };
   REQUIRE( f() == expected );
 
   // count=1
-  spec     = { .bounds      = 626,
-               .spread_spec = { .count = 2, .trimmed = trimmed } };
+  spec = { .bounds      = 626,
+           .spread_spec = { .count = 2, .trimmed = trimmed } };
   expected = { .spacings = {
                  { .mod = 1, .spacing = 17 },
                } };
   REQUIRE( f() == expected );
 
   // count=35
-  spec     = { .bounds      = 626,
-               .spread_spec = { .count = 35, .trimmed = trimmed } };
+  spec = { .bounds      = 626,
+           .spread_spec = { .count = 35, .trimmed = trimmed } };
   expected = { .spacings = {
                  { .mod = 1, .spacing = 17 },
                } };
   REQUIRE( f() == expected );
 
   // count=36
-  spec     = { .bounds      = 626,
-               .spread_spec = { .count = 36, .trimmed = trimmed } };
+  spec = { .bounds      = 626,
+           .spread_spec = { .count = 36, .trimmed = trimmed } };
   expected = { .spacings = {
                  { .mod = 1, .spacing = 17 },
                } };
   REQUIRE( f() == expected );
 
   // count=37
-  spec     = { .bounds      = 626,
-               .spread_spec = { .count = 37, .trimmed = trimmed } };
+  spec = { .bounds      = 626,
+           .spread_spec = { .count = 37, .trimmed = trimmed } };
   expected = { .spacings = {
                  { .mod = 1, .spacing = 16 },
                  { .mod = 2, .spacing = 1 },
@@ -1578,8 +1578,8 @@ TEST_CASE( "[spread] compute_icon_spread_progress_bar" ) {
   REQUIRE( f() == expected );
 
   // count=161.
-  spec     = { .bounds      = 626,
-               .spread_spec = { .count = 161, .trimmed = trimmed } };
+  spec = { .bounds      = 626,
+           .spread_spec = { .count = 161, .trimmed = trimmed } };
   expected = { .spacings = {
                  { .mod = 1, .spacing = 3 },
                  { .mod = 2, .spacing = 1 },
@@ -1589,8 +1589,8 @@ TEST_CASE( "[spread] compute_icon_spread_progress_bar" ) {
   REQUIRE( f() == expected );
 
   // count=611.
-  spec     = { .bounds      = 626,
-               .spread_spec = { .count = 611, .trimmed = trimmed } };
+  spec = { .bounds      = 626,
+           .spread_spec = { .count = 611, .trimmed = trimmed } };
   expected = { .spacings = {
                  { .mod = 1, .spacing = 1 },
                } };

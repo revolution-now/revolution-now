@@ -24,7 +24,7 @@
 #include "src/ss/unit-type.rds.hpp"
 
 // gfx
-#include "src/gfx/coord.hpp"
+#include "src/gfx/cartesian.hpp"
 
 // C++ standard library
 #include <memory>

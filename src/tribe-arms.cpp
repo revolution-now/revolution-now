@@ -229,10 +229,10 @@ ArmsReportForIndianAdvisorReport tribe_arms_for_advisor_report(
   int const musket_units = tribe.muskets       //
                            + armed_brave_count //
                            + mounted_warrior_count;
-  int const horse_units = tribe.horse_herds      //
-                          + horse_breeding_count //
-                          + mounted_brave_count  //
-                          + mounted_warrior_count;
+  int const horse_units  = tribe.horse_herds      //
+                           + horse_breeding_count //
+                           + mounted_brave_count  //
+                           + mounted_warrior_count;
 
   return {
     .muskets =

@@ -644,10 +644,10 @@ PanelLayout panel_layout( SSConst const& ss,
              .flag_info      = native_unit_flag_render_info(
                  ss, native_unit,
                  UnitFlagOptions{
-                        .flag_count =
+                   .flag_count =
                        brave.flag_stacked
-                                ? e_flag_count::multiple
-                                : e_flag_count::single } ) } );
+                           ? e_flag_count::multiple
+                           : e_flag_count::single } ) } );
       break;
     }
     CASE( commodity_spread ) {

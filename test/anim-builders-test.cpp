@@ -86,15 +86,15 @@ TEST_CASE( "[anim-builders] anim_seq_for_unit_move" ) {
           .id();
   direction = e_direction::s;
   expected  = {
-     .sequence = {
+    .sequence = {
       /*phase 0*/ {
         { .primitive = P::ensure_tile_visible{ .tile = coord } },
       },
       /*phase 1*/ {
         { .primitive = P::slide_unit{ .unit_id   = unit_id,
-                                       .direction = direction } },
+                                      .direction = direction } },
         { .primitive =
-               P::play_sound{ .what = e_sfx::move } } } } };
+              P::play_sound{ .what = e_sfx::move } } } } };
   REQUIRE( f() == expected );
 }
 
@@ -115,15 +115,15 @@ TEST_CASE( "[anim-builders] anim_seq_for_unit_move off map" ) {
           .id();
   direction = e_direction::n;
   expected  = {
-     .sequence = {
+    .sequence = {
       /*phase 0*/ {
         { .primitive = P::ensure_tile_visible{ .tile = coord } },
       },
       /*phase 1*/ {
         { .primitive = P::slide_unit{ .unit_id   = unit_id,
-                                       .direction = direction } },
+                                      .direction = direction } },
         { .primitive =
-               P::play_sound{ .what = e_sfx::move } } } } };
+              P::play_sound{ .what = e_sfx::move } } } } };
   REQUIRE( f() == expected );
 }
 
@@ -144,17 +144,17 @@ TEST_CASE( "[anim-builders] anim_seq_for_unit_talk" ) {
           .id();
   direction = e_direction::s;
   expected  = {
-     .sequence = {
+    .sequence = {
       /*phase 0*/ {
         { .primitive = P::ensure_tile_visible{ .tile = coord } },
         { .primitive =
-               P::ensure_tile_visible{
-                 .tile = coord.moved( direction ) } } },
+              P::ensure_tile_visible{
+                .tile = coord.moved( direction ) } } },
       /*phase 1*/ {
         { .primitive = P::talk_unit{ .unit_id   = unit_id,
-                                      .direction = direction } },
+                                     .direction = direction } },
         { .primitive =
-               P::play_sound{ .what = e_sfx::move } } } } };
+              P::play_sound{ .what = e_sfx::move } } } } };
   REQUIRE( f() == expected );
 }
 
@@ -182,18 +182,18 @@ TEST_CASE( "[anim-builders] anim_seq_for_boarding_ship" ) {
           .id();
   direction = e_direction::w;
   expected  = {
-     .sequence = {
+    .sequence = {
       /*phase 0*/ {
         { .primitive =
-               P::ensure_tile_visible{ .tile = unit_coord } },
+              P::ensure_tile_visible{ .tile = unit_coord } },
         { .primitive =
-               P::ensure_tile_visible{ .tile = ship_coord } } },
+              P::ensure_tile_visible{ .tile = ship_coord } } },
       /*phase 1*/
       { { .primitive = P::front_unit{ .unit_id = ship_id } },
-         { .primitive = P::slide_unit{ .unit_id   = unit_id,
-                                       .direction = direction } },
-         { .primitive =
-               P::play_sound{ .what = e_sfx::move } } } } };
+        { .primitive = P::slide_unit{ .unit_id   = unit_id,
+                                      .direction = direction } },
+        { .primitive =
+              P::play_sound{ .what = e_sfx::move } } } } };
   REQUIRE( f() == expected );
 }
 
@@ -244,13 +244,13 @@ TEST_CASE(
           .id();
   target_type = e_unit_type::expert_fur_trapper;
   expected    = {
-       .sequence = {
+    .sequence = {
       /*phase 0*/ {
         { .primitive =
-                 P::ensure_tile_visible{ .tile = coord } } },
+              P::ensure_tile_visible{ .tile = coord } } },
       /*phase 1*/ {
         { .primitive = P::pixelate_euro_unit_to_target{
-               .unit_id = unit_id, .target = target_type } } } } };
+            .unit_id = unit_id, .target = target_type } } } } };
   REQUIRE( f() == expected );
 }
 
@@ -275,13 +275,13 @@ TEST_CASE(
                 .id;
   target_type = e_native_unit_type::mounted_warrior;
   expected    = {
-       .sequence = {
+    .sequence = {
       /*phase 0*/ {
         { .primitive =
-                 P::ensure_tile_visible{ .tile = coord } } },
+              P::ensure_tile_visible{ .tile = coord } } },
       /*phase 1*/ {
         { .primitive = P::pixelate_native_unit_to_target{
-               .unit_id = unit_id, .target = target_type } } } } };
+            .unit_id = unit_id, .target = target_type } } } } };
   REQUIRE( f() == expected );
 }
 
@@ -354,19 +354,19 @@ TEST_CASE( "[anim-builders] anim_seq_for_convert_produced" ) {
           .id();
   direction = e_direction::w;
   expected  = {
-     .sequence = {
+    .sequence = {
       /*phase 0*/ {
         { .primitive = P::ensure_tile_visible{ .tile = coord } },
         { .primitive =
-               P::ensure_tile_visible{
-                 .tile = coord.moved( direction ) } } },
+              P::ensure_tile_visible{
+                .tile = coord.moved( direction ) } } },
       /*phase1=*/
       { { .primitive =
-               P::enpixelate_unit{ .unit_id = unit_id } } },
+              P::enpixelate_unit{ .unit_id = unit_id } } },
       /*phase2=*/
       { { .primitive = P::slide_unit{ .unit_id   = unit_id,
-                                       .direction = direction } },
-         { .primitive = P::play_sound{ e_sfx::move } } } } };
+                                      .direction = direction } },
+        { .primitive = P::play_sound{ e_sfx::move } } } } };
   REQUIRE( f() == expected );
 }
 
@@ -384,22 +384,22 @@ TEST_CASE( "[anim-builders] anim_seq_for_colony_depixelation" ) {
 
   colony_id = W.add_colony( { .x = 1, .y = 0 } ).id;
   expected  = {
-     .sequence = {
+    .sequence = {
       /*phase 0*/ { { .primitive =
-                           P::ensure_tile_visible{
-                             .tile = { .x = 1, .y = 0 } } } },
+                          P::ensure_tile_visible{
+                            .tile = { .x = 1, .y = 0 } } } },
       /*phase1=*/{
         { .primitive =
-               P::landscape_anim_enpixelate{
-                 .overrides = { .squares = { { { .x = 1, .y = 0 },
-                                               { .surface =
-                                                     e_surface::land,
-                                                 .ground = e_biome::grassland } } } } } },
+              P::landscape_anim_enpixelate{
+                .overrides = { .squares = { { { .x = 1, .y = 0 },
+                                              { .surface =
+                                                    e_surface::land,
+                                                .ground = e_biome::grassland } } } } } },
         { .primitive =
-               P::depixelate_colony{
-                 .tile = { .x = 1, .y = 0 } } },
+              P::depixelate_colony{
+                .tile = { .x = 1, .y = 0 } } },
         { .primitive = P::play_sound{
-             .what = e_sfx::city_destroyed } } } } };
+            .what = e_sfx::city_destroyed } } } } };
   REQUIRE( f() == expected );
 
   // Without road.
@@ -1127,14 +1127,14 @@ TEST_CASE(
           .id();
   direction = e_direction::s;
   expected  = {
-     .sequence = {
+    .sequence = {
       /*phase 0*/ {
         { .primitive = P::ensure_tile_visible{ .tile = coord } },
       },
       /*phase 1*/
       { { .primitive = P::slide_unit{ .unit_id   = unit_id,
-                                       .direction = direction } },
-         { .primitive = P::play_sound{ .what = e_sfx::move } } },
+                                      .direction = direction } },
+        { .primitive = P::play_sound{ .what = e_sfx::move } } },
     } };
   REQUIRE( f() == expected );
 }
@@ -1637,20 +1637,20 @@ TEST_CASE( "[anim-builders] anim_seq_for_offboard_ref_unit" ) {
       w.add_unit_in_cargo( e_unit_type::cavalry, ship_id ).id();
   direction = e_direction::se;
   expected  = {
-     .sequence = {
+    .sequence = {
       /*phase 0*/ {
         { .primitive =
-               P::ensure_tile_visible{
-                 .tile = { .x = 0, .y = 0 } } },
+              P::ensure_tile_visible{
+                .tile = { .x = 0, .y = 0 } } },
         { .primitive =
-               P::ensure_tile_visible{
-                 .tile = { .x = 1, .y = 1 } } },
+              P::ensure_tile_visible{
+                .tile = { .x = 1, .y = 1 } } },
       },
       /*phase 1*/ {
         { .primitive = P::slide_unit{ .unit_id   = held_id,
-                                       .direction = direction } },
+                                      .direction = direction } },
         { .primitive =
-               P::play_sound{ .what = e_sfx::move } } } } };
+              P::play_sound{ .what = e_sfx::move } } } } };
   REQUIRE( f() == expected );
 }
 

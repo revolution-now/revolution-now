@@ -20,7 +20,7 @@
 #include "render/renderer.rds.hpp"
 
 // gfx
-#include "gfx/coord.hpp"
+#include "gfx/cartesian.hpp"
 
 /****************************************************************
 ** Fwd. Decls.

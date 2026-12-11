@@ -14,7 +14,7 @@
 #include "base/maybe.hpp"
 
 // gfx
-#include "gfx/coord.hpp" // FIXME
+#include "gfx/cartesian.hpp"
 
 namespace rr {
 struct Renderer;

@@ -20,7 +20,7 @@
 #include "ss/ref.hpp"
 
 // gfx
-#include "gfx/coord.hpp"
+#include "gfx/cartesian.hpp"
 
 namespace rr {
 struct Renderer;

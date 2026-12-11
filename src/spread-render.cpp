@@ -94,9 +94,9 @@ void add_label( rr::ITextometer const& textometer,
     .options = options,
     .text    = label_text,
     .bounds  = {
-       .origin = gfx::centered_at( padded_label_size,
-                                   placement_rect, placement ),
-       .size   = padded_label_size } } );
+      .origin = gfx::centered_at( padded_label_size,
+                                  placement_rect, placement ),
+      .size   = padded_label_size } } );
 }
 
 } // namespace
@@ -187,7 +187,7 @@ TileSpreadRenderPlans render_plan_for_tile_spread(
         rect const base_tile_trimmed_rect{
           .origin = p,
           .size   = sprite_size( tile_spread.tile )
-                      .with_w( tile_trimmed_len ) };
+                        .with_w( tile_trimmed_len ) };
         point const p_overlay_drawn = [&] {
           // If the underlying tiles are overlapping then make
           // sure that the trimmed X start of the overlay tile

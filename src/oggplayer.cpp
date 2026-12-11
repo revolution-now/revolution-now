@@ -133,8 +133,8 @@ ND bool play_impl( OggTune&& music ) {
 }
 
 maybe<OggTune> load_tune( TuneId id ) {
-  auto file = config_music.ogg_folder /
-              fs::path( tune_stem_from_id( id ) + ".ogg" );
+  auto file   = config_music.ogg_folder /
+                fs::path( tune_stem_from_id( id ) + ".ogg" );
   auto* music = ::Mix_LoadMUS( file.string().c_str() );
   if( !music ) {
     lg.error(

@@ -330,7 +330,7 @@ Layout layout_auto( IEngine& engine, SSConst const& ss,
   l.header.load.has_shadow        = true;
   l.header.destination_r = { .origin = cur, .size = cell_sz };
   l.header.unload_r      = {
-         .origin = cur.moved_right( column_width ), .size = cell_sz };
+    .origin = cur.moved_right( column_width ), .size = cell_sz };
   l.header.load_r = {
     .origin = cur.moved_right( column_width * 2 ),
     .size   = cell_sz };
@@ -362,11 +362,11 @@ Layout layout_auto( IEngine& engine, SSConst const& ss,
     stop.load = { .origin = cur.moved_right( column_width * 2 ),
                   .size   = cell_sz };
     stop.destination_text = {
-      .text = "", // filled in below.
-      .nw   = stop.destination.point_at( e_direction::w )
-                .moved_right( margin )
-                .moved_up( kHalfLineHeight )
-                .moved_down( 1 ),
+      .text  = "", // filled in below.
+      .nw    = stop.destination.point_at( e_direction::w )
+                   .moved_right( margin )
+                   .moved_up( kHalfLineHeight )
+                   .moved_down( 1 ),
       .color = l.fg_light };
     point const ui_icon_nw_min =
         gfx::centered_at_left(
@@ -500,10 +500,10 @@ Layout layout_auto( IEngine& engine, SSConst const& ss,
   size const button_sz{ .w = 64, .h = 16 };
   int const buttons_top =
       l.canvas.bottom() - margin - button_sz.h;
-  point const ok_nw = l.canvas.point_at( e_cdirection::s )
-                          .with_y( buttons_top )
-                          .moved_left( margin / 2 )
-                          .moved_left( button_sz.w );
+  point const ok_nw  = l.canvas.point_at( e_cdirection::s )
+                           .with_y( buttons_top )
+                           .moved_left( margin / 2 )
+                           .moved_left( button_sz.w );
   point const cxl_nw = l.canvas.point_at( e_cdirection::s )
                            .with_y( buttons_top )
                            .moved_right( margin / 2 );

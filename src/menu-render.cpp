@@ -30,7 +30,6 @@
 
 // gfx
 #include "gfx/cartesian.hpp"
-#include "gfx/coord.hpp"
 
 // rds
 #include "rds/switch-macro.hpp"
@@ -135,7 +134,7 @@ MenuRenderLayout build_menu_rendered_layout(
   int max_w            = 0;
   int const row_height = textometer.font_height() +
                          2 * config_ui.menus.highlight_padding.h;
-  auto add_item = [&]( string const& text ) -> auto& {
+  auto add_item        = [&]( string const& text ) -> auto& {
     auto& item = res.items.emplace_back();
     int const row_w =
         textometer.dimensions_for_line( res.text_layout, text )
@@ -143,10 +142,10 @@ MenuRenderLayout build_menu_rendered_layout(
         2 * config_ui.menus.highlight_padding.w;
     max_w = std::max( max_w, row_w );
     item  = {
-       .text            = text,
-       .bounds_relative = { .origin = point{ .x = 0, .y = y },
-                            .size   = { .h = row_height } },
-       .text_nw_relative =
+      .text            = text,
+      .bounds_relative = { .origin = point{ .x = 0, .y = y },
+                           .size   = { .h = row_height } },
+      .text_nw_relative =
           point{} + config_ui.menus.highlight_padding };
     return item;
   };

@@ -20,7 +20,6 @@
 
 // gfx
 #include "gfx/cartesian.hpp"
-#include "gfx/coord.hpp"
 
 // luapp
 #include "luapp/ext-userdata.hpp"

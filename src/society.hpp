@@ -19,7 +19,7 @@
 #include "society.rds.hpp"
 
 // gfx
-#include "gfx/coord.hpp"
+#include "gfx/cartesian.hpp"
 #include "gfx/pixel.hpp"
 
 namespace rn {

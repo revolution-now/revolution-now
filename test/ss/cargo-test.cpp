@@ -185,7 +185,7 @@ TEST_CASE( "CargoHold add/remove to/from size-0 cargo hold" ) {
   auto unit_id = create_unit( W, e_player::english,
                               e_unit_type::free_colonist );
   auto comm1   = Commodity{ /*type=*/e_commodity::food,
-                          /*quantity=*/100 };
+                            /*quantity=*/100 };
 
   REQUIRE_FALSE(
       ch.fits_somewhere( W.units(), Cargo::unit{ unit_id } ) );
@@ -1219,9 +1219,9 @@ TEST_CASE( "CargoHold commodity consolidation unlike types" ) {
   CargoHoldTester ch( 6 );
 
   auto food_full  = Commodity{ /*type=*/e_commodity::food,
-                              /*quantity=*/100 };
+                               /*quantity=*/100 };
   auto food_part  = Commodity{ /*type=*/e_commodity::food,
-                              /*quantity=*/25 };
+                               /*quantity=*/25 };
   auto sugar_full = Commodity{ /*type=*/e_commodity::sugar,
                                /*quantity=*/100 };
   auto sugar_part = Commodity{ /*type=*/e_commodity::sugar,
@@ -1324,9 +1324,9 @@ TEST_CASE(
   CargoHoldTester ch( 6 );
 
   auto food_full  = Commodity{ /*type=*/e_commodity::food,
-                              /*quantity=*/100 };
+                               /*quantity=*/100 };
   auto food_part  = Commodity{ /*type=*/e_commodity::food,
-                              /*quantity=*/25 };
+                               /*quantity=*/25 };
   auto sugar_full = Commodity{ /*type=*/e_commodity::sugar,
                                /*quantity=*/100 };
   auto sugar_part = Commodity{ /*type=*/e_commodity::sugar,
@@ -1915,11 +1915,11 @@ TEST_CASE(
   CargoHoldTester ch( 6 );
 
   auto food_full        = Commodity{ /*type=*/e_commodity::food,
-                              /*quantity=*/100 };
+                                     /*quantity=*/100 };
   auto food_almost_full = Commodity{ /*type=*/e_commodity::food,
                                      /*quantity=*/98 };
   auto food_part        = Commodity{ /*type=*/e_commodity::food,
-                              /*quantity=*/66 };
+                                     /*quantity=*/66 };
 
   REQUIRE_NOTHROW( ch.compactify( W.units() ) );
   REQUIRE( ch.slots_total() == 6 );
@@ -1986,17 +1986,17 @@ TEST_CASE(
   CargoHoldTester ch( 7 );
 
   auto food_full      = Commodity{ /*type=*/e_commodity::food,
-                              /*quantity=*/100 };
+                                   /*quantity=*/100 };
   auto sugar_full     = Commodity{ /*type=*/e_commodity::sugar,
-                               /*quantity=*/100 };
+                                   /*quantity=*/100 };
   auto food_overflow  = Commodity{ /*type=*/e_commodity::food,
-                                  /*quantity=*/32 };
+                                   /*quantity=*/32 };
   auto sugar_combined = Commodity{ /*type=*/e_commodity::sugar,
                                    /*quantity=*/66 };
   auto food_part      = Commodity{ /*type=*/e_commodity::food,
-                              /*quantity=*/66 };
+                                   /*quantity=*/66 };
   auto sugar_part     = Commodity{ /*type=*/e_commodity::sugar,
-                               /*quantity=*/33 };
+                                   /*quantity=*/33 };
 
   REQUIRE_NOTHROW( ch.compactify( W.units() ) );
   REQUIRE( ch.slots_total() == 7 );
@@ -2071,19 +2071,19 @@ TEST_CASE( "CargoHold compactify units and commodities" ) {
   World W;
   CargoHoldTester ch( 28 );
   auto food_full      = Commodity{ /*type=*/e_commodity::food,
-                              /*quantity=*/100 };
+                                   /*quantity=*/100 };
   auto food_overflow  = Commodity{ /*type=*/e_commodity::food,
-                                  /*quantity=*/32 };
+                                   /*quantity=*/32 };
   auto sugar_combined = Commodity{ /*type=*/e_commodity::sugar,
                                    /*quantity=*/66 };
   auto food_part      = Commodity{ /*type=*/e_commodity::food,
-                              /*quantity=*/66 };
+                                   /*quantity=*/66 };
   auto sugar_part     = Commodity{ /*type=*/e_commodity::sugar,
-                               /*quantity=*/33 };
-  auto unit_id1       = create_unit( W, e_player::english,
-                                     e_unit_type::free_colonist );
-  auto unit_id2       = create_unit( W, e_player::english,
-                                     e_unit_type::free_colonist );
+                                   /*quantity=*/33 };
+  auto unit_id1 = create_unit( W, e_player::english,
+                               e_unit_type::free_colonist );
+  auto unit_id2 = create_unit( W, e_player::english,
+                               e_unit_type::free_colonist );
   auto unit_id3 =
       create_unit( W, e_player::english, e_unit_type::treasure );
   auto unit_id4 =
@@ -2159,17 +2159,17 @@ TEST_CASE(
   World W;
   CargoHoldTester ch( 28 );
   auto food_full      = Commodity{ /*type=*/e_commodity::food,
-                              /*quantity=*/100 };
+                                   /*quantity=*/100 };
   auto food_overflow  = Commodity{ /*type=*/e_commodity::food,
-                                  /*quantity=*/32 };
+                                   /*quantity=*/32 };
   auto sugar_combined = Commodity{ /*type=*/e_commodity::sugar,
                                    /*quantity=*/66 };
   auto food_part      = Commodity{ /*type=*/e_commodity::food,
-                              /*quantity=*/66 };
+                                   /*quantity=*/66 };
   auto sugar_part     = Commodity{ /*type=*/e_commodity::sugar,
-                               /*quantity=*/33 };
-  auto unit_id1       = create_unit( W, e_player::english,
-                                     e_unit_type::free_colonist );
+                                   /*quantity=*/33 };
+  auto unit_id1 = create_unit( W, e_player::english,
+                               e_unit_type::free_colonist );
   auto unit_id2 =
       create_unit( W, e_player::english, e_unit_type::treasure );
   auto unit_id3 =
@@ -2589,9 +2589,9 @@ TEST_CASE( "CargoHold cago_covering_slot" ) {
 TEST_CASE( "CargoHold max_commodity_quantity_that_fits" ) {
   World W;
   auto food_full  = Commodity{ /*type=*/e_commodity::food,
-                              /*quantity=*/100 };
+                               /*quantity=*/100 };
   auto food_part  = Commodity{ /*type=*/e_commodity::food,
-                              /*quantity=*/66 };
+                               /*quantity=*/66 };
   auto sugar_part = Commodity{ /*type=*/e_commodity::sugar,
                                /*quantity=*/33 };
   auto unit_id1 =
@@ -2733,9 +2733,9 @@ TEST_CASE( "CargoHold::clear_commodities" ) {
   CargoHoldTester ch( 6 );
 
   auto food     = Commodity{ /*type=*/e_commodity::food,
-                         /*quantity=*/100 };
+                             /*quantity=*/100 };
   auto silver   = Commodity{ /*type=*/e_commodity::silver,
-                           /*quantity=*/50 };
+                             /*quantity=*/50 };
   auto unit_id1 = create_unit( W, e_player::english,
                                e_unit_type::free_colonist );
   auto unit_id2 = create_unit( W, e_player::english,

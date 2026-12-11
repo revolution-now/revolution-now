@@ -1278,12 +1278,12 @@ TEST_CASE( "[attack-handlers] attack_dwelling_handler" ) {
     combat = {
       .winner          = e_combat_winner::attacker,
       .missions_burned = false,
-      .attacker        = { .outcome =
-                               EuroUnitCombatOutcome::no_change{} },
-      .defender        = {
-               .id      = dwelling.id,
-               .outcome = DwellingCombatOutcome::population_decrease{
-                 .convert_produced = false } } };
+      .attacker = { .outcome =
+                        EuroUnitCombatOutcome::no_change{} },
+      .defender = {
+        .id      = dwelling.id,
+        .outcome = DwellingCombatOutcome::population_decrease{
+          .convert_produced = false } } };
     combat.attacker.id = W.add_attacker( e_unit_type::soldier );
     expect_combat();
     W.expect_some_animation();
@@ -1321,12 +1321,12 @@ TEST_CASE( "[attack-handlers] attack_dwelling_handler" ) {
     combat = {
       .winner          = e_combat_winner::attacker,
       .missions_burned = false,
-      .attacker        = { .outcome =
-                               EuroUnitCombatOutcome::no_change{} },
-      .defender        = {
-               .id      = dwelling.id,
-               .outcome = DwellingCombatOutcome::population_decrease{
-                 .convert_produced = true } } };
+      .attacker = { .outcome =
+                        EuroUnitCombatOutcome::no_change{} },
+      .defender = {
+        .id      = dwelling.id,
+        .outcome = DwellingCombatOutcome::population_decrease{
+          .convert_produced = true } } };
     combat.attacker.id = W.add_attacker( e_unit_type::soldier );
     expect_combat();
     W.expect_some_animation();
@@ -1373,17 +1373,17 @@ TEST_CASE( "[attack-handlers] attack_dwelling_handler" ) {
     combat = {
       .winner          = e_combat_winner::attacker,
       .missions_burned = false,
-      .attacker        = { .outcome =
-                               EuroUnitCombatOutcome::promoted{
-                                 .to = e_unit_type::veteran_soldier } },
-      .defender        = {
-               .id      = dwelling.id,
-               .outcome = DwellingCombatOutcome::destruction{
-                 .braves_to_kill        = {},
-                 .missionary_to_release = {},
-                 .treasure_amount       = {},
-                 .tribe_destroyed       = e_tribe::apache,
-                 .convert_produced      = false } } };
+      .attacker = { .outcome =
+                        EuroUnitCombatOutcome::promoted{
+                          .to = e_unit_type::veteran_soldier } },
+      .defender = {
+        .id      = dwelling.id,
+        .outcome = DwellingCombatOutcome::destruction{
+          .braves_to_kill        = {},
+          .missionary_to_release = {},
+          .treasure_amount       = {},
+          .tribe_destroyed       = e_tribe::apache,
+          .convert_produced      = false } } };
     combat.attacker.id = W.add_attacker( e_unit_type::soldier );
     expect_combat();
     W.expect_some_animation();
@@ -1421,17 +1421,17 @@ TEST_CASE( "[attack-handlers] attack_dwelling_handler" ) {
     combat = {
       .winner          = e_combat_winner::attacker,
       .missions_burned = false,
-      .attacker        = { .outcome =
-                               EuroUnitCombatOutcome::promoted{
-                                 .to = e_unit_type::veteran_soldier } },
-      .defender        = {
-               .id      = dwelling.id,
-               .outcome = DwellingCombatOutcome::destruction{
-                 .braves_to_kill        = {},
-                 .missionary_to_release = {},
-                 .treasure_amount       = {},
-                 .tribe_destroyed       = e_tribe::apache,
-                 .convert_produced      = false } } };
+      .attacker = { .outcome =
+                        EuroUnitCombatOutcome::promoted{
+                          .to = e_unit_type::veteran_soldier } },
+      .defender = {
+        .id      = dwelling.id,
+        .outcome = DwellingCombatOutcome::destruction{
+          .braves_to_kill        = {},
+          .missionary_to_release = {},
+          .treasure_amount       = {},
+          .tribe_destroyed       = e_tribe::apache,
+          .convert_produced      = false } } };
     combat.attacker.id = W.add_attacker( e_unit_type::soldier );
     expect_combat();
     W.expect_some_animation();
@@ -1471,17 +1471,17 @@ TEST_CASE( "[attack-handlers] attack_dwelling_handler" ) {
     combat = {
       .winner          = e_combat_winner::attacker,
       .missions_burned = false,
-      .attacker        = { .outcome =
-                               EuroUnitCombatOutcome::promoted{
-                                 .to = e_unit_type::veteran_soldier } },
-      .defender        = {
-               .id      = dwelling.id,
-               .outcome = DwellingCombatOutcome::destruction{
-                 .braves_to_kill        = {},
-                 .missionary_to_release = {},
-                 .treasure_amount       = {},
-                 .tribe_destroyed       = {},
-                 .convert_produced      = false } } };
+      .attacker = { .outcome =
+                        EuroUnitCombatOutcome::promoted{
+                          .to = e_unit_type::veteran_soldier } },
+      .defender = {
+        .id      = dwelling.id,
+        .outcome = DwellingCombatOutcome::destruction{
+          .braves_to_kill        = {},
+          .missionary_to_release = {},
+          .treasure_amount       = {},
+          .tribe_destroyed       = {},
+          .convert_produced      = false } } };
     combat.attacker.id = W.add_attacker( e_unit_type::soldier );
     expect_combat();
     W.expect_some_animation();
@@ -1521,17 +1521,17 @@ TEST_CASE( "[attack-handlers] attack_dwelling_handler" ) {
     combat = {
       .winner          = e_combat_winner::attacker,
       .missions_burned = false,
-      .attacker        = { .outcome =
-                               EuroUnitCombatOutcome::promoted{
-                                 .to = e_unit_type::veteran_soldier } },
-      .defender        = {
-               .id      = dwelling.id,
-               .outcome = DwellingCombatOutcome::destruction{
-                 .braves_to_kill        = {},
-                 .missionary_to_release = {},
-                 .treasure_amount       = {},
-                 .tribe_destroyed       = {},
-                 .convert_produced      = false } } };
+      .attacker = { .outcome =
+                        EuroUnitCombatOutcome::promoted{
+                          .to = e_unit_type::veteran_soldier } },
+      .defender = {
+        .id      = dwelling.id,
+        .outcome = DwellingCombatOutcome::destruction{
+          .braves_to_kill        = {},
+          .missionary_to_release = {},
+          .treasure_amount       = {},
+          .tribe_destroyed       = {},
+          .convert_produced      = false } } };
     combat.attacker.id = W.add_attacker( e_unit_type::soldier );
     expect_combat();
     W.expect_some_animation();
@@ -1573,17 +1573,17 @@ TEST_CASE( "[attack-handlers] attack_dwelling_handler" ) {
     combat = {
       .winner          = e_combat_winner::attacker,
       .missions_burned = false,
-      .attacker        = { .outcome =
-                               EuroUnitCombatOutcome::promoted{
-                                 .to = e_unit_type::veteran_soldier } },
-      .defender        = {
-               .id      = dwelling.id,
-               .outcome = DwellingCombatOutcome::destruction{
-                 .braves_to_kill        = {},
-                 .missionary_to_release = missionary_id,
-                 .treasure_amount       = 123,
-                 .tribe_destroyed       = e_tribe::apache,
-                 .convert_produced      = true } } };
+      .attacker = { .outcome =
+                        EuroUnitCombatOutcome::promoted{
+                          .to = e_unit_type::veteran_soldier } },
+      .defender = {
+        .id      = dwelling.id,
+        .outcome = DwellingCombatOutcome::destruction{
+          .braves_to_kill        = {},
+          .missionary_to_release = missionary_id,
+          .treasure_amount       = 123,
+          .tribe_destroyed       = e_tribe::apache,
+          .convert_produced      = true } } };
     combat.attacker.id = W.add_attacker( e_unit_type::soldier );
     expect_combat();
     W.expect_some_animation();
@@ -1655,17 +1655,17 @@ TEST_CASE( "[attack-handlers] attack_dwelling_handler" ) {
     combat = {
       .winner          = e_combat_winner::attacker,
       .missions_burned = false,
-      .attacker        = { .outcome =
-                               EuroUnitCombatOutcome::promoted{
-                                 .to = e_unit_type::veteran_soldier } },
-      .defender        = {
-               .id      = dwelling.id,
-               .outcome = DwellingCombatOutcome::destruction{
-                 .braves_to_kill        = {},
-                 .missionary_to_release = nothing,
-                 .treasure_amount       = nothing,
-                 .tribe_destroyed       = e_tribe::apache,
-                 .convert_produced      = false } } };
+      .attacker = { .outcome =
+                        EuroUnitCombatOutcome::promoted{
+                          .to = e_unit_type::veteran_soldier } },
+      .defender = {
+        .id      = dwelling.id,
+        .outcome = DwellingCombatOutcome::destruction{
+          .braves_to_kill        = {},
+          .missionary_to_release = nothing,
+          .treasure_amount       = nothing,
+          .tribe_destroyed       = e_tribe::apache,
+          .convert_produced      = false } } };
     combat.attacker.id = W.add_attacker( e_unit_type::soldier );
     expect_combat();
     W.expect_some_animation();
@@ -1711,12 +1711,12 @@ TEST_CASE( "[attack-handlers] attack_dwelling_handler" ) {
     combat = {
       .winner          = e_combat_winner::attacker,
       .missions_burned = false,
-      .attacker        = { .outcome =
-                               EuroUnitCombatOutcome::no_change{} },
-      .defender        = {
-               .id      = dwelling.id,
-               .outcome = DwellingCombatOutcome::population_decrease{
-                 .convert_produced = true } } };
+      .attacker = { .outcome =
+                        EuroUnitCombatOutcome::no_change{} },
+      .defender = {
+        .id      = dwelling.id,
+        .outcome = DwellingCombatOutcome::population_decrease{
+          .convert_produced = true } } };
     combat.attacker.id = W.add_attacker( e_unit_type::soldier );
     expect_combat();
     W.expect_some_animation();
@@ -1824,16 +1824,16 @@ TEST_CASE(
   combat = {
     .winner          = e_combat_winner::attacker,
     .missions_burned = false,
-    .attacker        = { .outcome =
-                             EuroUnitCombatOutcome::promoted{
-                               .to = e_unit_type::veteran_soldier } },
-    .defender        = { .id      = dwelling.id,
-                         .outcome = DwellingCombatOutcome::destruction{
-                           .braves_to_kill        = {},
-                           .missionary_to_release = {},
-                           .treasure_amount       = {},
-                           .tribe_destroyed       = e_tribe::apache,
-                           .convert_produced      = false } } };
+    .attacker = { .outcome =
+                      EuroUnitCombatOutcome::promoted{
+                        .to = e_unit_type::veteran_soldier } },
+    .defender = { .id      = dwelling.id,
+                  .outcome = DwellingCombatOutcome::destruction{
+                    .braves_to_kill        = {},
+                    .missionary_to_release = {},
+                    .treasure_amount       = {},
+                    .tribe_destroyed       = e_tribe::apache,
+                    .convert_produced      = false } } };
   combat.attacker.id = W.add_attacker( e_unit_type::soldier );
   expect_combat();
   W.expect_some_animation();
@@ -2078,8 +2078,8 @@ TEST_CASE( "[attack-handlers] naval_battle_handler" ) {
       .winner = e_combat_winner::attacker,
       .attacker =
           { .outcome = EuroNavalUnitCombatOutcome::no_change{} },
-      .defender                = { .outcome =
-                                       EuroNavalUnitCombatOutcome::sunk{} },
+      .defender = { .outcome =
+                        EuroNavalUnitCombatOutcome::sunk{} },
       .affected_defender_units = {
         { merchantman_id,
           AffectedNavalDefender{
@@ -2106,9 +2106,9 @@ TEST_CASE( "[attack-handlers] naval_battle_handler" ) {
         /*src=*/galleon_id,
         /*dst=*/combat.attacker.id,
         CapturableCargo{
-          .items    = { .commodities = { { .type =
-                                               e_commodity::silver,
-                                           .quantity = 100 } } },
+          .items = { .commodities = { { .type =
+                                            e_commodity::silver,
+                                        .quantity = 100 } } },
           .max_take = 2 } );
     W.agent( W.kDefendingPlayer )
         .EXPECT__notify_captured_cargo(
