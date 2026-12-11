@@ -24,7 +24,7 @@ include "ss/unit-id.hpp"
 include "ss/unit-type.hpp"
 
 # gfx
-include "gfx/coord.hpp"
+include "gfx/cartesian.hpp"
 
 # refl
 include "refl/enum-map.hpp"

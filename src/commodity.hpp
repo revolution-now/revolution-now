@@ -24,7 +24,6 @@
 
 // gfx
 #include "gfx/cartesian.hpp"
-#include "gfx/coord.hpp"
 #include "gfx/pixel.hpp"
 
 // refl

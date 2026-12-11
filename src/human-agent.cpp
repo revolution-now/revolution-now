@@ -295,10 +295,10 @@ HumanAgent::attack_with_partial_movement_points(
   auto const res   = co_await gui_.optional_yes_no(
       { .msg = fmt::format(
             "This unit only has [{}] movement points and so "
-              "will not be fighting at full strength. Continue?",
+            "will not be fighting at full strength. Continue?",
             unit.movement_points() ),
-          .yes_label = "Yes, let us proceed with full force!",
-          .no_label  = "No, do not attack." } );
+        .yes_label = "Yes, let us proceed with full force!",
+        .no_label  = "No, do not attack." } );
   co_return res.value_or( ui::e_confirm::no );
 }
 

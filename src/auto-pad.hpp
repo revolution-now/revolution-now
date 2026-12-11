@@ -16,7 +16,7 @@
 #include "views.hpp"
 
 // gfx
-#include "gfx/coord.hpp"
+#include "gfx/cartesian.hpp"
 
 // C++ standard library
 #include <vector>

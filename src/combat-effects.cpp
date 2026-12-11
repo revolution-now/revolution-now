@@ -839,7 +839,7 @@ MixedCombatEffectsMessages mix_combat_effects_msgs(
     .summaries = msg.summaries,
     .attacker  = flatten(
         { msg.attacker.for_both, msg.attacker.for_owner,
-           msg.defender.for_both, msg.defender.for_other } ),
+          msg.defender.for_both, msg.defender.for_other } ),
     .defender = flatten(
         { msg.defender.for_both, msg.defender.for_owner,
           msg.attacker.for_both, msg.attacker.for_other } ) };

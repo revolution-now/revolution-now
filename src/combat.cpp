@@ -734,16 +734,16 @@ CombatBraveAttackColony RealCombat::brave_attack_colony(
     return { .winner           = e_combat_winner::defender,
              .colony_id        = colony.id,
              .colony_destroyed = false,
-             .attacker         = { .id              = attacker.id,
-                                   .modifiers       = {},
-                                   .base_weight     = attack_points,
-                                   .modified_weight = attack_points,
-                                   .outcome         = attacker_outcome },
-             .defender         = { .id              = defender.id(),
-                                   .modifiers       = {},
-                                   .base_weight     = defense_points,
-                                   .modified_weight = defense_points,
-                                   .outcome = defender_outcome } };
+             .attacker = { .id              = attacker.id,
+                           .modifiers       = {},
+                           .base_weight     = attack_points,
+                           .modified_weight = attack_points,
+                           .outcome         = attacker_outcome },
+             .defender = { .id              = defender.id(),
+                           .modifiers       = {},
+                           .base_weight     = defense_points,
+                           .modified_weight = defense_points,
+                           .outcome = defender_outcome } };
   }
   // When the player has more than one colony then the battle be-
   // tween the units proceeds normally for the most part. That

@@ -20,7 +20,7 @@
 #include "input.rds.hpp"
 
 // gfx
-#include "gfx/coord.hpp"
+#include "gfx/cartesian.hpp"
 
 // sdl
 #include "sdl/include-sdl-base.hpp" // FIXME: remove

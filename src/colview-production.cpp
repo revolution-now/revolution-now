@@ -167,7 +167,7 @@ void ProductionView::create_production_spreads(
                               e_tile const tile ) {
     int const produced_count = info.horses_produced_actual;
     int const deficit_count  = info.horses_produced_theoretical -
-                              info.horses_produced_actual;
+                               info.horses_produced_actual;
     return TileSpread{
       .tile   = tile,
       .count  = produced_count + deficit_count,
@@ -444,8 +444,8 @@ ProductionView::Layout ProductionView::create_layout(
       ( kNumRows + 1 );
   int const production_spreads_x_start = kMargin;
   l.production_spread_x_bounds         = {
-            .start = production_spreads_x_start,
-            .len   = l.content_rect.size.w - 2 * kMargin };
+    .start = production_spreads_x_start,
+    .len   = l.content_rect.size.w - 2 * kMargin };
   // The x origin is computed dynamically later.
   for( int i = 0; auto& row : l.production_spreads ) {
     row.origin_y = ( i + 1 ) * production_spreads_y_gap +
