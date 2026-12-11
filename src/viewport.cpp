@@ -860,9 +860,9 @@ bool ViewportController::need_to_scroll_to_reveal_tile(
   // ural panning behavior when a unit is close to the corner of
   // the viewport.
   return !are_tile_surroundings_as_fully_visible_as_can_be<
-             DimensionX>( *this, coord ) ||
+             gfx::DimensionX>( *this, coord ) ||
          !are_tile_surroundings_as_fully_visible_as_can_be<
-             DimensionY>( *this, coord );
+             gfx::DimensionY>( *this, coord );
 }
 
 void ViewportController::ensure_tile_visible(

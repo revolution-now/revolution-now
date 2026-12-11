@@ -10,6 +10,10 @@
 *****************************************************************/
 #include "cartesian.hpp"
 
+// luapp
+#include "luapp/as.hpp"
+#include "luapp/state.hpp"
+
 // refl
 #include "refl/query-enum.hpp"
 #include "refl/to-str.hpp"
@@ -742,6 +746,15 @@ dsize dsize::operator/( double scale ) const {
 /****************************************************************
 ** point
 *****************************************************************/
+template<>
+int point::coordinate<DimensionX>() const {
+  return x;
+}
+template<>
+int point::coordinate<DimensionY>() const {
+  return y;
+}
+
 point point::origin() {
   static point p = {};
   return p;
@@ -917,6 +930,38 @@ point point::moved( e_cdirection d ) const {
   // clang-format on
 }
 
+point point::rounded_to_multiple_to_plus_inf(
+    size const multiple ) const {
+  CHECK( multiple.w > 0 );
+  CHECK( multiple.h > 0 );
+  auto res     = *this;
+  auto mod     = ( res % multiple ).distance_from_origin();
+  auto delta_w = res.x >= 0 ? ( multiple.w - mod.w ) : -mod.w;
+  auto delta_h = res.y >= 0 ? ( multiple.h - mod.h ) : -mod.h;
+  CHECK( delta_w >= 0 );
+  CHECK( delta_h >= 0 );
+  // These must be done separately.
+  if( mod.w != 0 ) res.x += delta_w;
+  if( mod.h != 0 ) res.y += delta_h;
+  return res;
+}
+
+point point::rounded_to_multiple_to_minus_inf(
+    size const multiple ) const {
+  CHECK( multiple.w > 0 );
+  CHECK( multiple.h > 0 );
+  auto res     = *this;
+  auto mod     = ( res % multiple ).distance_from_origin();
+  auto delta_w = res.x >= 0 ? mod.w : ( multiple.w + mod.w );
+  auto delta_h = res.y >= 0 ? mod.h : ( multiple.h + mod.h );
+  CHECK( delta_w >= 0 );
+  CHECK( delta_h >= 0 );
+  // These must be done separately.
+  if( mod.w != 0 ) res.x -= delta_w;
+  if( mod.h != 0 ) res.y -= delta_h;
+  return res;
+}
+
 point point::with_x( int const new_x ) const {
   return { .x = new_x, .y = y };
 }
@@ -957,6 +1002,16 @@ int point::concentric_square_distance(
   //
   size const delta = ( *this - other ).abs();
   return std::max( delta.w, delta.h );
+}
+
+lua::lua_expect<point> point::value_from_lua(
+    lua::cthread const L, lua::any const& o ) {
+  auto const st = lua::state::view( L );
+  UNWRAP_RETURN_T( auto t, lua::safe_as<lua::table>( o ) );
+  if( t["x"] == lua::nil || t["y"] == lua::nil )
+    return lua::unexpected{};
+  return point{ .x = lua::as<int>( t["x"] ),
+                .y = lua::as<int>( t["y"] ) };
 }
 
 /****************************************************************
@@ -1028,6 +1083,26 @@ bool dpoint::is_inside( drect const& r ) const {
 /****************************************************************
 ** rect
 *****************************************************************/
+template<>
+int rect::coordinate<DimensionX>() const {
+  return origin.x;
+}
+
+template<>
+int rect::coordinate<DimensionY>() const {
+  return origin.y;
+}
+
+template<>
+int rect::length<DimensionX>() const {
+  return size.w;
+}
+
+template<>
+int rect::length<DimensionY>() const {
+  return size.h;
+}
+
 bool rect::contains( point const p ) const {
   return ( p.x >= origin.x ) && ( p.y >= origin.y ) &&
          ( se().x >= p.x ) && ( se().y >= p.y );
@@ -1626,6 +1701,10 @@ size operator*( size const l, size const r ) {
 
 size operator/( size const l, size const r ) {
   return size{ .w = l.w / r.w, .h = l.h / r.h };
+}
+
+point operator%( point const p, size const s ) {
+  return point{ .x = p.x % s.w, .y = p.y % s.h };
 }
 
 size operator%( size const l, size const r ) {

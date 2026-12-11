@@ -161,7 +161,9 @@ void render_palette_segment( rr::Renderer& renderer,
     y += Y{ ( idx / row_size ) * block_size };
     W w{ block_size };
     H h{ block_size };
-    painter.draw_solid_rect( Rect{ x, y, w, h }, color );
+    painter.draw_solid_rect( { .origin = { .x = x, .y = y },
+                               .size   = { .w = w, .h = h } },
+                             color );
     ++idx;
   }
 }

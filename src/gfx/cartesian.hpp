@@ -13,6 +13,9 @@
 // rds
 #include "cartesian.rds.hpp"
 
+// luapp
+#include "luapp/ext.hpp"
+
 // refl
 #include "refl/ext.hpp"
 
@@ -22,10 +25,19 @@
 // C++ standard library
 #include <algorithm>
 
+namespace lua {
+struct any;
+}
+
 namespace gfx {
 
 struct drect;
 struct rect;
+
+struct DimensionX;
+struct DimensionY;
+struct DimensionW;
+struct DimensionH;
 
 /****************************************************************
 ** e_side
@@ -120,6 +132,16 @@ struct size {
   int w = 0;
   int h = 0;
 
+  template<typename Dimension>
+  [[nodiscard]] int get() const {
+    if constexpr( std::is_same_v<Dimension, DimensionW> )
+      return w;
+    else if constexpr( std::is_same_v<Dimension, DimensionH> )
+      return h;
+    else
+      static_assert( !std::is_same_v<Dimension, Dimension> );
+  }
+
   [[nodiscard]] size with_w( int const new_w ) const {
     return size{ .w = new_w, .h = h };
   }
@@ -212,6 +234,11 @@ struct point {
   int x = 0;
   int y = 0;
 
+  // Useful for generic code; allows referencing a coordinate
+  // from the type.
+  template<typename Dimension>
+  [[nodiscard]] int coordinate() const;
+
   [[nodiscard]] size distance_from_origin() const {
     return size{ .w = x, .h = y };
   }
@@ -268,6 +295,11 @@ struct point {
   [[nodiscard]] point moved( e_diagonal_direction d ) const;
   [[nodiscard]] point moved( e_diagonal_cdirection d ) const;
 
+  [[nodiscard]] point rounded_to_multiple_to_plus_inf(
+      size multiple ) const;
+  [[nodiscard]] point rounded_to_multiple_to_minus_inf(
+      size multiple ) const;
+
   // Find the direction from this point to `dest`. If dest is not
   // adjacent (or equal, in the second case) to this coord then
   // nothing will be returned.
@@ -286,6 +318,19 @@ struct point {
     if( l.y != r.y ) return l.y <=> r.y;
     return l.x <=> r.x;
   }
+
+  // NOTE: This unfortunately is a bit hacky; we generally want
+  // to support exposing gfx::point to lua as point& so that its
+  // fields can be modified in place by lua, and that is what
+  // happens since it will be reflected to lua using traits (as
+  // opposed to ADL) via reflection (lua/ext-refl). However,
+  // there are also times when we need to be allow lua to con-
+  // struct a value of it and give it to us because it is used as
+  // a key in a map and we want lua to be able to index that map.
+  // So the relevant method in refl/ext-std will call this if it
+  // is available. Not sure of a better solution...
+  static lua::lua_expect<point> value_from_lua(
+      lua::cthread L, lua::any const& o );
 };
 
 /****************************************************************
@@ -366,6 +411,17 @@ struct rect {
 
   static rect from( point first, point opposite );
   static rect from( point first, struct size sz );
+
+  // Useful for generic code; allows referencing a coordinate
+  // from the type.
+  template<typename Dimension>
+  [[nodiscard]] int coordinate() const;
+
+  // Useful for generic code; allows referencing a width/height
+  // from the of the associated dimension, i.e., with Dimension=X
+  // it will return the width of type (W).
+  template<typename Dimension>
+  [[nodiscard]] int length() const;
 
   [[nodiscard]] int area() const { return size.area(); }
 
@@ -576,18 +632,19 @@ point find_placement( oriented_point const& op, size sz );
 /****************************************************************
 ** Combining Operators
 *****************************************************************/
-[[nodiscard]] point operator+( point const p, size const s );
-[[nodiscard]] point operator+( size const s, point const p );
+[[nodiscard]] point operator+( point p, size s );
+[[nodiscard]] point operator+( size s, point p );
 
-[[nodiscard]] dpoint operator+( dpoint const p, dsize const s );
-[[nodiscard]] dpoint operator+( dsize const s, dpoint const p );
+[[nodiscard]] dpoint operator+( dpoint p, dsize s );
+[[nodiscard]] dpoint operator+( dsize s, dpoint p );
 
-[[nodiscard]] point operator*( point const p, size const s );
-[[nodiscard]] size operator*( size const l, size const r );
+[[nodiscard]] point operator*( point p, size s );
+[[nodiscard]] size operator*( size l, size r );
 
-[[nodiscard]] size operator/( size const l, size const r );
+[[nodiscard]] size operator/( size l, size r );
 
-[[nodiscard]] size operator%( size const l, size const r );
+[[nodiscard]] point operator%( point p, size s );
+[[nodiscard]] size operator%( size l, size r );
 
 /****************************************************************
 ** Strong typing/User-defined literals.

@@ -13,6 +13,9 @@
 // Under test.
 #include "src/gfx/cartesian.hpp"
 
+// testing
+#include "test/luapp/common.hpp"
+
 // gfx
 #include "src/gfx/coord.hpp" // FIXME: temporary
 
@@ -768,9 +771,9 @@ TEST_CASE( "[gfx/cartesian] point::is_adjacent_to" ) {
   p2 = { .x = 2, .y = -1 };
   REQUIRE( p.is_adjacent_to( p2 ) );
   p2 = { .x = 2, .y = -2 };
-  REQUIRE_FALSE( p.is_adjacent_to( p2 ) );
+  REQUIRE( p.is_adjacent_to( p2 ) );
   p2 = { .x = 3, .y = -1 };
-  REQUIRE_FALSE( p.is_adjacent_to( p2 ) );
+  REQUIRE( p.is_adjacent_to( p2 ) );
   p2 = { .x = 4, .y = -1 };
   REQUIRE( p.is_adjacent_to( p2 ) );
   p2 = { .x = 2, .y = -3 };
@@ -917,6 +920,144 @@ TEST_CASE( "[gfx/cartesian] point::moved*" ) {
   }
 }
 
+TEST_CASE( "[gfx/cartesian] rounded_to_multiple_to_minus_inf" ) {
+  size sz;
+  point p;
+  point expect;
+
+  sz     = { .w = 0, .h = 1 };
+  p      = { .x = 0, .y = 0 };
+  expect = { .x = 0, .y = 0 };
+
+  sz     = { .w = 1, .h = 0 };
+  p      = { .x = 0, .y = 0 };
+  expect = { .x = 0, .y = 0 };
+
+  sz     = { .w = 1, .h = 1 };
+  p      = { .x = 0, .y = 0 };
+  expect = { .x = 0, .y = 0 };
+  REQUIRE( p.rounded_to_multiple_to_minus_inf( sz ) == expect );
+
+  sz     = { .w = 1, .h = 1 };
+  p      = { .x = 10, .y = 8 };
+  expect = { .x = 10, .y = 8 };
+  REQUIRE( p.rounded_to_multiple_to_minus_inf( sz ) == expect );
+
+  sz     = { .w = 1, .h = 1 };
+  p      = { .x = -10, .y = -8 };
+  expect = { .x = -10, .y = -8 };
+  REQUIRE( p.rounded_to_multiple_to_minus_inf( sz ) == expect );
+
+  sz     = { .w = 10, .h = 10 };
+  p      = { .x = 0, .y = 0 };
+  expect = { .x = 0, .y = 0 };
+  REQUIRE( p.rounded_to_multiple_to_minus_inf( sz ) == expect );
+
+  sz     = { .w = 10, .h = 10 };
+  p      = { .x = 5, .y = 3 };
+  expect = { .x = 0, .y = 0 };
+  REQUIRE( p.rounded_to_multiple_to_minus_inf( sz ) == expect );
+
+  sz     = { .w = 10, .h = 10 };
+  p      = { .x = 5, .y = 15 };
+  expect = { .x = 0, .y = 10 };
+  REQUIRE( p.rounded_to_multiple_to_minus_inf( sz ) == expect );
+
+  sz     = { .w = 10, .h = 10 };
+  p      = { .x = 20, .y = 20 };
+  expect = { .x = 20, .y = 20 };
+  REQUIRE( p.rounded_to_multiple_to_minus_inf( sz ) == expect );
+
+  sz     = { .w = 10, .h = 10 };
+  p      = { .x = 23, .y = 29 };
+  expect = { .x = 20, .y = 20 };
+  REQUIRE( p.rounded_to_multiple_to_minus_inf( sz ) == expect );
+
+  sz     = { .w = 10, .h = 10 };
+  p      = { .x = -5, .y = 29 };
+  expect = { .x = -10, .y = 20 };
+  REQUIRE( p.rounded_to_multiple_to_minus_inf( sz ) == expect );
+
+  sz     = { .w = 10, .h = 10 };
+  p      = { .x = -5, .y = -29 };
+  expect = { .x = -10, .y = -30 };
+  REQUIRE( p.rounded_to_multiple_to_minus_inf( sz ) == expect );
+}
+
+TEST_CASE( "[gfx/cartesian] rounded_to_multiple_to_plus_inf" ) {
+  size sz;
+  point p;
+  point expect;
+
+  sz     = { .w = 0, .h = 1 };
+  p      = { .x = 0, .y = 0 };
+  expect = { .x = 0, .y = 0 };
+
+  sz     = { .w = 1, .h = 0 };
+  p      = { .x = 0, .y = 0 };
+  expect = { .x = 0, .y = 0 };
+
+  sz     = { .w = 1, .h = 1 };
+  p      = { .x = 0, .y = 0 };
+  expect = { .x = 0, .y = 0 };
+  REQUIRE( p.rounded_to_multiple_to_plus_inf( sz ) == expect );
+
+  sz     = { .w = 1, .h = 1 };
+  p      = { .x = 10, .y = 8 };
+  expect = { .x = 10, .y = 8 };
+  REQUIRE( p.rounded_to_multiple_to_plus_inf( sz ) == expect );
+
+  sz     = { .w = 1, .h = 1 };
+  p      = { .x = -10, .y = -8 };
+  expect = { .x = -10, .y = -8 };
+  REQUIRE( p.rounded_to_multiple_to_plus_inf( sz ) == expect );
+
+  sz     = { .w = 10, .h = 10 };
+  p      = { .x = 0, .y = 0 };
+  expect = { .x = 0, .y = 0 };
+  REQUIRE( p.rounded_to_multiple_to_plus_inf( sz ) == expect );
+
+  sz     = { .w = 10, .h = 10 };
+  p      = { .x = 5, .y = 3 };
+  expect = { .x = 10, .y = 10 };
+  REQUIRE( p.rounded_to_multiple_to_plus_inf( sz ) == expect );
+
+  sz     = { .w = 10, .h = 10 };
+  p      = { .x = 5, .y = 15 };
+  expect = { .x = 10, .y = 20 };
+  REQUIRE( p.rounded_to_multiple_to_plus_inf( sz ) == expect );
+
+  sz     = { .w = 10, .h = 10 };
+  p      = { .x = 20, .y = 20 };
+  expect = { .x = 20, .y = 20 };
+  REQUIRE( p.rounded_to_multiple_to_plus_inf( sz ) == expect );
+
+  sz     = { .w = 10, .h = 10 };
+  p      = { .x = 23, .y = 29 };
+  expect = { .x = 30, .y = 30 };
+  REQUIRE( p.rounded_to_multiple_to_plus_inf( sz ) == expect );
+
+  sz     = { .w = 10, .h = 10 };
+  p      = { .x = -5, .y = 29 };
+  expect = { .x = 0, .y = 30 };
+  REQUIRE( p.rounded_to_multiple_to_plus_inf( sz ) == expect );
+
+  sz     = { .w = 10, .h = 10 };
+  p      = { .x = -7, .y = 29 };
+  expect = { .x = 0, .y = 30 };
+  REQUIRE( p.rounded_to_multiple_to_plus_inf( sz ) == expect );
+
+  sz     = { .w = 10, .h = 10 };
+  p      = { .x = -2, .y = 29 };
+  expect = { .x = 0, .y = 30 };
+  REQUIRE( p.rounded_to_multiple_to_plus_inf( sz ) == expect );
+
+  sz     = { .w = 10, .h = 10 };
+  p      = { .x = -5, .y = -29 };
+  expect = { .x = 0, .y = -20 };
+  REQUIRE( p.rounded_to_multiple_to_plus_inf( sz ) == expect );
+}
+
 TEST_CASE( "[gfx/cartesian] point::direction_to" ) {
   point const p = { .x = 1, .y = 2 };
 
@@ -978,6 +1119,14 @@ TEST_CASE(
   REQUIRE( f() == 3 );
   --other.x;
   REQUIRE( f() == 4 );
+}
+
+LUA_TEST_CASE( "[gfx/cartesian] point::value_from_lua" ) {
+  lua::table tbl = st.table.create();
+  tbl["x"]       = 4;
+  tbl["y"]       = 5;
+  REQUIRE( point::value_from_lua( L, tbl ) ==
+           point{ .x = 4, .y = 5 } );
 }
 
 /****************************************************************
@@ -2478,13 +2627,19 @@ TEST_CASE( "[gfx/cartesian] size*size" ) {
 TEST_CASE( "[gfx/cartesian] point/size" ) {
   point const l{ .x = 4, .y = 2 };
   size const r{ .w = 2, .h = 8 };
-  REQUIRE( l / r == point{ .x = 2, .x = 0 } );
+  REQUIRE( l / r == point{ .x = 2, .y = 0 } );
 }
 
 TEST_CASE( "[gfx/cartesian] size/size" ) {
   size const l{ .w = 4, .h = 2 };
   size const r{ .w = 2, .h = 8 };
   REQUIRE( l / r == size{ .w = 2, .h = 0 } );
+}
+
+TEST_CASE( "[gfx/cartesian] point%size" ) {
+  point const p{ .x = 50, .y = 4 };
+  size const s{ .w = 7, .h = 2 };
+  REQUIRE( p % s == point{ .x = 1, .y = 0 } );
 }
 
 TEST_CASE( "[gfx/cartesian] size%size" ) {
@@ -2539,7 +2694,7 @@ TEST_CASE( "[gfx/cartesian] centered_in (int)" ) {
   REQUIRE( centered_in( delta, r ) == expect );
 }
 
-TEST_CASE( "[coord] centered_at/e_cdirection" ) {
+TEST_CASE( "[gfx/cartesian] centered_at/e_cdirection" ) {
   rect r;
   size s;
   e_cdirection d = {};
@@ -2618,7 +2773,7 @@ TEST_CASE( "[coord] centered_at/e_cdirection" ) {
   REQUIRE( f() == expect );
 }
 
-TEST_CASE( "[coord] centered_at_*" ) {
+TEST_CASE( "[gfx/cartesian] centered_at_*" ) {
   rect r;
   size s;
   point expect;

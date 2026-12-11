@@ -172,15 +172,41 @@ void define_usertype_for_map_impl( state& st, tag<M<K, V>> ) {
                       U& o, any const key ) -> base::maybe<any> {
     if( auto const member = __index( o, key ); member != nil )
       return member.template as<any>();
-    auto const maybe_key = safe_as<K>( key );
+    auto const maybe_key = [&] {
+      // NOTE: This unfortunately is a bit hacky; we generally
+      // want to support exposing types (such as gfx::point) to
+      // lua as point& so that its fields can be modified in
+      // place by lua, and that is what happens since it will be
+      // reflected to lua using traits (as opposed to ADL) via
+      // reflection (lua/ext-refl). However, there are also
+      // times, such as when it is a key in a map, when we need
+      // to be allow lua to construct a value of it and give it
+      // to us. So we have this alternate route that we can use
+      // for those types...
+      if constexpr( requires { K::value_from_lua; } )
+        return K::value_from_lua( L, key );
+      else
+        return safe_as<K>( key );
+    }();
     if( !maybe_key.has_value() ) return base::nothing;
     auto const iter = o.find( *maybe_key );
     if( iter == o.end() ) return base::nothing;
     return as<any>( L, iter->second );
   };
 
-  mt["__newindex"] = []( U& o, K const& key, V const& val ) {
-    o[key] = val;
+  mt["__newindex"] = [L]( U& o, any const key,
+                          V const& val ) -> void {
+    auto const native_key = [&] {
+      // See comment above in __index method for why we do this.
+      if constexpr( requires { K::value_from_lua; } )
+        return K::value_from_lua( L, key );
+      else
+        return safe_as<K>( key );
+    }();
+    auto const st = lua::state::view( L );
+    LUA_CHECK( st, native_key.has_value(), "{}",
+               native_key.error() );
+    o[*native_key] = val;
   };
 }
 

@@ -226,12 +226,24 @@ void define_usertype_for( lua::state& st,
 
   u["placement_seed"]     = &U::placement_seed;
   u["set_placement_seed"] = &U::set_placement_seed;
-  u["size"]               = &U::world_size_tiles;
-  u["square_exists"]      = []( U& o, Coord const tile ) {
-    return o.square_exists( tile );
+  u["size"]               = [&]( U& o ) {
+    size const sz  = o.world_size_tiles();
+    lua::table tbl = st.table.create();
+    tbl["w"]       = sz.w;
+    tbl["h"]       = sz.h;
+    return tbl;
   };
-  u["square_at"] = []( U& o, Coord const tile ) -> MapSquare& {
-    return o.mutable_square_at( tile );
+  u["square_exists"] = []( U& o, lua::table tile ) {
+    point p;
+    p.x = tile["x"].as<int>();
+    p.y = tile["y"].as<int>();
+    return o.square_exists( p );
+  };
+  u["square_at"] = []( U& o, lua::table tile ) -> MapSquare& {
+    point p;
+    p.x = tile["x"].as<int>();
+    p.y = tile["y"].as<int>();
+    return o.mutable_square_at( p );
   };
   u["proto_square"]              = &U::mutable_proto_square;
   u["initialize_player_terrain"] = &U::initialize_player_terrain;

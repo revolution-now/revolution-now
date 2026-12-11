@@ -521,7 +521,10 @@ Coord coord_for_unit_multi_ownership_or_die( SSConst const& ss,
 namespace {
 
 LUA_FN( create_unit_on_map, Unit&, e_player const player_type,
-        UnitComposition& comp, Coord const& coord ) {
+        UnitComposition& comp, lua::table const tbl ) {
+  auto const coord =
+      point::value_from_lua( st.thread.main().cthread(), tbl );
+  LUA_CHECK( st, coord.has_value(), "{}", coord.error() );
   SS& ss = st["SS"].as<SS&>();
   IMapUpdater& map_updater =
       st["IMapUpdater"].as<IMapUpdater&>();
@@ -529,9 +532,9 @@ LUA_FN( create_unit_on_map, Unit&, e_player const player_type,
   LUA_CHECK( st, player.has_value(),
              "player for player {} does not exist.", player );
   UnitId id = create_unit_on_map_non_interactive(
-      ss, map_updater, *player, comp, coord );
+      ss, map_updater, *player, comp, *coord );
   lg.trace( "created a {} on square {}.",
-            unit_attr( comp.type() ).name, coord );
+            unit_attr( comp.type() ).name, *coord );
   return ss.units.unit_for( id );
 }
 

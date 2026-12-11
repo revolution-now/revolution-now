@@ -373,34 +373,13 @@ void define_usertype_for( lua::state& st,
   u["last_dwelling_id"] = &U::last_dwelling_id;
   u["dwelling_exists"]  = &U::dwelling_exists;
   u["dwelling_for_id"]  = [&]( U& o,
-                              DwellingId id ) -> Dwelling& {
+                               DwellingId id ) -> Dwelling& {
     LUA_CHECK( st, o.dwelling_exists( id ),
-                "dwelling {} does not exist.", id );
+               "dwelling {} does not exist.", id );
     return o.dwelling_for( id );
   };
   u["tribe_for_dwelling"] = []( U& o, DwellingId id ) {
     return o.ownership_for( id ).tribe;
-  };
-  u["coord_for_dwelling"] = []( U& o, DwellingId id ) {
-    return o.ownership_for( id ).location;
-  };
-  u["has_dwelling_on_square"] =
-      []( U& o, Coord where ) -> maybe<Dwelling&> {
-    maybe<DwellingId> const dwelling_id =
-        o.maybe_dwelling_from_coord( where );
-    if( !dwelling_id.has_value() ) return nothing;
-    return o.dwelling_for( *dwelling_id );
-  };
-  // FIXME: temporary; need to move this somewhere else which can
-  // create the dwelling properly with all of the fields initial-
-  // ized to the correct values.
-  u["new_dwelling"] = [&]( U& o, e_tribe tribe,
-                           Coord where ) -> Dwelling& {
-    Dwelling dwelling;
-    o.create_or_get_tribe( tribe );
-    DwellingId const id =
-        o.add_dwelling( tribe, where, std::move( dwelling ) );
-    return o.dwelling_for( id );
   };
   u["create_or_get_tribe"] = &U::create_or_get_tribe;
   u["mark_land_owned"]     = &U::mark_land_owned;

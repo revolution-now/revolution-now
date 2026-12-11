@@ -259,26 +259,26 @@ print( 'french.starting_position: ' .. tostring( french.starting_position ) )
 assert( french.starting_position )
 assert( french.starting_position.x == 0 )
 assert( french.starting_position.y == 0 )
-french.starting_position = { x=4, y=5 }
+french.starting_position.x = 4
+french.starting_position.y = 5
 assert( french.starting_position.x == 4 )
 assert( french.starting_position.y == 5 )
-assert( french.starting_position == { x=4, y=5 } )
-assert( french.starting_position ~= { x=5, y=5 } )
 french.starting_position.y = 9
-assert( french.starting_position.y == 5 ) -- !! because starting_position pops as a a lua table.
+assert( french.starting_position.y == 9 )
 print( 'french.starting_position: ' .. tostring( french.starting_position ) )
 
 print( 'french.last_high_seas: ' .. tostring( french.last_high_seas ) )
-assert( french.last_high_seas == nil )
-french.last_high_seas = { x=6, y=7 }
-assert( french.last_high_seas == { x=6, y=7 } )
+assert( not french.last_high_seas:has_value() )
+french.last_high_seas:emplace()
+french.last_high_seas.x = 6
+french.last_high_seas.y = 7
 assert( french.last_high_seas.x == 6 )
 assert( french.last_high_seas.y == 7 )
 french.last_high_seas.y = 8
-assert( french.last_high_seas.y == 7 ) -- !! because maybe<Coord> pops as a Coord which pops as a lua table.
+assert( french.last_high_seas.y == 8 )
 print( 'french.last_high_seas: ' .. tostring( french.last_high_seas ) )
-french.last_high_seas = nil
-assert( french.last_high_seas == nil )
+french.last_high_seas:reset()
+assert( french.last_high_seas:has_value() == false )
 
 -----------------------------------------------------------------
 -- LuaFormatter on
