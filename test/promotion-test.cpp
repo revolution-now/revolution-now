@@ -180,8 +180,8 @@ TEST_CASE(
     Unit& unit = W.add_unit_on_map( e_unit_type::petty_criminal,
                                     W.kLand );
     expected   = UnitComposition( wrapped::UnitComposition{
-        .type      = e_unit_type::petty_criminal,
-        .inventory = {},
+      .type      = e_unit_type::petty_criminal,
+      .inventory = {},
     } );
     REQUIRE( unit.composition() == expected );
 
@@ -210,8 +210,8 @@ TEST_CASE(
                                   e_unit_type::expert_farmer ) );
     Unit& unit = W.add_unit_on_map( initial_ut, W.kLand );
     expected   = UnitComposition( wrapped::UnitComposition{
-        .type      = initial_ut,
-        .inventory = {},
+      .type      = initial_ut,
+      .inventory = {},
     } );
     REQUIRE( unit.composition() == expected );
 
@@ -529,8 +529,8 @@ TEST_CASE( "[unit-type] promoted_from_activity" ) {
     act = Act::pioneering;
     REQUIRE( f( ut, act ) == expected );
     // pioneer/free_colonist.
-    ut = UnitType::create( UT::pioneer, UT::free_colonist )
-             .value();
+    ut       = UnitType::create( UT::pioneer, UT::free_colonist )
+                   .value();
     expected = UnitComposition(
         UnitType::create( UT::hardy_pioneer, UT::hardy_colonist )
             .value() );
@@ -547,18 +547,18 @@ TEST_CASE( "[unit-type] promoted_from_activity" ) {
     act = Act::pioneering;
     REQUIRE( f( ut, act ) == expected );
     // pioneer 20 tools/free_colonist.
-    uc = UnitComposition::create(
-             UnitType::create( UT::pioneer, UT::free_colonist )
-                 .value(),
-             { { e_unit_inventory::tools, 20 } } )
-             .value();
+    uc       = UnitComposition::create(
+                   UnitType::create( UT::pioneer, UT::free_colonist )
+                       .value(),
+                   { { e_unit_inventory::tools, 20 } } )
+                   .value();
     expected = UnitComposition::create(
                    UnitType::create( UT::hardy_pioneer,
                                      UT::hardy_colonist )
                        .value(),
                    { { e_unit_inventory::tools, 20 } } )
                    .value();
-    act = Act::farming;
+    act      = Act::farming;
     REQUIRE( g( uc, act ) == expected );
     act = Act::bell_ringing;
     REQUIRE( g( uc, act ) == expected );
@@ -571,8 +571,8 @@ TEST_CASE( "[unit-type] promoted_from_activity" ) {
     act = Act::pioneering;
     REQUIRE( g( uc, act ) == expected );
     // pioneer/expert_farmer.
-    ut = UnitType::create( UT::pioneer, UT::expert_farmer )
-             .value();
+    ut  = UnitType::create( UT::pioneer, UT::expert_farmer )
+              .value();
     act = Act::farming;
     REQUIRE_FALSE( f( ut, act ).has_value() );
     act = Act::bell_ringing;
@@ -586,18 +586,18 @@ TEST_CASE( "[unit-type] promoted_from_activity" ) {
     act = Act::pioneering;
     REQUIRE_FALSE( f( ut, act ).has_value() );
     // pioneer 20 tools/expert_farmer.
-    uc = UnitComposition::create(
-             UnitType::create( UT::pioneer, UT::expert_farmer )
-                 .value(),
-             { { e_unit_inventory::tools, 20 } } )
-             .value();
+    uc       = UnitComposition::create(
+                   UnitType::create( UT::pioneer, UT::expert_farmer )
+                       .value(),
+                   { { e_unit_inventory::tools, 20 } } )
+                   .value();
     expected = UnitComposition::create(
                    UnitType::create( UT::hardy_pioneer,
                                      UT::hardy_colonist )
                        .value(),
                    { { e_unit_inventory::tools, 20 } } )
                    .value();
-    act = Act::farming;
+    act      = Act::farming;
     REQUIRE_FALSE( g( uc, act ).has_value() );
     act = Act::bell_ringing;
     REQUIRE_FALSE( g( uc, act ).has_value() );
@@ -647,8 +647,8 @@ TEST_CASE( "[unit-type] promoted_from_activity" ) {
     act = Act::pioneering;
     REQUIRE( f( ut, act ) == expected );
     // dragoon/expert_farmer.
-    ut = UnitType::create( UT::dragoon, UT::expert_farmer )
-             .value();
+    ut  = UnitType::create( UT::dragoon, UT::expert_farmer )
+              .value();
     act = Act::farming;
     REQUIRE_FALSE( f( ut, act ).has_value() );
     act = Act::bell_ringing;
@@ -1012,11 +1012,11 @@ TEST_CASE( "[unit-type] promoted_by_natives" ) {
 
   skill = e_native_skill::fishing;
   comp  = UnitComposition::create(
-             UnitType::create( e_unit_type::pioneer,
+              UnitType::create( e_unit_type::pioneer,
                                 e_unit_type::indentured_servant )
-                 .value(),
-             { { e_unit_inventory::tools, 80 } } )
-             .value();
+                  .value(),
+              { { e_unit_inventory::tools, 80 } } )
+              .value();
   expected =
       UnitComposition::create(
           UnitType::create( e_unit_type::pioneer,
@@ -1050,7 +1050,7 @@ TEST_CASE( "[unit-type] promoted_by_natives" ) {
   skill = e_native_skill::farming;
   comp  = UnitComposition(
       UnitType::create( e_unit_type::pioneer,
-                         e_unit_type::expert_fisherman )
+                        e_unit_type::expert_fisherman )
           .value() );
   REQUIRE( f() == nothing );
 
@@ -1059,7 +1059,7 @@ TEST_CASE( "[unit-type] promoted_by_natives" ) {
   skill = e_native_skill::fishing;
   comp  = UnitComposition(
       UnitType::create( e_unit_type::pioneer,
-                         e_unit_type::expert_fisherman )
+                        e_unit_type::expert_fisherman )
           .value() );
   REQUIRE( f() == nothing );
 
