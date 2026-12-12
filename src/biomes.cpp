@@ -21,6 +21,9 @@
 // gfx
 #include "gfx/cartesian.hpp"
 
+// rand
+#include "rand/set.hpp"
+
 // base
 #include "base/logger.hpp"
 
@@ -98,6 +101,8 @@ double TerrainGenerator::og_land_mass() const {
          .38 * ( scale_ - kScaleM );
 }
 
+// NOTE: I don't believe this has been tested for accuracy, so it
+// may have to be adjusted.
 double TerrainGenerator::og_land_form() const {
   return 1.0 + 13 * ( density_ - kDensityM ) -
          .49 * ( scale_ - kScaleM );
@@ -296,15 +301,7 @@ valid_or<string> TerrainGenerator::elevate() {
 }
 
 valid_or<string> TerrainGenerator::grow_mountains() {
-  set<point> can_grow;
-  auto const pick = [&] {
-    CHECK( !can_grow.empty() );
-    auto it = can_grow.begin();
-    for( int const _ :
-         iota( 0, uniform( 0, can_grow.size() - 1 ) ) )
-      ++it;
-    return *it;
-  };
+  rng::random_set<point> can_grow;
   auto const update_can_grow = [&]( point const p ) {
     MapSquare const& square = m_[p];
     if( square.overlay.has_value() ) can_grow.erase( p );
@@ -330,9 +327,12 @@ valid_or<string> TerrainGenerator::grow_mountains() {
   double const mult    = ( lm_step * 1.0 + lf_step * 0.5 ) * .75;
   int const limit      = rounded( initial_mountains * mult );
 
+  auto const uniform_int = [&]( int const l, int const r ) {
+    return rand_.uniform_int( l, r );
+  };
   for( int const _ : iota( 0, limit ) ) {
     if( can_grow.empty() ) break;
-    point const p = pick();
+    point const p = can_grow.pick( uniform_int );
     can_grow.erase( p );
     MapSquare& square = m_[p];
     CHECK( !square.overlay.has_value() );
@@ -369,72 +369,71 @@ valid_or<string> TerrainGenerator::rainfall_pass_1() {
       Scratch& scratch  = scratch_[p];
       if( square.surface == e_surface::water ) {
         if( rainfall < max_rainfall ) ++rainfall;
-      } else {
-        using enum e_biome;
-        if( square.overlay == e_land_overlay::mountains )
-          rainfall -= 3;
-        else if( square.overlay == e_land_overlay::hills )
-          square.overlay.reset();
-        else if( rainfall < 0 ) {
-          switch( square.ground ) {
-            case grassland:
-              square.ground = prairie;
-              break;
-            case prairie:
-              if( uniform( 0, abs( rainfall ) ) != 0 )
-                square.ground = desert;
-              else {
-                square.ground = plains;
-                --rainfall;
-              }
-              break;
-            case plains:
-              square.ground = tundra;
-              break;
-            case tundra:
-              scratch.forest_plan =
-                  e_forest_plan::populate_if_ocean_adjacent;
-              break;
-            case arctic:
-            case desert:
-            case marsh:
-            case savannah:
-            case swamp:
-              break;
-          }
-        } else if( rainfall > 0 ) {
-          switch( square.ground ) {
-            case savannah:
-              rainfall -= 2;
-              if( uniform( 0, 3 ) == 0 ) square.ground = swamp;
-              break;
-            case grassland:
-              rainfall -= 2;
-              if( uniform( 0, 3 ) == 0 ) square.ground = marsh;
-              break;
-            case prairie:
-              square.ground = grassland;
-              break;
-            case plains:
-              square.ground = prairie;
-              break;
-            case tundra:
-              square.ground = plains;
-              break;
-            case arctic:
-            case desert:
-            case marsh:
-            case swamp:
-              break;
-          }
-        }
-        if( rainfall > 0 )
-          rainfall -= uniform(
-              1,
-              std::max( 1, rounded( 7 - og_climate() * 2 ) ) );
-        else if( rainfall < 0 )
-          ++rainfall;
+        continue;
       }
+      using enum e_biome;
+      if( square.overlay == e_land_overlay::mountains )
+        rainfall -= 3;
+      else if( square.overlay == e_land_overlay::hills )
+        square.overlay.reset();
+      else if( rainfall < 0 ) {
+        switch( square.ground ) {
+          case grassland:
+            square.ground = prairie;
+            break;
+          case prairie:
+            if( uniform( 0, abs( rainfall ) ) != 0 )
+              square.ground = desert;
+            else {
+              square.ground = plains;
+              --rainfall;
+            }
+            break;
+          case plains:
+            square.ground = tundra;
+            break;
+          case tundra:
+            scratch.forest_plan =
+                e_forest_plan::populate_if_ocean_adjacent;
+            break;
+          case arctic:
+          case desert:
+          case marsh:
+          case savannah:
+          case swamp:
+            break;
+        }
+      } else if( rainfall > 0 ) {
+        switch( square.ground ) {
+          case savannah:
+            rainfall -= 2;
+            if( uniform( 0, 3 ) == 0 ) square.ground = swamp;
+            break;
+          case grassland:
+            rainfall -= 2;
+            if( uniform( 0, 3 ) == 0 ) square.ground = marsh;
+            break;
+          case prairie:
+            square.ground = grassland;
+            break;
+          case plains:
+            square.ground = prairie;
+            break;
+          case tundra:
+            square.ground = plains;
+            break;
+          case arctic:
+          case desert:
+          case marsh:
+          case swamp:
+            break;
+        }
+      }
+      if( rainfall > 0 )
+        rainfall -= uniform(
+            1, std::max( 1, rounded( 7 - og_climate() * 2 ) ) );
+      else if( rainfall < 0 )
+        ++rainfall;
     }
   }
   return valid;
@@ -452,67 +451,65 @@ valid_or<string> TerrainGenerator::rainfall_pass_2() {
       MapSquare& square = m_[p];
       if( square.surface == e_surface::water ) {
         if( rainfall < max_rainfall ) ++rainfall;
-      } else {
-        if( square.overlay == e_land_overlay::mountains )
-          rainfall -= 3;
-        else if( square.overlay == e_land_overlay::hills )
-          square.overlay.reset();
-        else if( rainfall < 0 ) {
-          // None.
-        } else if( rainfall > 0 ) {
-          switch( square.ground ) {
-            using enum e_biome;
-            case savannah:
-              rainfall -= 2;
-              square.ground = swamp;
-              break;
-            case grassland:
-              rainfall -= 2;
-              if( coin() ) square.ground = marsh;
-              break;
-            case prairie:
-              square.ground = grassland;
-              break;
-            case plains:
-              square.ground = prairie;
-              break;
-            case desert:
-              square.ground = prairie;
-              break;
-            case tundra:
-              square.ground = plains;
-              break;
-            case arctic:
-            case marsh:
-            case swamp:
-              break;
-          }
-        }
-        if( rainfall > 0 )
-          rainfall -= uniform(
-              1,
-              std::max( 1, rounded( 7 - og_climate() * 2 ) ) );
-        else if( rainfall < 0 )
-          ++rainfall;
+        continue;
       }
+      if( square.overlay == e_land_overlay::mountains )
+        rainfall -= 3;
+      else if( square.overlay == e_land_overlay::hills )
+        square.overlay.reset();
+      else if( rainfall < 0 ) {
+        // None.
+      } else if( rainfall > 0 ) {
+        switch( square.ground ) {
+          using enum e_biome;
+          case savannah:
+            rainfall -= 2;
+            square.ground = swamp;
+            break;
+          case grassland:
+            rainfall -= 2;
+            if( coin() ) square.ground = marsh;
+            break;
+          case prairie:
+            square.ground = grassland;
+            break;
+          case plains:
+            square.ground = prairie;
+            break;
+          case desert:
+            square.ground = prairie;
+            break;
+          case tundra:
+            square.ground = plains;
+            break;
+          case arctic:
+          case marsh:
+          case swamp:
+            break;
+        }
+      }
+      if( rainfall > 0 )
+        rainfall -= uniform(
+            1, std::max( 1, rounded( 7 - og_climate() * 2 ) ) );
+      else if( rainfall < 0 )
+        ++rainfall;
     }
   }
   return valid;
 }
 
 bool TerrainGenerator::ocean( point const p ) const {
-  if( !m_.exists( p ) ) return false;
-  if( p.x == 0 || p.y == 0 ) return false;
-  if( p.x == sz_.w - 1 || p.y == sz_.h - 1 ) return false;
+  CHECK( m_.exists( p ) );
   using enum e_surface;
-  if( m_[p.moved( e_direction::nw )].surface == water )
-    return false;
-  if( m_[p.moved( e_direction::sw )].surface == water )
-    return false;
-  if( m_[p.moved( e_direction::ne )].surface == water )
-    return false;
-  if( m_[p.moved( e_direction::se )].surface == water )
-    return false;
+  auto const off_map_or_water = [&]( e_direction const d ) {
+    point const mv = p.moved( d );
+    if( !m_.exists( mv ) ) return true;
+    return m_[mv].surface == water;
+  };
+  if( off_map_or_water( e_direction::nw ) ) return false;
+  if( off_map_or_water( e_direction::sw ) ) return false;
+  if( off_map_or_water( e_direction::ne ) ) return false;
+  if( off_map_or_water( e_direction::se ) ) return false;
   return true;
 }
 
