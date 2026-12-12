@@ -123,5 +123,6 @@ settings {
     wagon_train_limit_mode: classic
     withdraw_on_declaration: true
   }
-  starting_year: 1492
+  starting_year:   1492
+  starting_season: spring
 }

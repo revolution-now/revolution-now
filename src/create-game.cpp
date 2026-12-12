@@ -519,8 +519,7 @@ valid_or<string> create_game_from_exchange_key(
   // ------------------------------------------------------------
   lg.info( "game setup: generating turn state..." );
   ss.turn.time_point.year = setup.settings.starting_year;
-  ss.turn.time_point.season =
-      config_turn.game_start.starting_season;
+  ss.turn.time_point.season =setup.settings.starting_season;
 
   // Initial units.
   // ------------------------------------------------------------

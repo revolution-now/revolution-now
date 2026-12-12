@@ -270,6 +270,8 @@ ExchangeKey create_classic_game_key(
   // ------------------------------------------------------------
   key.settings.starting_year =
       config_turn.game_start.starting_year;
+  key.settings.starting_season =
+      config_turn.game_start.starting_season;
 
   // category: gameplay seed.
   // ------------------------------------------------------------

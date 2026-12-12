@@ -16,6 +16,7 @@ include "options.rds.hpp"
 include "player-enums.rds.hpp"
 include "rds-helpers.rds.hpp"
 include "terrain-enums.rds.hpp"
+include "turn.rds.hpp"
 
 # rand
 include "rand/entropy.hpp"
@@ -236,6 +237,7 @@ struct.MapSetup {
 struct.GameSettingsSetup {
   difficulty 'e_difficulty',
   starting_year 'int',
+  starting_season 'e_season',
   rules 'GameRulesOptions',
   _features { equality, validation }
 }
