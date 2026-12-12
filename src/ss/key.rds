@@ -101,16 +101,8 @@ struct.SurfaceGeneratorSetup {
   sanitization 'SurfaceSanitizationSetup',
 }
 
-enum.e_elevation {
-  none,
-  hills,
-  mountains,
-}
-
 struct.ElevationParameters {
-  # The sum of these weights must be > 0.
-  weights 'refl::enum_map<e_elevation, NonNegativeInt>',
-  _features { equality, validation }
+  mountain_range_seed_density 'DoublePercent',
 }
 
 struct.ElevationSetup {

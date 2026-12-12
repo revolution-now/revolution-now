@@ -278,17 +278,23 @@ valid_or<string> TerrainGenerator::temperature_pass() {
 }
 
 valid_or<string> TerrainGenerator::elevate() {
+  double const mountain_range_seed_density =
+      setup_.elevation.parameters.mountain_range_seed_density
+          .fraction;
   double const kProbMountains =
-      std::max( density_ * scale_ * .01 - .017, 0.0 ) / 3.0;
+      std::max( density_ * scale_ - 1.7, 0.0 ) *
+      mountain_range_seed_density;
   // This hill probability really matters because even though any
   // hill placed in this pass will get removed in the rainfall
   // passes, the presence of a hill at this point will affect how
   // the forest plan is applied in the next step (namely, tiles
   // given hills at this stage will get a forest plan of "popu-
   // late if ocean adjacent"), and this makes a significant dif-
-  // ference.
+  // ference. This is also why these values aren't taken from the
+  // config: because it'd be hard to describe what they do and
+  // hard to reason about the consequences of changing them.
   double const kProbHills =
-      std::max( pow( density_ * scale_, .5 ) * .35 - .321, 0.0 );
+      std::max( sqrt( density_ * scale_ ) * .35 - .321, 0.0 );
   on_all( [&]( point const _, MapSquare& s ) {
     if( s.surface == e_surface::water ) return;
     double const d = rand_.uniform_double( 0, 1.0 );

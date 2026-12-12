@@ -67,19 +67,6 @@ valid_or<string> PerlinEdgeSuppression::validate() const {
 }
 
 /****************************************************************
-** ElevationParameters.
-*****************************************************************/
-valid_or<string> ElevationParameters::validate() const {
-  int total = 0;
-  for( auto const& [elevation, weight] : weights )
-    total += weight.value;
-  REFL_VALIDATE(
-      total > 0,
-      "the sum of the elevation weights must be > 0" );
-  return valid;
-}
-
-/****************************************************************
 ** GameSettingsSetup
 *****************************************************************/
 valid_or<string> GameSettingsSetup::validate() const {

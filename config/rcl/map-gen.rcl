@@ -106,10 +106,40 @@ terrain_generation {
       }
     }
 
-    elevation.weights {
-      none.value:      1
-      hills.value:     1
-      mountains.value: 1
+    elevation {
+      # In the OG land generation routine, mountains are basi-
+      # cally generated in two ways. During the elevation first
+      # pass when water is converted to land, some tiles will be
+      # marked as having mountains based on how often a given
+      # tile is "elevated." This generally tends to give rise to
+      # "mountain ranges", though not many of them. The second
+      # way mountains are generated is in the later "scatter
+      # pass" when they are added in a somewhat random fashion,
+      # just one tile at a time; this doesn't tend to create
+      # mountain ranges.
+      #
+      # We have the equivalent of the scatter pass, so that part
+      # is replicated.  But since we use perlin noise for land
+      # generation we don't automatically get the same
+      # distribution of "elevation" as the OG and so we can't
+      # directly produce the mountain range behavior from it
+      # in our perlin stage.  So to substitute for that, we
+      # have a separate pass in our process whereby individual
+      # "seed" mountain tiles are organically grown into ranges.
+      #
+      # The value below represents the frequency with which tiles
+      # will be given a mountain seed. Each tile seeded generally
+      # results in a mountain range. This should be a very small
+      # number, since the number of large ranges is small on av-
+      # erage. The value that seems to match OG behavior is 1/300
+      # ~ .00333333 which, when applied over a standard map size
+      # with a standard mid-level land density of .23, yields
+      # only ~ 3 tiles that will get a mountain range seed.
+      #
+      # If you want to get rid of mountain ranges you can set
+      # this to zero, or you can increase it a bit to get more.
+      # But it is not recommended to increase too much.
+      mountain_range_seed_density.fraction: .00333333
     }
 
     inland_lakes {
