@@ -123,12 +123,11 @@ struct TerrainGenerator {
           pred ) const;
 
   enum class e_forest_plan {
-    deferred,
     populate_if_ocean_adjacent,
     populate,
   };
   struct Scratch {
-    e_forest_plan forest_plan = e_forest_plan::deferred;
+    e_forest_plan forest_plan = e_forest_plan::populate;
   };
   gfx::matrix<Scratch> scratch_;
 };

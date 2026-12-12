@@ -636,8 +636,6 @@ valid_or<string> TerrainGenerator::forest_pass() {
       case populate:
         square.overlay = e_land_overlay::forest;
         break;
-      case deferred:
-        SHOULD_NOT_BE_HERE;
       case populate_if_ocean_adjacent:
         if( ocean_adjacent( p ) ) {
           if( coin() )
