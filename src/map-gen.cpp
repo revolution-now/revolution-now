@@ -273,11 +273,10 @@ void remove_crosses( RealTerrain& real_terrain ) {
 // that exact number, that way we actually get the density that
 // we want. This is ok because arctic tiles are mainly cosmetic;
 // they don't have much effect on gameplay.
-double place_arctic( RealTerrain& real_terrain, IRand& rand,
+double place_arctic( MapMatrix& m, IRand& rand,
                      double const density ) {
   CHECK_GE( density, 0.0 );
   CHECK_LE( density, 1.0 );
-  auto& m = real_terrain.map;
 
   int const w = m.size().w;
 

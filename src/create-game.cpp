@@ -143,76 +143,75 @@ valid_or<string> sanitize_land( GeneratedMapSetup const& setup,
 }
 
 valid_or<string> generate_land_perlin(
-    GeneratedMapSetup const& setup, IRand& rand,
-    RealTerrain& real_terrain ) {
-  size const sz                 = real_terrain.map.size();
+    GeneratedMapSetup const& setup, MapMatrix& m ) {
   auto const& surface_generator = setup.surface_generator;
 
-  // Land form generator.
-  {
-    auto const& perlin_settings =
-        surface_generator.perlin_settings;
-    matrix<PerlinGenTile> surface;
+  auto const& perlin_settings =
+      surface_generator.perlin_settings;
+  matrix<PerlinGenTile> surface;
 
-    auto const ok =
-        TIMED_CALL( land_gen_perlin, perlin_settings,
-                    surface_generator.target_density.fraction,
-                    setup.size, surface );
-    if( !ok ) return base::to_str( ok.error() );
-    for( point const p : rect_iterator( surface.rect() ) )
-      real_terrain.map[p].surface = surface[p].surface;
-  }
-
-  // Inland lake generator.
-  {
-    // The constant scale applied ensures that at a normal land-
-    // form (perlin scale = 12) we get the desired value and that
-    // it scales properly with land form scale as in the way that
-    // the OG does. Namely, if the scale increases beyond 12 then
-    // the lake density appears to go down relatively speaking.
-    //
-    // This way, the player can leave the lake density at 1.0 and
-    // by default it will do the right thing as the map scales
-    // and the perlin scale changes. Then, if they make changes
-    // to the lake density it will be more meaningful.
-    double constexpr kNormalScale     = 12;
-    double constexpr kContinentsScale = 15;
-    // Density at scale 12 on normal map size with normal land
-    // density as measured in the OG.
-    double constexpr kD12 = .29;
-    rand.reseed( setup.surface_generator.lakes.seed );
-    double const land_form_scale = std::clamp(
-        surface_generator.perlin_settings.land_form.scale,
-        kNormalScale, kContinentsScale );
-    // The 6*2^bias is so that the user config parameter ("bias")
-    // can range from [-1,1] to cover the entire range of values
-    // and with 0.0 being what reproduces OG behavior.
-    int const need_lakes = lround(
-        pow( 2.0, surface_generator.lakes.bias * 6.0 ) * //
-        ( ( kD12 * kNormalScale ) / land_form_scale ) *  //
-        sz.area() *                                      //
-        pow( surface_generator.target_density.fraction, 2.5 ) );
-    add_lakes( real_terrain.map, rand, need_lakes );
-  }
-
-  // Arctic. Should be done before exclusion/sanitization.
-  if( setup.surface_generator.arctic.enabled ) {
-    rand.reseed( setup.surface_generator.arctic.seed );
-    double const actual_density = place_arctic(
-        real_terrain, rand,
-        setup.surface_generator.arctic.density.fraction );
-    lg.debug( "arctic density: {:.3}%", actual_density * 100 );
-  }
-
-  if( setup.surface_generator.clear_corridor.has_value() )
-    create_ocean_corridor(
-        *setup.surface_generator.clear_corridor,
-        setup.surface_generator.arctic.enabled,
-        real_terrain.map );
-
-  GOOD_OR_RETURN( sanitize_land( setup, real_terrain ) );
+  auto const ok =
+      TIMED_CALL( land_gen_perlin, perlin_settings,
+                  surface_generator.target_density.fraction,
+                  setup.size, surface );
+  if( !ok ) return base::to_str( ok.error() );
+  for( point const p : rect_iterator( surface.rect() ) )
+    m[p].surface = surface[p].surface;
 
   return valid;
+}
+
+void generate_inland_lakes( GeneratedMapSetup const& setup,
+                            IRand& rand, MapMatrix& m ) {
+  size const sz                 = m.size();
+  auto const& surface_generator = setup.surface_generator;
+  // The constant scale applied ensures that at a normal land-
+  // form (perlin scale = 12) we get the desired value and that
+  // it scales properly with land form scale as in the way that
+  // the OG does. Namely, if the scale increases beyond 12 then
+  // the lake density appears to go down relatively speaking.
+  //
+  // This way, the player can leave the lake density at 1.0 and
+  // by default it will do the right thing as the map scales
+  // and the perlin scale changes. Then, if they make changes
+  // to the lake density it will be more meaningful.
+  double constexpr kNormalScale     = 12;
+  double constexpr kContinentsScale = 15;
+  // Density at scale 12 on normal map size with normal land
+  // density as measured in the OG.
+  double constexpr kD12 = .29;
+  rand.reseed( setup.surface_generator.lakes.seed );
+  double const land_form_scale = std::clamp(
+      surface_generator.perlin_settings.land_form.scale,
+      kNormalScale, kContinentsScale );
+  // The 6*2^bias is so that the user config parameter ("bias")
+  // can range from [-1,1] to cover the entire range of values
+  // and with 0.0 being what reproduces OG behavior.
+  int const need_lakes = lround(
+      pow( 2.0, surface_generator.lakes.bias * 6.0 ) * //
+      ( ( kD12 * kNormalScale ) / land_form_scale ) *  //
+      sz.area() *                                      //
+      pow( surface_generator.target_density.fraction, 2.5 ) );
+  add_lakes( m, rand, need_lakes );
+}
+
+// Arctic. Should be done before exclusion/sanitization.
+void elevate_arctic( GeneratedMapSetup const& setup, IRand& rand,
+                     MapMatrix& m ) {
+  if( !setup.surface_generator.arctic.enabled ) return;
+  rand.reseed( setup.surface_generator.arctic.seed );
+  double const actual_density = place_arctic(
+      m, rand, setup.surface_generator.arctic.density.fraction );
+  lg.debug( "arctic density: {:.3}%", actual_density * 100 );
+}
+
+void clear_corridor( GeneratedMapSetup const& setup,
+                     MapMatrix& m ) {
+  if( !setup.surface_generator.clear_corridor.has_value() )
+    return;
+  create_ocean_corridor( *setup.surface_generator.clear_corridor,
+                         setup.surface_generator.arctic.enabled,
+                         m );
 }
 
 valid_or<string> generate_map_native_impl(
@@ -224,9 +223,17 @@ valid_or<string> generate_map_native_impl(
   // Proto (off map) virtual tiles.
   generate_proto_tiles( root.zzz_terrain );
 
-  // Surface.
+  // Elevation.
   GOOD_OR_RETURN(
-      generate_land_perlin( setup, rand, real_terrain ) );
+      generate_land_perlin( setup, real_terrain.map ) );
+
+  generate_inland_lakes( setup, rand, real_terrain.map );
+
+  elevate_arctic( setup, rand, m );
+
+  clear_corridor( setup, real_terrain.map );
+
+  GOOD_OR_RETURN( sanitize_land( setup, real_terrain ) );
 
   // Biomes. Note that the TerrainGenerator will handle the rng
   // seeding at each stage.
