@@ -89,40 +89,6 @@ struct IRand {
   [[nodiscard]] virtual double NONPORTABLE__normal(
       double mean, double stddev ) = 0;
 
-  // This is a piecewise distribution on the domain [0,1] and
-  // whose peak always has weight 1.0. NOTE: the weight of the
-  // center peak is not chosen via normalization, it is fixed at
-  // one. See exmaple below.
-  //
-  // Example of a piecewise with three points:
-  //
-  //   {
-  //     .peak        = .7,  // x axis
-  //     .weight_at_0 = .3,  // y axis
-  //     .weight_at_1 = .6,  // y axis
-  //   }
-  //
-  //      ^
-  //   1. |                    *
-  //   .9 |                 *    *
-  //   .8 |              *         *
-  //   .7 |           *              *
-  //   .6 |        *                   *
-  //   .5 |     *                      *
-  //   .4 |  *                         *
-  //   .3 *                            *
-  //   .2 |                            *
-  //   .1 |                            *
-  //    0 +------------------------------------>
-  //      0 .1 .2 .3 .4 .5 .6 .7 .8 .9 1.
-  //
-  // All values must be in [0, 1.0].
-  [[nodiscard]] virtual double NONPORTABLE__piecewise3(
-      double peak, double weight_at_0, double weight_at_1 ) = 0;
-
-  [[nodiscard]] double NONPORTABLE__sample_piecewise3(
-      Piecewise3Dist const& dist );
-
   // This generates a seed (entropy) object just using the cur-
   // rent state of the pseudo-random generator; no true random-
   // ness here. This would be used to generate e.g. map genera-

@@ -34,8 +34,6 @@ struct MockIRand : IRand {
   MOCK_METHOD( double, uniform_double, (double, double), () );
   MOCK_METHOD( double, NONPORTABLE__normal, (double, double),
                () );
-  MOCK_METHOD( double, NONPORTABLE__piecewise3,
-               (double, double, double), () );
   MOCK_METHOD( rng::entropy, new_deterministic_seed, (), () );
 };
 

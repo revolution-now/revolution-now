@@ -637,28 +637,5 @@ TEST_CASE( "[irand] bernoulli( Probability )" ) {
   REQUIRE( f() == false );
 }
 
-TEST_CASE( "[irand] NONPORTABLE__sample_piecewise3" ) {
-  MockIRand impl;
-  IRand& irand = impl;
-
-  Piecewise3Dist p3d;
-
-  auto const f = [&] [[clang::noinline]] {
-    return irand.NONPORTABLE__sample_piecewise3( p3d );
-  };
-
-  p3d = {
-    .min        = .2,
-    .peak       = .3,
-    .max        = .4,
-    .weight_min = .5,
-    .weight_max = .7,
-  };
-  impl.EXPECT__NONPORTABLE__piecewise3( Approx( .5, .0000001 ),
-                                        .5, .7 )
-      .returns( .9 );
-  REQUIRE( f() == .38 );
-}
-
 } // namespace
 } // namespace rn
