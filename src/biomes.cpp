@@ -330,8 +330,10 @@ valid_or<string> TerrainGenerator::grow_mountains() {
 
   double const lm_step = ( density_ - kDensityM ) / .07 + 1.0;
   double const lf_step = ( scale_ - kScaleM ) / 3.0 + 1.0;
-  double const mult    = ( lm_step * 1.0 + lf_step * 0.5 ) * .75;
-  int const limit      = rounded( initial_mountains * mult );
+  double const mult =
+      ( lm_step * 1.0 + lf_step * 0.5 ) * .75 *
+      setup_.elevation.parameters.mountain_range_size.fraction;
+  int const limit = rounded( initial_mountains * mult );
 
   auto const uniform_int = [&]( int const l, int const r ) {
     return rand_.uniform_int( l, r );

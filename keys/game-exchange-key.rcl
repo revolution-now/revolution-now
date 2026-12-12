@@ -55,10 +55,9 @@ map.source.generate_native.setup {
 
   elevation {
     seed: Xaf7b22fd14e0d515286ffb3e1df9c7e3
-    parameters.weights {
-      none.value:      1
-      hills.value:     1
-      mountains.value: 1
+    parameters {
+      mountain_range_seed_density.fraction: .0033333333
+      mountain_range_size.fraction: 1.0
     }
   }
 

@@ -103,6 +103,7 @@ struct.SurfaceGeneratorSetup {
 
 struct.ElevationParameters {
   mountain_range_seed_density 'DoublePercent',
+  mountain_range_size 'DoublePercent',
 }
 
 struct.ElevationSetup {

@@ -139,7 +139,13 @@ terrain_generation {
       # If you want to get rid of mountain ranges you can set
       # this to zero, or you can increase it a bit to get more.
       # But it is not recommended to increase too much.
-      mountain_range_seed_density.fraction: .00333333
+      mountain_range_seed_density.fraction: .0033333333
+
+      # Once a mountain range is seeded, this controls the
+      # statistical size of them (not in tiles literally, but
+      # it is proportional to that).  A value of 1.0 reproduces
+      # OG behavior.
+      mountain_range_size.fraction: 1.0
     }
 
     inland_lakes {
