@@ -353,7 +353,7 @@ void tile_sprite( rr::Renderer& renderer, e_tile tile,
                  Delta{ .w = w } * info.w;
     render_sprite_section(
         renderer, tile, where,
-        Rect::from( Coord{}, mod.with_h( 1 * info.w ) ) );
+        Rect::from( Coord{}, mod.with_w( 1 * info.w ) ) );
   }
   auto where = rect.se() - mod;
   render_sprite_section( renderer, tile, where,
