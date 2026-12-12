@@ -33,6 +33,7 @@
 #include "production.hpp"
 #include "render.hpp"
 #include "road.hpp"
+#include "roles.hpp"
 #include "screen.hpp" // FIXME: remove
 #include "siege.hpp"
 #include "text.hpp"
@@ -76,9 +77,6 @@
 using namespace std;
 
 namespace rn {
-
-// Use this as the vtable key function.
-void ColonySubView::update_this_and_children() {}
 
 namespace {
 
@@ -1959,6 +1957,22 @@ void recomposite( IEngine& engine, SS& ss, TS& ts,
 }
 
 } // namespace
+
+/****************************************************************
+** ColonySubView
+*****************************************************************/
+// Use this as the vtable key function.
+void ColonySubView::update_this_and_children() {}
+
+ColonySubView::ColonySubView( IEngine& engine, SS& ss, TS& ts,
+                              Player& player, Colony& colony )
+  : engine_( engine ),
+    ss_( ss ),
+    ts_( ts ),
+    player_( player ),
+    colony_( colony ),
+    viz_( create_visibility_for(
+        ss_, player_for_role( ss_, e_player_role::viewer ) ) ) {}
 
 /****************************************************************
 ** Public API

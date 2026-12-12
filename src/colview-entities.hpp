@@ -22,6 +22,7 @@
 #include "drag-drop.hpp"
 #include "input.hpp"
 #include "view.hpp"
+#include "visibility.hpp"
 #include "wait.hpp"
 
 // gfx
@@ -76,12 +77,7 @@ class ColonySubView
     public AwaitView {
  public:
   ColonySubView( IEngine& engine, SS& ss, TS& ts, Player& player,
-                 Colony& colony )
-    : engine_( engine ),
-      ss_( ss ),
-      ts_( ts ),
-      player_( player ),
-      colony_( colony ) {}
+                 Colony& colony );
 
   // All ColonySubView's will also be unspecified subclassess of
   // ui::View.
@@ -116,6 +112,7 @@ class ColonySubView
   TS& ts_;
   Player& player_;
   Colony& colony_;
+  std::unique_ptr<IVisibility const> viz_;
 };
 
 // The pointer returned from these will be invalidated if

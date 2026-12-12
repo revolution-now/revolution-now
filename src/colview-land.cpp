@@ -354,7 +354,6 @@ void ColonyLandView::draw_land_3x3( rr::Renderer& renderer,
   // here.
   rr::Painter painter       = renderer.painter();
   Coord const colony_square = colony_.location;
-  VisibilityForPlayer const viz( ss_, player_.type );
   // Render terrain.
   for( Rect const local_rect :
        gfx::subrects( rect{ .origin = { .x = 0, .y = 0 },
@@ -364,8 +363,8 @@ void ColonyLandView::draw_land_3x3( rr::Renderer& renderer,
                          local_coord.distance_from_origin() -
                          Delta{ .w = 1, .h = 1 };
     render_terrain_square_merged(
-        renderer, local_coord * g_tile_delta, world_square, viz,
-        TerrainRenderOptions{} );
+        renderer, local_coord * g_tile_delta, world_square,
+        *viz_, TerrainRenderOptions{} );
     static Coord const local_colony_loc =
         Coord{ .x = 1, .y = 1 };
     if( local_coord == local_colony_loc ) continue;
@@ -401,7 +400,7 @@ void ColonyLandView::draw_land_3x3( rr::Renderer& renderer,
     render_dwelling(
         renderer,
         local_coord * g_tile_delta - Delta{ .w = 6, .h = 6 },
-        viz, world_square, ss_,
+        *viz_, world_square, ss_,
         ss_.natives.dwelling_for( *maybe_dwelling_id ) );
   }
 
@@ -446,7 +445,7 @@ void ColonyLandView::draw_land_3x3( rr::Renderer& renderer,
     render_colony(
         renderer,
         local_coord * g_tile_delta - Delta{ .w = 6, .h = 6 },
-        viz, colony_square, ss_,
+        *viz_, colony_square, ss_,
         ss_.colonies.colony_for( *maybe_col_id ),
         ColonyRenderOptions{ .render_building   = true,
                              .render_name       = false,
