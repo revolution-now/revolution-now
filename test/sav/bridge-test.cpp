@@ -109,43 +109,56 @@ void og_bidirectional_scenario_1( sav::ColonySAV& out ) {
   //   . x x x  x x o .
   //
   //   . o x .  . . . .
-  //   . . . .  . . . .
-  //   . . . .  . . . .
-  //   . . . .  . . . .
-  //
+  //   . o . .  . . . .
   //   . . . .  . . . .
   //   . . . .  . . . .
   //
-  out.tile[8 + 1]  = T{ .tile = Ter::tu };
-  out.tile[8 + 2]  = T{ .tile = Ter::de };
-  out.tile[8 + 3]  = T{ .tile = Ter::pl };
-  out.tile[8 + 4]  = T{ .tile = Ter::pr };
-  out.tile[8 + 5]  = T{ .tile = Ter::gr };
-  out.tile[8 + 6]  = T{ .tile = Ter::sa };
-  out.tile[8 + 9]  = T{ .tile = Ter::sw };
-  out.tile[8 + 10] = T{ .tile = Ter::mr };
-  out.tile[8 + 11] = T{ .tile = Ter::tuf };
-  out.tile[8 + 12] = T{ .tile = Ter::def };
-  out.tile[8 + 13] = T{ .tile = Ter::plf };
-  out.tile[8 + 14] = T{ .tile = Ter::prf };
-  out.tile[8 + 17] = T{ .tile = Ter::grf };
-  out.tile[8 + 18] = T{ .tile = Ter::saf };
-  out.tile[8 + 19] = T{ .tile = Ter::swf };
-  out.tile[8 + 20] = T{ .tile = Ter::mrf };
+  //   . o o o  . . . .
+  //   . . . .  . . . .
+  //
+  out.tile[8 + 1] = T{ .tile = Ter::tu };
+  out.tile[8 + 2] = T{ .tile = Ter::de };
+  out.tile[8 + 3] = T{ .tile = Ter::pl };
+  out.tile[8 + 4] = T{ .tile = Ter::pr };
+  out.tile[8 + 5] = T{ .tile = Ter::gr };
+  out.tile[8 + 6] = T{ .tile = Ter::sa };
 
-  out.tile[8 + 21] = T{ .tile = Ter::arc };
-  out.tile[8 + 22] = T{ .tile = Ter::ttt };
-  out.tile[8 + 25] = T{ .tile = Ter::tnt };
-  out.tile[8 + 26] = T{ .tile = Ter::arc };
+  out.tile[16 + 1] = T{ .tile = Ter::sw };
+  out.tile[16 + 2] = T{ .tile = Ter::mr };
+  out.tile[16 + 3] = T{ .tile = Ter::tuf };
+  out.tile[16 + 4] = T{ .tile = Ter::def };
+  out.tile[16 + 5] = T{ .tile = Ter::plf };
+  out.tile[16 + 6] = T{ .tile = Ter::prf };
 
-  out.tile[8 + 2].hill_river  = HR::c;
-  out.tile[8 + 3].hill_river  = HR::t;
-  out.tile[8 + 4].hill_river  = HR::tc;
-  out.tile[8 + 5].hill_river  = HR::cc;
-  out.tile[8 + 6].hill_river  = HR::tt;
-  out.tile[8 + 9].hill_river  = HR::ttcc;
-  out.tile[8 + 21].hill_river = HR::empty;
-  out.tile[8 + 26].hill_river = HR::cc;
+  out.tile[24 + 1] = T{ .tile = Ter::grf };
+  out.tile[24 + 2] = T{ .tile = Ter::saf };
+  out.tile[24 + 3] = T{ .tile = Ter::swf };
+  out.tile[24 + 4] = T{ .tile = Ter::mrf };
+  out.tile[24 + 5] = T{ .tile = Ter::arc };
+  out.tile[24 + 6] = T{ .tile = Ter::ttt };
+
+  out.tile[32 + 1] = T{ .tile = Ter::tnt };
+  out.tile[32 + 2] = T{ .tile = Ter::arc };
+
+  out.tile[40 + 1] = T{ .tile = Ter::ttt };
+
+  out.tile[8 + 2].hill_river = HR::c;
+  out.tile[8 + 3].hill_river = HR::t;
+  out.tile[8 + 4].hill_river = HR::tc;
+  out.tile[8 + 5].hill_river = HR::cc;
+  out.tile[8 + 6].hill_river = HR::tt;
+
+  out.tile[16 + 1].hill_river  = HR::ttcc;
+  out.tile[16 + 13].hill_river = HR::empty;
+  out.tile[16 + 18].hill_river = HR::cc;
+
+  out.tile[64 + 1] = T{ .tile = Ter::ttt };
+  out.tile[64 + 2] = T{ .tile = Ter::ttt };
+  out.tile[64 + 3] = T{ .tile = Ter::ttt };
+
+  out.mask[40 + 1].pacific = true;
+  out.mask[64 + 1].pacific = true;
+  out.mask[64 + 2].pacific = true;
 
   out.path = vector<sav::PATH>( 8 * 10 ); // TODO: temporary.
 
@@ -221,68 +234,63 @@ void rn_bidirectional_scenario_1( rn::RootState& out ) {
 
   vector<rn::MapSquare> squares;
   squares.resize( 6 * 8 );
-  using M     = rn::MapSquare;
-  squares[0]  = M{ .surface = rn::e_surface::land,
-                   .ground  = rn::e_biome::tundra };
-  squares[1]  = M{ .surface = rn::e_surface::land,
-                   .ground  = rn::e_biome::desert };
-  squares[2]  = M{ .surface = rn::e_surface::land,
-                   .ground  = rn::e_biome::plains };
-  squares[3]  = M{ .surface = rn::e_surface::land,
-                   .ground  = rn::e_biome::prairie };
-  squares[4]  = M{ .surface = rn::e_surface::land,
-                   .ground  = rn::e_biome::grassland };
-  squares[5]  = M{ .surface = rn::e_surface::land,
-                   .ground  = rn::e_biome::savannah };
-  squares[6]  = M{ .surface = rn::e_surface::land,
-                   .ground  = rn::e_biome::swamp };
-  squares[7]  = M{ .surface = rn::e_surface::land,
-                   .ground  = rn::e_biome::marsh };
-  squares[8]  = M{ .surface = rn::e_surface::land,
-                   .ground  = rn::e_biome::tundra,
-                   .overlay = rn::e_land_overlay::forest };
-  squares[9]  = M{ .surface = rn::e_surface::land,
-                   .ground  = rn::e_biome::desert,
-                   .overlay = rn::e_land_overlay::forest };
-  squares[10] = M{ .surface = rn::e_surface::land,
-                   .ground  = rn::e_biome::plains,
-                   .overlay = rn::e_land_overlay::forest };
-  squares[11] = M{ .surface = rn::e_surface::land,
-                   .ground  = rn::e_biome::prairie,
-                   .overlay = rn::e_land_overlay::forest };
-  squares[12] = M{ .surface = rn::e_surface::land,
-                   .ground  = rn::e_biome::grassland,
-                   .overlay = rn::e_land_overlay::forest };
-  squares[13] = M{ .surface = rn::e_surface::land,
-                   .ground  = rn::e_biome::savannah,
-                   .overlay = rn::e_land_overlay::forest };
-  squares[14] = M{ .surface = rn::e_surface::land,
-                   .ground  = rn::e_biome::swamp,
-                   .overlay = rn::e_land_overlay::forest };
-  squares[15] = M{ .surface = rn::e_surface::land,
-                   .ground  = rn::e_biome::marsh,
-                   .overlay = rn::e_land_overlay::forest };
+  using M = rn::MapSquare;
+  using enum rn::e_surface;
+  using enum rn::e_biome;
+  using enum rn::e_land_overlay;
+  using enum rn::e_river;
 
-  squares[16] = M{ .surface = rn::e_surface::land,
-                   .ground  = rn::e_biome::arctic };
-  squares[17] = M{ .surface = rn::e_surface::water,
-                   .ground  = rn::e_biome::arctic };
-  squares[18] = M{ .sea_lane = true };
-  squares[19] = M{ .surface = rn::e_surface::land,
-                   .ground  = rn::e_biome::arctic,
-                   .overlay = rn::e_land_overlay::mountains };
+  squares[0 + 0] = M{ .surface = land, .ground = tundra };
+  squares[0 + 1] = M{ .surface = land, .ground = desert };
+  squares[0 + 2] = M{ .surface = land, .ground = plains };
+  squares[0 + 3] = M{ .surface = land, .ground = prairie };
+  squares[0 + 4] = M{ .surface = land, .ground = grassland };
+  squares[0 + 5] = M{ .surface = land, .ground = savannah };
 
-  squares[1].overlay = rn::e_land_overlay::hills;
-  squares[2].river   = rn::e_river::minor;
-  squares[3].overlay = rn::e_land_overlay::hills;
-  squares[3].river   = rn::e_river::minor;
-  squares[4].overlay = rn::e_land_overlay::mountains;
-  squares[5].river   = rn::e_river::major;
-  squares[6].overlay = rn::e_land_overlay::mountains;
-  squares[6].river   = rn::e_river::major;
+  squares[6 + 0] = M{ .surface = land, .ground = swamp };
+  squares[6 + 1] = M{ .surface = land, .ground = marsh };
+  squares[6 + 2] =
+      M{ .surface = land, .ground = tundra, .overlay = forest };
+  squares[6 + 3] =
+      M{ .surface = land, .ground = desert, .overlay = forest };
+  squares[6 + 4] =
+      M{ .surface = land, .ground = plains, .overlay = forest };
+  squares[6 + 5] =
+      M{ .surface = land, .ground = prairie, .overlay = forest };
 
-  squares[16].overlay = nothing;
-  squares[19].overlay = rn::e_land_overlay::mountains;
+  squares[12 + 0] = M{
+    .surface = land, .ground = grassland, .overlay = forest };
+  squares[12 + 1] = M{
+    .surface = land, .ground = savannah, .overlay = forest };
+  squares[12 + 2] =
+      M{ .surface = land, .ground = swamp, .overlay = forest };
+  squares[12 + 3] =
+      M{ .surface = land, .ground = marsh, .overlay = forest };
+  squares[12 + 4] = M{ .surface = land, .ground = arctic };
+  squares[12 + 5] = M{ .surface = water, .ground = arctic };
+
+  squares[18 + 0] = M{ .sea_lane = true };
+  squares[18 + 1] = M{
+    .surface = land, .ground = arctic, .overlay = mountains };
+
+  squares[24 + 0] = M{ .surface = water };
+
+  squares[42 + 0] = M{ .surface = water };
+  squares[42 + 1] = M{ .surface = water };
+  squares[42 + 2] = M{ .surface = water };
+
+  squares[0 + 1].overlay = hills;
+  squares[0 + 2].river   = minor;
+  squares[0 + 3].overlay = hills;
+  squares[0 + 3].river   = minor;
+  squares[0 + 4].overlay = mountains;
+  squares[0 + 5].river   = major;
+  squares[6 + 0].overlay = mountains;
+  squares[6 + 0].river   = major;
+
+  squares[24 + 0].pacific = true;
+  squares[42 + 0].pacific = true;
+  squares[42 + 1].pacific = true;
 
   terrain_o.real_terrain.map =
       rn::MapMatrix( 6, std::move( squares ) );
@@ -396,9 +404,7 @@ TEST_CASE( "[sav/bridge] OG to NG [scenario 1]" ) {
   REQUIRE( to.trade_routes == exp.trade_routes );
   for( point const p : rect_iterator(
            to.zzz_terrain.refl().real_terrain.map.rect() ) ) {
-    INFO( format( "{}: {} != {}", p,
-                  to.zzz_terrain.refl().real_terrain.map[p],
-                  exp.zzz_terrain.refl().real_terrain.map[p] ) );
+    INFO( format( "p: {}", p ) );
     REQUIRE( to.zzz_terrain.refl().real_terrain.map[p] ==
              exp.zzz_terrain.refl().real_terrain.map[p] );
   }
