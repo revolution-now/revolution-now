@@ -87,6 +87,7 @@ void og_bidirectional_scenario_1( sav::ColonySAV& out ) {
   H.map_size_y = 10;
 
   out.tile.resize( H.map_size_x * H.map_size_y );
+  out.mask.resize( H.map_size_x * H.map_size_y );
   // Initialize everything to ocean. We need to do this because
   // the default values of TILE don't produce that, unlike in the
   // RN version. Also, the OG seems to put ocean around the
@@ -470,6 +471,7 @@ void og_unidirectional_scenario_2( sav::ColonySAV& out ) {
   H.map_size_y = 10;
 
   out.tile.resize( H.map_size_x * H.map_size_y );
+  out.mask.resize( H.map_size_x * H.map_size_y );
   // Initialize everything to ocean. We need to do this because
   // the default values of TILE don't produce that, unlike in the
   // RN version. Also, the OG seems to put ocean around the
@@ -707,6 +709,7 @@ TEST_CASE( "[sav/bridge] OG to NG [MapFile]" ) {
   sav::MapFile classic{ .map_size_x = 5 + 2,
                         .map_size_y = 6 + 2 };
   classic.tile.resize( ( 5 + 2 ) * ( 6 + 2 ) );
+  classic.mask.resize( ( 5 + 2 ) * ( 6 + 2 ) );
 
   rn::MapSquare expected;
   rn::RealTerrain modern;
