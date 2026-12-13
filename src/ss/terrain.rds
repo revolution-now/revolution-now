@@ -41,7 +41,13 @@ struct.RealTerrain {
 namespace "rn.wrapped"
 
 struct.TerrainState {
-  placement_seed 'int',
+  # This is really only held here for interoperability with the
+  # OG where the equivalent value is an two byte signed in, so no
+  # point in making it any bigger. Actually, this value only mat-
+  # ters mod 32, so it doesn't even have to be this big. NOTE:
+  # when this is zero the OG suppresses all resources and LCRs,
+  # and we use the same meaning.
+  placement_seed 'int16_t',
 
   player_terrain 'refl::enum_map<e_player, base::maybe<PlayerTerrain>>',
 

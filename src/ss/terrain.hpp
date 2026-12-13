@@ -48,8 +48,8 @@ struct TerrainState {
   base::maybe<MapSquare const&> maybe_square_at(
       gfx::point tile ) const;
 
-  int placement_seed() const { return o_.placement_seed; }
-  void set_placement_seed( int seed ) {
+  int16_t placement_seed() const { return o_.placement_seed; }
+  void set_placement_seed( int16_t const seed ) {
     o_.placement_seed = seed;
   }
 

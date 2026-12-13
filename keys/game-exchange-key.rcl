@@ -81,7 +81,10 @@ map.source.generate_native.setup {
     seed: X48d55a01aef7295a21b2aabd78d68347
   }
 
-  bonuses.seed: Xde7db42af1959c181457f2eb81adaf6c
+  bonuses {
+    seed: Xde7db42af1959c181457f2eb81adaf6c
+    enabled: true
+  }
 }
 
 nations.nations {

@@ -45,9 +45,6 @@
 #include "cdr/ext-builtin.hpp"
 #include "cdr/ext-std.hpp"
 
-// rand
-#include "rand/random.hpp"
-
 // refl
 #include "refl/to-str.hpp"
 
@@ -214,9 +211,10 @@ void clear_corridor( GeneratedMapSetup const& setup,
                          m );
 }
 
-valid_or<string> generate_map_native_impl(
-    GeneratedMapSetup const& setup, RootState& root,
-    RealTerrain& real_terrain, IRand& rand ) {
+valid_or<string> elevate_native( GeneratedMapSetup const& setup,
+                                 RootState& root,
+                                 RealTerrain& real_terrain,
+                                 IRand& rand ) {
   auto& m = real_terrain.map;
   CHECK( setup.size.area() > 0, "map has zero tiles" );
 
@@ -239,14 +237,6 @@ valid_or<string> generate_map_native_impl(
   // seeding at each stage.
   TerrainGenerator terrain_gen( m, rand, setup );
   GOOD_OR_RETURN( terrain_gen.full() );
-
-#if 0
-  // Rivers.
-  if( setup.rivers.has_value() ) {
-    rand.reseed( setup.rivers->seed );
-    add_rivers( m, rand, setup.rivers->parameters );
-  }
-#endif
 
   return valid;
 }
@@ -306,8 +296,8 @@ valid_or<string> generate_map_native(
 
   auto modifier =
       [&]( RealTerrain& real_terrain ) -> valid_or<string> {
-    GOOD_OR_RETURN( generate_map_native_impl(
-        setup, root, real_terrain, rand ) );
+    GOOD_OR_RETURN(
+        elevate_native( setup, root, real_terrain, rand ) );
     return valid;
   };
 
@@ -317,6 +307,13 @@ valid_or<string> generate_map_native(
         real_terrain.map = MapMatrix( setup.size );
         res              = modifier( real_terrain );
       } );
+
+  int16_t const placement_seed =
+      derive_placement_seed( setup.bonuses );
+  root.zzz_terrain.set_placement_seed( placement_seed );
+
+  // TODO: generate resources/LCRs using above placement seed.
+
   return res;
 }
 
@@ -405,11 +402,13 @@ valid_or<string> load_map_from_file(
   // that tile. That said, it will look incorrect if we e.g. put
   // a cotton resource on a mountain tile just from a visual
   // standpoint.
-  if( !has_bonuses( root.zzz_terrain.real_terrain() ) ) {
-    rng::random r( load_from_file.bonuses.seed );
+  if( !has_bonuses( root.zzz_terrain.real_terrain() ) &&
+      load_from_file.bonuses.enabled ) {
+    int16_t const placement_seed =
+        derive_placement_seed( load_from_file.bonuses );
     auto const distribute_bonuses =
         lua["map_gen"]["distribute_bonuses"];
-    distribute_bonuses( r.uniform_int( 0, 255 ) );
+    distribute_bonuses( placement_seed );
   }
 
   return valid;

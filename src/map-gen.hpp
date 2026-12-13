@@ -20,6 +20,7 @@ namespace rn {
 /****************************************************************
 ** Fwd. Decls.
 *****************************************************************/
+struct BonusesSetup;
 struct CorridorClearingSetup;
 struct IMapUpdater;
 struct IRand;
@@ -48,5 +49,13 @@ void add_lakes( MapMatrix& m, IRand& rand, int target );
 
 void create_ocean_corridor( CorridorClearingSetup const& setup,
                             bool arctic_enabled, MapMatrix& m );
+
+// This is basically a deterministic function from entropy to OG
+// placement seed, which is a two byte signed int in the range
+// [1,0x7fff]. Note however that its value only actually matters
+// mod 32, but we keep the two bytes anyway. NOTE: if bonuses are
+// disabled then the placement seed returned is zero, which the
+// OG recognizes as meaning "suppress all bonuses".
+int16_t derive_placement_seed( BonusesSetup const& seed );
 
 } // namespace rn

@@ -27,6 +27,9 @@
 // gfx
 #include "gfx/iter.hpp"
 
+// rand
+#include "rand/entropy.hpp"
+
 // base
 #include "base/keyval.hpp"
 #include "base/logger.hpp"
@@ -438,6 +441,26 @@ void create_ocean_corridor( CorridorClearingSetup const& setup,
     for( int const x : iota( 0, sz.w ) )
       m[point{ .x = x, .y = y }] =
           MapSquare{ .surface = e_surface::water };
+}
+
+int16_t derive_placement_seed( BonusesSetup const& setup ) {
+  if( !setup.enabled )
+    // Zero is recognized by the OG as "disable all bonuses."
+    return 0;
+
+  rng::seed mx = setup.seed.mixed();
+
+  uint16_t u_placement_seed = mx.consume<uint16_t>();
+  // We want to end up with a number in [1, 0x7fff] as in the OG.
+  // We cannot allow the placement seed to be zero because in the
+  // OG that causes all resources and LCRs to be dropped.
+  u_placement_seed &= 0x7fff;
+  int16_t placement_seed = bit_cast<int16_t>( u_placement_seed );
+  if( placement_seed == 0 ) ++placement_seed;
+
+  CHECK_GE( placement_seed, 1 );
+  CHECK_LE( placement_seed, 0x7fff );
+  return placement_seed;
 }
 
 } // namespace rn

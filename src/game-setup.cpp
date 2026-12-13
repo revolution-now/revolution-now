@@ -226,7 +226,8 @@ ExchangeKey create_classic_game_key(
   };
 
   BonusesSetup const bonuses{
-    .seed = rand.new_deterministic_seed(),
+    .seed    = rand.new_deterministic_seed(),
+    .enabled = true,
   };
 
   ElevationSetup const elevation{

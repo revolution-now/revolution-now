@@ -173,6 +173,10 @@ struct.BonusesSetup {
   # it. We must do this otherwise it wouldn't be possible to have
   # interop between new and old save files.
   seed 'rng::seed',
+  # The OG actually supports having no resources or LCRs at all,
+  # which (can happen by setting its placement seed to zero), and
+  # so we can support that as well.
+  enabled 'bool',
 }
 
 # This will be the main body of the map exchange key, thus we
