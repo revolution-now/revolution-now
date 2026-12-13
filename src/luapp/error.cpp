@@ -17,6 +17,8 @@
 #include "base/error.hpp"
 #include "base/macros.hpp"
 
+#define ENABLE_LUA_ERROR_TRACEBACK 0
+
 using namespace std;
 
 namespace lua {
@@ -26,7 +28,14 @@ namespace detail {
 // TODO: add test for this.
 void throw_lua_error_impl( cthread L, string_view msg ) {
   c_api C( L );
-  C.push( msg );
+  string const err =
+#if ENABLE_LUA_ERROR_TRACEBACK
+      format( "{}\n{}", msg, C.traceback() )
+#else
+      string( msg )
+#endif
+      ;
+  C.push( err );
   C.error();
 }
 

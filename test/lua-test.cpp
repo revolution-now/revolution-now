@@ -14,6 +14,8 @@
 
 // Testing
 #include "test/fake/world.hpp"
+#include "test/mocking.hpp"
+#include "test/mocks/irand.hpp"
 
 // Revolution Now
 #include "src/expect.hpp"
@@ -49,15 +51,16 @@ using namespace std;
 using ::Catch::Contains;
 using ::Catch::Equals;
 using ::Catch::Matches;
+using ::Catch::StartsWith;
 using ::lua::lua_expect;
 using ::lua::unexpected;
 
 /****************************************************************
 ** Fake World Setup
 *****************************************************************/
-struct World : testing::World {
+struct world : testing::World {
   using Base = testing::World;
-  World() : Base() {
+  world() : Base() {
     add_player( e_player::dutch );
     MapSquare const L = make_grassland();
     vector<MapSquare> tiles{ L };
@@ -181,7 +184,7 @@ LUA_FN( opt_test2, lua_expect<Coord&>,
 }
 
 TEST_CASE( "[lua] after initialization" ) {
-  World W;
+  world W;
   W.expensive_run_lua_init();
   lua::state& st = W.lua();
 
@@ -420,7 +423,49 @@ TEST_CASE( "[lua] run lua tests" ) {
 }
 
 TEST_CASE( "[lua] injected rng methods" ) {
+  world w;
+  MockIRand mock_rand;
   lua::state st;
+
+  // This is so that we don't have to load the libraries which is
+  // costly.
+  st["math"] = st.table.create();
+
+  detail::set_up_lua_rng( mock_rand, st );
+
+  int n       = {};
+  int64_t n64 = {};
+  double d    = {};
+
+  mock_rand.EXPECT__uniform_double( 0, 1 ).returns( .3 );
+  d = st["math"]["random"]().as<double>();
+  REQUIRE( d == .3 );
+
+  mock_rand.EXPECT__new_deterministic_seed().returns(
+      rng::entropy{ .e1 = 0x6151c187,
+                    .e2 = 0x6da636d6,
+                    .e3 = 0xfbe4a276,
+                    .e4 = 0x00f00076 } );
+  n64 = st["math"]["random"]( 0 ).as<int64_t>();
+  REQUIRE( n64 == 7901062890651763079 );
+
+  mock_rand.EXPECT__uniform_int( 1, 10 ).returns( 9 );
+  n = st["math"]["random"]( 10 ).as<int>();
+  REQUIRE( n == 9 );
+
+  mock_rand.EXPECT__uniform_int( 3, 8 ).returns( 5 );
+  n = st["math"]["random"]( 3, 8 ).as<int>();
+  REQUIRE( n == 5 );
+
+  st["error"] = [&]( string const msg ) {
+    lua::throw_lua_error( st.thread.main().cthread(), "{}",
+                          msg );
+  };
+  auto const v = st["math"]["randomseed"].pcall();
+  REQUIRE_FALSE( v.valid() );
+  REQUIRE_THAT(
+      v.error().msg,
+      StartsWith( "math.randomseed should not be used" ) );
 }
 
 } // namespace

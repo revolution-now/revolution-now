@@ -125,47 +125,18 @@ void load_lua_modules( lua::state& st ) {
       require( st, path.stem() );
 }
 
-void set_up_lua_rng( IEngine& engine, lua::state& st ) {
+} // namespace
+
+/****************************************************************
+** Public API
+*****************************************************************/
+namespace detail {
+void set_up_lua_rng( IRand& rand, lua::state& st ) {
   CHECK( st["math"]["random"] == lua::nil &&
              st["math"]["randomseed"] == lua::nil,
          "lua rng facilities should be removed from the binary "
          "as lua should generate random numbers through the C++ "
          "API." );
-
-  IRand& rand = engine.rand();
-
-  // This seeks to reproduce Lua 5.4's math.random function.
-  lua::rfunction const math_random =
-      st.script.run<lua::rfunction>( R"lua(
-    -- NOTE: the math functions used below are injected from C++.
-    local function random( l, r )
-      if l == nil and r == nil then
-        return math.uniform_double( 0.0, 1.0 )
-      end
-      assert( l >= 0, 'interval is empty' )
-      if not r then
-        if l == 0 then
-          return math.uniform_int64()
-        end
-        return math.uniform_int( 1, l ) -- starts at 1.
-      end
-      assert( l <= r, 'interval is empty' )
-      return math.uniform_int( l, r )
-    end
-    return random
-  )lua" );
-
-  // Define this as a lua function because currently our lua
-  // framework can't expose C++ functions with an arbitrary
-  // number of parameters, and we want this to give the desired
-  // error no matter how many parameters it is called with.
-  lua::rfunction const math_randomseed =
-      st.script.run<lua::rfunction>( R"lua(
-    local function dummy()
-      error( "math.randomseed should not be used." )
-    end
-    return dummy
-  )lua" );
 
   auto const uniform_int = [&rand, &st]( int const l,
                                          int const r ) {
@@ -175,7 +146,9 @@ void set_up_lua_rng( IEngine& engine, lua::state& st ) {
 
   auto const uniform_int64 = [&rand] {
     // A little hacky, but saves us from having to add another
-    // api method for this.
+    // api method for this. We're taking advantage of the fact
+    // that we only need a uniform value over the entire range
+    // for lua purposes.
     rng::entropy const e = rand.new_deterministic_seed();
     uint64_t const ui =
         ( uint64_t( e.e2 ) << 32 ) + uint64_t( e.e1 );
@@ -196,15 +169,41 @@ void set_up_lua_rng( IEngine& engine, lua::state& st ) {
   st["math"]["uniform_int64"]  = auto( uniform_int64 );
   st["math"]["uniform_double"] = auto( uniform_double );
 
-  st["math"]["random"]     = math_random;
-  st["math"]["randomseed"] = math_randomseed;
+  // This seeks to reproduce Lua 5.4's math.random function.
+  string_view const math_random = R"lua(
+    return function( l, r )
+      if l == nil and r == nil then
+        return math.uniform_double( 0.0, 1.0 )
+      end
+      if not l or l < 0 then error( 'interval is empty' ) end
+      if not r then
+        if l == 0 then
+          return math.uniform_int64()
+        end
+        return math.uniform_int( 1, l ) -- starts at 1.
+      end
+      if l > r then error( 'interval is empty' ) end
+      return math.uniform_int( l, r )
+    end
+  )lua";
+
+  // Define this as a lua function because currently our lua
+  // framework can't expose C++ functions with an arbitrary
+  // number of parameters, and we want this to give the desired
+  // error no matter how many parameters it is called with.
+  string_view const math_randomseed = R"lua(
+    return function()
+      error( "math.randomseed should not be used." )
+    end
+  )lua";
+
+  st["math"]["random"] =
+      st.script.run<lua::rfunction>( math_random );
+  st["math"]["randomseed"] =
+      st.script.run<lua::rfunction>( math_randomseed );
 }
+} // namespace detail
 
-} // namespace
-
-/****************************************************************
-** Public API
-*****************************************************************/
 void run_lua_startup_routines( lua::state& st ) {
   lg.info( "registering Lua functions." );
   for( auto const fn : lua::registration_functions() )
@@ -214,7 +213,7 @@ void run_lua_startup_routines( lua::state& st ) {
 void lua_init( IEngine& engine, lua::state& st ) {
   st.lib.open_all();
 
-  set_up_lua_rng( engine, st );
+  detail::set_up_lua_rng( engine.rand(), st );
 
   st["require"] = [&]( string const& name ) {
     return require( st, name );
