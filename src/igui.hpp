@@ -335,22 +335,15 @@ wait<maybe<E>> IGui::optional_enum_choice(
     .msg            = enum_config.msg,
     .cancel_actions = enum_config.cancel_actions,
     .sort           = enum_config.sort };
-  if( initial_selection != E{} ) {
-    for( int& sel = config.initial_selection.emplace();
-         auto const e : refl::enum_values<E> ) {
-      if( e == initial_selection ) break;
-      ++sel;
-    }
-  }
   if( initial_selection != E{} )
     config.initial_selection =
         std::to_underlying( initial_selection );
-  for( E item : refl::enum_values<E> )
+  for( E const item : refl::enum_values<E> )
     config.options.push_back( ChoiceConfigOption{
       .key = std::string( refl::enum_value_name( item ) ),
       .display_name = names[item],
       .disabled     = disabled[item] } );
-  maybe<std::string> str_res =
+  maybe<std::string> const str_res =
       co_await optional_choice( config );
   if( !str_res.has_value() ) co_return nothing;
   UNWRAP_CHECK( res, refl::enum_from_string<E>( *str_res ) );

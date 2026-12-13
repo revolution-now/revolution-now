@@ -33,6 +33,8 @@ namespace {
 
 using namespace std;
 
+using ::refl::enum_map;
+
 TEST_CASE( "[igui] optional_enum_choice selects value" ) {
   MockIGui gui;
 
@@ -278,6 +280,49 @@ TEST_CASE( "[igui] optional_choice_int_key" ) {
 }
 
 TEST_CASE( "[igui] optional_enum_choice initial selection" ) {
+  MockIGui gui;
+
+  using E = e_color;
+  using enum e_color;
+
+  ChoiceConfig expected_config;
+  EnumChoiceConfig config;
+  enum_map<E, std::string> names;
+  enum_map<E, bool> disabled;
+  E initial_selection = {};
+
+  auto const f = [&] [[clang::noinline]] {
+    return co_await_test( gui.optional_enum_choice(
+        config, names, disabled, initial_selection ) );
+  };
+
+  config            = { .msg = "test" };
+  names[red]        = "Red";
+  names[green]      = "Green";
+  names[blue]       = "Blue";
+  initial_selection = green;
+  expected_config   = ChoiceConfig{
+    .msg     = "test",
+    .options = { { .key = "red", .display_name = "Red" },
+                 { .key = "green", .display_name = "Green" },
+                 { .key = "blue", .display_name = "Blue" } },
+    .initial_selection = 1 };
+
+  gui.EXPECT__choice( expected_config ).returns( nothing );
+  REQUIRE( f() == nothing );
+
+  gui.EXPECT__choice( expected_config ).returns( "green" );
+  REQUIRE( f() == green );
+
+  initial_selection                 = blue;
+  expected_config.initial_selection = 2;
+  gui.EXPECT__choice( expected_config ).returns( "red" );
+  REQUIRE( f() == red );
+
+  initial_selection                 = red;
+  expected_config.initial_selection = nothing;
+  gui.EXPECT__choice( expected_config ).returns( "red" );
+  REQUIRE( f() == red );
 }
 
 } // namespace
