@@ -155,9 +155,29 @@ void on_surrounding(
 }
 
 void on_surrounding(
+    MapMatrix const& m, point const tile,
+    base::function_ref<void( MapSquare const& square )> const
+        fn ) {
+  rect const r = m.rect();
+  for( e_direction const d : enum_values<e_direction> ) {
+    point const p = tile.moved( d );
+    if( !p.is_inside( r ) ) continue;
+    fn( m[p] );
+  }
+}
+
+void on_surrounding(
     SSConst const& ss, point const tile,
     base::function_ref<
         void( gfx::point, MapSquare const& square )> const fn ) {
+  return on_surrounding( ss.terrain.real_terrain().map, tile,
+                         fn );
+}
+
+void on_surrounding(
+    SSConst const& ss, point const tile,
+    base::function_ref<void( MapSquare const& square )> const
+        fn ) {
   return on_surrounding( ss.terrain.real_terrain().map, tile,
                          fn );
 }

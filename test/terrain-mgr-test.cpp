@@ -29,6 +29,7 @@ namespace {
 using namespace std;
 
 using ::gfx::point;
+using ::refl::enum_values;
 
 /****************************************************************
 ** Fake World Setup
@@ -324,6 +325,45 @@ TEST_CASE( "[terrain-mgr] on_surrounding" ) {
       [&]( point const p, MapSquare const& square ) {
         BASE_CHECK( w.terrain().square_at( p ) == square );
         visited.push_back( p );
+      } );
+  REQUIRE( visited == expected );
+}
+
+TEST_CASE( "[terrain-mgr] on_surrounding( square )" ) {
+  world w;
+  vector<point> visited, expected;
+  visited.reserve( 8 );
+  point center;
+
+  center = { .x = 2, .y = 3 };
+  // clang-format off
+  expected = {
+    { .x = 1, .y = 2 }, { .x = 2, .y = 2 }, { .x = 3, .y = 2 },
+    { .x = 1, .y = 3 },                     { .x = 3, .y = 3 },
+    { .x = 1, .y = 4 }, { .x = 2, .y = 4 }, { .x = 3, .y = 4 },
+  };
+  // clang-format on
+
+  // Variant 1.
+  visited.clear();
+  auto d = enum_values<e_direction>.begin();
+  on_surrounding(
+      w.ss(), center, [&]( MapSquare const& square ) {
+        point const moved = center.moved( *d++ );
+        BASE_CHECK( w.terrain().square_at( moved ) == square );
+        visited.push_back( moved );
+      } );
+  REQUIRE( visited == expected );
+
+  // Variant 2.
+  visited.clear();
+  d = enum_values<e_direction>.begin();
+  on_surrounding(
+      w.terrain().world_map(), center,
+      [&]( MapSquare const& square ) {
+        point const moved = center.moved( *d++ );
+        BASE_CHECK( w.terrain().square_at( moved ) == square );
+        visited.push_back( moved );
       } );
   REQUIRE( visited == expected );
 }

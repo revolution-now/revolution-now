@@ -66,10 +66,18 @@ void on_surrounding( SSConst const& ss, gfx::point tile,
                          gfx::point, MapSquare const& square )>
                          fn );
 
+void on_surrounding(
+    SSConst const& ss, gfx::point tile,
+    base::function_ref<void( MapSquare const& square )> fn );
+
 void on_surrounding( MapMatrix const& m, gfx::point tile,
                      base::function_ref<void(
                          gfx::point, MapSquare const& square )>
                          fn );
+
+void on_surrounding(
+    MapMatrix const& m, gfx::point tile,
+    base::function_ref<void( MapSquare const& square )> fn );
 
 // NOTE: this does not include the center.
 void on_surrounding_20(
