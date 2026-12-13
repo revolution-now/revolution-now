@@ -42,23 +42,15 @@ struct TerrainGenerator {
   Result full();
 
   Result elevate();
-
   Result grow_mountains();
 
   Result init_forest_plan();
 
   Result temperature_pass();
-
-  // Left-to-right.
-  Result rainfall_pass_1();
-
-  // Right-to-left.
-  Result rainfall_pass_2();
-
+  Result rainfall_pass_1(); // Left-to-right.
+  Result rainfall_pass_2(); // Right-to-left.
   Result scatter_pass();
-
   Result forest_pass();
-
   Result arctic_tundra_pass();
 
   Result rivers_pass( RiverParameters const& params );

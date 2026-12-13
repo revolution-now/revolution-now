@@ -162,8 +162,14 @@ struct.RiverSetup {
   parameters 'RiverParameters',
 }
 
+struct.BiomeParameters {
+  temperature_noise 'NonNegativeDouble',
+  scatter_noise 'NonNegativeDouble',
+}
+
 struct.BiomesSetup {
   seed 'rng::seed',
+  parameters 'BiomeParameters',
 }
 
 struct.BonusesSetup {

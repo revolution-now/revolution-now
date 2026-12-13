@@ -96,14 +96,11 @@ struct.Weather {
   climate 'Climate',
 }
 
-struct.Biomes {
-}
-
 struct.TerrainGeneration {
   land_layout 'LandLayout',
   weather 'Weather',
   rivers 'RiverParameters',
-  biomes 'Biomes',
+  biomes 'BiomeParameters',
 }
 
 struct.DwellingGeneration {

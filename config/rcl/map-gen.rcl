@@ -371,7 +371,25 @@ terrain_generation {
   }
 
   biomes {
-    # TODO
+    # During the initial phase of biome assignment, the tempera-
+    # ture is used to assign bands of biomes by lattitude, but
+    # includes some noise so that the bands aren't rigidly hori-
+    # zontal. This allows controlling that noise. A value of 1.0
+    # matches OG behavior; a value of 0 turns off that noise, and
+    # a larger value increases the magnitude of it.
+    temperature_noise.value: 1.0
+    # As the last step in biome assignment, a pass is made called
+    # the "scatter" pass, where tiles are selected at random and
+    # their contents are adjust in a way that depends on what is
+    # already on the tile. This adds increased variability to the
+    # map. This allows controlling the number of tiles to which
+    # that scatter noise is applied. A value of 1.0 matches OG
+    # behavior; a value of 0 turns off that noise, and a larger
+    # value increases the magnitude of it. A huge value will ef-
+    # fectively remove the (regularity) effects left from pre-
+    # vious passes and will produce a total random biome distrib-
+    # ution (mostly).
+    scatter_noise.value: 1.0
   }
 }
 

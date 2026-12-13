@@ -55,8 +55,10 @@ using ::rv::iota;
 *****************************************************************/
 // These are the values of density (land mass) and scale (land
 // form) that we use for the middle tier.
-double const kDensityM = .23;
-double const kScaleM   = 12;
+double const kDensityM     = .23;
+double const kDensityDelta = .07;
+double const kScaleM       = 12;
+double const kScaleDelta   = 3;
 
 /****************************************************************
 ** Helpers.
@@ -188,26 +190,32 @@ bool TerrainGenerator::coin() const {
 }
 
 valid_or<string> TerrainGenerator::full() {
+  // Elevation.
   rand_.reseed( setup_.elevation.seed );
-  GOOD_OR_RETURN( elevate() );
-  GOOD_OR_RETURN( grow_mountains() );
+  {
+    GOOD_OR_RETURN( elevate() );
+    GOOD_OR_RETURN( grow_mountains() );
+  }
 
   GOOD_OR_RETURN( init_forest_plan() );
 
+  // Biomes.
   rand_.reseed( setup_.biomes.seed );
-  GOOD_OR_RETURN( temperature_pass() );
-  GOOD_OR_RETURN( rainfall_pass_1() );
-  GOOD_OR_RETURN( rainfall_pass_2() );
-  GOOD_OR_RETURN( scatter_pass() );
-  GOOD_OR_RETURN( forest_pass() );
+  {
+    GOOD_OR_RETURN( temperature_pass() );
+    GOOD_OR_RETURN( rainfall_pass_1() );
+    GOOD_OR_RETURN( rainfall_pass_2() );
+    GOOD_OR_RETURN( scatter_pass() );
+    GOOD_OR_RETURN( forest_pass() );
+    if( setup_.surface_generator.arctic.enabled )
+      GOOD_OR_RETURN( arctic_tundra_pass() );
+  }
 
+  // Rivers.
   if( setup_.rivers.has_value() ) {
     rand_.reseed( setup_.rivers->seed );
     GOOD_OR_RETURN( rivers_pass( setup_.rivers->parameters ) );
   }
-
-  if( setup_.surface_generator.arctic.enabled )
-    GOOD_OR_RETURN( arctic_tundra_pass() );
 
   return valid;
 }
@@ -254,8 +262,10 @@ valid_or<string> TerrainGenerator::temperature_pass() {
   on_all( [&]( point const p, MapSquare& s ) {
     if( s.surface == e_surface::water ) return;
     auto const signed_equator_dist = [&] {
-      double const equator      = sz_.h / 2.0;
-      double const noise        = scale_h() * uniform( -8, 7 );
+      double const equator = sz_.h / 2.0;
+      double const noise =
+          scale_h() * uniform( -8, 7 ) *
+          setup_.biomes.parameters.temperature_noise.value;
       double const rand_equator = equator + noise;
       return rand_equator - p.y;
     };
@@ -328,8 +338,10 @@ valid_or<string> TerrainGenerator::grow_mountains() {
       ++initial_mountains;
   } );
 
-  double const lm_step = ( density_ - kDensityM ) / .07 + 1.0;
-  double const lf_step = ( scale_ - kScaleM ) / 3.0 + 1.0;
+  double const lm_step =
+      1.0 + ( density_ - kDensityM ) / kDensityDelta;
+  double const lf_step =
+      1.0 + ( scale_ - kScaleM ) / kScaleDelta;
   double const mult =
       ( lm_step * 1.0 + lf_step * 0.5 ) * .75 *
       setup_.elevation.parameters.mountain_range_size.fraction;
@@ -535,89 +547,102 @@ void TerrainGenerator::enable_mountains( point const p ) {
 
 valid_or<string> TerrainGenerator::scatter_pass() {
   point p;
-  int const world_age = 1;
-  int const og_iters  = world_age * 800 + 800;
-  int const iters     = rounded( og_iters * scale_area() );
+  // The OG has a vestigial fifth customization parameter called
+  // "world age" that it originally inherited from Civilization
+  // but which was then removed from the game. Civilization used
+  // that parameter to control the number of scatter iterations
+  // (it's map gen algo was basically inherited by Col). When Col
+  // removed that parameter, however, they retained the scatter
+  // pass and just assumed a value of 1 for that parameter which
+  // would have corresponded to the (default) mid-tier value.
+  int constexpr kFixedWorldAge = 1;
+  int const og_iters           = 800 * ( kFixedWorldAge + 1 );
+  int const iters =
+      rounded( og_iters * scale_area() *
+               setup_.biomes.parameters.scatter_noise.value );
   CHECK_GE( iters, 0 );
   lg.debug( "iterations in biome scatter pass: {}", iters );
   for( size_t const n : iota( 0, iters ) ) {
-    if( n % 2 == 1 ) {
-      p = p.moved( rand_.pick_enum<e_cardinal_cdirection>() );
-    } else {
+    if( n % 2 == 0 ) {
       // This point can't be on the border because the next pass
       // will try to take a point next to it.
       p.x = uniform( 1, sz_.w - 2 );
       p.y = uniform( 1, sz_.h - 2 );
+    } else {
+      CHECK( p != point{} );
+      p = p.moved( rand_.pick_enum<e_cardinal_cdirection>() );
     }
     MapSquare& square = m_[p];
     Scratch& scratch  = scratch_[p];
     if( square.overlay == e_land_overlay::mountains ) {
       if( ocean( p ) ) square.overlay.reset();
-    } else if( square.overlay == e_land_overlay::hills ) {
+      continue;
+    }
+    if( square.overlay == e_land_overlay::hills ) {
       square.overlay      = e_land_overlay::mountains;
       scratch.forest_plan = e_forest_plan::populate;
-    } else {
-      int hills     = 0;
-      int mountains = 0;
-      switch( square.ground ) {
-        using enum e_biome;
-        case tundra:
-          hills     = 1;
-          mountains = 0;
-          if( coin() ) square.ground = plains;
-          break;
-        case desert:
-          hills     = 1;
-          mountains = 1;
-          if( coin() ) square.ground = prairie;
-          break;
-        case plains:
-        case prairie:
-          if( square.ground == prairie && uniform( 0, 2 ) == 0 )
-            square.ground = plains;
-          hills = mountains = 2;
-          if( coin() )
-            scratch.forest_plan =
-                e_forest_plan::populate_if_ocean_adjacent;
-          break;
-        case grassland:
-          hills     = 3;
-          mountains = 1;
-          if( coin() ) square.ground = marsh;
-          if( coin() )
-            scratch.forest_plan = e_forest_plan::populate;
-          break;
-        case savannah:
-          hills     = 3;
-          mountains = 2;
-          if( coin() ) square.ground = swamp;
-          if( coin() )
-            scratch.forest_plan = e_forest_plan::populate;
-          break;
-        case marsh:
-          hills     = 5;
-          mountains = 3;
-          if( coin() ) square.ground = grassland;
-          if( coin() )
-            scratch.forest_plan =
-                e_forest_plan::populate_if_ocean_adjacent;
-          break;
-        case swamp:
-          hills     = 5;
-          mountains = 3;
-          if( coin() ) square.ground = savannah;
-          if( coin() )
-            scratch.forest_plan =
-                e_forest_plan::populate_if_ocean_adjacent;
-          break;
-        case arctic:
-          break;
-      }
-      if( hills != 0 && uniform( 0, hills ) == 0 ) {
-        enable_hills( p );
-        if( mountains != 0 && uniform( 0, mountains ) == 0 )
-          enable_mountains( p );
-      }
+      continue;
+    }
+    int hills     = 0;
+    int mountains = 0;
+    switch( square.ground ) {
+      using enum e_biome;
+      case tundra:
+        hills     = 1;
+        mountains = 0;
+        if( coin() ) square.ground = plains;
+        break;
+      case desert:
+        hills     = 1;
+        mountains = 1;
+        if( coin() ) square.ground = prairie;
+        break;
+      case plains:
+      case prairie:
+        if( square.ground == prairie && uniform( 0, 2 ) == 0 )
+          square.ground = plains;
+        hills = mountains = 2;
+        if( coin() )
+          scratch.forest_plan =
+              e_forest_plan::populate_if_ocean_adjacent;
+        break;
+      case grassland:
+        hills     = 3;
+        mountains = 1;
+        if( coin() ) square.ground = marsh;
+        if( coin() )
+          scratch.forest_plan = e_forest_plan::populate;
+        break;
+      case savannah:
+        hills     = 3;
+        mountains = 2;
+        if( coin() ) square.ground = swamp;
+        if( coin() )
+          scratch.forest_plan = e_forest_plan::populate;
+        break;
+      case marsh:
+        hills     = 5;
+        mountains = 3;
+        if( coin() ) square.ground = grassland;
+        if( coin() )
+          scratch.forest_plan =
+              e_forest_plan::populate_if_ocean_adjacent;
+        break;
+      case swamp:
+        hills     = 5;
+        mountains = 3;
+        if( coin() ) square.ground = savannah;
+        if( coin() )
+          scratch.forest_plan =
+              e_forest_plan::populate_if_ocean_adjacent;
+        break;
+      case arctic:
+        break;
+    }
+    if( hills != 0 && uniform( 0, hills ) == 0 ) {
+      enable_hills( p );
+      if( mountains != 0 && uniform( 0, mountains ) == 0 )
+        enable_mountains( p );
     }
   }
   return valid;

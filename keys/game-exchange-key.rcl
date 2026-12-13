@@ -79,6 +79,10 @@ map.source.generate_native.setup {
 
   biomes {
     seed: X48d55a01aef7295a21b2aabd78d68347
+    parameters {
+      temperature_noise.value: 1.0
+      scatter_noise.value:     1.0
+    }
   }
 
   bonuses {

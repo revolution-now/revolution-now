@@ -222,7 +222,8 @@ ExchangeKey create_classic_game_key(
   };
 
   BiomesSetup const biomes{
-    .seed = rand.new_deterministic_seed(),
+    .seed       = rand.new_deterministic_seed(),
+    .parameters = map_conf.biomes,
   };
 
   BonusesSetup const bonuses{
