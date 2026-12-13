@@ -96,41 +96,6 @@
             "~~  ": "110",
             "~~^^": "111"
         },
-        "has_unit_1bit_type":
-        {
-            "U": "1",
-            " ": "0"
-        },
-        "has_city_1bit_type":
-        {
-            "C": "1",
-            " ": "0"
-        },
-        "suppress_1bit_type":
-        {
-            "_": "1",
-            " ": "0"
-        },
-        "road_1bit_type":
-        {
-            "=": "1",
-            " ": "0"
-        },
-        "purchased_1bit_type":
-        {
-            "*": "1",
-            " ": "0"
-        },
-        "pacific_1bit_type":
-        {
-            "~": "1",
-            " ": "0"
-        },
-        "plowed_1bit_type":
-        {
-            "#": "1",
-            " ": "0"
-        },
         "visible_to_english_1bit_type":
         {
             "E": "1",
@@ -1808,14 +1773,14 @@
                 "plowed",
                 "unused"
             ],
-            "has_unit": {"size": 1, "type": "has_unit_1bit_type"},
-            "has_city": {"size": 1, "type": "has_city_1bit_type"},
-            "suppress": {"size": 1, "type": "suppress_1bit_type", "__hint": "See supplemental info for more information."},
-            "road": {"size": 1, "type": "road_1bit_type"},
-            "purchased": {"size": 1, "type": "purchased_1bit_type"},
-            "pacific": {"size": 1, "type": "pacific_1bit_type"},
-            "plowed": {"size": 1, "type": "plowed_1bit_type"},
-            "unused": {"size": 1, "type": "suppress_1bit_type"}
+            "has_unit": {"size": 1, "type": "bit_bool"},
+            "has_city": {"size": 1, "type": "bit_bool"},
+            "suppress": {"size": 1, "type": "bit_bool", "__hint": "See supplemental info for more information."},
+            "road": {"size": 1, "type": "bit_bool"},
+            "purchased": {"size": 1, "type": "bit_bool"},
+            "pacific": {"size": 1, "type": "bit_bool"},
+            "plowed": {"size": 1, "type": "bit_bool"},
+            "unused": {"size": 1, "type": "bit_bool"}
         }
     },
     "PATH":
