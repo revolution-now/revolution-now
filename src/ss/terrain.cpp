@@ -42,13 +42,6 @@ using ::gfx::size;
 *****************************************************************/
 base::valid_or<std::string> wrapped::TerrainState::validate()
     const {
-  REFL_VALIDATE( int( pacific_ocean_endpoints.size() ) ==
-                     real_terrain.map.size().h,
-                 "the pacific_ocean_endpoints array must have "
-                 "one element for each row in the map: {} != {}",
-                 pacific_ocean_endpoints.size(),
-                 real_terrain.map.size().h );
-
   // Check that the player terrain maps are the same size as the
   // real map.
   size const real_map_size = real_terrain.map.size();
@@ -94,10 +87,6 @@ RealTerrain const& TerrainState::real_terrain() const {
 void TerrainState::modify_entire_map(
     base::function_ref<void( RealTerrain& )> mutator ) {
   mutator( o_.real_terrain );
-  // Maintain the invariant that pacific_ocean_tiles should
-  // have one element for each map row.
-  o_.pacific_ocean_endpoints.resize(
-      o_.real_terrain.map.size().h );
 }
 
 Delta TerrainState::world_size_tiles() const {
@@ -211,13 +200,6 @@ void TerrainState::testing_reset_player_terrain(
   o_.player_terrain[player].reset();
 }
 
-bool TerrainState::is_pacific_ocean( Coord coord ) const {
-  CHECK_GE( coord.y, 0 );
-  CHECK_LT( coord.y, o_.real_terrain.map.size().h );
-  // Recall that the endpoint is one-past-the-end.
-  return ( coord.x < o_.pacific_ocean_endpoints[coord.y] );
-}
-
 // Lua bindings.
 void define_usertype_for( lua::state& st,
                           lua::tag<TerrainState> ) {
@@ -252,20 +234,6 @@ void define_usertype_for( lua::state& st,
     o.modify_entire_map( [&]( RealTerrain& real_terrain ) {
       real_terrain.map = MapMatrix( size );
     } );
-  };
-
-  u["pacific_ocean_endpoint"] = [&]( U& o, int row ) {
-    LUA_CHECK( st,
-               row < int( o.pacific_ocean_endpoints().size() ),
-               "row {} is out of bounds.", row );
-    return o.pacific_ocean_endpoints()[row];
-  };
-  u["set_pacific_ocean_endpoint"] = [&]( U& o, int row,
-                                         int endpoint ) {
-    LUA_CHECK( st,
-               row < int( o.pacific_ocean_endpoints().size() ),
-               "row {} is out of bounds.", row );
-    o.pacific_ocean_endpoints()[row] = endpoint;
   };
 }
 

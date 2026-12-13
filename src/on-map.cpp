@@ -57,6 +57,9 @@ namespace rn {
 
 namespace {
 
+using ::gfx::point;
+using ::refl::enum_values;
+
 wait<> try_discover_new_world( SSConst const& ss, Player& player,
                                IAgent& agent,
                                Coord world_square ) {
@@ -90,14 +93,17 @@ wait<> try_discover_new_world( SSConst const& ss, Player& player,
 
 wait<> try_discover_pacific_ocean( SSConst const& ss,
                                    Player& player, IAgent& agent,
-                                   Coord world_square ) {
-  for( e_direction d : refl::enum_values<e_direction> ) {
-    Coord const coord = world_square.moved( d );
-    if( !ss.terrain.square_exists( coord ) ) continue;
-    if( !ss.terrain.is_pacific_ocean( coord ) ) continue;
+                                   point const tile ) {
+  using enum e_woodcut;
+  if( player.woodcuts[discovered_pacific_ocean] ) co_return;
+  for( e_direction const d : enum_values<e_direction> ) {
+    point const moved = tile.moved( d );
+    auto const square = ss.terrain.maybe_square_at( moved );
+    if( !square.has_value() ) continue;
+    if( !square->pacific ) continue;
     // We've discovered the Pacific Ocean!
-    co_await show_woodcut_if_needed(
-        player, agent, e_woodcut::discovered_pacific_ocean );
+    co_await show_woodcut_if_needed( player, agent,
+                                     discovered_pacific_ocean );
     lg.info( "the pacific ocean been discovered." );
     break;
   }

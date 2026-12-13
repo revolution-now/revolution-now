@@ -91,5 +91,8 @@ struct.MapSquare {
   # of reward or making the natives unhappy.
   lost_city_rumor 'bool',
 
+  # Is this a pacific ocean tile.
+  pacific 'bool',
+
   _features { equality, validation }
 }

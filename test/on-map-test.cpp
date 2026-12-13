@@ -223,11 +223,12 @@ TEST_CASE( "[on-map] interactive: meets natives" ) {
 TEST_CASE( "[on-map] interactive: discovers pacific ocean" ) {
   World W;
   W.create_default_map();
-  Player& player                           = W.default_player();
-  player.new_world_name                    = "";
-  W.terrain().pacific_ocean_endpoints()[0] = 1;
-  W.terrain().pacific_ocean_endpoints()[1] = 2;
-  W.terrain().pacific_ocean_endpoints()[2] = 1;
+  Player& player                         = W.default_player();
+  player.new_world_name                  = "";
+  W.square( { .x = 0, .y = 0 } ).pacific = true;
+  W.square( { .x = 0, .y = 1 } ).pacific = true;
+  W.square( { .x = 1, .y = 1 } ).pacific = true;
+  W.square( { .x = 0, .y = 2 } ).pacific = true;
   UnitId const unit_id =
       W.add_unit_on_map( e_unit_type::treasure,
                          { .x = 2, .y = 4 } )
@@ -252,7 +253,7 @@ TEST_CASE( "[on-map] interactive: discovers pacific ocean" ) {
       true );
 
   // Make sure it doesn't happen again.
-  REQUIRE( W.terrain().is_pacific_ocean( { .x = 0, .y = 2 } ) );
+  REQUIRE( W.square( { .x = 0, .y = 2 } ).pacific );
   w = TestingOnlyUnitOnMapMover::to_map_interactive(
       W.ss(), W.ts(), W.rand(), unit_id, { .x = 0, .y = 3 } );
   REQUIRE( !w.exception() );

@@ -125,6 +125,12 @@ TEST_CASE( "[ss/map-square] validate" ) {
           f().error(),
           Contains( "cannot have Sea Lane on land tiles." ) );
     }
+    SECTION( "pacific" ) {
+      o.pacific = true;
+      REQUIRE_THAT(
+          f().error(),
+          Contains( "cannot have Pacific on land tiles." ) );
+    }
     SECTION( "ground fish resource" ) {
       o.ground_resource = fish;
       REQUIRE_THAT( f().error(),

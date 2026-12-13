@@ -177,6 +177,15 @@ lua_expect<unsigned int> lua_get( cthread L, int idx,
   return static_cast<unsigned int>( i.get() );
 }
 
+lua_expect<int16_t> lua_get( cthread L, int idx, tag<int16_t> ) {
+  UNWRAP_RETURN( i, c_api( L ).get<integer>( idx ) );
+  if( i.get() < numeric_limits<int16_t>::min() )
+    return unexpected{};
+  if( i.get() > numeric_limits<int16_t>::max() )
+    return unexpected{};
+  return static_cast<int16_t>( i.get() );
+}
+
 lua_expect<uinteger> lua_get( cthread L, int idx,
                               tag<uinteger> ) {
   UNWRAP_RETURN( i, c_api( L ).get<integer>( idx ) );

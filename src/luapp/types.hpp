@@ -162,6 +162,7 @@ lua_expect<unsigned long> lua_get( cthread L, int idx,
                                    tag<unsigned long> );
 lua_expect<unsigned int> lua_get( cthread L, int idx,
                                   tag<unsigned int> );
+lua_expect<int16_t> lua_get( cthread L, int idx, tag<int16_t> );
 lua_expect<int64_t> lua_get( cthread L, int idx, tag<int64_t> );
 lua_expect<double> lua_get( cthread L, int idx, tag<double> );
 lua_expect<void*> lua_get( cthread L, int idx, tag<void*> );

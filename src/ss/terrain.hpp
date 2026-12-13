@@ -88,21 +88,6 @@ struct TerrainState {
   // Throws if coord is not on map.
   bool is_land( Coord coord ) const;
 
-  std::vector<int> const& pacific_ocean_endpoints() const {
-    return o_.pacific_ocean_endpoints;
-  }
-
-  // This one is OK to call from normal game code since it
-  // doesn't require any redrawing of the map, since pacific
-  // ocean tiles aren't rendered specially. That said, normal
-  // game code should never really need to change pacific ocean
-  // states of the map.
-  std::vector<int>& pacific_ocean_endpoints() {
-    return o_.pacific_ocean_endpoints;
-  }
-
-  bool is_pacific_ocean( Coord coord ) const;
-
   // These below should not be called directly; they should only
   // be called by the MapUpdater classes, which is what you
   // should be using whenever you modify terrain in order to en-

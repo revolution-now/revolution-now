@@ -67,6 +67,14 @@ static_assert( GettableViaAdl<unsigned int> );
 static_assert( !GettableViaTraits<unsigned int> );
 static_assert( !HasTraitsNvalues<unsigned int> );
 
+static_assert( Pushable<int16_t> );
+static_assert( PushableViaAdl<int16_t> );
+static_assert( !PushableViaTraits<int16_t> );
+static_assert( Gettable<int16_t> );
+static_assert( GettableViaAdl<int16_t> );
+static_assert( !GettableViaTraits<int16_t> );
+static_assert( !HasTraitsNvalues<int16_t> );
+
 static_assert( Pushable<char[6]> );
 static_assert( PushableViaAdl<char[6]> );
 static_assert( !PushableViaTraits<char[6]> );
@@ -209,6 +217,12 @@ LUA_TEST_CASE( "[types] push" ) {
   REQUIRE( C.get<int>( -1 ) == 5 );
   C.pop();
 
+  push( L, int16_t{ 5 } );
+  REQUIRE( C.type_of( -1 ) == type::number );
+  REQUIRE( C.isinteger( -1 ) );
+  REQUIRE( C.get<int>( -1 ) == 5 );
+  C.pop();
+
   push( L, 5u );
   REQUIRE( C.type_of( -1 ) == type::number );
   REQUIRE( C.isinteger( -1 ) );
@@ -252,6 +266,7 @@ LUA_TEST_CASE( "[types] get" ) {
   REQUIRE( get<uint64_t>( L, -1 ) == unexpected{} );
   REQUIRE( get<unsigned long>( L, -1 ) == unexpected{} );
   REQUIRE( get<unsigned int>( L, -1 ) == unexpected{} );
+  REQUIRE( get<int16_t>( L, -1 ) == unexpected{} );
   REQUIRE( get<integer>( L, -1 ) == unexpected{} );
   REQUIRE( get<uinteger>( L, -1 ) == unexpected{} );
   REQUIRE( get<double>( L, -1 ) == unexpected{} );
@@ -269,6 +284,7 @@ LUA_TEST_CASE( "[types] get" ) {
   REQUIRE( get<uint64_t>( L, -1 ) == 5u );
   REQUIRE( get<unsigned long>( L, -1 ) == 5u );
   REQUIRE( get<unsigned int>( L, -1 ) == 5u );
+  REQUIRE( get<int16_t>( L, -1 ) == 5 );
   REQUIRE( get<integer>( L, -1 ) == 5 );
   REQUIRE( get<uinteger>( L, -1 ) == 5u );
   REQUIRE( get<double>( L, -1 ) == 5.0 );
@@ -286,6 +302,7 @@ LUA_TEST_CASE( "[types] get" ) {
   REQUIRE( get<uint64_t>( L, -1 ) == unexpected{} );
   REQUIRE( get<unsigned long>( L, -1 ) == unexpected{} );
   REQUIRE( get<unsigned int>( L, -1 ) == unexpected{} );
+  REQUIRE( get<int16_t>( L, -1 ) == -5 );
   REQUIRE( get<integer>( L, -1 ) == -5 );
   REQUIRE( get<uinteger>( L, -1 ) == unexpected{} );
   REQUIRE( get<double>( L, -1 ) == -5.0 );
@@ -303,6 +320,7 @@ LUA_TEST_CASE( "[types] get" ) {
   REQUIRE( get<uint64_t>( L, -1 ) == 5u );
   REQUIRE( get<unsigned long>( L, -1 ) == 5u );
   REQUIRE( get<unsigned int>( L, -1 ) == 5u );
+  REQUIRE( get<int16_t>( L, -1 ) == 5 );
   REQUIRE( get<integer>( L, -1 ) == 5 );
   REQUIRE( get<uinteger>( L, -1 ) == 5u );
   REQUIRE( get<double>( L, -1 ) == 5.0 );
@@ -320,6 +338,7 @@ LUA_TEST_CASE( "[types] get" ) {
   REQUIRE( get<uint64_t>( L, -1 ) == unexpected{} );
   REQUIRE( get<unsigned long>( L, -1 ) == unexpected{} );
   REQUIRE( get<unsigned int>( L, -1 ) == unexpected{} );
+  REQUIRE( get<int16_t>( L, -1 ) == unexpected{} );
   REQUIRE( get<integer>( L, -1 ) == unexpected{} );
   REQUIRE( get<uinteger>( L, -1 ) == unexpected{} );
   REQUIRE( get<double>( L, -1 ) == 5.5 );
@@ -337,6 +356,7 @@ LUA_TEST_CASE( "[types] get" ) {
   REQUIRE( get<uint64_t>( L, -1 ) == unexpected{} );
   REQUIRE( get<unsigned long>( L, -1 ) == unexpected{} );
   REQUIRE( get<unsigned int>( L, -1 ) == unexpected{} );
+  REQUIRE( get<int16_t>( L, -1 ) == unexpected{} );
   REQUIRE( get<integer>( L, -1 ) == unexpected{} );
   REQUIRE( get<uinteger>( L, -1 ) == unexpected{} );
   REQUIRE( get<double>( L, -1 ) == unexpected{} );
@@ -354,6 +374,7 @@ LUA_TEST_CASE( "[types] get" ) {
   REQUIRE( get<uint64_t>( L, -1 ) == unexpected{} );
   REQUIRE( get<unsigned long>( L, -1 ) == unexpected{} );
   REQUIRE( get<unsigned int>( L, -1 ) == unexpected{} );
+  REQUIRE( get<int16_t>( L, -1 ) == unexpected{} );
   REQUIRE( get<integer>( L, -1 ) == unexpected{} );
   REQUIRE( get<uinteger>( L, -1 ) == unexpected{} );
   REQUIRE( get<double>( L, -1 ) == unexpected{} );
@@ -373,6 +394,7 @@ LUA_TEST_CASE( "[types] get" ) {
   REQUIRE( get<uint64_t>( L, -1 ) == unexpected{} );
   REQUIRE( get<unsigned long>( L, -1 ) == unexpected{} );
   REQUIRE( get<unsigned int>( L, -1 ) == unexpected{} );
+  REQUIRE( get<int16_t>( L, -1 ) == unexpected{} );
   REQUIRE( get<integer>( L, -1 ) == unexpected{} );
   REQUIRE( get<uinteger>( L, -1 ) == unexpected{} );
   REQUIRE( get<double>( L, -1 ) == unexpected{} );
@@ -430,6 +452,19 @@ LUA_TEST_CASE( "[types] equality" ) {
     REQUIRE( nil != (unsigned int)0 );
     REQUIRE( 1u != nil );
     REQUIRE( (unsigned int)0 != nil );
+    uinteger i1 = 1u;
+    uinteger i2 = 0u;
+    REQUIRE( nil != i1 );
+    REQUIRE( nil != i2 );
+    REQUIRE( i1 != nil );
+    REQUIRE( i2 != nil );
+  }
+
+  SECTION( "nil with int16_t" ) {
+    REQUIRE( nil != 1u );
+    REQUIRE( nil != (int16_t)0 );
+    REQUIRE( 1u != nil );
+    REQUIRE( (int16_t)0 != nil );
     uinteger i1 = 1u;
     uinteger i2 = 0u;
     REQUIRE( nil != i1 );

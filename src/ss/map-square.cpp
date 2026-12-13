@@ -64,6 +64,9 @@ valid_or<string> MapSquare::validate() const {
     REFL_VALIDATE( !sea_lane,
                    "cannot have Sea Lane on land tiles." );
 
+    REFL_VALIDATE( !pacific,
+                   "cannot have Pacific on land tiles." );
+
     REFL_VALIDATE(
         ground_resource != e_natural_resource::fish,
         "prime fishing resource not allowed on land tiles." );
