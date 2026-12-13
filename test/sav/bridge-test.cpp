@@ -730,6 +730,15 @@ TEST_CASE( "[sav/bridge] OG to NG [MapFile]" ) {
     return classic.tile[idx];
   };
 
+  auto mask_at = [&]( rn::Coord coord ) -> decltype( auto ) {
+    coord.x += 1;
+    coord.y += 1;
+    int const width = 5 + 2;
+    int const idx   = coord.x + ( coord.y * width );
+    BASE_CHECK( idx < int( classic.tile.size() ) );
+    return classic.mask[idx];
+  };
+
   classic_at( { .x = 0, .y = 0 } ) = T{ .tile = t5t::ttt };
   classic_at( { .x = 1, .y = 0 } ) = T{ .tile = t5t::tnt };
   classic_at( { .x = 2, .y = 0 } ) = T{ .tile = t5t::tu };
@@ -756,6 +765,9 @@ TEST_CASE( "[sav/bridge] OG to NG [MapFile]" ) {
       T{ .tile = t5t::arc, .hill_river = hr3::cc };
   classic_at( { .x = 3, .y = 3 } ) = T{ .tile = t5t::swf };
   classic_at( { .x = 4, .y = 3 } ) = T{ .tile = t5t::mrw };
+  classic_at( { .x = 0, .y = 4 } ) = T{ .tile = t5t::ttt };
+
+  mask_at( { .x = 0, .y = 4 } ).pacific = true;
 
   REQUIRE( convert_map_to_ng( classic, modern ) == valid );
 
@@ -837,8 +849,8 @@ TEST_CASE( "[sav/bridge] OG to NG [MapFile]" ) {
                  .ground  = rn::e_biome::marsh,
                  .overlay = rn::e_land_overlay::forest };
   REQUIRE( map[{ .x = 4, .y = 3 }] == expected );
-  expected = MS{ .surface = rn::e_surface::land,
-                 .ground  = rn::e_biome::tundra };
+  expected =
+      MS{ .surface = rn::e_surface::water, .pacific = true };
   REQUIRE( map[{ .x = 0, .y = 4 }] == expected );
   expected = MS{ .surface = rn::e_surface::land,
                  .ground  = rn::e_biome::tundra };
@@ -967,8 +979,11 @@ TEST_CASE( "[sav/bridge] NG to OG [MapFile]" ) {
       MS{ .surface = rn::e_surface::land,
           .ground  = rn::e_biome::grassland,
           .overlay = rn::e_land_overlay::hills };
+  modern_at( { .x = 3, .y = 4 } ) =
+      MS{ .surface = rn::e_surface::water, .pacific = true };
 
   sav::TILE expected;
+  sav::MASK mexpected;
   sav::MapFile classic;
 
   REQUIRE( convert_map_to_og( modern, classic ) == valid );
@@ -978,6 +993,8 @@ TEST_CASE( "[sav/bridge] NG to OG [MapFile]" ) {
 
   auto const& tile = classic.tile;
   REQUIRE( tile.size() == ( 5 + 2 ) * ( 6 + 2 ) );
+  auto const& mask = classic.mask;
+  REQUIRE( mask.size() == tile.size() );
 
   expected = sav::TILE{ .tile = t5t::ttt };
   REQUIRE( tile[0 + ( 0 * 7 )] == expected );
@@ -1099,6 +1116,11 @@ TEST_CASE( "[sav/bridge] NG to OG [MapFile]" ) {
   REQUIRE( tile[5 + ( 7 * 7 )] == expected );
   expected = sav::TILE{ .tile = t5t::ttt };
   REQUIRE( tile[6 + ( 7 * 7 )] == expected );
+
+  // MASK
+
+  mexpected = sav::MASK{ .pacific = true };
+  REQUIRE( mask[4 + ( 5 * 7 )] == mexpected );
 }
 
 TEST_CASE( "[sav/bridge] focused tests" ) {
