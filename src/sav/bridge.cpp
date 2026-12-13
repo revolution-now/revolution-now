@@ -48,6 +48,7 @@ using ::base::nothing;
 using ::base::ScopedTimer;
 using ::base::valid;
 using ::base::valid_or;
+using ::gfx::point;
 using ::refl::enum_values;
 
 using ColonyIdToOg =
@@ -358,9 +359,10 @@ maybe<rn::e_nation> find_human_player_og(
 /****************************************************************
 ** Terrain.
 *****************************************************************/
-expect<rn::MapSquare, string> map_square_from_tile(
-    sav::TILE tile ) {
+expect<rn::MapSquare, string> map_square_from_og(
+    sav::TILE const tile, sav::MASK const mask ) {
   rn::MapSquare res;
+  res.pacific = mask.pacific;
   switch( tile.tile ) {
     case sav::terrain_5bit_type::tu:
       res.surface = rn::e_surface::land;
@@ -610,10 +612,38 @@ expect<sav::TILE, string> tile_from_map_square(
   return res;
 }
 
+expect<sav::MASK, string> mask_from_map_square(
+    point const /*p_ng*/, rn::MapSquare const& square,
+    int const placement_seed ) {
+  sav::MASK res = {};
+  res.pacific   = square.pacific;
+  res.plowed    = square.irrigation;
+  res.road      = square.road;
+  // TODO: need to set the res.suppress bit properly here. Basi-
+  // cally it means "if there would have been a resource here but
+  // there isn't, or if a silver resource is depleted, then it is
+  // true". So that means that we need to call into the resource
+  // placement algo when we have it. We can also check here (for
+  // correctness) that there isn't a resource on the NG square
+  // when it wouldn't have been computed on the OG square, and
+  // fail otherwise.
+  //
+  // NOTE: if the placement_seed is zero then there are no re-
+  // sources or LCRs (OG behavior).
+  //
+  if( placement_seed != 0 ) {
+    // TODO
+    res.suppress = false;
+  }
+  return res;
+}
+
 ConvResult tiles_to_map_squares( int og_map_size_x,
                                  int og_map_size_y,
                                  vector<sav::TILE> const& tiles,
+                                 vector<sav::MASK> const& masks,
                                  rn::RealTerrain& out ) {
+  CHECK_EQ( tiles.size(), masks.size() );
   int const rn_map_size_x  = og_map_size_x - 2;
   int const rn_map_size_y  = og_map_size_y - 2;
   int const total_og_tiles = og_map_size_x * og_map_size_y;
@@ -630,7 +660,8 @@ ConvResult tiles_to_map_squares( int og_map_size_x,
     for( int x = 1; x < og_map_size_x - 1; ++x ) {
       int const og_offset   = ( y * og_map_size_x ) + x;
       sav::TILE const& tile = tiles[og_offset];
-      UNWRAP_RETURN( square, map_square_from_tile( tile ) );
+      sav::MASK const& mask = masks[og_offset];
+      UNWRAP_RETURN( square, map_square_from_og( tile, mask ) );
       squares.push_back( square );
     }
   }
@@ -674,18 +705,38 @@ ConvResult map_squares_to_tiles( rn::RealTerrain const& in,
   return valid;
 }
 
-ConvResult populate_pacific_ocean_endpoints(
-    sav::ColonySAV const& in, rn::wrapped::TerrainState& out ) {
-  int const ng_map_height = out.real_terrain.map.size().h;
-  int const og_map_height = in.header.map_size_y - 2;
-  if( og_map_height != ng_map_height )
-    return format( "inconsistent map heights: {} != {}",
-                   og_map_height, ng_map_height );
+ConvResult map_squares_to_masks( rn::RealTerrain const& in,
+                                 int const placement_seed,
+                                 uint16_t const og_map_size_x,
+                                 uint16_t const og_map_size_y,
+                                 vector<sav::MASK>& masks ) {
+  CHECK_GT( og_map_size_x, 0 );
+  CHECK_GT( og_map_size_y, 0 );
+  int const total_og_tiles = og_map_size_x * og_map_size_y;
 
-  out.pacific_ocean_endpoints.resize( ng_map_height );
-
-  // TODO: populate pacific ocean endpoints.
-
+  auto const& map = in.map;
+  masks.clear();
+  masks.reserve( total_og_tiles );
+  static sav::MASK kDefault;
+  for( int y = 0; y < og_map_size_y; ++y ) {
+    for( int x = 0; x < og_map_size_x; ++x ) {
+      if( x == 0 || x == og_map_size_x - 1 || y == 0 ||
+          y == og_map_size_y - 1 ) {
+        masks.push_back( kDefault );
+        continue;
+      }
+      CHECK_GT( x, 0 );
+      CHECK_GT( y, 0 );
+      CHECK_LT( x, og_map_size_x - 1 );
+      CHECK_LT( y, og_map_size_y - 1 );
+      rn::Coord p_ng{ .x = x - 1, .y = y - 1 };
+      rn::MapSquare const& square = map[p_ng];
+      UNWRAP_RETURN( mask, mask_from_map_square(
+                               p_ng, square, placement_seed ) );
+      masks.push_back( mask );
+    }
+  }
+  CHECK_EQ( int( masks.size() ), total_og_tiles );
   return valid;
 }
 
@@ -1276,11 +1327,10 @@ ConvResult convert_to_ng( sav::ColonySAV const& in,
   rn::wrapped::TerrainState terrain_o;
   GOOD_OR_RETURN( tiles_to_map_squares(
       in.header.map_size_x, in.header.map_size_y, in.tile,
-      terrain_o.real_terrain ) );
-  GOOD_OR_RETURN(
-      populate_pacific_ocean_endpoints( in, terrain_o ) );
+      in.mask, terrain_o.real_terrain ) );
   GOOD_OR_RETURN( populate_player_terrain(
       in, as_const( out.players ), terrain_o ) );
+  terrain_o.placement_seed = in.prime_resource_seed;
   out.zzz_terrain = rn::TerrainState( std::move( terrain_o ) );
 
   // Colonies.
@@ -1341,6 +1391,10 @@ ConvResult convert_to_og( rn::RootState const& in,
   GOOD_OR_RETURN( map_squares_to_tiles(
       in.zzz_terrain.refl().real_terrain, out.header.map_size_x,
       out.header.map_size_y, out.tile ) );
+  GOOD_OR_RETURN( map_squares_to_masks(
+      in.zzz_terrain.refl().real_terrain,
+      in.zzz_terrain.placement_seed(), out.header.map_size_x,
+      out.header.map_size_y, out.mask ) );
 
   // Colonies.
   map<ColonyId, int /*og colony idx*/> colony_id_map;
@@ -1356,6 +1410,8 @@ ConvResult convert_to_og( rn::RootState const& in,
     return ng_colony_id - 1;
 #endif
   };
+
+  out.prime_resource_seed = in.zzz_terrain.placement_seed();
 
   // Trade Routes.
   // TODO: sanitize the trade routes here first, since there is
@@ -1390,7 +1446,7 @@ ConvResult convert_map_to_ng( sav::MapFile const& in,
                               rn::RealTerrain& out ) {
   ScopedTimer timer( "convert map from OG to RN" );
   GOOD_OR_RETURN( tiles_to_map_squares(
-      in.map_size_x, in.map_size_y, in.tile, out ) );
+      in.map_size_x, in.map_size_y, in.tile, in.mask, out ) );
   return valid;
 }
 
@@ -1399,20 +1455,17 @@ ConvResult convert_map_to_og( rn::RealTerrain const& in,
   ScopedTimer timer( "convert map from RN to OG" );
   GOOD_OR_RETURN( map_squares_to_tiles(
       in, out.map_size_x, out.map_size_y, out.tile ) );
+  // Ignore resources/LCRs.
+  int const placement_seed = 0;
+  GOOD_OR_RETURN(
+      map_squares_to_masks( in, placement_seed, out.map_size_x,
+                            out.map_size_y, out.mask ) );
 
   // These are some magic numbers required by the OG, not sure
   // what they mean. Without this the map doesn't seem to load
   // either in the map editor or in the game.
   out.unknown.a[0] = 0x04;
   out.unknown.a[1] = 0x00;
-
-  // TODO: need to convert the MASK, which includes pacific ocean
-  // tiles.
-  {
-    out.mask.resize( out.tile.size() );
-    static sav::MASK const kEmpty{};
-    fill( out.mask.begin(), out.mask.end(), kEmpty );
-  }
 
   // This only populates the region IDs, but that is fine for a
   // pure map conversion.
