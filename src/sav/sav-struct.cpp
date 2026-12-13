@@ -458,78 +458,6 @@ cdr::result<goods_type> from_canonical(
 }
 
 /****************************************************************
-** has_city_1bit_type
-*****************************************************************/
-void to_str( has_city_1bit_type const& o, std::string& out, base::tag<has_city_1bit_type> ) {
-  switch( o ) {
-    case has_city_1bit_type::empty: out += " "; return;
-    case has_city_1bit_type::c: out += "C"; return;
-  }
-  out += "<unrecognized>";
-}
-
-cdr::value to_canonical( cdr::converter&,
-                         has_city_1bit_type const& o,
-                         cdr::tag_t<has_city_1bit_type> ) {
-  switch( o ) {
-    case has_city_1bit_type::empty: return " ";
-    case has_city_1bit_type::c: return "C";
-  }
-  return cdr::null;
-}
-
-cdr::result<has_city_1bit_type> from_canonical(
-                         cdr::converter& conv,
-                         cdr::value const& v,
-                         cdr::tag_t<has_city_1bit_type> ) {
-  UNWRAP_RETURN( str, conv.ensure_type<std::string>( v ) );
-  static std::map<std::string, has_city_1bit_type> const m{
-    { " ", has_city_1bit_type::empty },
-    { "C", has_city_1bit_type::c },
-  };
-  if( auto it = m.find( str ); it != m.end() )
-    return it->second;
-  else
-    return BAD_ENUM_STR_VALUE( "has_city_1bit_type", str );
-}
-
-/****************************************************************
-** has_unit_1bit_type
-*****************************************************************/
-void to_str( has_unit_1bit_type const& o, std::string& out, base::tag<has_unit_1bit_type> ) {
-  switch( o ) {
-    case has_unit_1bit_type::empty: out += " "; return;
-    case has_unit_1bit_type::u: out += "U"; return;
-  }
-  out += "<unrecognized>";
-}
-
-cdr::value to_canonical( cdr::converter&,
-                         has_unit_1bit_type const& o,
-                         cdr::tag_t<has_unit_1bit_type> ) {
-  switch( o ) {
-    case has_unit_1bit_type::empty: return " ";
-    case has_unit_1bit_type::u: return "U";
-  }
-  return cdr::null;
-}
-
-cdr::result<has_unit_1bit_type> from_canonical(
-                         cdr::converter& conv,
-                         cdr::value const& v,
-                         cdr::tag_t<has_unit_1bit_type> ) {
-  UNWRAP_RETURN( str, conv.ensure_type<std::string>( v ) );
-  static std::map<std::string, has_unit_1bit_type> const m{
-    { " ", has_unit_1bit_type::empty },
-    { "U", has_unit_1bit_type::u },
-  };
-  if( auto it = m.find( str ); it != m.end() )
-    return it->second;
-  else
-    return BAD_ENUM_STR_VALUE( "has_unit_1bit_type", str );
-}
-
-/****************************************************************
 ** hills_river_3bit_type
 *****************************************************************/
 void to_str( hills_river_3bit_type const& o, std::string& out, base::tag<hills_river_3bit_type> ) {
@@ -1097,78 +1025,6 @@ cdr::result<orders_type> from_canonical(
 }
 
 /****************************************************************
-** pacific_1bit_type
-*****************************************************************/
-void to_str( pacific_1bit_type const& o, std::string& out, base::tag<pacific_1bit_type> ) {
-  switch( o ) {
-    case pacific_1bit_type::empty: out += " "; return;
-    case pacific_1bit_type::t: out += "~"; return;
-  }
-  out += "<unrecognized>";
-}
-
-cdr::value to_canonical( cdr::converter&,
-                         pacific_1bit_type const& o,
-                         cdr::tag_t<pacific_1bit_type> ) {
-  switch( o ) {
-    case pacific_1bit_type::empty: return " ";
-    case pacific_1bit_type::t: return "~";
-  }
-  return cdr::null;
-}
-
-cdr::result<pacific_1bit_type> from_canonical(
-                         cdr::converter& conv,
-                         cdr::value const& v,
-                         cdr::tag_t<pacific_1bit_type> ) {
-  UNWRAP_RETURN( str, conv.ensure_type<std::string>( v ) );
-  static std::map<std::string, pacific_1bit_type> const m{
-    { " ", pacific_1bit_type::empty },
-    { "~", pacific_1bit_type::t },
-  };
-  if( auto it = m.find( str ); it != m.end() )
-    return it->second;
-  else
-    return BAD_ENUM_STR_VALUE( "pacific_1bit_type", str );
-}
-
-/****************************************************************
-** plowed_1bit_type
-*****************************************************************/
-void to_str( plowed_1bit_type const& o, std::string& out, base::tag<plowed_1bit_type> ) {
-  switch( o ) {
-    case plowed_1bit_type::empty: out += " "; return;
-    case plowed_1bit_type::h: out += "#"; return;
-  }
-  out += "<unrecognized>";
-}
-
-cdr::value to_canonical( cdr::converter&,
-                         plowed_1bit_type const& o,
-                         cdr::tag_t<plowed_1bit_type> ) {
-  switch( o ) {
-    case plowed_1bit_type::empty: return " ";
-    case plowed_1bit_type::h: return "#";
-  }
-  return cdr::null;
-}
-
-cdr::result<plowed_1bit_type> from_canonical(
-                         cdr::converter& conv,
-                         cdr::value const& v,
-                         cdr::tag_t<plowed_1bit_type> ) {
-  UNWRAP_RETURN( str, conv.ensure_type<std::string>( v ) );
-  static std::map<std::string, plowed_1bit_type> const m{
-    { " ", plowed_1bit_type::empty },
-    { "#", plowed_1bit_type::h },
-  };
-  if( auto it = m.find( str ); it != m.end() )
-    return it->second;
-  else
-    return BAD_ENUM_STR_VALUE( "plowed_1bit_type", str );
-}
-
-/****************************************************************
 ** profession_type
 *****************************************************************/
 void to_str( profession_type const& o, std::string& out, base::tag<profession_type> ) {
@@ -1283,42 +1139,6 @@ cdr::result<profession_type> from_canonical(
     return it->second;
   else
     return BAD_ENUM_STR_VALUE( "profession_type", str );
-}
-
-/****************************************************************
-** purchased_1bit_type
-*****************************************************************/
-void to_str( purchased_1bit_type const& o, std::string& out, base::tag<purchased_1bit_type> ) {
-  switch( o ) {
-    case purchased_1bit_type::empty: out += " "; return;
-    case purchased_1bit_type::a: out += "*"; return;
-  }
-  out += "<unrecognized>";
-}
-
-cdr::value to_canonical( cdr::converter&,
-                         purchased_1bit_type const& o,
-                         cdr::tag_t<purchased_1bit_type> ) {
-  switch( o ) {
-    case purchased_1bit_type::empty: return " ";
-    case purchased_1bit_type::a: return "*";
-  }
-  return cdr::null;
-}
-
-cdr::result<purchased_1bit_type> from_canonical(
-                         cdr::converter& conv,
-                         cdr::value const& v,
-                         cdr::tag_t<purchased_1bit_type> ) {
-  UNWRAP_RETURN( str, conv.ensure_type<std::string>( v ) );
-  static std::map<std::string, purchased_1bit_type> const m{
-    { " ", purchased_1bit_type::empty },
-    { "*", purchased_1bit_type::a },
-  };
-  if( auto it = m.find( str ); it != m.end() )
-    return it->second;
-  else
-    return BAD_ENUM_STR_VALUE( "purchased_1bit_type", str );
 }
 
 /****************************************************************
@@ -1442,42 +1262,6 @@ cdr::result<relation_3bit_type> from_canonical(
 }
 
 /****************************************************************
-** road_1bit_type
-*****************************************************************/
-void to_str( road_1bit_type const& o, std::string& out, base::tag<road_1bit_type> ) {
-  switch( o ) {
-    case road_1bit_type::empty: out += " "; return;
-    case road_1bit_type::e: out += "="; return;
-  }
-  out += "<unrecognized>";
-}
-
-cdr::value to_canonical( cdr::converter&,
-                         road_1bit_type const& o,
-                         cdr::tag_t<road_1bit_type> ) {
-  switch( o ) {
-    case road_1bit_type::empty: return " ";
-    case road_1bit_type::e: return "=";
-  }
-  return cdr::null;
-}
-
-cdr::result<road_1bit_type> from_canonical(
-                         cdr::converter& conv,
-                         cdr::value const& v,
-                         cdr::tag_t<road_1bit_type> ) {
-  UNWRAP_RETURN( str, conv.ensure_type<std::string>( v ) );
-  static std::map<std::string, road_1bit_type> const m{
-    { " ", road_1bit_type::empty },
-    { "=", road_1bit_type::e },
-  };
-  if( auto it = m.find( str ); it != m.end() )
-    return it->second;
-  else
-    return BAD_ENUM_STR_VALUE( "road_1bit_type", str );
-}
-
-/****************************************************************
 ** season_type
 *****************************************************************/
 void to_str( season_type const& o, std::string& out, base::tag<season_type> ) {
@@ -1511,42 +1295,6 @@ cdr::result<season_type> from_canonical(
     return it->second;
   else
     return BAD_ENUM_STR_VALUE( "season_type", str );
-}
-
-/****************************************************************
-** suppress_1bit_type
-*****************************************************************/
-void to_str( suppress_1bit_type const& o, std::string& out, base::tag<suppress_1bit_type> ) {
-  switch( o ) {
-    case suppress_1bit_type::empty: out += " "; return;
-    case suppress_1bit_type::_: out += "_"; return;
-  }
-  out += "<unrecognized>";
-}
-
-cdr::value to_canonical( cdr::converter&,
-                         suppress_1bit_type const& o,
-                         cdr::tag_t<suppress_1bit_type> ) {
-  switch( o ) {
-    case suppress_1bit_type::empty: return " ";
-    case suppress_1bit_type::_: return "_";
-  }
-  return cdr::null;
-}
-
-cdr::result<suppress_1bit_type> from_canonical(
-                         cdr::converter& conv,
-                         cdr::value const& v,
-                         cdr::tag_t<suppress_1bit_type> ) {
-  UNWRAP_RETURN( str, conv.ensure_type<std::string>( v ) );
-  static std::map<std::string, suppress_1bit_type> const m{
-    { " ", suppress_1bit_type::empty },
-    { "_", suppress_1bit_type::_ },
-  };
-  if( auto it = m.find( str ); it != m.end() )
-    return it->second;
-  else
-    return BAD_ENUM_STR_VALUE( "suppress_1bit_type", str );
 }
 
 /****************************************************************
@@ -4199,27 +3947,27 @@ void to_str( MASK const& o, std::string& out, base::tag<MASK> ) {
 bool read_binary( base::IBinaryIO& b, MASK& o ) {
   uint8_t bits = 0;
   if( !b.read_bytes<1>( bits ) ) return false;
-  o.has_unit = static_cast<has_unit_1bit_type>( bits & 0b1 ); bits >>= 1;
-  o.has_city = static_cast<has_city_1bit_type>( bits & 0b1 ); bits >>= 1;
-  o.suppress = static_cast<suppress_1bit_type>( bits & 0b1 ); bits >>= 1;
-  o.road = static_cast<road_1bit_type>( bits & 0b1 ); bits >>= 1;
-  o.purchased = static_cast<purchased_1bit_type>( bits & 0b1 ); bits >>= 1;
-  o.pacific = static_cast<pacific_1bit_type>( bits & 0b1 ); bits >>= 1;
-  o.plowed = static_cast<plowed_1bit_type>( bits & 0b1 ); bits >>= 1;
-  o.unused = static_cast<suppress_1bit_type>( bits & 0b1 ); bits >>= 1;
+  o.has_unit = (bits & 0b1); bits >>= 1;
+  o.has_city = (bits & 0b1); bits >>= 1;
+  o.suppress = (bits & 0b1); bits >>= 1;
+  o.road = (bits & 0b1); bits >>= 1;
+  o.purchased = (bits & 0b1); bits >>= 1;
+  o.pacific = (bits & 0b1); bits >>= 1;
+  o.plowed = (bits & 0b1); bits >>= 1;
+  o.unused = (bits & 0b1); bits >>= 1;
   return true;
 }
 
 bool write_binary( base::IBinaryIO& b, MASK const& o ) {
   uint8_t bits = 0;
-  bits |= (static_cast<uint8_t>( o.unused ) & 0b1); bits <<= 1;
-  bits |= (static_cast<uint8_t>( o.plowed ) & 0b1); bits <<= 1;
-  bits |= (static_cast<uint8_t>( o.pacific ) & 0b1); bits <<= 1;
-  bits |= (static_cast<uint8_t>( o.purchased ) & 0b1); bits <<= 1;
-  bits |= (static_cast<uint8_t>( o.road ) & 0b1); bits <<= 1;
-  bits |= (static_cast<uint8_t>( o.suppress ) & 0b1); bits <<= 1;
-  bits |= (static_cast<uint8_t>( o.has_city ) & 0b1); bits <<= 1;
-  bits |= (static_cast<uint8_t>( o.has_unit ) & 0b1); bits <<= 0;
+  bits |= (o.unused & 0b1); bits <<= 1;
+  bits |= (o.plowed & 0b1); bits <<= 1;
+  bits |= (o.pacific & 0b1); bits <<= 1;
+  bits |= (o.purchased & 0b1); bits <<= 1;
+  bits |= (o.road & 0b1); bits <<= 1;
+  bits |= (o.suppress & 0b1); bits <<= 1;
+  bits |= (o.has_city & 0b1); bits <<= 1;
+  bits |= (o.has_unit & 0b1); bits <<= 0;
   return b.write_bytes<1>( bits );
 }
 

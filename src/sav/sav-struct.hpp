@@ -246,48 +246,6 @@ cdr::result<goods_type> from_canonical(
                          cdr::tag_t<goods_type> );
 
 /****************************************************************
-** has_city_1bit_type
-*****************************************************************/
-enum class has_city_1bit_type : uint8_t {
-  empty = 0b0,  // original: " "
-  c     = 0b1,
-};
-
-// String conversion.
-void to_str( has_city_1bit_type const& o, std::string& out, base::tag<has_city_1bit_type> );
-
-// Cdr conversions.
-cdr::value to_canonical( cdr::converter& conv,
-                         has_city_1bit_type const& o,
-                         cdr::tag_t<has_city_1bit_type> );
-
-cdr::result<has_city_1bit_type> from_canonical(
-                         cdr::converter& conv,
-                         cdr::value const& v,
-                         cdr::tag_t<has_city_1bit_type> );
-
-/****************************************************************
-** has_unit_1bit_type
-*****************************************************************/
-enum class has_unit_1bit_type : uint8_t {
-  empty = 0b0,  // original: " "
-  u     = 0b1,
-};
-
-// String conversion.
-void to_str( has_unit_1bit_type const& o, std::string& out, base::tag<has_unit_1bit_type> );
-
-// Cdr conversions.
-cdr::value to_canonical( cdr::converter& conv,
-                         has_unit_1bit_type const& o,
-                         cdr::tag_t<has_unit_1bit_type> );
-
-cdr::result<has_unit_1bit_type> from_canonical(
-                         cdr::converter& conv,
-                         cdr::value const& v,
-                         cdr::tag_t<has_unit_1bit_type> );
-
-/****************************************************************
 ** hills_river_3bit_type
 *****************************************************************/
 enum class hills_river_3bit_type : uint8_t {
@@ -558,48 +516,6 @@ cdr::result<orders_type> from_canonical(
                          cdr::tag_t<orders_type> );
 
 /****************************************************************
-** pacific_1bit_type
-*****************************************************************/
-enum class pacific_1bit_type : uint8_t {
-  empty = 0b0,  // original: " "
-  t     = 0b1,  // original: "~"
-};
-
-// String conversion.
-void to_str( pacific_1bit_type const& o, std::string& out, base::tag<pacific_1bit_type> );
-
-// Cdr conversions.
-cdr::value to_canonical( cdr::converter& conv,
-                         pacific_1bit_type const& o,
-                         cdr::tag_t<pacific_1bit_type> );
-
-cdr::result<pacific_1bit_type> from_canonical(
-                         cdr::converter& conv,
-                         cdr::value const& v,
-                         cdr::tag_t<pacific_1bit_type> );
-
-/****************************************************************
-** plowed_1bit_type
-*****************************************************************/
-enum class plowed_1bit_type : uint8_t {
-  empty = 0b0,  // original: " "
-  h     = 0b1,  // original: "#"
-};
-
-// String conversion.
-void to_str( plowed_1bit_type const& o, std::string& out, base::tag<plowed_1bit_type> );
-
-// Cdr conversions.
-cdr::value to_canonical( cdr::converter& conv,
-                         plowed_1bit_type const& o,
-                         cdr::tag_t<plowed_1bit_type> );
-
-cdr::result<plowed_1bit_type> from_canonical(
-                         cdr::converter& conv,
-                         cdr::value const& v,
-                         cdr::tag_t<plowed_1bit_type> );
-
-/****************************************************************
 ** profession_type
 *****************************************************************/
 enum class profession_type : uint8_t {
@@ -646,27 +562,6 @@ cdr::result<profession_type> from_canonical(
                          cdr::converter& conv,
                          cdr::value const& v,
                          cdr::tag_t<profession_type> );
-
-/****************************************************************
-** purchased_1bit_type
-*****************************************************************/
-enum class purchased_1bit_type : uint8_t {
-  empty = 0b0,  // original: " "
-  a     = 0b1,  // original: "*"
-};
-
-// String conversion.
-void to_str( purchased_1bit_type const& o, std::string& out, base::tag<purchased_1bit_type> );
-
-// Cdr conversions.
-cdr::value to_canonical( cdr::converter& conv,
-                         purchased_1bit_type const& o,
-                         cdr::tag_t<purchased_1bit_type> );
-
-cdr::result<purchased_1bit_type> from_canonical(
-                         cdr::converter& conv,
-                         cdr::value const& v,
-                         cdr::tag_t<purchased_1bit_type> );
 
 /****************************************************************
 ** region_id_4bit_type
@@ -727,27 +622,6 @@ cdr::result<relation_3bit_type> from_canonical(
                          cdr::tag_t<relation_3bit_type> );
 
 /****************************************************************
-** road_1bit_type
-*****************************************************************/
-enum class road_1bit_type : uint8_t {
-  empty = 0b0,  // original: " "
-  e     = 0b1,  // original: "="
-};
-
-// String conversion.
-void to_str( road_1bit_type const& o, std::string& out, base::tag<road_1bit_type> );
-
-// Cdr conversions.
-cdr::value to_canonical( cdr::converter& conv,
-                         road_1bit_type const& o,
-                         cdr::tag_t<road_1bit_type> );
-
-cdr::result<road_1bit_type> from_canonical(
-                         cdr::converter& conv,
-                         cdr::value const& v,
-                         cdr::tag_t<road_1bit_type> );
-
-/****************************************************************
 ** season_type
 *****************************************************************/
 enum class season_type : uint16_t {
@@ -767,27 +641,6 @@ cdr::result<season_type> from_canonical(
                          cdr::converter& conv,
                          cdr::value const& v,
                          cdr::tag_t<season_type> );
-
-/****************************************************************
-** suppress_1bit_type
-*****************************************************************/
-enum class suppress_1bit_type : uint8_t {
-  empty = 0b0,  // original: " "
-  _     = 0b1,
-};
-
-// String conversion.
-void to_str( suppress_1bit_type const& o, std::string& out, base::tag<suppress_1bit_type> );
-
-// Cdr conversions.
-cdr::value to_canonical( cdr::converter& conv,
-                         suppress_1bit_type const& o,
-                         cdr::tag_t<suppress_1bit_type> );
-
-cdr::result<suppress_1bit_type> from_canonical(
-                         cdr::converter& conv,
-                         cdr::value const& v,
-                         cdr::tag_t<suppress_1bit_type> );
 
 /****************************************************************
 ** tech_type
@@ -1866,14 +1719,14 @@ cdr::result<TILE> from_canonical(
 ** MASK
 *****************************************************************/
 struct MASK {
-  has_unit_1bit_type has_unit : 1 = {};
-  has_city_1bit_type has_city : 1 = {};
-  suppress_1bit_type suppress : 1 = {};
-  road_1bit_type road : 1 = {};
-  purchased_1bit_type purchased : 1 = {};
-  pacific_1bit_type pacific : 1 = {};
-  plowed_1bit_type plowed : 1 = {};
-  suppress_1bit_type unused : 1 = {};
+  bool has_unit : 1 = {};
+  bool has_city : 1 = {};
+  bool suppress : 1 = {};
+  bool road : 1 = {};
+  bool purchased : 1 = {};
+  bool pacific : 1 = {};
+  bool plowed : 1 = {};
+  bool unused : 1 = {};
 
   bool operator==( MASK const& ) const = default;
 };
