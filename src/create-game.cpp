@@ -435,13 +435,6 @@ valid_or<string> create_game_from_exchange_key(
 
   // MetaState state.
   // ------------------------------------------------------------
-  // The gameplay seed will be used to initialize the random
-  // number generator just before this game begins. Note that it
-  // could be `nothing` in which case a random device will be
-  // used to seed it at that time. See the comments in ss/meta
-  // for more details on this mechanism.
-  root.meta.seeds.gameplay_seed = key.gameplay_seed;
-
   root.meta.creation_strategy = CreationStrategy::exchange_key{
     .key = key, .generation_method = key_generation_method };
 

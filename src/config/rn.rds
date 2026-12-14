@@ -15,8 +15,14 @@ include "font-enum.rds.hpp"
 include "ss/nation.rds.hpp"
 include "ss/settings.rds.hpp"
 
+# rand
+include "rand/entropy.hpp"
+
 # refl
 include "refl/enum-map.hpp"
+
+# base
+include "base/maybe.hpp"
 
 # C++ standard library
 include "<chrono>"
@@ -79,9 +85,15 @@ struct.Development {
   unit_tests 'UnitTesting',
 }
 
+struct.RandomNumbers {
+  gameplay_seed 'base::maybe<rng::seed>',
+}
+
 namespace "rn"
 
 struct.config_rn_t {
+  random_numbers 'config::rn::RandomNumbers',
+
   main_window   'config::rn::main_window',
   viewport      'config::rn::viewport',
   console       'config::rn::console',

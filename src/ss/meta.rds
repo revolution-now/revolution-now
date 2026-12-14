@@ -12,9 +12,6 @@
 include "key.rds.hpp"
 include "customize-enums.rds.hpp"
 
-# rand
-include "rand/entropy.hpp"
-
 # base
 include "base/maybe.hpp"
 
@@ -22,10 +19,6 @@ include "base/maybe.hpp"
 include "<string>"
 
 namespace "rn"
-
-struct.Seeds {
-  gameplay_seed 'base::maybe<rng::seed>',
-}
 
 sumtype.ExchangeKeyGenerationMethod {
   unknown {},
@@ -54,6 +47,5 @@ sumtype.CreationStrategy {
 }
 
 struct.MetaState {
-  seeds 'Seeds',
   creation_strategy 'CreationStrategy',
 }

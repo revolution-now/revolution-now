@@ -42,6 +42,9 @@
 #include "ts.hpp"
 #include "turn.hpp"
 
+// config
+#include "config/rn.rds.hpp"
+
 // ss
 #include "ss/ref.hpp"
 #include "ss/root.hpp"
@@ -296,21 +299,12 @@ wait<> run_game( IEngine& engine, Planes& planes, IGui& gui,
   // won't continue to render in the background.
   SCOPE_EXIT { ts.map_updater().unrender(); };
 
-  // The save state is allowed to (optionally) specify a seed to
-  // use to seed the rng just before gameplay begins. It is not
-  // normally used, mainly either for testing or cheating. If it
-  // is specified then we will take it and then set it to noth-
-  // ing, that way if the game is saved subsequently it will have
-  // a value of nothing which will restore things to a state
-  // where a random device will be used on subsequent reloads.
-  // See the comments in ss/meta for an overview of how this
-  // mechanism works.
-  rng::seed const gameplay_seed = [&] {
-    if( !ss.meta.seeds.gameplay_seed.has_value() )
-      return rng::entropy::from_random_device();
-    return exchange( ss.meta.seeds.gameplay_seed, nothing )
-        .value();
-  }();
+  // The config is allowed to optionally specify a seed to use to
+  // seed the rng just before gameplay begins. It is not normally
+  // used, mainly either for testing or cheating.
+  rng::seed const gameplay_seed =
+      config_rn.random_numbers.gameplay_seed.value_or(
+          rng::entropy::from_random_device() );
   lg.info( "starting game with rng seed: {}", gameplay_seed );
   engine.rand().reseed( gameplay_seed );
 

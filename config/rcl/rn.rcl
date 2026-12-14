@@ -1,3 +1,13 @@
+random_numbers {
+  # Here you can optionally specify a seed to use to seed the rng
+  # just before gameplay begins. It is not normally used, mainly
+  # either for testing or cheating. If it is null then the seed
+  # will be generated via a hardware random number generator.
+  #
+  # An example value would be: Xde7db42af1959c181457f2eb81adaf6c
+  gameplay_seed: null
+}
+
 user_settings {
   filename: ".settings.rcl"
 }

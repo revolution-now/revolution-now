@@ -1,8 +1,3 @@
-# Seed with which to seed the random number generator just before
-# gameplay begins. Can be null, in which case a random device
-# will be used for the seeding.
-gameplay_seed: X6d8207fbe419be2446239a50771ea417
-
 map.source.generate_native.setup {
   size { w: 56, h: 70 }
 

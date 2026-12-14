@@ -276,12 +276,6 @@ ExchangeKey create_classic_game_key(
   key.settings.starting_season =
       config_turn.game_start.starting_season;
 
-  // category: gameplay seed.
-  // ------------------------------------------------------------
-  // A random device will be used to init the generator when this
-  // game begins.
-  key.gameplay_seed = nothing;
-
   return key;
 }
 
