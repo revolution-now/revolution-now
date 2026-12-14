@@ -29,13 +29,6 @@ struct.ClassicGameSetupParamsCommon {
   player_name 'std::string',
 }
 
-struct.ClassicGameSetupParamsCustom {
-  land_mass 'e_land_mass',
-  land_form 'e_land_form',
-  temperature 'e_temperature',
-  climate 'e_climate',
-}
-
 struct.ClassicGameSetupParams {
   common 'ClassicGameSetupParamsCommon',
   custom 'ClassicGameSetupParamsCustom ',

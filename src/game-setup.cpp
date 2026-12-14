@@ -27,6 +27,7 @@
 
 // ss
 #include "ss/key.hpp"
+#include "ss/meta.rds.hpp"
 #include "ss/rds-helpers.hpp"
 
 // refl
@@ -443,7 +444,8 @@ create_classic_game_custom_params( IEngine&, Planes&,
 
 wait<maybe<ExchangeKey>> create_customized_game_key(
     IEngine& engine, Planes& planes, IGui& gui,
-    e_customization_mode const mode ) {
+    e_customization_mode const mode,
+    ExchangeKeyGenerationMethod& method ) {
   switch( mode ) {
     using enum e_customization_mode;
     case classic: {
@@ -452,6 +454,10 @@ wait<maybe<ExchangeKey>> create_customized_game_key(
           params.custom,
           co_await create_classic_game_custom_params(
               engine, planes, gui ) );
+      method
+          .emplace<ExchangeKeyGenerationMethod::
+                       customize_game_classic>()
+          .params = params.custom;
       UNWRAP_CO_RETURN(
           params.common,
           co_await create_classic_game_common_params(

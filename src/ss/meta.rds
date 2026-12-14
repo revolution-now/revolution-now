@@ -10,6 +10,7 @@
 # ===============================================================
 # ss
 include "key.rds.hpp"
+include "customize-enums.rds.hpp"
 
 # rand
 include "rand/entropy.hpp"
@@ -27,12 +28,15 @@ struct.Seeds {
 }
 
 sumtype.ExchangeKeyGenerationMethod {
+  unknown {},
   user_generated {},
   new_game {},
   america {},
   map_gen {},
-  customize_game {
+  customize_game_classic {
+    params 'ClassicGameSetupParamsCustom',
   },
+  customize_game_modern {},
 }
 
 sumtype.CreationStrategy {

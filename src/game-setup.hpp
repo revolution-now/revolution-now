@@ -23,6 +23,7 @@ namespace rn {
 /****************************************************************
 ** Fwd. Decls.
 *****************************************************************/
+struct ExchangeKeyGenerationMethod;
 struct IGui;
 struct IRand;
 struct IEngine;
@@ -53,7 +54,8 @@ create_classic_game_custom_params( IEngine& engine,
 
 wait<maybe<ExchangeKey>> create_customized_game_key(
     IEngine& engine, Planes& planes, IGui& gui,
-    e_customization_mode mode );
+    e_customization_mode mode,
+    ExchangeKeyGenerationMethod& method );
 
 base::valid_or<std::string> validate_game_key(
     ExchangeKey const& setup );

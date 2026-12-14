@@ -165,12 +165,12 @@ wait_bool customize_new_world( IEngine& engine, Planes& planes,
       co_await gui.optional_enum_choice<e_customization_mode>(
           config, disabled );
   if( !mode.has_value() ) co_return false;
+  ExchangeKeyGenerationMethod method;
   auto const setup = co_await create_customized_game_key(
-      engine, planes, gui, *mode );
+      engine, planes, gui, *mode, method );
   if( !setup.has_value() ) co_return false;
-  co_return co_await create_from_setup(
-      ss, gui, engine.rand(), lua, *setup,
-      ExchangeKeyGenerationMethod::customize_game{} );
+  co_return co_await create_from_setup( ss, gui, engine.rand(),
+                                        lua, *setup, method );
 }
 
 using LoaderFunc = base::function_ref<wait_bool(

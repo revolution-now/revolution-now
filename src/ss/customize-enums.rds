@@ -61,3 +61,10 @@ enum.e_climate {
   wet,
   torrential,
 }
+
+struct.ClassicGameSetupParamsCustom {
+  land_mass 'e_land_mass',
+  land_form 'e_land_form',
+  temperature 'e_temperature',
+  climate 'e_climate',
+}
