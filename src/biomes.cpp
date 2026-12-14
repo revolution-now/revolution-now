@@ -65,7 +65,7 @@ double const kScaleDelta   = 3;
 *****************************************************************/
 [[nodiscard]] double compute_density( MapMatrix const& m ) {
   double density = 0.0;
-  on_all_tiles( m, [&]( point const _, MapSquare const& s ) {
+  on_all_tiles( m, [&]( point const, MapSquare const& s ) {
     if( s.surface == e_surface::water ) return;
     density += 1.0;
   } );
@@ -217,6 +217,17 @@ valid_or<string> TerrainGenerator::full() {
     GOOD_OR_RETURN( rivers_pass( setup_.rivers->parameters ) );
   }
 
+  // The rivers pass may have put forest on arctic. We actually
+  // should not have mountains/hills on arctic either, so just
+  // clear all of them on those tiles. Safer to sanitize it here
+  // instead of trying to catch all other places where it could
+  // happen just to guarantee that it is not violated, otherwise
+  // the map will fill validation and it may be infrequent and
+  // thus go unnoticed.
+  on_all( [&]( point const, MapSquare& s ) {
+    if( s.ground == e_biome::arctic ) s.overlay.reset();
+  } );
+
   return valid;
 }
 
@@ -305,7 +316,7 @@ valid_or<string> TerrainGenerator::elevate() {
   // hard to reason about the consequences of changing them.
   double const kProbHills =
       std::max( sqrt( density_ * scale_ ) * .35 - .321, 0.0 );
-  on_all( [&]( point const _, MapSquare& s ) {
+  on_all( [&]( point const, MapSquare& s ) {
     if( s.surface == e_surface::water ) return;
     double const d = rand_.uniform_double( 0, 1.0 );
     if( d < kProbMountains )
@@ -858,9 +869,6 @@ valid_or<string> TerrainGenerator::arctic_tundra_pass() {
       if( coin() ) set_cold( tundra );
     }
   }
-  on_all( [&]( point const _, MapSquare& s ) {
-    if( s.ground == e_biome::arctic ) s.overlay.reset();
-  } );
   return valid;
 }
 
