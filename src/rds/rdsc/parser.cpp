@@ -133,6 +133,19 @@ void add_enum( string_view ns, string_view name, lua::table tbl,
 }
 
 /****************************************************************
+** EnumFwd
+*****************************************************************/
+void add_enum_fwd( string_view ns, string_view name, lua::table,
+                   expr::Rds& rds ) {
+  expr::Item item;
+  item.ns = ns;
+  expr::EnumFwd enum_;
+  enum_.name = name;
+  item.constructs.push_back( enum_ );
+  rds.items.push_back( item );
+}
+
+/****************************************************************
 ** Sumtype
 *****************************************************************/
 void add_sumtype( string_view ns, string_view name,
@@ -359,6 +372,8 @@ expr::Rds parse( string_view filename,
     // fmt::print( "name: {}, type: {}\n", name, type );
     if( type == "enum" )
       add_enum( ns, name, obj, rds );
+    else if( type == "enum_fwd" )
+      add_enum_fwd( ns, name, obj, rds );
     else if( type == "sumtype" )
       add_sumtype( ns, name, obj, rds );
     else if( type == "interface" )

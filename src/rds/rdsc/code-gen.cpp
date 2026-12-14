@@ -371,6 +371,14 @@ struct CodeGenerator {
     line( "};" );
   }
 
+  void emit( string_view ns, expr::EnumFwd const& e ) {
+    section( "Enum (Fwd. Decl.): "s + e.name );
+    open_ns( ns );
+    line( "enum class {};", e.name );
+    newline();
+    close_ns( ns );
+  }
+
   void emit( string_view ns, expr::Enum const& e ) {
     section( "Enum: "s + e.name );
     open_ns( ns );

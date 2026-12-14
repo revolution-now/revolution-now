@@ -211,6 +211,8 @@ sumtype.OnOffEvent {
   turn_on  {},
 }
 
+enum_fwd.e_forward_declared {}
+
 # hello
 enum.e_empty {}
 

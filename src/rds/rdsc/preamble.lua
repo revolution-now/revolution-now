@@ -41,6 +41,7 @@ local cmd = {
   config=tbl_keyword( 'config' ),
   sumtype=tbl_keyword( 'sumtype' ),
   enum=tbl_keyword( 'enum' ),
+  enum_fwd=tbl_keyword( 'enum_fwd' ),
   struct=tbl_keyword( 'struct' ),
   interface=tbl_keyword( 'interface' ),
 }
