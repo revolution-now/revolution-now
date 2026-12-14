@@ -11,8 +11,6 @@
 *****************************************************************/
 #pragma once
 
-#include "core-config.hpp"
-
 // Rds
 #include "root.rds.hpp"
 

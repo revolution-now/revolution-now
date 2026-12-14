@@ -11,8 +11,6 @@
 *****************************************************************/
 #pragma once
 
-#include "core-config.hpp"
-
 // cdr
 #include "cdr/ext.hpp"
 
