@@ -24,7 +24,7 @@
 namespace rn {
 
 // Cannot convert to int.
-class ND MovementPoints {
+class [[nodiscard]] MovementPoints {
  private:
   static constexpr int factor = 3;
 
@@ -37,14 +37,6 @@ class ND MovementPoints {
     atoms_ = p * factor;
     return *this;
   }
-
-  constexpr MovementPoints( MovementPoints const& other ) =
-      default;
-  constexpr MovementPoints( MovementPoints&& other ) = default;
-
-  MovementPoints& operator=( MovementPoints const& other ) =
-      default;
-  MovementPoints& operator=( MovementPoints&& other ) = default;
 
   int atoms() const { return atoms_; }
 
@@ -171,7 +163,6 @@ class ND MovementPoints {
   // 2 points would be represented by 2*factor.
   int atoms_ = 0;
 };
-NOTHROW_MOVE( MovementPoints );
 
 using MvPoints = MovementPoints;
 

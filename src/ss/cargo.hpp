@@ -116,15 +116,15 @@ struct CargoHold {
   // Checks if the given cargo could be added at the given slot
   // index. If UnitId, will not check for unit id already in
   // cargo.
-  ND bool fits( UnitsState const& units_state,
-                Cargo const& cargo, int slot ) const;
+  [[nodiscard]] bool fits( UnitsState const& units_state,
+                           Cargo const& cargo, int slot ) const;
 
   // The assumption here is that the unit type alone determines
   // how many slots will be required, which is true.
-  ND bool fits_unit_type( e_unit_type unit_type,
-                          int slot ) const;
+  [[nodiscard]] bool fits_unit_type( e_unit_type unit_type,
+                                     int slot ) const;
 
-  ND bool fits_unit_type_somewhere(
+  [[nodiscard]] bool fits_unit_type_somewhere(
       e_unit_type unit_type ) const;
 
   // Precondition: there must be a cargo item whose first slot is
@@ -133,13 +133,13 @@ struct CargoHold {
   // fit in the cargo if the item at the given slot were first
   // removed. Will not throw an error if the cargo represents a
   // unit that is already in the cargo.
-  ND bool fits_with_item_removed(
+  [[nodiscard]] bool fits_with_item_removed(
       UnitsState const& units_state, Cargo const& cargo,
       CargoSlotIndex remove_slot,
       CargoSlotIndex insert_slot ) const;
 
   // Same as above except it will try the entire cargo.
-  ND bool fits_somewhere_with_item_removed(
+  [[nodiscard]] bool fits_somewhere_with_item_removed(
       UnitsState const& units_state, Cargo const& cargo,
       int remove_slot, int starting_slot = 0 ) const;
 
@@ -151,9 +151,9 @@ struct CargoHold {
   // is made to add a unit that is already in the cargo then an
   // exception will be thrown, since this likely reflects a logic
   // error on the part of the caller.
-  ND bool fits_somewhere( UnitsState const& units_state,
-                          Cargo const& cargo,
-                          int starting_slot = 0 ) const;
+  [[nodiscard]] bool fits_somewhere(
+      UnitsState const& units_state, Cargo const& cargo,
+      int starting_slot = 0 ) const;
 
   // Optimizes the arrangement of cargo items. Places units occu-
   // pying multiple slots further to the left and will consoli-
@@ -205,9 +205,9 @@ struct CargoHold {
   // If an attempt is made to add a unit that is already in the
   // cargo then an exception will be thrown, since this likely
   // reflects a logic error on the part of the caller.
-  ND bool try_add_somewhere( UnitsState const& units_state,
-                             Cargo const& cargo,
-                             int starting_slot = 0 );
+  [[nodiscard]] bool try_add_somewhere(
+      UnitsState const& units_state, Cargo const& cargo,
+      int starting_slot = 0 );
 
   // Add the cargo item into the given slot index. Returns true
   // if there was enough space at the given slot to add the
@@ -216,8 +216,8 @@ struct CargoHold {
   // is made to add a unit that is already in the cargo then an
   // exception will be thrown, since this likely reflects a logic
   // error on the part of the caller.
-  ND bool try_add( UnitsState const& units_state,
-                   Cargo const& cargo, int slot );
+  [[nodiscard]] bool try_add( UnitsState const& units_state,
+                              Cargo const& cargo, int slot );
 
   // There must be a cargo item in that slot, i.e., it cannot be
   // `overflow` or `empty`. Otherwise an error will be thrown.
