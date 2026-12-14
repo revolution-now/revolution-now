@@ -23,7 +23,7 @@
 // config
 #include "config/harbor.rds.hpp"
 #include "config/text.rds.hpp"
-#include "config/unit-type.hpp"
+#include "ss/config-unit-type.hpp"
 
 // ss
 #include "ss/old-world-state.rds.hpp"

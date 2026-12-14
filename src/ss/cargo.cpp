@@ -15,7 +15,7 @@
 #include "macros.hpp"
 
 // config
-#include "config/unit-type.hpp"
+#include "config-unit-type.hpp"
 
 // ss
 #include "ss/units.hpp"

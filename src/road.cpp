@@ -21,7 +21,7 @@
 // config
 #include "config/command.rds.hpp"
 #include "config/tile-enum.rds.hpp"
-#include "config/unit-type.rds.hpp"
+#include "ss/config-unit-type.rds.hpp"
 
 // ss
 #include "ss/natives.hpp"

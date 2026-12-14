@@ -24,7 +24,7 @@
 // config
 #include "config/combat.rds.hpp"
 #include "config/natives.hpp"
-#include "config/unit-type.hpp"
+#include "ss/config-unit-type.hpp"
 
 // ss
 #include "ss/colonies.hpp"

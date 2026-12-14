@@ -16,7 +16,7 @@
 #include "unit-mgr.hpp"
 
 // config
-#include "config/unit-type.hpp"
+#include "ss/config-unit-type.hpp"
 
 // refl
 #include "refl/query-enum.hpp"

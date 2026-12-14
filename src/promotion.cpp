@@ -20,7 +20,7 @@
 
 // config
 #include "config/colony.hpp"
-#include "config/unit-type.hpp"
+#include "ss/config-unit-type.hpp"
 
 // ss
 #include "ss/colony.rds.hpp"

@@ -31,7 +31,7 @@
 #include "src/plane-stack.hpp"
 
 // config
-#include "src/config/unit-type.rds.hpp"
+#include "src/ss/config-unit-type.rds.hpp"
 
 // ss
 #include "ss/dwelling.rds.hpp"

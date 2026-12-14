@@ -23,7 +23,7 @@
 
 // config
 #include "config/ui.rds.hpp"
-#include "config/unit-type.rds.hpp"
+#include "ss/config-unit-type.rds.hpp"
 
 // ss
 #include "ss/old-world-state.rds.hpp"

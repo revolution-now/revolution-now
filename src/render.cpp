@@ -27,7 +27,7 @@
 #include "config/nation.hpp"
 #include "config/natives.hpp"
 #include "config/tile-enum.rds.hpp"
-#include "config/unit-type.hpp"
+#include "ss/config-unit-type.hpp"
 
 // ss
 #include "ss/colony-enums.rds.hpp"

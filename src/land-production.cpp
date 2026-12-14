@@ -21,7 +21,7 @@
 
 // config
 #include "config/production.rds.hpp"
-#include "config/unit-type.hpp"
+#include "ss/config-unit-type.hpp"
 
 // C++ standard library
 #include <unordered_set>

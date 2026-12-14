@@ -27,7 +27,7 @@
 // config
 #include "config/nation.rds.hpp"
 #include "config/trade.rds.hpp"
-#include "config/unit-type.hpp"
+#include "ss/config-unit-type.hpp"
 
 // ss
 #include "ss/colonies.hpp"

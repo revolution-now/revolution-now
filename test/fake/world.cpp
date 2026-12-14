@@ -40,12 +40,12 @@
 #include "src/unit-ownership.hpp"
 
 // config
-#include "config/colony.rds.hpp"
-#include "config/market.rds.hpp"
-#include "config/natives.rds.hpp"
-#include "config/options.rds.hpp"
-#include "config/production.rds.hpp"
-#include "config/unit-type.rds.hpp"
+#include "src/config/colony.rds.hpp"
+#include "src/config/market.rds.hpp"
+#include "src/config/natives.rds.hpp"
+#include "src/config/options.rds.hpp"
+#include "src/config/production.rds.hpp"
+#include "src/ss/config-unit-type.rds.hpp"
 
 // ss
 #include "src/ss/nation.hpp"

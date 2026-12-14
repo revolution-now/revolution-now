@@ -82,8 +82,8 @@
 #include "config/menu-items.rds.hpp"
 #include "config/nation.hpp"
 #include "config/turn.rds.hpp"
-#include "config/unit-type.rds.hpp"
 #include "config/user.rds.hpp"
+#include "ss/config-unit-type.rds.hpp"
 
 // ss
 #include "ss/colonies.hpp"

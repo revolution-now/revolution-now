@@ -28,7 +28,7 @@
 
 // config
 #include "config/revolution.rds.hpp"
-#include "config/unit-type.rds.hpp"
+#include "ss/config-unit-type.rds.hpp"
 
 // ss
 #include "ss/colonies.hpp"

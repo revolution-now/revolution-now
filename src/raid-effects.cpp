@@ -25,7 +25,7 @@
 #include "config/commodity.rds.hpp"
 #include "config/natives.rds.hpp"
 #include "config/text.rds.hpp"
-#include "config/unit-type.rds.hpp"
+#include "ss/config-unit-type.rds.hpp"
 
 // ss
 #include "ss/colony.rds.hpp"

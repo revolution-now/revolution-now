@@ -31,7 +31,7 @@
 #include "src/visibility.hpp"
 
 // config
-#include "config/unit-type.hpp"
+#include "src/ss/config-unit-type.hpp"
 
 // ss
 #include "src/ss/dwelling.rds.hpp"

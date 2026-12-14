@@ -22,7 +22,7 @@
 // config
 #include "config/fathers.rds.hpp"
 #include "config/land-view.rds.hpp"
-#include "config/unit-type.hpp"
+#include "ss/config-unit-type.hpp"
 
 // ss
 #include "ss/colonies.hpp"

@@ -11,7 +11,7 @@
 #include "unit-composition.hpp"
 
 // config
-#include "config/unit-type.hpp"
+#include "config-unit-type.hpp"
 
 // luapp
 #include "luapp/enum.hpp"

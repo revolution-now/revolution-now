@@ -28,7 +28,7 @@
 #include "src/unit-ownership.hpp"
 
 // config
-#include "config/unit-type.hpp"
+#include "src/ss/config-unit-type.hpp"
 
 // ss
 #include "src/ss/player.rds.hpp"

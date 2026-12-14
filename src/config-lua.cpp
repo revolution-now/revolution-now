@@ -44,7 +44,7 @@
 #include "config/trade.rds.hpp"
 #include "config/turn.rds.hpp"
 #include "config/ui.rds.hpp"
-#include "config/unit-type.rds.hpp"
+#include "ss/config-unit-type.rds.hpp"
 
 // other config headers.
 #include "config/tile-enum.rds.hpp"

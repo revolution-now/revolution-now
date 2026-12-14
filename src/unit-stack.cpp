@@ -18,7 +18,7 @@
 
 // config
 #include "config/natives.hpp"
-#include "config/unit-type.rds.hpp"
+#include "ss/config-unit-type.rds.hpp"
 
 // ss
 #include "ss/colonies.hpp"

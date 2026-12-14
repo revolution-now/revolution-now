@@ -16,7 +16,7 @@
 
 // config
 #include "config/ui.rds.hpp"
-#include "config/unit-type.hpp"
+#include "ss/config-unit-type.hpp"
 
 using namespace std;
 

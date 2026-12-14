@@ -32,7 +32,7 @@
 // config
 #include "config/colony.rds.hpp"
 #include "config/production.rds.hpp"
-#include "config/unit-type.hpp"
+#include "ss/config-unit-type.hpp"
 
 // refl
 #include "refl/to-str.hpp"

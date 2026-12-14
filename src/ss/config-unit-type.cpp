@@ -8,7 +8,7 @@
 * Description: Configuration for unit types.
 *
 *****************************************************************/
-#include "unit-type.hpp"
+#include "config-unit-type.hpp"
 
 // refl
 #include "refl/ext.hpp"

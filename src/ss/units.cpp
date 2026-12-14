@@ -11,7 +11,7 @@
 #include "units.hpp"
 
 // config
-#include "config/unit-type.rds.hpp"
+#include "config-unit-type.rds.hpp"
 
 // rds
 #include "rds/switch-macro.hpp"

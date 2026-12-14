@@ -21,7 +21,7 @@
 
 // config
 #include "src/config/tile-enum.rds.hpp"
-#include "src/config/unit-type.hpp"
+#include "src/ss/config-unit-type.hpp"
 
 // ss
 #include "src/ss/player.rds.hpp"

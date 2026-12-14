@@ -17,7 +17,7 @@
 #include "visibility.hpp"
 
 // config
-#include "config/unit-type.hpp"
+#include "ss/config-unit-type.hpp"
 
 // ss
 #include "ss/colonies.hpp"

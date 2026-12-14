@@ -31,7 +31,7 @@
 #include "config/nation.rds.hpp"
 #include "config/natives.rds.hpp"
 #include "config/revolution.rds.hpp"
-#include "config/unit-type.rds.hpp"
+#include "ss/config-unit-type.rds.hpp"
 
 // ss
 #include "revolution.rds.hpp"

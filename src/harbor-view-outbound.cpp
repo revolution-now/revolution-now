@@ -26,7 +26,7 @@
 #include "config/harbor.rds.hpp"
 #include "config/nation.rds.hpp"
 #include "config/ui.rds.hpp"
-#include "config/unit-type.rds.hpp"
+#include "ss/config-unit-type.rds.hpp"
 
 // ss
 #include "ss/old-world-state.rds.hpp"

@@ -19,7 +19,7 @@
 #include "unit-mgr.hpp"
 
 // config
-#include "config/unit-type.rds.hpp"
+#include "ss/config-unit-type.rds.hpp"
 
 // ss
 #include "ss/colonies.hpp"

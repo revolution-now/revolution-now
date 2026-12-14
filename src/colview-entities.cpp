@@ -47,8 +47,7 @@
 
 // config
 #include "config/colony.rds.hpp"
-#include "config/unit-type.hpp"
-#include "config/unit-type.rds.hpp"
+#include "ss/config-unit-type.hpp"
 
 // ss
 #include "ss/colonies.hpp"

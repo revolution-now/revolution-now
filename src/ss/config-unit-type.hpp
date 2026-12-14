@@ -11,7 +11,7 @@
 #pragma once
 
 // Rds
-#include "config/unit-type.rds.hpp"
+#include "ss/config-unit-type.rds.hpp"
 
 // gs
 #include "ss/unit-type.hpp"
