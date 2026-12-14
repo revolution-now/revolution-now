@@ -211,10 +211,9 @@ void clear_corridor( GeneratedMapSetup const& setup,
                          m );
 }
 
-valid_or<string> elevate_native( GeneratedMapSetup const& setup,
-                                 RootState& root,
-                                 RealTerrain& real_terrain,
-                                 IRand& rand ) {
+valid_or<string> generate_map_native_impl(
+    GeneratedMapSetup const& setup, RootState& root,
+    RealTerrain& real_terrain, IRand& rand ) {
   auto& m = real_terrain.map;
   CHECK( setup.size.area() > 0, "map has zero tiles" );
 
@@ -296,8 +295,8 @@ valid_or<string> generate_map_native(
 
   auto modifier =
       [&]( RealTerrain& real_terrain ) -> valid_or<string> {
-    GOOD_OR_RETURN(
-        elevate_native( setup, root, real_terrain, rand ) );
+    GOOD_OR_RETURN( generate_map_native_impl(
+        setup, root, real_terrain, rand ) );
     return valid;
   };
 
