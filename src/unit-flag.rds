@@ -8,9 +8,6 @@
 # Description: Rds definitions for the unit-flag module.
 #
 # ===============================================================
-# config
-include "config/tile-enum-fwd.hpp"
-
 # gfx
 include "gfx/cartesian.hpp"
 include "gfx/pixel.hpp"
@@ -19,6 +16,8 @@ include "gfx/pixel.hpp"
 include "base/maybe.hpp"
 
 namespace "rn"
+
+enum_fwd.e_tile {}
 
 struct.UnitFlagOffsets {
   # Pixel offset from unit sprite origin at which to place the

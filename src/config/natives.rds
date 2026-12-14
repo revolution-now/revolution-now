@@ -8,9 +8,6 @@
 # Description: Config info for the natives.
 #
 # ===============================================================
-# config
-include "config/tile-enum-fwd.hpp"
-
 # ss
 include "ss/colony-enums.rds.hpp"
 include "ss/mv-points.hpp"
@@ -31,6 +28,8 @@ include "refl/enum-map.hpp"
 include "<string>"
 
 namespace "rn"
+
+enum_fwd.e_tile {}
 
 # Size of the land around the dwelling owned by a dwelling.
 enum.e_dwelling_radius {

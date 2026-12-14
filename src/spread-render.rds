@@ -8,9 +8,6 @@
 # Description: Rds definitions for the spread-render module.
 #
 # ===============================================================
-# config
-include "config/tile-enum-fwd.hpp"
-
 # gfx
 include "gfx/spread-algo.rds.hpp"
 include "gfx/cartesian.hpp"
@@ -20,6 +17,8 @@ include "gfx/pixel.hpp"
 include "<vector>"
 
 namespace "rn"
+
+enum_fwd.e_tile {}
 
 # ---------------------------------------------------------------
 # Spread labels.

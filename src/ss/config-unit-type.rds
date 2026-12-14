@@ -8,9 +8,6 @@
 # Description: Config info for unit types.
 #
 # ===============================================================
-# config
-include "config/tile-enum-fwd.hpp"
-
 # ss
 include "ss/commodity.rds.hpp"
 include "ss/mv-points.hpp"
@@ -29,6 +26,8 @@ include "base/maybe.hpp"
 include "<unordered_set>"
 
 namespace "rn"
+
+enum_fwd.e_tile {}
 
 enum.e_unit_colonist {
   no,

@@ -12,7 +12,6 @@
 
 // config
 #include "config-unit-type.hpp"
-#include "config/tile-enum.rds.hpp" // FIXME
 
 // ss
 #include "ss/player.hpp"

@@ -12,9 +12,6 @@
 
 #include "core-config.hpp"
 
-// config
-#include "config/tile-enum-fwd.hpp"
-
 // render
 #include "render/stencil.rds.hpp"
 
@@ -31,6 +28,8 @@ struct Painter;
 }
 
 namespace rn {
+
+enum class e_tile;
 
 /****************************************************************
 ** Global Cache (TODO: find a better way of doing this)

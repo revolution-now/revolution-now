@@ -13,9 +13,6 @@ include "maybe.hpp"
 include "physics.hpp"
 include "visibility.rds.hpp"
 
-# config
-include "config/tile-enum-fwd.hpp"
-
 # ss
 include "ss/dwelling-id.hpp"
 include "ss/map-square.rds.hpp"

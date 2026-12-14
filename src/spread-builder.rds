@@ -11,13 +11,12 @@
 # Revolution Now
 include "spread-render.rds.hpp"
 
-# config
-include "config/tile-enum-fwd.hpp"
-
 # C++ standard library
 include "<vector>"
 
 namespace "rn"
+
+enum_fwd.e_tile {}
 
 struct.SpreadXs {
   starting_position 'int',
