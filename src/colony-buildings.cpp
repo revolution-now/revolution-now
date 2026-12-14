@@ -16,7 +16,7 @@
 #include "production.hpp"
 
 // config
-#include "config/colony.rds.hpp"
+#include "ss/config-colony.rds.hpp"
 
 // refl
 #include "refl/to-str.hpp"

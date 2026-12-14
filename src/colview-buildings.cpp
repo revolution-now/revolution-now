@@ -32,7 +32,7 @@
 #include "ss/units.hpp"
 
 // config
-#include "config/colony.rds.hpp"
+#include "ss/config-colony.rds.hpp"
 
 // render
 #include "render/renderer.hpp"

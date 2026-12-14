@@ -22,7 +22,7 @@
 #include "test/util/coro.hpp"
 
 // config
-#include "src/config/colony.rds.hpp"
+#include "src/ss/config-colony.rds.hpp"
 
 // ss
 #include "src/ss/colonies.hpp"

@@ -35,8 +35,8 @@
 #include "woodcut.hpp"
 
 // config
-#include "config/colony.rds.hpp"
 #include "config/natives.rds.hpp"
+#include "ss/config-colony.rds.hpp"
 #include "ss/config-unit-type.rds.hpp"
 
 // ss

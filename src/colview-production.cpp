@@ -12,7 +12,6 @@
 
 // Revolution Now
 #include "co-wait.hpp"
-#include "colony-constants.hpp"
 #include "colview-entities.hpp"
 #include "construction.hpp"
 #include "iengine.hpp"
@@ -24,10 +23,11 @@
 #include "ts.hpp"
 
 // config
-#include "config/colony.rds.hpp"
 #include "config/tile-enum.rds.hpp"
+#include "ss/config-colony.rds.hpp"
 
 // ss
+#include "ss/colony-constants.hpp"
 #include "ss/ref.hpp"
 #include "ss/settings.rds.hpp"
 

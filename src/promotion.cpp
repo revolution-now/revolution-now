@@ -19,7 +19,7 @@
 #include "unit-mgr.hpp"
 
 // config
-#include "config/colony.hpp"
+#include "ss/config-colony.hpp"
 #include "ss/config-unit-type.hpp"
 
 // ss

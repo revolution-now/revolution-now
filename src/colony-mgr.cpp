@@ -42,8 +42,8 @@
 #include "visibility.hpp"
 
 // config
-#include "config/colony.rds.hpp"
 #include "config/nation.hpp"
+#include "ss/config-colony.rds.hpp"
 #include "ss/config-unit-type.hpp"
 
 // ss

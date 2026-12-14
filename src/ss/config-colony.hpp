@@ -13,6 +13,6 @@
 #include "core-config.hpp"
 
 // Rds
-#include "colony.rds.hpp"
+#include "config-colony.rds.hpp"
 
 namespace rn {} // namespace rn

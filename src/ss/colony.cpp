@@ -11,7 +11,7 @@
 #include "colony.hpp"
 
 // config
-#include "config/colony.rds.hpp"
+#include "ss/config-colony.rds.hpp"
 
 // ss
 #include "commodity.rds.hpp"

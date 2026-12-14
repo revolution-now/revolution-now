@@ -16,7 +16,6 @@
 *****************************************************************/
 // config modules.
 #include "config/cheat.rds.hpp"
-#include "config/colony.rds.hpp"
 #include "config/combat.rds.hpp"
 #include "config/command.rds.hpp"
 #include "config/commodity.rds.hpp"
@@ -50,6 +49,7 @@
 #include "config/ui.rds.hpp"
 #include "config/user-engine-only.rds.hpp"
 #include "config/user.rds.hpp"
+#include "ss/config-colony.rds.hpp"
 #include "ss/config-unit-type.rds.hpp"
 
 // Other config files.

@@ -8,7 +8,7 @@
 * Description: Config info for colonies (non-production).
 *
 *****************************************************************/
-#include "colony.hpp"
+#include "config-colony.hpp"
 
 // config
 #include "colony-constants.hpp"

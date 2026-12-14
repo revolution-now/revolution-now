@@ -21,10 +21,10 @@
 #include "unit-ownership.hpp"
 
 // config
-#include "config/colony.rds.hpp"
 #include "config/commodity.rds.hpp"
 #include "config/natives.rds.hpp"
 #include "config/text.rds.hpp"
+#include "ss/config-colony.rds.hpp"
 #include "ss/config-unit-type.rds.hpp"
 
 // ss

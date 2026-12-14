@@ -30,8 +30,8 @@
 #include "ss/units.hpp"
 
 // config
-#include "config/colony.rds.hpp"
 #include "config/production.rds.hpp"
+#include "ss/config-colony.rds.hpp"
 #include "ss/config-unit-type.hpp"
 
 // refl

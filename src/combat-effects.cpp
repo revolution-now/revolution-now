@@ -30,10 +30,10 @@
 #include "unit-ownership.hpp"
 
 // config
-#include "config/colony.rds.hpp"
 #include "config/nation.hpp"
 #include "config/natives.hpp"
 #include "config/text.rds.hpp"
+#include "ss/config-colony.rds.hpp"
 #include "ss/config-unit-type.hpp"
 
 // ss

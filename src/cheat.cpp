@@ -55,9 +55,9 @@
 
 // config
 #include "config/cheat.rds.hpp"
-#include "config/colony.rds.hpp"
 #include "config/nation.rds.hpp"
 #include "config/natives.rds.hpp"
+#include "ss/config-colony.rds.hpp"
 #include "ss/config-unit-type.hpp"
 
 // ss

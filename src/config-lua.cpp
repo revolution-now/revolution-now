@@ -12,7 +12,6 @@
 
 // config modules.
 #include "config/cheat.rds.hpp"
-#include "config/colony.rds.hpp"
 #include "config/combat.rds.hpp"
 #include "config/command.rds.hpp"
 #include "config/commodity.rds.hpp"
@@ -44,6 +43,7 @@
 #include "config/trade.rds.hpp"
 #include "config/turn.rds.hpp"
 #include "config/ui.rds.hpp"
+#include "ss/config-colony.rds.hpp"
 #include "ss/config-unit-type.rds.hpp"
 
 // other config headers.

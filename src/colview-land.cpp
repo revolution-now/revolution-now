@@ -29,8 +29,8 @@
 #include "visibility.hpp"
 
 // config
-#include "config/colony.rds.hpp"
 #include "config/tile-enum.rds.hpp"
+#include "ss/config-colony.rds.hpp"
 #include "ss/config-unit-type.hpp"
 
 // ss

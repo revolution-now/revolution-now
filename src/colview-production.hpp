@@ -17,8 +17,8 @@
 #include "colview-entities.hpp"
 #include "spread-render.rds.hpp"
 
-// config
-#include "config/colony-constants.hpp"
+// ss
+#include "ss/colony-constants.hpp"
 
 // C++ standard library
 #include <array>

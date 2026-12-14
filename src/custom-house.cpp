@@ -24,7 +24,7 @@ using namespace std;
 #include "window.hpp"
 
 // config
-#include "config/colony.rds.hpp"
+#include "ss/config-colony.rds.hpp"
 
 // ss
 #include "ss/colony.rds.hpp"
