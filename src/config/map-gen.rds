@@ -8,10 +8,8 @@
 # Description: Config data for the map-gen module.
 #
 # ===============================================================
-# config
-include "map-gen-enums.rds.hpp"
-
 # ss
+include "ss/customize-enums.rds.hpp"
 include "ss/terrain-enums.rds.hpp"
 include "ss/rds-helpers.hpp"
 include "ss/key.rds.hpp"

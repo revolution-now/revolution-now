@@ -9,10 +9,8 @@
 #              define a new game.
 #
 # ===============================================================
-# config
-include "config/map-gen-enums.rds.hpp"
-
 # ss
+include "ss/customize-enums.rds.hpp"
 include "ss/difficulty.rds.hpp"
 include "ss/key.rds.hpp"
 include "ss/nation.rds.hpp"
