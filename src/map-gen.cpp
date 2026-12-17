@@ -460,7 +460,14 @@ void place_sea_lane( MapMatrix& m ) {
 }
 
 void enforce_left_right_sea_lane( MapMatrix& m ) {
-  NOT_IMPLEMENTED;
+  size const sz = m.size();
+  CHECK_GT( sz.w, 0 );
+  for( int y = 0; y < sz.h; ++y ) {
+    point const l{ .x = 0, .y = y };
+    point const r{ .x = sz.w - 1, .y = y };
+    m[l] = m[r] = MapSquare{ .surface  = e_surface::water,
+                             .sea_lane = true };
+  }
 }
 
 int16_t derive_placement_seed( BonusesSetup const& setup ) {
