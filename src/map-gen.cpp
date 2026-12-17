@@ -456,7 +456,59 @@ void create_ocean_corridor( CorridorClearingSetup const& setup,
 }
 
 void place_sea_lane( MapMatrix& m ) {
-  NOT_IMPLEMENTED;
+  using enum e_surface;
+  size const sz = m.size();
+
+  on_all_tiles( m, [&]( point const p, MapSquare& square ) {
+    if( square.surface != water ) return;
+    if( p.x >= sz.w / 2 ) square.sea_lane = true;
+  } );
+
+  auto const right_most_land_square_in_row =
+      [&]( int const y ) -> maybe<int> {
+    for( int x = sz.w - 1; x >= 0; --x )
+      if( m[{ .x = x, .y = y }].surface == land ) //
+        return x;
+    return nothing;
+  };
+
+  vector<point> block_edge;
+
+  // Now find all land squares and make sure that there are no
+  // sea lane squares in their vicinity (7x7 square). And for
+  // each of those water squares, clear all sea lane squares
+  // along the entire row to the left of it until the map edge.
+  // In order to make this more efficient, instead of applying
+  // this to all land squares, we will only apply it to the
+  // right-most land square in each row, since that will yield an
+  // equivalent result.
+  for( int const y : iota( 0, sz.h ) ) {
+    auto const rmost = right_most_land_square_in_row( y );
+    if( !rmost.has_value() ) continue;
+    block_edge.clear();
+    for( int row = y - 3; row <= y + 3; ++row ) {
+      point const edge{ .x = std::min( *rmost + 3, sz.w - 1 ),
+                        .y = row };
+      if( !m.exists( edge ) ) continue;
+      block_edge.push_back( edge );
+    }
+    for( point const s : block_edge ) {
+      // Walk from the right to the left until we either get to
+      // the left edge of the map or we find an ocean square with
+      // no sea lane, which means we've already cleared the re-
+      // mainder as part of another row, so we can stop.
+      for( int x = s.x; x >= 0; --x ) {
+        MapSquare& square = m[{ .x = x, .y = s.y }];
+        square.sea_lane   = false;
+      }
+    }
+  }
+
+  // NOTE: this may be done again later just to really make sure
+  // that we have two sea lane columns on the left/right edge of
+  // the map, even when we've loaded a map, since that is very
+  // important for starting positions.
+  enforce_left_right_sea_lane( m );
 }
 
 void enforce_left_right_sea_lane( MapMatrix& m ) {
