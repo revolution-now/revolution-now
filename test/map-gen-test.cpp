@@ -92,6 +92,10 @@ TEST_CASE( "[map-gen] create_ocean_corridor" ) {
   world w;
 }
 
+TEST_CASE( "[map-gen] place_sea_lane" ) {
+  world w;
+}
+
 TEST_CASE( "[map-gen] derive_placement_seed" ) {
 }
 

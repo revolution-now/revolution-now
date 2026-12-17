@@ -21,7 +21,8 @@
 #include "terrain-mgr.hpp"
 
 // config
-#include "config/turn.rds.hpp"
+// NOTE: no config allowed in this module. All info needed to
+// create the game must come from the key.
 
 // ss
 #include "error.hpp"
@@ -225,6 +226,8 @@ valid_or<string> generate_map_native_impl(
         setup.surface_generator.arctic.enabled, m );
 
   GOOD_OR_RETURN( sanitize_land( setup, real_terrain ) );
+
+  place_sea_lane( real_terrain.map );
 
   // Biomes. Note that the TerrainGenerator will handle the rng
   // seeding at each stage.

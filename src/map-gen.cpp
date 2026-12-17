@@ -455,6 +455,10 @@ void create_ocean_corridor( CorridorClearingSetup const& setup,
           MapSquare{ .surface = e_surface::water };
 }
 
+void place_sea_lane( MapMatrix& m ) {
+  NOT_IMPLEMENTED;
+}
+
 int16_t derive_placement_seed( BonusesSetup const& setup ) {
   if( !setup.enabled )
     // Zero is recognized by the OG as "disable all bonuses."
