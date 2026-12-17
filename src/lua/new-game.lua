@@ -351,28 +351,6 @@ local function create_turn_state( turns_state )
 end
 
 -----------------------------------------------------------------
--- Units State.
------------------------------------------------------------------
-function M.create_units_state( options )
-  do
-    -- These random ship positions should not be accessed di-
-    -- rectly hereafter; we should use the ones in the options,
-    -- just in case the user overrided it.
-    local random_ship_positions = map_gen.initial_ships_pos()
-    for _, o in ipairs( options.ordered_players ) do
-      if o.ship_pos == nil then
-        o.ship_pos = random_ship_positions[o.nation]
-      end
-    end
-  end
-
-  -- TODO: for testing.
-  -- create_all_units( options )
-
-  create_initial_units( options )
-end
-
------------------------------------------------------------------
 -- LandView/Viewport state.
 -----------------------------------------------------------------
 function M.create_mapview_state( options )

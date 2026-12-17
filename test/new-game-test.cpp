@@ -1,0 +1,705 @@
+/****************************************************************
+**new-game-test.cpp
+*
+* Project: Revolution Now
+*
+* Created by David P. Sicilia on 2026-12-16.
+*
+* Description: Unit tests for the new-game module.
+*
+*****************************************************************/
+#include "test/testing.hpp"
+
+// Under test.
+#include "src/new-game.hpp"
+
+// Testing.
+#include "test/mocking.hpp"
+#include "test/mocks/irand.hpp"
+
+// ss
+#include "src/ss/key.rds.hpp"
+
+// refl
+#include "src/refl/to-str.hpp"
+
+// base
+#include "src/base/to-str-ext-std.hpp"
+
+// Must be last.
+#include "test/catch-common.hpp" // IWYU pragma: keep
+
+namespace rn {
+namespace {
+
+using namespace std;
+
+using ::base::maybe;
+using ::base::nothing;
+using ::refl::enum_map;
+
+/****************************************************************
+** Test Cases
+*****************************************************************/
+TEST_CASE( "[new-game] compute_starting_rows" ) {
+  int map_h     = {};
+  int n_enabled = {};
+  vector<int> expected;
+
+  auto const f = [&] [[clang::noinline]] {
+    return compute_starting_rows( map_h, n_enabled );
+  };
+
+  map_h     = 0;
+  n_enabled = 0;
+  expected  = {};
+  REQUIRE( f() == expected );
+
+  map_h     = 1;
+  n_enabled = 0;
+  expected  = {};
+  REQUIRE( f() == expected );
+
+  map_h     = 4;
+  n_enabled = 0;
+  expected  = {};
+  REQUIRE( f() == expected );
+
+  map_h     = 8;
+  n_enabled = 0;
+  expected  = {};
+  REQUIRE( f() == expected );
+
+  map_h     = 9;
+  n_enabled = 0;
+  expected  = {};
+  REQUIRE( f() == expected );
+
+  map_h     = 10;
+  n_enabled = 0;
+  expected  = {};
+  REQUIRE( f() == expected );
+
+  map_h     = 25;
+  n_enabled = 0;
+  expected  = {};
+  REQUIRE( f() == expected );
+
+  map_h     = 70;
+  n_enabled = 0;
+  expected  = {};
+  REQUIRE( f() == expected );
+
+  map_h     = 0;
+  n_enabled = 1;
+  REQUIRE( f() == nothing );
+
+  map_h     = 1;
+  n_enabled = 1;
+  expected  = { 0 };
+  REQUIRE( f() == expected );
+
+  map_h     = 4;
+  n_enabled = 1;
+  expected  = { 1 };
+  REQUIRE( f() == expected );
+
+  map_h     = 8;
+  n_enabled = 1;
+  expected  = { 3 };
+  REQUIRE( f() == expected );
+
+  map_h     = 9;
+  n_enabled = 1;
+  expected  = { 4 };
+  REQUIRE( f() == expected );
+
+  map_h     = 10;
+  n_enabled = 1;
+  expected  = { 4 };
+  REQUIRE( f() == expected );
+
+  map_h     = 25;
+  n_enabled = 1;
+  expected  = { 12 };
+  REQUIRE( f() == expected );
+
+  map_h     = 70;
+  n_enabled = 1;
+  expected  = { 34 };
+  REQUIRE( f() == expected );
+
+  map_h     = 0;
+  n_enabled = 2;
+  REQUIRE( f() == nothing );
+
+  map_h     = 1;
+  n_enabled = 2;
+  REQUIRE( f() == nothing );
+
+  map_h     = 4;
+  n_enabled = 2;
+  expected  = { 0, 2 };
+  REQUIRE( f() == expected );
+
+  map_h     = 8;
+  n_enabled = 2;
+  expected  = { 2, 5 };
+  REQUIRE( f() == expected );
+
+  map_h     = 9;
+  n_enabled = 2;
+  expected  = { 2, 5 };
+  REQUIRE( f() == expected );
+
+  map_h     = 10;
+  n_enabled = 2;
+  expected  = { 2, 6 };
+  REQUIRE( f() == expected );
+
+  map_h     = 25;
+  n_enabled = 2;
+  expected  = { 7, 16 };
+  REQUIRE( f() == expected );
+
+  map_h     = 70;
+  n_enabled = 2;
+  expected  = { 22, 46 };
+  REQUIRE( f() == expected );
+
+  map_h     = 0;
+  n_enabled = 3;
+  REQUIRE( f() == nothing );
+
+  map_h     = 1;
+  n_enabled = 3;
+  REQUIRE( f() == nothing );
+
+  map_h     = 4;
+  n_enabled = 3;
+  expected  = { 0, 1, 2 };
+  REQUIRE( f() == expected );
+
+  map_h     = 8;
+  n_enabled = 3;
+  expected  = { 1, 3, 5 };
+  REQUIRE( f() == expected );
+
+  map_h     = 9;
+  n_enabled = 3;
+  expected  = { 1, 4, 6 };
+  REQUIRE( f() == expected );
+
+  map_h     = 10;
+  n_enabled = 3;
+  expected  = { 1, 4, 7 };
+  REQUIRE( f() == expected );
+
+  map_h     = 25;
+  n_enabled = 3;
+  expected  = { 5, 12, 18 };
+  REQUIRE( f() == expected );
+
+  map_h     = 70;
+  n_enabled = 3;
+  expected  = { 16, 34, 52 };
+  REQUIRE( f() == expected );
+
+  map_h     = 0;
+  n_enabled = 4;
+  REQUIRE( f() == nothing );
+
+  map_h     = 1;
+  n_enabled = 4;
+  REQUIRE( f() == nothing );
+
+  map_h     = 4;
+  n_enabled = 4;
+  expected  = { 0, 1, 2, 3 };
+  REQUIRE( f() == expected );
+
+  map_h     = 8;
+  n_enabled = 4;
+  expected  = { 0, 2, 4, 6 };
+  REQUIRE( f() == expected );
+
+  map_h     = 9;
+  n_enabled = 4;
+  expected  = { 1, 3, 5, 7 };
+  REQUIRE( f() == expected );
+
+  map_h     = 10;
+  n_enabled = 4;
+  expected  = { 1, 3, 5, 7 };
+  REQUIRE( f() == expected );
+
+  map_h     = 25;
+  n_enabled = 4;
+  expected  = { 4, 9, 14, 19 };
+  REQUIRE( f() == expected );
+
+  map_h     = 70;
+  n_enabled = 4;
+  expected  = { 13, 27, 41, 55 };
+  REQUIRE( f() == expected );
+
+  map_h     = 0;
+  n_enabled = 8;
+  REQUIRE( f() == nothing );
+
+  map_h     = 1;
+  n_enabled = 8;
+  REQUIRE( f() == nothing );
+
+  map_h     = 4;
+  n_enabled = 8;
+  REQUIRE( f() == nothing );
+
+  map_h     = 8;
+  n_enabled = 8;
+  expected  = { 0, 1, 2, 3, 4, 5, 6, 7 };
+  REQUIRE( f() == expected );
+
+  map_h     = 9;
+  n_enabled = 8;
+  expected  = { 0, 1, 2, 3, 4, 5, 6, 7 };
+  REQUIRE( f() == expected );
+
+  map_h     = 10;
+  n_enabled = 8;
+  expected  = { 0, 1, 2, 3, 5, 6, 7, 8 };
+  REQUIRE( f() == expected );
+
+  map_h     = 25;
+  n_enabled = 8;
+  expected  = { 1, 4, 7, 10, 13, 16, 19, 22 };
+  REQUIRE( f() == expected );
+
+  map_h     = 70;
+  n_enabled = 8;
+  expected  = { 6, 14, 22, 30, 38, 46, 54, 62 };
+  REQUIRE( f() == expected );
+}
+
+TEST_CASE( "[new-game] assign_starting_rows" ) {
+  MockIRand rand;
+  NationsSetup setup;
+  bool is_loaded_map = {};
+  vector<int> rows;
+  enum_map<e_nation, int> expected;
+
+  auto const f = [&] [[clang::noinline]] {
+    return assign_starting_rows( setup, is_loaded_map, rows,
+                                 rand );
+  };
+
+  using enum e_nation;
+  using enum e_player_control;
+
+  setup.nations = {};
+  rows          = {};
+
+  expected = {};
+  expect_shuffle( rand, {} );
+  REQUIRE( f() == expected );
+
+  setup.nations = {
+    {
+      spanish,
+      NationSetup{
+        .name    = "leader_3",
+        .control = human,
+      },
+    },
+  };
+  rows = { 34 };
+
+  expected = {
+    { spanish, 34 },
+  };
+  expect_shuffle( rand, { 0 } );
+  REQUIRE( f() == expected );
+
+  setup.nations = {
+    {
+      spanish,
+      NationSetup{
+        .name    = "leader_3",
+        .control = ai,
+      },
+    },
+  };
+  rows = { 34 };
+
+  expected = {
+    { spanish, 34 },
+  };
+  expect_shuffle( rand, { 0 } );
+  REQUIRE( f() == expected );
+
+  setup.nations = {
+    {
+      spanish,
+      NationSetup{
+        .name    = "leader_3",
+        .control = human,
+      },
+    },
+    {
+      dutch,
+      NationSetup{
+        .name    = "leader_4",
+        .control = human,
+      },
+    },
+  };
+  rows = { 22, 46 };
+
+  expected = {
+    { spanish, 22 },
+    { dutch, 46 },
+  };
+  expect_shuffle( rand, { 1, 0 } );
+  REQUIRE( f() == expected );
+
+  setup.nations = {
+    {
+      spanish,
+      NationSetup{
+        .name    = "leader_3",
+        .control = ai,
+      },
+    },
+    {
+      dutch,
+      NationSetup{
+        .name    = "leader_4",
+        .control = human,
+      },
+    },
+  };
+  rows = { 22, 46 };
+
+  expected = {
+    { spanish, 46 },
+    { dutch, 22 },
+  };
+  expect_shuffle( rand, { 1, 0 } );
+  REQUIRE( f() == expected );
+
+  setup.nations = {
+    {
+      spanish,
+      NationSetup{
+        .name    = "leader_3",
+        .control = ai,
+      },
+    },
+    {
+      dutch,
+      NationSetup{
+        .name    = "leader_4",
+        .control = ai,
+      },
+    },
+  };
+  rows = { 22, 46 };
+
+  expected = {
+    { spanish, 22 },
+    { dutch, 46 },
+  };
+  expect_shuffle( rand, { 1, 0 } );
+  REQUIRE( f() == expected );
+
+  setup.nations = {
+    {
+      french,
+      NationSetup{
+        .name    = "leader_2",
+        .control = human,
+      },
+    },
+    {
+      spanish,
+      NationSetup{
+        .name    = "leader_3",
+        .control = ai,
+      },
+    },
+    {
+      dutch,
+      NationSetup{
+        .name    = "leader_4",
+        .control = ai,
+      },
+    },
+  };
+  rows = { 16, 34, 52 };
+
+  // sort: { 34, 52, 16 }
+  // part: { 34, 52, 16 }
+  expected = {
+    { french, 16 },
+    { spanish, 52 },
+    { dutch, 34 },
+  };
+  expect_shuffle( rand, { 1, 2, 0 } );
+  REQUIRE( f() == expected );
+
+  setup.nations = {
+    {
+      english,
+      NationSetup{
+        .name    = "leader_1",
+        .control = ai,
+      },
+    },
+    {
+      french,
+      NationSetup{
+        .name    = "leader_2",
+        .control = ai,
+      },
+    },
+    {
+      spanish,
+      NationSetup{
+        .name    = "leader_3",
+        .control = ai,
+      },
+    },
+    {
+      dutch,
+      NationSetup{
+        .name    = "leader_4",
+        .control = ai,
+      },
+    },
+  };
+  rows = { 13, 27, 41, 55 };
+
+  expected = {
+    { english, 55 },
+    { french, 41 },
+    { spanish, 27 },
+    { dutch, 13 },
+  };
+  expect_shuffle( rand, { 0, 1, 2, 3 } );
+  REQUIRE( f() == expected );
+
+  setup.nations = {
+    {
+      english,
+      NationSetup{
+        .name    = "leader_1",
+        .control = ai,
+      },
+    },
+    {
+      french,
+      NationSetup{
+        .name    = "leader_2",
+        .control = human,
+      },
+    },
+    {
+      spanish,
+      NationSetup{
+        .name    = "leader_3",
+        .control = ai,
+      },
+    },
+    {
+      dutch,
+      NationSetup{
+        .name    = "leader_4",
+        .control = ai,
+      },
+    },
+  };
+  rows = { 13, 27, 41, 55 };
+
+  expected = {
+    { english, 27 },
+    { french, 41 },
+    { spanish, 55 },
+    { dutch, 13 },
+  };
+  expect_shuffle( rand, { 0, 1, 2, 3 } );
+  REQUIRE( f() == expected );
+
+  // sort:      { 41, 27, 55, 13 }
+  // partition: { 55, 13, 41, 27 }
+  // human:     { 55, 13, 41     }
+  // english:   { 55, 13         }
+  // spanish:   { 55             }
+  // dutch:     {                }
+  expected = {
+    { english, 41 },
+    { french, 27 },
+    { spanish, 13 },
+    { dutch, 55 },
+  };
+  expect_shuffle( rand, { 2, 1, 3, 0 } );
+  REQUIRE( f() == expected );
+
+  setup.nations = {
+    {
+      english,
+      NationSetup{
+        .name    = "leader_1",
+        .control = ai,
+      },
+    },
+    {
+      french,
+      NationSetup{
+        .name    = "leader_2",
+        .control = human,
+      },
+    },
+    {
+      spanish,
+      NationSetup{
+        .name    = "leader_3",
+        .control = human,
+      },
+    },
+    {
+      dutch,
+      NationSetup{
+        .name    = "leader_4",
+        .control = ai,
+      },
+    },
+  };
+  rows = { 13, 27, 41, 55 };
+
+  // sort:      { 13, 27, 41, 55 }
+  // partition: { 13, 27, 41, 55 }
+  expected = {
+    { english, 27 },
+    { french, 55 },
+    { spanish, 41 },
+    { dutch, 13 },
+  };
+  expect_shuffle( rand, { 0, 1, 2, 3 } );
+  REQUIRE( f() == expected );
+
+  // sort:      { 41, 27, 55, 13 }
+  // partition: { 41, 27, 55, 13 }
+  expected = {
+    { english, 27 },
+    { french, 13 },
+    { spanish, 55 },
+    { dutch, 41 },
+  };
+  expect_shuffle( rand, { 2, 1, 3, 0 } );
+  REQUIRE( f() == expected );
+
+  setup.nations = {
+    {
+      english,
+      NationSetup{
+        .name    = "leader_1",
+        .control = human,
+      },
+    },
+    {
+      french,
+      NationSetup{
+        .name    = "leader_2",
+        .control = human,
+      },
+    },
+    {
+      spanish,
+      NationSetup{
+        .name    = "leader_3",
+        .control = human,
+      },
+    },
+    {
+      dutch,
+      NationSetup{
+        .name    = "leader_4",
+        .control = human,
+      },
+    },
+  };
+  rows = { 13, 27, 41, 55 };
+
+  // sort:      { 13, 27, 41, 55 }
+  // partition: { 13, 27, 41, 55 }
+  expected = {
+    { english, 55 },
+    { french, 41 },
+    { spanish, 27 },
+    { dutch, 13 },
+  };
+  expect_shuffle( rand, { 0, 1, 2, 3 } );
+  REQUIRE( f() == expected );
+
+  // sort:      { 41, 27, 55, 13 }
+  // partition: { 41, 27, 55, 13 }
+  expected = {
+    { english, 13 },
+    { french, 55 },
+    { spanish, 27 },
+    { dutch, 41 },
+  };
+  expect_shuffle( rand, { 2, 1, 3, 0 } );
+  REQUIRE( f() == expected );
+
+  setup.nations = {
+    {
+      english,
+      NationSetup{
+        .name    = "leader_1",
+        .control = ai,
+      },
+    },
+    {
+      french,
+      NationSetup{
+        .name    = "leader_2",
+        .control = human,
+      },
+    },
+    {
+      spanish,
+      NationSetup{
+        .name    = "leader_3",
+        .control = ai,
+      },
+    },
+    {
+      dutch,
+      NationSetup{
+        .name    = "leader_4",
+        .control = ai,
+      },
+    },
+  };
+  rows          = { 13, 27, 41, 55 };
+  is_loaded_map = true;
+
+  expected = {
+    { english, 41 },
+    { french, 55 },
+    { spanish, 27 },
+    { dutch, 13 },
+  };
+  expect_shuffle( rand, { 0, 1, 2, 3 } );
+  REQUIRE( f() == expected );
+}
+
+TEST_CASE( "[new-game] compute_starting_column" ) {
+}
+
+TEST_CASE( "[new-game] compute_starting_unit" ) {
+}
+
+} // namespace
+} // namespace rn

@@ -216,32 +216,6 @@ local function initial_ships_pos_for_row( y )
   return min( x + 1, size.w - 1 )
 end
 
--- TODO: Move this into new-game.lua.
-function M.initial_ships_pos()
-  local size = world_size()
-  local quintile = size.h // 5
-  local s1 = quintile
-  local s2 = max( quintile * 2, s1 + 1 )
-  local s3 = max( quintile * 3, s2 + 1 )
-  local s4 = max( quintile * 4, s3 + 1 )
-  local quintiles = { s1, s2, s3, s4 }
-  shuffle( quintiles )
-  local spanish_y = quintiles[1]
-  local dutch_y = quintiles[2]
-  local french_y = quintiles[3]
-  local english_y = quintiles[4]
-  local dutch_x = initial_ships_pos_for_row( dutch_y )
-  local french_x = initial_ships_pos_for_row( french_y )
-  local english_x = initial_ships_pos_for_row( english_y )
-  local spanish_x = initial_ships_pos_for_row( spanish_y )
-  return {
-    dutch={ x=dutch_x, y=dutch_y },
-    french={ x=french_x, y=french_y },
-    english={ x=english_x, y=english_y },
-    spanish={ x=spanish_x, y=spanish_y },
-  }
-end
-
 -----------------------------------------------------------------
 -- Terrain Manipulation
 -----------------------------------------------------------------
