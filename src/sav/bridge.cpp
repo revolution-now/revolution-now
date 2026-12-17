@@ -1447,6 +1447,12 @@ ConvResult convert_map_to_ng( sav::MapFile const& in,
   ScopedTimer timer( "convert map from OG to RN" );
   GOOD_OR_RETURN( tiles_to_map_squares(
       in.map_size_x, in.map_size_y, in.tile, in.mask, out ) );
+  {
+    // TODO: not sure yet if we're going to keep this here or
+    // just have the caller do it.
+    ScopedTimer const timer( "full game state validation" );
+    GOOD_OR_RETURN( validate_recursive( as_const( out ) ) );
+  }
   return valid;
 }
 

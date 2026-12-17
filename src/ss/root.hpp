@@ -25,6 +25,11 @@ void define_usertype_for( lua::state& st, lua::tag<RootState> );
 base::valid_or<std::string> validate_recursive(
     RootState const& root );
 
+// This one is useful because when we generate a map or convert
+// an OG map to a NG map we end up with this.
+base::valid_or<std::string> validate_recursive(
+    RealTerrain const& terrain );
+
 // Faster because it omits terrain.
 base::valid_or<std::string> validate_recursive_non_terrain(
     RootState const& root );
