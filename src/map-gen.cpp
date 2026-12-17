@@ -63,6 +63,16 @@ using ::rv::iota;
 using ::std::max;
 using ::std::min;
 
+[[nodiscard]] int compute_corridor_rows(
+    CorridorClearingSetup const& setup, int const map_h ) {
+  if( map_h < setup.min_map_height.value ) return 0;
+  double const clearing_level    = setup.clearing_level.value;
+  double const clearing_rows_min = setup.clearing_rows_min.value;
+  int const rows = static_cast<int>( round( std::max(
+      ( map_h / 35.0 ) * clearing_level, clearing_rows_min ) ) );
+  return rows;
+}
+
 } // namespace
 
 // We cannot allow the player to build colonies on islands be-
@@ -411,20 +421,22 @@ void create_ocean_corridor( CorridorClearingSetup const& setup,
   // right edge either because there aren't any already or be-
   // cause we want to force it to always happen.
 
+  int const rows = compute_corridor_rows( setup, sz.h );
+
   auto const [y_first, y_last] = [&] {
     int y1 = {};
     int y2 = {};
     switch( setup.location ) {
       case e_corridor_location::north:
         y1 = 0;
-        y2 = setup.rows.value;
+        y2 = rows;
         if( arctic_enabled ) {
           ++y1;
           ++y2;
         }
         break;
       case e_corridor_location::south:
-        y1 = sz.h - setup.rows.value;
+        y1 = sz.h - rows;
         y2 = sz.h - 1;
         if( arctic_enabled ) {
           --y1;

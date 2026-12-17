@@ -89,7 +89,9 @@ enum.e_corridor_location {
 
 struct.CorridorClearingSetup {
   location 'e_corridor_location',
-  rows 'NonNegativeInt',
+  clearing_level 'NonNegativeInt',
+  clearing_rows_min 'NonNegativeInt',
+  min_map_height 'NonNegativeInt',
   suppress_on_path_found 'bool',
 }
 

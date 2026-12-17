@@ -202,15 +202,6 @@ void elevate_arctic( GeneratedMapSetup const& setup, IRand& rand,
   lg.debug( "arctic density: {:.3}%", actual_density * 100 );
 }
 
-void clear_corridor( GeneratedMapSetup const& setup,
-                     MapMatrix& m ) {
-  if( !setup.surface_generator.clear_corridor.has_value() )
-    return;
-  create_ocean_corridor( *setup.surface_generator.clear_corridor,
-                         setup.surface_generator.arctic.enabled,
-                         m );
-}
-
 valid_or<string> generate_map_native_impl(
     GeneratedMapSetup const& setup, RootState& root,
     RealTerrain& real_terrain, IRand& rand ) {
@@ -228,7 +219,10 @@ valid_or<string> generate_map_native_impl(
 
   elevate_arctic( setup, rand, m );
 
-  clear_corridor( setup, real_terrain.map );
+  if( setup.surface_generator.clear_corridor.has_value() )
+    create_ocean_corridor(
+        *setup.surface_generator.clear_corridor,
+        setup.surface_generator.arctic.enabled, m );
 
   GOOD_OR_RETURN( sanitize_land( setup, real_terrain ) );
 

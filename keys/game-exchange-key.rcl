@@ -37,9 +37,11 @@ map.source.generate_native.setup {
       density.fraction: 0.6
     }
     clear_corridor {
-      location:   north
-      rows.value: 2
-      suppress_on_path_found: true
+      location: north
+      clearing_level.value: 1
+      clearing_rows_min.value: 1
+      min_map_height.value: 6
+      suppress_on_path_found:true
     }
     sanitization {
       remove_crosses: true

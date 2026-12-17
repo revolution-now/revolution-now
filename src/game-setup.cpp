@@ -109,17 +109,6 @@ struct Reseeder : public trv::RecursiveTraverserWithTracking {
 /****************************************************************
 ** Public API.
 *****************************************************************/
-int compute_corridor_rows( int const map_h ) {
-  auto const& conf = config_map_gen.terrain_generation
-                         .land_layout.ocean_corridor;
-  if( map_h < conf.min_map_height.value ) return 0;
-  double const clearing_level    = conf.clearing_level.value;
-  double const clearing_rows_min = conf.clearing_rows_min.value;
-  int const rows = static_cast<int>( round( std::max(
-      ( map_h / 35.0 ) * clearing_level, clearing_rows_min ) ) );
-  return rows;
-}
-
 ExchangeKey create_classic_game_key(
     IRand& rand,
     ClassicGameSetupParamsEvaluated const& params ) {
@@ -163,33 +152,26 @@ ExchangeKey create_classic_game_key(
   auto const clear_corridor = [&] {
     maybe<CorridorClearingSetup> res;
     auto const& conf = map_conf.land_layout.ocean_corridor;
-    int const rows   = compute_corridor_rows( sz.h );
     switch( conf.mode ) {
       using enum config::map_gen::e_corridor_mode;
       case none:
         break;
-      case north: {
-        auto& o                  = res.emplace();
-        o.location               = e_corridor_location::north;
-        o.rows.value             = rows;
-        o.suppress_on_path_found = conf.suppress_on_path_found;
+      case north:
+        res.emplace().location = e_corridor_location::north;
         break;
-      }
-      case south: {
-        auto& o                  = res.emplace();
-        o.location               = e_corridor_location::south;
-        o.rows.value             = rows;
-        o.suppress_on_path_found = conf.suppress_on_path_found;
+      case south:
+        res.emplace().location = e_corridor_location::south;
         break;
-      }
-      case random: {
-        auto& o         = res.emplace();
-        auto const& arr = enum_values<e_corridor_location>;
-        o.location      = rand.pick_one( arr );
-        o.rows.value    = rows;
-        o.suppress_on_path_found = conf.suppress_on_path_found;
+      case random:
+        res.emplace().location =
+            rand.pick_enum<e_corridor_location>();
         break;
-      }
+    }
+    if( res.has_value() ) {
+      res->clearing_level         = conf.clearing_level;
+      res->clearing_rows_min      = conf.clearing_rows_min;
+      res->min_map_height         = conf.min_map_height;
+      res->suppress_on_path_found = conf.suppress_on_path_found;
     }
     return res;
   }();
