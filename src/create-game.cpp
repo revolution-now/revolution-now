@@ -440,7 +440,7 @@ valid_or<string> create_game_from_exchange_key(
 
   // SettingsState state.
   // ------------------------------------------------------------
-  lg.info( "game setup: setting settings state..." );
+  lg.info( "create game: setting settings state..." );
 #if 0
   lua::table settings_options    = lua.table.create();
   settings_options["difficulty"] = setup.settings.difficulty;
@@ -449,13 +449,13 @@ valid_or<string> create_game_from_exchange_key(
 
   // Rules.
   // ------------------------------------------------------------
-  lg.info( "game setup: setting rules..." );
+  lg.info( "create game: setting rules..." );
   root.settings.game_setup_options.customized_rules =
       key.settings.rules;
 
   // Map.
   // ------------------------------------------------------------
-  lg.info( "game setup: generating map..." );
+  lg.info( "create game: generating map..." );
   bool const is_loaded_map =
       key.map.source.holds<MapSource::load_from_file>();
   SWITCH( key.map.source ) {
@@ -499,7 +499,7 @@ valid_or<string> create_game_from_exchange_key(
 #if 0
   // Natives.
   // ------------------------------------------------------------
-  lg.info( "game setup: generating natives..." );
+  lg.info( "create game: generating natives..." );
   lua::table natives_options            = lua.table.create();
   natives_options["dwelling_frequency"] = 0.14; // TODO
   lua::table native_tribes = lua::table::create_or_get(
@@ -515,6 +515,7 @@ valid_or<string> create_game_from_exchange_key(
 
   // Nations/Players.
   // ------------------------------------------------------------
+  lg.info( "create game: generating nations..." );
   rand.reseed( key.nations.seed );
 
   int const num_enabled_nations = [&] {
@@ -541,6 +542,7 @@ valid_or<string> create_game_from_exchange_key(
     Player& player    = add_new_player( ss, player_type );
     player.name       = conf.name;
     player.control    = conf.control;
+    player.money      = conf.money.value;
     int const row     = ( *assigned_rows )[nation];
     auto const column = compute_starting_column( m, row );
     if( !column.has_value() )
@@ -562,55 +564,22 @@ valid_or<string> create_game_from_exchange_key(
     UnitOwnershipChanger( ss, military_id )
         .change_to_cargo( ship_id, /*starting_slot=*/0 );
 #if 0
-    local STARTING_GOLD = {
-      discoverer=1000,
-      explorer=300,
-      conquistador=0,
-      governor=0,
-      viceroy=0,
-    }
-
-    local function create_player_state( player_type, player )
-      player.type = player_type
-      player.nation = player_type
-      player.name = assert( config.nation.nations[player_type]
-                                .default_leader_name )
-      player.money = assert( STARTING_GOLD[ROOT.settings
-                                 .game_setup_options.difficulty] )
-      create_old_world_state( player )
-      create_revolution_state( ROOT.settings, player )
-    end
-
-    local function assert_map_created()
-      local terrain = ROOT.terrain
-      local size = terrain:size()
-      return size.w * size.h > 0
-    end
-
-    function M.create_players( options )
-      -- Sanity check.
-      assert( assert_map_created(),
-              'map must be generated before players are created' )
-      for _, o in ipairs( options.ordered_players ) do
-        local player = player_mgr.add_new_player( o.nation )
-        create_player_state( o.nation, player )
-        player.control = o.control
-      end
-      init_prices( options )
-    end
+    create_old_world_state( player )
+    create_revolution_state( ROOT.settings, player )
+    init_prices( options )
 #endif
   }
 
 #if 0
   // Create turn state.
   // ------------------------------------------------------------
-  lg.info( "game setup: generating turn state..." );
+  lg.info( "create game: generating turn state..." );
   ss.turn.time_point.year = setup.settings.starting_year;
   ss.turn.time_point.season =setup.settings.starting_season;
 
   // Map view state.
   // ------------------------------------------------------------
-  lg.info( "game setup: generating map view state..." );
+  lg.info( "create game: generating map view state..." );
   lua["new_game"]["create_mapview_state"]( player_options );
 #endif
 

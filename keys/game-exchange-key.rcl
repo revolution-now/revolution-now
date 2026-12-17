@@ -91,21 +91,25 @@ map.source.generate_native.setup {
 nations {
   seed: X394b78b8bfa0703fef07418126c25787
   nations {
-    dutch {
-      control: ai
-      name: Michiel De Ruyter
-    }
     english {
       control: human
       name: Walter Raleigh
+      money.value: 0
     }
     french {
       control: ai
       name: Jacques Cartier
+      money.value: 0
     }
     spanish {
       control: ai
       name: Christopher Columbus
+      money.value: 0
+    }
+    dutch {
+      control: ai
+      name: Michiel De Ruyter
+      money.value: 0
     }
   }
 }

@@ -86,3 +86,11 @@ development {
     run_expensive_tests: false
   }
 }
+
+starting_money {
+  discoverer.value:   1000
+  explorer.value:      300
+  conquistador.value:    0
+  governor.value:        0
+  viceroy.value:         0
+}

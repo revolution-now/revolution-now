@@ -23,6 +23,7 @@
 #include "config/map-gen.rds.hpp"
 #include "config/nation.rds.hpp"
 #include "config/options.rds.hpp"
+#include "config/rn.rds.hpp"
 #include "config/turn.rds.hpp"
 
 // ss
@@ -248,7 +249,8 @@ ExchangeKey create_classic_game_key(
     using enum e_player_control;
     auto& o   = key.nations.nations[nation].emplace();
     o.control = ( human_nation == nation ) ? human : ai;
-    o.name = config_nation.nations[nation].default_leader_name;
+    o.name  = config_nation.nations[nation].default_leader_name;
+    o.money = config_rn.starting_money[key.settings.difficulty];
     if( o.control == human ) o.name = params.common.player_name;
   }
 

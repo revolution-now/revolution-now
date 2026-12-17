@@ -39,6 +39,7 @@ namespace "rn"
 struct.NationSetup {
   name 'std::string',
   control 'e_player_control',
+  money 'NonNegativeInt',
   _features { equality, validation }
 }
 

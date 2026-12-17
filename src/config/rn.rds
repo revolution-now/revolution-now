@@ -12,7 +12,9 @@
 include "font-enum.rds.hpp"
 
 # ss
+include "ss/difficulty.rds.hpp"
 include "ss/nation.rds.hpp"
+include "ss/rds-helpers.rds.hpp"
 include "ss/settings.rds.hpp"
 
 # rand
@@ -101,6 +103,8 @@ struct.config_rn_t {
   user_settings 'config::rn::user_settings',
 
   game_menu_options_defaults 'refl::enum_map<e_game_menu_option, bool>',
+
+  starting_money 'refl::enum_map<e_difficulty, NonNegativeInt>',
 
   # TODO: move this into a separate config module.
   development 'config::rn::Development',
