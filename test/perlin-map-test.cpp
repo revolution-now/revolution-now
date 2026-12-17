@@ -3069,8 +3069,5 @@ TEST_CASE( "[perlin-map] land_gen_perlin" ) {
   REQUIRE( PrintableMap{ surface } == PrintableMap{ expected } );
 }
 
-TEST_CASE( "[perlin-map] land_gen_perlin( mountains )" ) {
-}
-
 } // namespace
 } // namespace rn
