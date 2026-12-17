@@ -102,13 +102,6 @@ end
 -----------------------------------------------------------------
 -- Utils
 -----------------------------------------------------------------
-local function eat( ... ) end
-
-local function debug_log( fmt, ... )
-  eat( fmt, ... )
-  -- io.write( format( fmt .. '\n', ... ) )
-end
-
 local function append( tbl, elem ) tbl[#tbl + 1] = elem end
 
 -- Take a percent (where 1.0 is 100%) and format it like nn.n%
@@ -155,12 +148,6 @@ local function random_point_in_rect( rect )
   return { x=x, y=y }
 end
 
-local function random_cardinal_direction()
-  return random_list_elem{
-    { w=-1, h=0 }, { w=1, h=0 }, { w=0, h=-1 }, { w=0, h=1 },
-  }
-end
-
 -----------------------------------------------------------------
 -- Basic map access.
 -----------------------------------------------------------------
@@ -199,24 +186,6 @@ local function on_all( f )
 end
 
 -----------------------------------------------------------------
--- Unit Placement
------------------------------------------------------------------
-local function initial_ships_pos_for_row( y )
-  local size = world_size()
-  assert( size.w > 0 and size.h > 0 )
-  local x = size.w - 1
-  while square_at{ x=x, y=y }.sea_lane do
-    x = x - 1
-    if not square_exists{ x=x, y=y } then
-      return { x=size.w - 1, y=y }
-    end
-  end
-  -- Need the min in case we are using a custom map where there
-  -- is no sea lane on the right edge at all.
-  return min( x + 1, size.w - 1 )
-end
-
------------------------------------------------------------------
 -- Terrain Manipulation
 -----------------------------------------------------------------
 local function is_on_map_edge( size, coord )
@@ -247,47 +216,14 @@ local function reset_terrain( options )
   on_all( set_water )
 end
 
-local function is_square_water( square )
-  return square.surface == 'water'
-end
-
 local function set_square_arctic( square )
   square.surface = 'land'
   square.ground = 'arctic'
 end
 
-local function set_arctic( coord )
-  local square = square_at( coord )
-  set_square_arctic( square )
-end
-
-local function is_arctic_square( square )
-  return square.surface == 'land' and square.ground == 'arctic'
-end
-
-local function is_sea_lane( coord )
-  local square = square_at( coord )
-  return square.sea_lane
-end
-
 local function set_square_sea_lane( square )
   square.surface = 'water'
   square.sea_lane = true
-end
-
-local function set_sea_lane( coord )
-  local square = square_at( coord )
-  set_square_sea_lane( square )
-end
-
--- row is zero-based.
-local function row_has_land( row )
-  local size = world_size()
-  for x = 0, size.w - 1 do
-    local square = square_at{ x=x, y=row }
-    if square.surface == 'land' then return true end
-  end
-  return false
 end
 
 local function is_land( square ) return square.surface == 'land' end
@@ -298,16 +234,6 @@ end
 
 local function is_water( square ) return
     square.surface == 'water' end
-
-local function right_most_land_square_in_row( row )
-  local size = world_size()
-  for x = size.w - 1, 0, -1 do
-    local coord = { x=x, y=row }
-    local square = square_at( coord )
-    if square.surface == 'land' then return coord end
-  end
-  return nil
-end
 
 -----------------------------------------------------------------
 -- Square Surroundings
@@ -379,16 +305,6 @@ local function surrounding_squares_5x5( square )
   return possible
 end
 
--- This will give the tiles along the right edge of the 7x7 block
--- of tiles centered on `square`.
-local function surrounding_squares_7x7_right_edge( square )
-  local possible = {}
-  for y = square.y - 3, square.y + 3 do
-    append( possible, { x=square.x + 3, y=y } )
-  end
-  return possible
-end
-
 local function surrounding_squares_cardinal( square )
   local possible = {
     { x=square.x + 0, y=square.y - 1 }, --
@@ -432,129 +348,6 @@ local function clear_buffer_area( buffer )
       set_water( coord )
     end
   end )
-end
-
------------------------------------------------------------------
--- Sea Lane Generation
------------------------------------------------------------------
-function M.create_sea_lanes()
-  local size = world_size()
-
-  -- First set all water tiles to sea lane.
-  on_all( function( _, square )
-    if is_square_water( square ) then square.sea_lane = true end
-  end )
-
-  -- Now clear out the sea lane tiles in the west half of the map
-  -- because we don't want sea lane to extend too far west. Also,
-  -- the original game seems to do exactly this.
-  on_all( function( coord, square )
-    if coord.x < size.w / 2 then square.sea_lane = false end
-  end )
-
-  -- Now find all land squares and make sure that there are no
-  -- sea lane squares in their vicinity (7x7 square). And for
-  -- each of those water squares, clear all sea lane squares
-  -- along the entire row to the left of it until the map edge.
-  -- In order to make this more efficient, instead of applying
-  -- this to all land squares, we will only apply it to the
-  -- right-most land square in each row, since that will yield an
-  -- equivalent result.
-  for y = 0, size.h - 1 do
-    local coord = right_most_land_square_in_row( y )
-    if coord ~= nil then
-      local block_edge = {}
-      -- We need to do this because if we are are very close to
-      -- the right edge of the map (e.g., arctic) then the right
-      -- edge of the 7x7 square won't exist; in that case, just
-      -- move it over to the left by one, since that will have
-      -- the same effect.
-      repeat
-        block_edge = surrounding_squares_7x7_right_edge( coord )
-        block_edge = filter_on_map( block_edge )
-        coord.x = coord.x - 1
-      until #block_edge > 0
-      for _, s in ipairs( block_edge ) do
-        -- Walk from the right to the left until we either get to
-        -- the left edge of the map or we find an ocean square
-        -- with no sea lane, which means we've already cleared
-        -- the remainder as part of another row, so we can stop.
-        for x = s.x, 0, -1 do
-          local square = square_at( { x=x, y=s.y } )
-          if square.surface == 'water' and not square.sea_lane then
-            break
-          end
-          if square.sea_lane then
-            square.sea_lane = false
-          end
-        end
-      end
-    end
-  end
-
-  -- At this point, some rows (that contain no land tiles and are
-  -- far from a row that does) will be all sea lane. So we will
-  -- start at the center of the map and move upward (downward) to
-  -- find them and we will set their sea lane width (i.e., the
-  -- width on the right side of the map) to what it was below
-  -- (above) that row.
-  --
-  -- Run through all rows and find the row that is not entirely
-  -- sea lane that is closest to the center of the map.
-  local closest_row = 0 -- row zero has been cleared of sea lane.
-  local y_mid = size.h / 2
-  for y = 0, size.h - 1 do
-    if row_has_land( y ) then
-      if math.abs( y - y_mid ) < math.abs( closest_row - y_mid ) then
-        -- We've found a non-sea-lane row that is closer to the
-        -- middle then what we've found so far.
-        closest_row = y
-      end
-    end
-  end
-  debug_log( 'starting row: %d', closest_row )
-  -- Now get the sea lane width where we are starting.
-  local sea_lane_width = function( y )
-    local width = 0
-    for x = size.w - 1, 0, -1 do
-      if not is_sea_lane{ x=x, y=y } then break end
-      width = width + 1
-    end
-    return width
-  end
-  local curr_sea_lane_width = sea_lane_width( closest_row )
-  debug_log( 'curr width: %d', curr_sea_lane_width )
-  -- Now start at the row that we found and go upward.
-  for y = closest_row - 1, 0, -1 do
-    if row_has_land( y ) then
-      curr_sea_lane_width = sea_lane_width( y )
-    else
-      -- Clear the sea lane and make it have the width of the row
-      -- below it.
-      for x = 0, size.w - 1 - curr_sea_lane_width do
-        square_at{ x=x, y=y }.sea_lane = false
-      end
-    end
-  end
-  -- Now start at the row that we found and go downward.
-  curr_sea_lane_width = sea_lane_width( closest_row )
-  for y = closest_row + 1, size.h - 1 do
-    if row_has_land( y ) then
-      curr_sea_lane_width = sea_lane_width( y )
-    else
-      -- Clear the sea lane and make it have the width of the row
-      -- above it.
-      for x = 0, size.w - 1 - curr_sea_lane_width do
-        square_at{ x=x, y=y }.sea_lane = false
-      end
-    end
-  end
-
-  -- Finally put one tile of sea lane on the left edge and one on
-  -- the right edge (it will be missing on the left edge, and may
-  -- be missing on the right edge at this point).
-  for y = 0, size.h - 1 do set_sea_lane{ x=0, y=y } end
-  for y = 0, size.h - 1 do set_sea_lane{ x=size.w - 1, y=y } end
 end
 
 -----------------------------------------------------------------
