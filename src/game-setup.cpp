@@ -242,6 +242,7 @@ ExchangeKey create_classic_game_key(
 
   // category: nations
   // ------------------------------------------------------------
+  key.nations.seed            = rand.new_deterministic_seed();
   e_nation const human_nation = params.common.player;
   for( e_nation const nation : enum_values<e_nation> ) {
     using enum e_player_control;

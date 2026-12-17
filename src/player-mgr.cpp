@@ -18,12 +18,6 @@
 #include "ss/ref.hpp"
 #include "ss/terrain.hpp"
 
-// luapp
-#include "luapp/enum.hpp"
-#include "luapp/ext-refl.hpp"
-#include "luapp/register.hpp"
-#include "luapp/state.hpp"
-
 // refl
 #include "refl/to-str.hpp"
 
@@ -95,16 +89,5 @@ OldWorldState const& old_world_state( SSConst const& ss,
 OldWorldState& old_world_state( SS& ss, e_player const type ) {
   return ss.players.old_world[nation_for( type )];
 }
-
-/****************************************************************
-** Lua Bindings
-*****************************************************************/
-namespace {
-
-LUA_FN( add_new_player, Player&, e_player const player_type ) {
-  return add_new_player( st["SS"].as<SS&>(), player_type );
-}
-
-} // namespace
 
 } // namespace rn

@@ -43,6 +43,7 @@ struct.NationSetup {
 }
 
 struct.NationsSetup {
+  seed 'rng::seed',
   nations 'refl::enum_map<e_nation, base::maybe<NationSetup>>',
 }
 

@@ -88,8 +88,8 @@ wait<> persistent_msg_box( IGui& gui, string_view const msg ) {
 }
 
 wait_bool create_from_setup(
-    SS& ss, IGui& gui, IRand& rand, lua::state& lua,
-    ExchangeKey const& setup,
+    SS& ss, IGui& gui, IMapUpdater& map_updater, IRand& rand,
+    lua::state& lua, ExchangeKey const& setup,
     ExchangeKeyGenerationMethod const& key_generation_method ) {
   auto const valid = validate_game_key( setup );
   if( !valid ) {
@@ -104,7 +104,8 @@ wait_bool create_from_setup(
   // sandbox of some kind and then running it in its own thread
   // so that we don't block the main thread.
   if( auto const ok = create_game_from_exchange_key(
-          ss, rand, lua, setup, key_generation_method );
+          ss, map_updater, rand, lua, setup,
+          key_generation_method );
       !ok ) {
     lg.error( "failed to create game: {}", ok.error() );
     co_await gui.message_box( "Failed to create game: {}",
@@ -118,20 +119,22 @@ wait_bool create_from_setup(
 }
 
 wait_bool new_game_new_world( IEngine& engine, Planes& planes,
-                              SS& ss, IGui& gui, RootState&,
-                              lua::state& lua ) {
+                              SS& ss, IGui& gui,
+                              IMapUpdater& map_updater,
+                              RootState&, lua::state& lua ) {
   auto const params = co_await create_classic_game_common_params(
       engine, planes, gui );
   if( !params.has_value() ) co_return false;
   ExchangeKey const setup =
       create_default_game_key( engine.rand(), *params );
   co_return co_await create_from_setup(
-      ss, gui, engine.rand(), lua, setup,
+      ss, gui, map_updater, engine.rand(), lua, setup,
       ExchangeKeyGenerationMethod::new_game{} );
 }
 
 wait_bool new_game_america( IEngine& engine, Planes& planes,
-                            SS& ss, IGui& gui, RootState&,
+                            SS& ss, IGui& gui,
+                            IMapUpdater& map_updater, RootState&,
                             lua::state& lua ) {
   auto const params = co_await create_classic_game_common_params(
       engine, planes, gui );
@@ -139,23 +142,24 @@ wait_bool new_game_america( IEngine& engine, Planes& planes,
   ExchangeKey const setup =
       create_america_game_key( engine.rand(), *params );
   co_return co_await create_from_setup(
-      ss, gui, engine.rand(), lua, setup,
+      ss, gui, map_updater, engine.rand(), lua, setup,
       ExchangeKeyGenerationMethod::america{} );
 }
 
 wait_bool new_game_exchange( IEngine& engine, Planes&, SS& ss,
-                             IGui& gui, RootState&,
-                             lua::state& lua ) {
+                             IGui& gui, IMapUpdater& map_updater,
+                             RootState&, lua::state& lua ) {
   ExchangeKey setup;
   load_testing_game_setup( setup );
   co_return co_await create_from_setup(
-      ss, gui, engine.rand(), lua, setup,
+      ss, gui, map_updater, engine.rand(), lua, setup,
       ExchangeKeyGenerationMethod::user_generated{} );
 }
 
 wait_bool customize_new_world( IEngine& engine, Planes& planes,
-                               SS& ss, IGui& gui, RootState&,
-                               lua::state& lua ) {
+                               SS& ss, IGui& gui,
+                               IMapUpdater& map_updater,
+                               RootState&, lua::state& lua ) {
   EnumChoiceConfig const config{
     .msg = "Select Desired Customization Level:",
   };
@@ -172,12 +176,13 @@ wait_bool customize_new_world( IEngine& engine, Planes& planes,
   auto const setup = co_await create_customized_game_key(
       engine, planes, gui, *mode, method );
   if( !setup.has_value() ) co_return false;
-  co_return co_await create_from_setup( ss, gui, engine.rand(),
-                                        lua, *setup, method );
+  co_return co_await create_from_setup(
+      ss, gui, map_updater, engine.rand(), lua, *setup, method );
 }
 
 using LoaderFunc = base::function_ref<wait_bool(
-    IEngine&, Planes&, SS& ss, IGui& gui, RootState& saved,
+    IEngine&, Planes&, SS& ss, IGui& gui,
+    IMapUpdater& map_updater, RootState& saved,
     lua::state& lua )>;
 
 wait<> run_game( IEngine& engine, Planes& planes, IGui& gui,
@@ -209,7 +214,8 @@ wait<> run_game( IEngine& engine, Planes& planes, IGui& gui,
   // in the freezing.
   lua_init( engine, st );
 
-  if( !co_await loader( engine, planes, ss, gui, saved, st ) )
+  if( !co_await loader( engine, planes, ss, gui,
+                        non_rendering_map_updater, saved, st ) )
     // Didn't load a game for some reason. Could have failed or
     // maybe there are no games to load. A message should already
     // have been displayed if appropriate.
@@ -352,7 +358,7 @@ wait<> handle_mode( IEngine& engine, Planes& planes, IGui& gui,
                     StartMode::load const& load ) {
   co_await run_game(
       engine, planes, gui,
-      [&]( IEngine&, Planes&, SS& ss, IGui& gui,
+      [&]( IEngine&, Planes&, SS& ss, IGui& gui, IMapUpdater&,
            RootState& saved, lua::state& ) -> wait_bool {
         maybe<int> slot = load.slot;
         if( !slot.has_value() ) {

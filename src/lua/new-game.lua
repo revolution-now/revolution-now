@@ -35,7 +35,6 @@ end
 local config = global( 'config' )
 local game_options = global( 'game_options' )
 local immigration = global( 'immigration' )
-local player_mgr = global( 'player_mgr' )
 local price_group = global( 'price_group' )
 local unit_composition = global( 'unit_composition' )
 local unit_mgr = global( 'unit_mgr' )
@@ -86,19 +85,6 @@ end
 -----------------------------------------------------------------
 -- Units
 -----------------------------------------------------------------
-local function build_unit_type( type, base_type )
-  if base_type == nil then
-    return unit_composition.UnitComposition
-               .create_with_type_obj(
-               unit_type.UnitType.create( type ) )
-  else
-    return unit_composition.UnitComposition
-               .create_with_type_obj(
-               unit_type.UnitType.create_with_base( type,
-                                                    base_type ) )
-  end
-end
-
 -- TODO: in the OG, the ships are not actually created on the
 -- map; they are created on the high seas setting sail for the
 -- new world, such that on their first turn they will be on the

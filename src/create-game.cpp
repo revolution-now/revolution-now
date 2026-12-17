@@ -16,16 +16,19 @@
 #include "co-wait.hpp"
 #include "irand.hpp"
 #include "map-gen.hpp"
+#include "new-game.hpp"
 #include "perlin-map.hpp"
-#include "player-mgr.hpp" // FIXME
+#include "player-mgr.hpp"
 #include "terrain-mgr.hpp"
+#include "unit-mgr.hpp"
+#include "unit-ownership.hpp"
 
 // config
 // NOTE: no config allowed in this module. All info needed to
 // create the game must come from the key.
 
 // ss
-#include "error.hpp"
+#include "ss/nation.hpp"
 #include "ss/ref.hpp"
 #include "ss/root.hpp"
 
@@ -419,7 +422,8 @@ valid_or<string> load_map_from_file(
 // in the struct, since some of the earlier ones depend on the
 // later ones.
 valid_or<string> create_game_from_exchange_key(
-    SS& ss, IRand& rand, lua::state& lua, ExchangeKey const& key,
+    SS& ss, IMapUpdater& map_updater, IRand& rand,
+    lua::state& lua, ExchangeKey const& key,
     ExchangeKeyGenerationMethod const& key_generation_method ) {
   RootState& root = ss.root;
 
@@ -452,6 +456,8 @@ valid_or<string> create_game_from_exchange_key(
   // Map.
   // ------------------------------------------------------------
   lg.info( "game setup: generating map..." );
+  bool const is_loaded_map =
+      key.map.source.holds<MapSource::load_from_file>();
   SWITCH( key.map.source ) {
     CASE( load_from_file ) {
       GOOD_OR_RETURN(
@@ -472,6 +478,9 @@ valid_or<string> create_game_from_exchange_key(
       break;
     }
   }
+
+  size const sz = root.zzz_terrain.real_terrain().map.size();
+  auto const& m = root.zzz_terrain.real_terrain().map;
 
   // We need to do as the OG does and clear one column of ocean
   // (sea lane) on the right and left edges of the map. This is
@@ -506,34 +515,98 @@ valid_or<string> create_game_from_exchange_key(
 
   // Nations/Players.
   // ------------------------------------------------------------
-  lg.info( "game setup: generating nations..." );
-  lua::table player_options         = lua.table.create();
-  lua::table ordered_players        = lua.table.create();
-  lua::table players_unordered      = lua.table.create();
-  player_options["ordered_players"] = ordered_players;
-  player_options["players"]         = players_unordered;
-#if 0
-  for( int i = 1; auto const& [nation, nation_setup] :
-                  setup.nations.nations ) {
-    if( !nation_setup.has_value() ) continue;
-    lua::table player = lua.table.create();
-    player["nation"]  = nation;
-    player["control"] = base::to_str( nation_setup->control );
-    players_unordered[nation] = player;
-    ordered_players[i++]      = player;
-  }
-  lua["new_game"]["create_players"]( player_options );
+  rand.reseed( key.nations.seed );
 
+  int const num_enabled_nations = [&] {
+    int res = 0;
+    for( auto const& [nation, setup] : key.nations.nations )
+      if( setup.has_value() ) //
+        ++res;
+    return res;
+  }();
+
+  auto const starting_rows =
+      compute_starting_rows( sz.h, num_enabled_nations );
+  if( !starting_rows.has_value() )
+    return "failed to compute unit starting rows";
+  auto const assigned_rows = assign_starting_rows(
+      key.nations, is_loaded_map, *starting_rows, rand );
+  if( !assigned_rows.has_value() )
+    return "failed to assign starting rows";
+
+  for( e_nation const nation : enum_values<e_nation> ) {
+    if( !key.nations.nations[nation].has_value() ) continue;
+    auto const& conf           = *key.nations.nations[nation];
+    e_player const player_type = colonial_player_for( nation );
+    Player& player    = add_new_player( ss, player_type );
+    player.name       = conf.name;
+    player.control    = conf.control;
+    int const row     = ( *assigned_rows )[nation];
+    auto const column = compute_starting_column( m, row );
+    if( !column.has_value() )
+      return format(
+          "failed to find starting point for nation {}",
+          nation );
+    point const starting_point{ .x = *column, .y = row };
+    StartingUnit const starting_unit =
+        compute_starting_unit( key.settings.difficulty, nation );
+    UnitId const ship_id = create_unit_on_map_non_interactive(
+        ss, map_updater, as_const( player ), starting_unit.ship,
+        starting_point );
+    UnitId const colonist_id = create_free_unit(
+        root.units, player, starting_unit.colonist );
+    UnitId const military_id = create_free_unit(
+        root.units, player, starting_unit.military );
+    UnitOwnershipChanger( ss, colonist_id )
+        .change_to_cargo( ship_id, /*starting_slot=*/0 );
+    UnitOwnershipChanger( ss, military_id )
+        .change_to_cargo( ship_id, /*starting_slot=*/0 );
+#if 0
+    local STARTING_GOLD = {
+      discoverer=1000,
+      explorer=300,
+      conquistador=0,
+      governor=0,
+      viceroy=0,
+    }
+
+    local function create_player_state( player_type, player )
+      player.type = player_type
+      player.nation = player_type
+      player.name = assert( config.nation.nations[player_type]
+                                .default_leader_name )
+      player.money = assert( STARTING_GOLD[ROOT.settings
+                                 .game_setup_options.difficulty] )
+      create_old_world_state( player )
+      create_revolution_state( ROOT.settings, player )
+    end
+
+    local function assert_map_created()
+      local terrain = ROOT.terrain
+      local size = terrain:size()
+      return size.w * size.h > 0
+    end
+
+    function M.create_players( options )
+      -- Sanity check.
+      assert( assert_map_created(),
+              'map must be generated before players are created' )
+      for _, o in ipairs( options.ordered_players ) do
+        local player = player_mgr.add_new_player( o.nation )
+        create_player_state( o.nation, player )
+        player.control = o.control
+      end
+      init_prices( options )
+    end
+#endif
+  }
+
+#if 0
   // Create turn state.
   // ------------------------------------------------------------
   lg.info( "game setup: generating turn state..." );
   ss.turn.time_point.year = setup.settings.starting_year;
   ss.turn.time_point.season =setup.settings.starting_season;
-
-  // Initial units.
-  // ------------------------------------------------------------
-  lg.info( "game setup: generating initial ships..." );
-  lua["new_game"]["create_units_state"]( player_options );
 
   // Map view state.
   // ------------------------------------------------------------
@@ -542,9 +615,7 @@ valid_or<string> create_game_from_exchange_key(
 #endif
 
   // FIXME: temporary
-  root.land_view.viewport.zoom = 1.0;
-  Player& english = add_new_player( ss, e_player ::english );
-  english.control = e_player_control::human;
+  root.land_view.viewport.zoom        = 1.0;
   root.settings.cheat_options.enabled = true;
   root.land_view.viewport.zoom        = 0.01;
   root.land_view.map_revealed.emplace<MapRevealed::entire>();
