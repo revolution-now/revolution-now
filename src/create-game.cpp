@@ -473,6 +473,20 @@ valid_or<string> create_game_from_exchange_key(
     }
   }
 
+  // We need to do as the OG does and clear one column of ocean
+  // (sea lane) on the right and left edges of the map. This is
+  // important so that we don't run into trouble when selecting
+  // the starting tiles for ships.
+  //
+  // NOTE: this is done both for loaded maps and generated maps,
+  // even if that means overwriting land, hence why we are doing
+  // it at this location. The generated maps shouldn't have land
+  // in those columns, but we should clear them anyway just to be
+  // safe.
+  root.zzz_terrain.modify_entire_map( [&]( RealTerrain& out ) {
+    enforce_left_right_sea_lane( out.map );
+  } );
+
 #if 0
   // Natives.
   // ------------------------------------------------------------

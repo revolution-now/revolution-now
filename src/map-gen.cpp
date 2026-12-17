@@ -459,6 +459,10 @@ void place_sea_lane( MapMatrix& m ) {
   NOT_IMPLEMENTED;
 }
 
+void enforce_left_right_sea_lane( MapMatrix& m ) {
+  NOT_IMPLEMENTED;
+}
+
 int16_t derive_placement_seed( BonusesSetup const& setup ) {
   if( !setup.enabled )
     // Zero is recognized by the OG as "disable all bonuses."

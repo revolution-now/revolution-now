@@ -96,6 +96,10 @@ TEST_CASE( "[map-gen] place_sea_lane" ) {
   world w;
 }
 
+TEST_CASE( "[map-gen] enforce_left_right_sea_lane" ) {
+  world w;
+}
+
 TEST_CASE( "[map-gen] derive_placement_seed" ) {
 }
 

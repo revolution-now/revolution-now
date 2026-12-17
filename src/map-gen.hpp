@@ -50,6 +50,8 @@ void create_ocean_corridor( CorridorClearingSetup const& setup,
 
 void place_sea_lane( MapMatrix& m );
 
+void enforce_left_right_sea_lane( MapMatrix& m );
+
 // This is basically a deterministic function from entropy to OG
 // placement seed, which is a two byte signed int in the range
 // [1,0x7fff]. Note however that its value only actually matters
