@@ -190,22 +190,38 @@ maybe<enum_map<e_nation, int>> assign_starting_rows(
 maybe<int> compute_starting_column( MapMatrix const& m,
                                     int const row ) {
   size const sz = m.size();
-  int const w   = sz.w;
+  CHECK_LT( row, sz.h );
+  int const w = sz.w;
   CHECK_GT( w, 0 );
-  auto const is_sea_lane = [&]( int const x ) {
+  auto const is_land = [&]( int const x ) {
     point const p{ .x = x, .y = row };
     MapSquare const& square = m[p];
-    if( square.surface == e_surface::land ) return false;
-    if( !square.sea_lane ) return false;
-    return true;
+    return square.surface == e_surface::land;
+  };
+  auto const is_sea_lane = [&]( int const x ) {
+    if( is_land( x ) ) return false;
+    point const p{ .x = x, .y = row };
+    MapSquare const& square = m[p];
+    return square.sea_lane;
   };
   int x = w - 1;
+  for( ; x >= 0; --x ) {
+    if( is_land( x ) ) break;
+    if( is_sea_lane( x ) ) //
+      break;
+  }
+  if( x < 0 || !is_sea_lane( x ) )
+    // Can't find a sea lane tile walking from the right edge of
+    // the map.
+    return nothing;
+  // Found first sea lane. Now find the left edge of it.
   for( ; x >= 0; --x )
     if( !is_sea_lane( x ) ) //
       break;
   ++x;
-  x = clamp( x, 0, w - 1 );
-  if( !is_sea_lane( x ) ) return nothing;
+  CHECK_GE( x, 0 );
+  CHECK_LT( x, w );
+  CHECK( is_sea_lane( x ) );
   return x;
 }
 

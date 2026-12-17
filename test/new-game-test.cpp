@@ -14,6 +14,7 @@
 #include "src/new-game.hpp"
 
 // Testing.
+#include "test/fake/world.hpp"
 #include "test/mocking.hpp"
 #include "test/mocks/irand.hpp"
 
@@ -37,6 +38,39 @@ using namespace std;
 using ::base::maybe;
 using ::base::nothing;
 using ::refl::enum_map;
+
+/****************************************************************
+** Fake World Setup
+*****************************************************************/
+struct world : testing::World {
+  world() {
+    using enum e_player;
+    add_player( english );
+    set_default_player_type( english );
+    set_default_player_as_human();
+    create_default_map();
+  }
+
+  void create_default_map() {
+    static MapSquare const S = make_ocean();
+    static MapSquare const _ = make_grassland();
+    // clang-format off
+    vector<MapSquare> tiles{/*
+          0 1 2 3 4 5 6 7
+      0*/ S,_,_,_,_,_,_,S, /*0
+      1*/ S,_,_,_,_,_,_,S, /*1
+      2*/ S,_,_,_,_,_,_,S, /*2
+      3*/ S,_,_,_,_,_,_,S, /*3
+      4*/ S,_,_,_,_,_,_,S, /*4
+      5*/ S,_,_,_,_,_,_,S, /*5
+      6*/ S,_,_,_,_,_,_,S, /*6
+      7*/ S,_,_,_,_,_,_,S, /*7
+          0 1 2 3 4 5 6 7
+    */};
+    // clang-format on
+    build_map( std::move( tiles ), 8 );
+  }
+};
 
 /****************************************************************
 ** Test Cases
@@ -696,9 +730,179 @@ TEST_CASE( "[new-game] assign_starting_rows" ) {
 }
 
 TEST_CASE( "[new-game] compute_starting_column" ) {
+  world w;
+
+  static MapSquare const _ = w.make_ocean();
+  static MapSquare const S = w.make_sea_lane();
+  static MapSquare const o = w.make_grassland();
+
+  // NOTE: each of the rows in the map below are important for
+  // testing an edge case.
+
+  // clang-format off
+  vector<MapSquare> tiles{/*
+        0 1 2 3 4 5 6 7
+    0*/ S,S,S,S,S,S,S,S, /*0
+    1*/ _,S,S,S,o,S,S,S, /*1
+    2*/ S,_,o,S,S,_,S,S, /*2
+    3*/ S,_,S,S,_,_,o,S, /*3
+    4*/ _,_,_,_,_,_,_,_, /*4
+    5*/ S,_,_,o,_,_,_,_, /*5
+    6*/ S,_,_,o,_,S,S,S, /*6
+    7*/ S,_,_,_,_,o,S,S, /*7
+    8*/ S,o,o,_,_,_,S,S, /*8
+    9*/ _,S,S,S,S,S,S,S, /*9
+    a*/ _,_,S,_,_,o,o,o, /*a
+    b*/ _,S,o,S,S,_,_,_, /*b
+    c*/ _,S,S,S,S,o,_,_, /*c
+    d*/ _,_,S,S,S,S,_,_, /*d
+    e*/ _,_,_,_,_,_,_,S, /*e
+        0 1 2 3 4 5 6 7
+  */};
+  // clang-format on
+  w.build_map( std::move( tiles ), 8 );
+
+  auto const f = [&] [[clang::noinline]] ( int const row ) {
+    return compute_starting_column( w.map_matrix(), row );
+  };
+
+  REQUIRE( f( 0 ) == 0 );
+  REQUIRE( f( 1 ) == 5 );
+  REQUIRE( f( 2 ) == 6 );
+  REQUIRE( f( 3 ) == 7 );
+  REQUIRE( f( 4 ) == nothing );
+  REQUIRE( f( 5 ) == nothing );
+  REQUIRE( f( 6 ) == 5 );
+  REQUIRE( f( 7 ) == 6 );
+  REQUIRE( f( 8 ) == 6 );
+  REQUIRE( f( 9 ) == 1 );
+  REQUIRE( f( 10 ) == nothing );
+  REQUIRE( f( 11 ) == 3 );
+  REQUIRE( f( 12 ) == nothing );
+  REQUIRE( f( 13 ) == 2 );
+  REQUIRE( f( 14 ) == 7 );
 }
 
 TEST_CASE( "[new-game] compute_starting_unit" ) {
+  StartingUnit expected;
+  e_difficulty difficulty = {};
+  e_nation nation         = {};
+
+  using enum e_nation;
+  using enum e_difficulty;
+  using enum e_unit_type;
+
+  auto const f = [&] [[clang::noinline]] {
+    return compute_starting_unit( difficulty, nation );
+  };
+
+  nation     = english;
+  difficulty = discoverer;
+  expected   = {
+    .ship     = caravel,
+    .colonist = pioneer,
+    .military = veteran_soldier,
+  };
+  REQUIRE( f() == expected );
+
+  nation     = english;
+  difficulty = conquistador;
+  expected   = {
+    .ship     = caravel,
+    .colonist = pioneer,
+    .military = soldier,
+  };
+  REQUIRE( f() == expected );
+
+  nation     = english;
+  difficulty = viceroy;
+  expected   = {
+    .ship     = caravel,
+    .colonist = pioneer,
+    .military = soldier,
+  };
+  REQUIRE( f() == expected );
+
+  nation     = french;
+  difficulty = discoverer;
+  expected   = {
+    .ship     = caravel,
+    .colonist = hardy_pioneer,
+    .military = veteran_soldier,
+  };
+  REQUIRE( f() == expected );
+
+  nation     = french;
+  difficulty = conquistador;
+  expected   = {
+    .ship     = caravel,
+    .colonist = hardy_pioneer,
+    .military = soldier,
+  };
+  REQUIRE( f() == expected );
+
+  nation     = french;
+  difficulty = viceroy;
+  expected   = {
+    .ship     = caravel,
+    .colonist = hardy_pioneer,
+    .military = soldier,
+  };
+  REQUIRE( f() == expected );
+
+  nation     = spanish;
+  difficulty = discoverer;
+  expected   = {
+    .ship     = caravel,
+    .colonist = pioneer,
+    .military = veteran_soldier,
+  };
+  REQUIRE( f() == expected );
+
+  nation     = spanish;
+  difficulty = conquistador;
+  expected   = {
+    .ship     = caravel,
+    .colonist = pioneer,
+    .military = veteran_soldier,
+  };
+  REQUIRE( f() == expected );
+
+  nation     = spanish;
+  difficulty = viceroy;
+  expected   = {
+    .ship     = caravel,
+    .colonist = pioneer,
+    .military = veteran_soldier,
+  };
+  REQUIRE( f() == expected );
+
+  nation     = dutch;
+  difficulty = discoverer;
+  expected   = {
+    .ship     = merchantman,
+    .colonist = pioneer,
+    .military = veteran_soldier,
+  };
+  REQUIRE( f() == expected );
+
+  nation     = dutch;
+  difficulty = conquistador;
+  expected   = {
+    .ship     = merchantman,
+    .colonist = pioneer,
+    .military = soldier,
+  };
+  REQUIRE( f() == expected );
+
+  nation     = dutch;
+  difficulty = viceroy;
+  expected   = {
+    .ship     = merchantman,
+    .colonist = pioneer,
+    .military = soldier,
+  };
+  REQUIRE( f() == expected );
 }
 
 } // namespace
