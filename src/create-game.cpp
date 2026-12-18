@@ -494,23 +494,6 @@ valid_or<string> create_game_from_exchange_key(
     enforce_left_right_sea_lane( out.map );
   } );
 
-#if 0
-  // Natives.
-  // ------------------------------------------------------------
-  lg.info( "create game: generating natives..." );
-  lua::table natives_options            = lua.table.create();
-  natives_options["dwelling_frequency"] = 0.14; // TODO
-  lua::table native_tribes = lua::table::create_or_get(
-      natives_options["native_tribes"] );
-  for( int i = 1; auto const& [tribe_type, tribe_setup] :
-                  setup.natives.tribes ) {
-    if( !tribe_setup.has_value() ) continue;
-    native_tribes[i++] = tribe_type;
-  }
-  natives_options["native_tribes"] = native_tribes;
-  lua["map_gen"]["create_indian_villages"]( natives_options );
-#endif
-
   // Nations/Players.
   // ------------------------------------------------------------
   lg.info( "create game: generating nations..." );
@@ -569,6 +552,23 @@ valid_or<string> create_game_from_exchange_key(
     init_prices( options )
 #endif
   }
+
+#if 0
+  // Natives.
+  // ------------------------------------------------------------
+  lg.info( "create game: generating natives..." );
+  lua::table natives_options            = lua.table.create();
+  natives_options["dwelling_frequency"] = 0.14; // TODO
+  lua::table native_tribes = lua::table::create_or_get(
+      natives_options["native_tribes"] );
+  for( int i = 1; auto const& [tribe_type, tribe_setup] :
+                  setup.natives.tribes ) {
+    if( !tribe_setup.has_value() ) continue;
+    native_tribes[i++] = tribe_type;
+  }
+  natives_options["native_tribes"] = native_tribes;
+  lua["map_gen"]["create_indian_villages"]( natives_options );
+#endif
 
 #if 0
   // Create turn state.
