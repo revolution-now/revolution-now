@@ -22,6 +22,9 @@ using namespace std;
 
 namespace rn {
 
+/****************************************************************
+** config::harbor::Train
+*****************************************************************/
 base::valid_or<string> config::harbor::Train::validate() const {
   // FIXME: unfortunately we can't validate that the units in the
   // menu are all human (which we'd like to do) because that re-

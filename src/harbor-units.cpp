@@ -74,13 +74,14 @@ int turns_needed_for_high_seas(
 
   if( sailed_from.x >=
       terrain_state.world_rect_tiles().right() / 2 )
-    return config_harbor.high_seas_turns_east;
+    return config_harbor.high_seas.turns_east.value;
 
   // We're on the west.
   return player.fathers
                  .has[e_founding_father::ferdinand_magellan]
-             ? config_harbor.high_seas_turns_west_post_magellan
-             : config_harbor.high_seas_turns_west;
+             ? config_harbor.high_seas.turns_west_post_magellan
+                   .value
+             : config_harbor.high_seas.turns_west.value;
 }
 
 vector<UnitId> units_in_harbor_view(

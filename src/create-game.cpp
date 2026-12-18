@@ -14,6 +14,7 @@
 #include "biomes.hpp"
 #include "classic-sav.hpp"
 #include "co-wait.hpp"
+#include "harbor-units.hpp"
 #include "irand.hpp"
 #include "map-gen.hpp"
 #include "new-game.hpp"
@@ -33,6 +34,7 @@
 #include "ss/nation.hpp"
 #include "ss/ref.hpp"
 #include "ss/root.hpp"
+#include "ss/units.hpp"
 
 // rds
 #include "rds/switch-macro.hpp"
@@ -532,10 +534,35 @@ valid_or<string> create_game_from_exchange_key(
           nation );
     point const starting_point{ .x = *column, .y = row };
     StartingUnits const& starting_unit = setup.starting_units;
-    UnitId const ship_id = create_unit_on_map_non_interactive(
-        ss, map_updater, as_const( player ), starting_unit.ship,
-        starting_point );
-    UnitId const colonist_id = create_free_unit(
+    // NOTE: in the OG, the ships are not actually created on the
+    // map; they are created on the high seas setting sail for
+    // the new world, such that on their first turn they will be
+    // on the map. So the initial ship position should simply be
+    // used to initialize the player.sailed_from field so that
+    // the ships will be placed where we want them. This is a
+    // nice way to solve the problem that we can't run the inter-
+    // active methods here if we were to place units on the map
+    // directly, which might break some invariants like the unit
+    // could be placed next to land but not have discovered the
+    // new world. This prevents that because the unit won't move
+    // onto the map until the game begins. Also, we don't need
+    // the map updater here which we would need if we were
+    // placing units on the map.
+    UnitId const ship_id =
+        create_unit_in_harbor( ss, player, starting_unit.ship );
+    unit_sail_to_new_world( ss, ship_id );
+    // Set the starting point so that when we land in the new
+    // world we will attempt to go to that tile. There is a slim
+    // chance (on small maps) that another nation could have
+    // moved into that tile, but that's ok, another nearby tile
+    // will be selected if that happens (using the same mechanism
+    // that applies whenever a ship normally returns from the
+    // harbor).
+    UNWRAP_CHECK_T(
+        auto& harbor_view_state,
+        root.units.maybe_harbor_view_state_of( ship_id ) );
+    harbor_view_state.sailed_from = starting_point;
+    UnitId const colonist_id      = create_free_unit(
         root.units, player, starting_unit.colonist );
     UnitId const military_id = create_free_unit(
         root.units, player, starting_unit.military );
@@ -546,6 +573,8 @@ valid_or<string> create_game_from_exchange_key(
         .change_to_cargo( ship_id, /*starting_slot=*/0 );
     UnitOwnershipChanger( ss, military_id )
         .change_to_cargo( ship_id, /*starting_slot=*/0 );
+    while( advance_unit_on_high_seas( ss, player, ship_id ) !=
+           e_high_seas_result::arrived_in_new_world );
 #if 0
     create_old_world_state( player )
     create_revolution_state( ROOT.settings, player )

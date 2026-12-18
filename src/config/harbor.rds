@@ -11,6 +11,7 @@
 # ===============================================================
 # ss
 include "ss/unit-type.rds.hpp"
+include "ss/rds-helpers.rds.hpp"
 
 # refl
 include "refl/enum-map.hpp"
@@ -41,31 +42,34 @@ struct.Purchases {
 # same name.
 struct.Train {
   unit_prices 'refl::enum_map<e_unit_type, base::maybe<int>>',
-
   _features { equality, validation }
+}
+
+struct.HighSeas {
+  # How many turns does it take to sail from the east edge of the
+  # map to the harbor. A value of one means that a unit that
+  # sails the high seas will arrive on the next turn.
+  turns_east 'NonNegativeInt',
+
+  # How many turns does it take to sail from the west edge of the
+  # map to the harbor. A value of one means that a unit that
+  # sails the high seas will arrive on the next turn.
+  turns_west 'NonNegativeInt',
+
+  # Same as the above, but after Magellan is acquired.
+  turns_west_post_magellan 'NonNegativeInt',
 }
 
 namespace "rn"
 
 struct.config_harbor_t {
-  # How many turns does it take to sail from the east edge of the
-  # map to the harbor. A value of one means that a unit that
-  # sails the high seas will arrive on the next turn.
-  high_seas_turns_east 'int',
-
-  # How many turns does it take to sail from the west edge of the
-  # map to the harbor. A value of one means that a unit that
-  # sails the high seas will arrive on the next turn.
-  high_seas_turns_west 'int',
-
-  # Same as the above, but after Magellan is acquired.
-  high_seas_turns_west_post_magellan 'int',
-
   purchases 'config::harbor::Purchases',
 
   train 'config::harbor::Train',
 
   sleep_before_auto_close_ms 'std::chrono::milliseconds',
+
+  high_seas 'config::harbor::HighSeas',
 }
 
 config.harbor {}
