@@ -95,21 +95,41 @@ nations {
       control: human
       name: Walter Raleigh
       money.value: 0
+      starting_units {
+        colonist: pioneer
+        military: soldier
+        ship: caravel
+      }
     }
     french {
       control: ai
       name: Jacques Cartier
       money.value: 0
+      starting_units {
+        colonist: hardy_pioneer
+        military: soldier
+        ship: caravel
+      }
     }
     spanish {
       control: ai
       name: Christopher Columbus
       money.value: 0
+      starting_units {
+        colonist: pioneer
+        military: veteran_soldier
+        ship: caravel
+      }
     }
     dutch {
       control: ai
       name: Michiel De Ruyter
       money.value: 0
+      starting_units {
+        colonist: pioneer
+        military: soldier
+        ship: merchantman
+      }
     }
   }
 }

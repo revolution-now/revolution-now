@@ -10,6 +10,9 @@
 *****************************************************************/
 #include "key.hpp"
 
+// config
+#include "ss/config-unit-type.hpp"
+
 namespace rn {
 
 namespace {
@@ -30,8 +33,30 @@ valid_or<string> StartingUnits::validate() const {
   // NOTE: even though the values here will often be taken from
   // the config, the config cannot validate them because it re-
   // quires one config module to query another one which cannot
-  // be done at load time.
-
+  // be done at load time. Thus, we must validate them here.
+  REFL_VALIDATE( unit_attr( ship ).ship,
+                 "starting ship unit must be a ship type" );
+  REFL_VALIDATE(
+      unit_attr( ship ).can_hold_unit_cargo,
+      "starting ship type must be able to hold unit cargo" );
+  int const cargo_slots = unit_attr( ship ).cargo_slots;
+  REFL_VALIDATE(
+      cargo_slots >= 2,
+      "starting ship type must have at least two cargo slots" );
+  REFL_VALIDATE(
+      unit_attr( colonist ).cargo_slots_occupies.has_value(),
+      "starting colonist unit type must be storable in cargo" );
+  REFL_VALIDATE(
+      unit_attr( military ).cargo_slots_occupies.has_value(),
+      "starting colonist unit type must be storable in cargo" );
+  int const occupies =
+      *unit_attr( colonist ).cargo_slots_occupies +
+      *unit_attr( military ).cargo_slots_occupies;
+  REFL_VALIDATE( occupies <= cargo_slots,
+                 "starting land units occupy {} cargo slots in "
+                 "total and thus cannot fit into the {} cargo "
+                 "slots of the {} ship.",
+                 occupies, cargo_slots, ship );
   return valid;
 }
 
