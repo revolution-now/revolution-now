@@ -225,45 +225,4 @@ maybe<int> compute_starting_column( MapMatrix const& m,
   return x;
 }
 
-StartingUnit compute_starting_unit(
-    e_difficulty const difficulty, e_nation const nation ) {
-  using enum e_nation;
-  using enum e_unit_type;
-
-  e_unit_type ship     = caravel;
-  e_unit_type colonist = pioneer;
-  e_unit_type military = soldier;
-
-  // Exceptions / special abilities.
-  switch( nation ) {
-    case english:
-      break;
-    case french:
-      colonist = hardy_pioneer;
-      break;
-    case spanish:
-      military = veteran_soldier;
-      break;
-    case dutch:
-      ship = merchantman;
-      break;
-  };
-  switch( difficulty ) {
-    case e_difficulty::discoverer:
-      military = veteran_soldier;
-      break;
-    case e_difficulty::conquistador:
-    case e_difficulty::explorer:
-    case e_difficulty::governor:
-    case e_difficulty::viceroy:
-      break;
-  }
-
-  return StartingUnit{
-    .ship     = ship,
-    .colonist = colonist,
-    .military = military,
-  };
-}
-
 } // namespace rn

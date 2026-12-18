@@ -17,6 +17,7 @@ include "player-enums.rds.hpp"
 include "rds-helpers.rds.hpp"
 include "terrain-enums.rds.hpp"
 include "turn.rds.hpp"
+include "unit-type.rds.hpp"
 
 # rand
 include "rand/entropy.hpp"
@@ -36,10 +37,18 @@ include "<string>"
 
 namespace "rn"
 
+struct.StartingUnits {
+  ship     'e_unit_type',
+  colonist 'e_unit_type',
+  military 'e_unit_type',
+  _features { validation, equality }
+}
+
 struct.NationSetup {
   name 'std::string',
   control 'e_player_control',
   money 'NonNegativeInt',
+  starting_units 'StartingUnits',
   _features { equality, validation }
 }
 

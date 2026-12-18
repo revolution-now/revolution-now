@@ -24,6 +24,18 @@ using ::base::valid_or;
 } // namespace
 
 /****************************************************************
+** StartingUnits
+*****************************************************************/
+valid_or<string> StartingUnits::validate() const {
+  // NOTE: even though the values here will often be taken from
+  // the config, the config cannot validate them because it re-
+  // quires one config module to query another one which cannot
+  // be done at load time.
+
+  return valid;
+}
+
+/****************************************************************
 ** NationSetup
 *****************************************************************/
 valid_or<string> NationSetup::validate() const {

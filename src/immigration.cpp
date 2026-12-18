@@ -201,8 +201,8 @@ CrossesCalculation compute_crosses(
   // to more quickly attract immigrants.
   int const crosses_needed = std::lround(
       default_crosses_needed *
-      config_nation.abilities[nation_for( player_type )]
-          .crosses_needed_multiplier );
+      config_nation.nations[nation_for( player_type )]
+          .abilities.crosses_needed_multiplier );
 
   return CrossesCalculation{
     .dock_crosses_bonus = dock_crosses_bonus,

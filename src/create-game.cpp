@@ -537,12 +537,12 @@ valid_or<string> create_game_from_exchange_key(
 
   for( e_nation const nation : enum_values<e_nation> ) {
     if( !key.nations.nations[nation].has_value() ) continue;
-    auto const& conf           = *key.nations.nations[nation];
+    auto const& setup          = *key.nations.nations[nation];
     e_player const player_type = colonial_player_for( nation );
     Player& player    = add_new_player( ss, player_type );
-    player.name       = conf.name;
-    player.control    = conf.control;
-    player.money      = conf.money.value;
+    player.name       = setup.name;
+    player.control    = setup.control;
+    player.money      = setup.money.value;
     int const row     = ( *assigned_rows )[nation];
     auto const column = compute_starting_column( m, row );
     if( !column.has_value() )
@@ -550,8 +550,7 @@ valid_or<string> create_game_from_exchange_key(
           "failed to find starting point for nation {}",
           nation );
     point const starting_point{ .x = *column, .y = row };
-    StartingUnit const starting_unit =
-        compute_starting_unit( key.settings.difficulty, nation );
+    StartingUnits const& starting_unit = setup.starting_units;
     UnitId const ship_id = create_unit_on_map_non_interactive(
         ss, map_updater, as_const( player ), starting_unit.ship,
         starting_point );

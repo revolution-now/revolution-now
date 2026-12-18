@@ -247,10 +247,17 @@ ExchangeKey create_classic_game_key(
   e_nation const human_nation = params.common.player;
   for( e_nation const nation : enum_values<e_nation> ) {
     using enum e_player_control;
-    auto& o   = key.nations.nations[nation].emplace();
-    o.control = ( human_nation == nation ) ? human : ai;
-    o.name  = config_nation.nations[nation].default_leader_name;
+    auto& o          = key.nations.nations[nation].emplace();
+    auto const& conf = config_nation.nations[nation];
+    o.control        = ( human_nation == nation ) ? human : ai;
+    o.name           = conf.default_leader_name;
     o.money = config_rn.starting_money[key.settings.difficulty];
+    o.starting_units.ship     = conf.starting_units.ship;
+    o.starting_units.colonist = conf.starting_units.colonist;
+    o.starting_units.military = conf.starting_units.military;
+    if( conf.starting_units.discoverer_gets_veteran_soldier &&
+        key.settings.difficulty == e_difficulty::discoverer )
+      o.starting_units.military = e_unit_type::veteran_soldier;
     if( o.control == human ) o.name = params.common.player_name;
   }
 

@@ -11,9 +11,6 @@
 *****************************************************************/
 #pragma once
 
-// rds
-#include "new-game.rds.hpp"
-
 // ss
 #include "ss/nation.rds.hpp"
 
@@ -49,8 +46,5 @@ base::maybe<refl::enum_map<e_nation, int>> assign_starting_rows(
 
 base::maybe<int> compute_starting_column( MapMatrix const& m,
                                           int row );
-
-StartingUnit compute_starting_unit( e_difficulty difficulty,
-                                    e_nation nation );
 
 } // namespace rn
