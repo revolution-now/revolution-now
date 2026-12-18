@@ -25,9 +25,11 @@ namespace rn {
 /****************************************************************
 ** Fwd. Decls.
 *****************************************************************/
+struct GameSettingsSetup;
 struct IRand;
 struct MapMatrix;
 struct NationsSetup;
+struct SettingsState;
 
 enum class e_difficulty;
 
@@ -46,5 +48,8 @@ base::maybe<refl::enum_map<e_nation, int>> assign_starting_rows(
 
 base::maybe<int> compute_starting_column( MapMatrix const& m,
                                           int row );
+
+void create_settings_state( GameSettingsSetup const& setup,
+                            SettingsState& settings );
 
 } // namespace rn

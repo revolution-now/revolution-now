@@ -23,9 +23,11 @@
 #include "unit-mgr.hpp"
 #include "unit-ownership.hpp"
 
+// NOTE: config inputs should be used judiciously here; the game
+// key should specify anything that the user should be able to
+// customize when creating a game.
 // config
-// NOTE: no config allowed in this module. All info needed to
-// create the game must come from the key.
+// TODO
 
 // ss
 #include "ss/nation.hpp"
@@ -441,11 +443,7 @@ valid_or<string> create_game_from_exchange_key(
   // SettingsState state.
   // ------------------------------------------------------------
   lg.info( "create game: setting settings state..." );
-#if 0
-  lua::table settings_options    = lua.table.create();
-  settings_options["difficulty"] = setup.settings.difficulty;
-  lua["new_game"]["create_settings_state"]( settings_options );
-#endif
+  create_settings_state( key.settings, root.settings );
 
   // Rules.
   // ------------------------------------------------------------
@@ -558,6 +556,9 @@ valid_or<string> create_game_from_exchange_key(
         root.units, player, starting_unit.colonist );
     UnitId const military_id = create_free_unit(
         root.units, player, starting_unit.military );
+    // NOTE: this will check-fail if we fail to insert the units
+    // into the cargo, but that should have been checked already
+    // in the relevant exchange key validation method.
     UnitOwnershipChanger( ss, colonist_id )
         .change_to_cargo( ship_id, /*starting_slot=*/0 );
     UnitOwnershipChanger( ss, military_id )

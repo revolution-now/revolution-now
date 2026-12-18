@@ -14,13 +14,17 @@
 // Revolution Now
 #include "irand.hpp"
 
+// NOTE: config inputs should be used judiciously here; the game
+// key should specify anything that the user should be able to
+// customize when creating a game.
 // config
-// NOTE: no config allowed in this module. All info needed to
-// create the game must come from the key.
+#include "config/cheat.rds.hpp"
+#include "config/rn.rds.hpp"
 
 // ss
 #include "ss/key.rds.hpp"
 #include "ss/map-matrix.hpp"
+#include "ss/settings.rds.hpp"
 
 // C++ standard library
 #include <numeric>
@@ -223,6 +227,20 @@ maybe<int> compute_starting_column( MapMatrix const& m,
   CHECK_LT( x, w );
   CHECK( is_sea_lane( x ) );
   return x;
+}
+
+void create_settings_state( GameSettingsSetup const& setup,
+                            SettingsState& settings ) {
+  settings.game_setup_options.difficulty = setup.difficulty;
+  settings.cheat_options.enabled =
+      config_cheat.enable_cheat_mode_by_default;
+  auto const& menu_opts = config_rn.game_menu_options_defaults;
+  for( auto const& [k, v] : menu_opts )
+    settings.in_game_options.game_menu_options[k] = v;
+  if( setup.difficulty == e_difficulty::discoverer )
+    settings.in_game_options
+        .game_menu_options[e_game_menu_option::tutorial_hints] =
+        true;
 }
 
 } // namespace rn

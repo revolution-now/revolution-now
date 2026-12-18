@@ -783,5 +783,9 @@ TEST_CASE( "[new-game] compute_starting_column" ) {
   REQUIRE( f( 14 ) == 7 );
 }
 
+TEST_CASE( "[new-game] create_settings_state" ) {
+  world w;
+}
+
 } // namespace
 } // namespace rn

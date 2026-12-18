@@ -66,23 +66,6 @@ function M.default_options()
 end
 
 -----------------------------------------------------------------
--- Settings
------------------------------------------------------------------
-function M.create_settings_state( options )
-  local settings = assert( ROOT.settings )
-  settings.game_setup_options.difficulty = options.difficulty
-  settings.cheat_options.enabled = config.cheat
-                                       .enable_cheat_mode_by_default
-  local menu_opts = config.rn.game_menu_options_defaults
-  for k, v in pairs( menu_opts ) do
-    game_options.set_flag( k, v )
-  end
-  if options.difficulty == 'discoverer' then
-    game_options.set_flag( 'tutorial_hints', true )
-  end
-end
-
------------------------------------------------------------------
 -- Units
 -----------------------------------------------------------------
 -- TODO: in the OG, the ships are not actually created on the
@@ -382,8 +365,6 @@ function M.create( options )
   for _, o in ipairs( options.ordered_players ) do
     options.players[o.nation] = o
   end
-
-  M.create_settings_state( options )
 
   create_turn_state( ROOT.turn )
 
