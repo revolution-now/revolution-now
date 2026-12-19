@@ -13,9 +13,6 @@
 [submodule "assets/music"]
 	path = assets/music
 	url = ../rn-music.git
-[submodule "extern/rg-2-midi"]
-	path = extern/rg-2-midi
-	url = ../../no-more-secrets/rg-2-midi
 [submodule "extern/Catch2"]
 	path = extern/Catch2
 	url = ../Catch2.git
