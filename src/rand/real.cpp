@@ -120,8 +120,8 @@ static_assert(
 // If interpolation produces a subnormal result, platforms that
 // do not support subnormals cannot reproduce the same IEEE bina-
 // ry64 result.
-static_assert( std::numeric_limits<double>::has_denorm ==
-                   std::denorm_present,
+static_assert( std::numeric_limits<double>::denorm_min() <
+                   std::numeric_limits<double>::min(),
                "double must support subnormal values." );
 
 // Require uint32_t to exist as an exact 32-bit unsigned integer
