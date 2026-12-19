@@ -76,9 +76,9 @@ using ::gfx::rect_iterator;
 using ::gfx::size;
 using ::refl::enum_values;
 
-[[nodiscard]] bool has_bonuses( RealTerrain const& terrain ) {
-  for( point const p : rect_iterator( terrain.map.rect() ) ) {
-    MapSquare const& square = terrain.map[p];
+[[nodiscard]] bool has_bonuses( MapMatrix const& m ) {
+  for( point const p : rect_iterator( m.rect() ) ) {
+    MapSquare const& square = m[p];
     if( square.ground_resource.has_value() ) return true;
     if( square.forest_resource.has_value() ) return true;
     if( square.lost_city_rumor ) return true;
@@ -86,15 +86,15 @@ using ::refl::enum_values;
   return false;
 }
 
-void convert_islands_to_mountains( RealTerrain& out ) {
-  for( point const p : rect_iterator( out.map.rect() ) )
+void convert_islands_to_mountains( MapMatrix& out ) {
+  for( point const p : rect_iterator( out.rect() ) )
     if( is_island( as_const( out ), p ) )
-      out.map[p].overlay = e_land_overlay::mountains;
+      out[p].overlay = e_land_overlay::mountains;
 }
 
 valid_or<string> sanitize_land( GeneratedMapSetup const& setup,
-                                RealTerrain& real_terrain ) {
-  size const sz = real_terrain.map.size();
+                                MapMatrix& m ) {
+  size const sz = m.size();
   // Hard buffer exclusion.
   auto const apply_exclusion = [&] {
     using enum e_surface;
@@ -104,7 +104,6 @@ valid_or<string> sanitize_land( GeneratedMapSetup const& setup,
         "bottom={}.",
         land_zone.left(), sz.w - land_zone.right(),
         land_zone.top(), sz.h - land_zone.bottom() );
-    auto& m = real_terrain.map;
     for( point const p : rect_iterator( m.rect() ) ) {
       if( p.is_inside( land_zone ) ) continue;
       if( setup.surface_generator.arctic.enabled ) {
@@ -128,9 +127,9 @@ valid_or<string> sanitize_land( GeneratedMapSetup const& setup,
     auto const& surface_generator = setup.surface_generator;
     auto const& sanitization = surface_generator.sanitization;
     if( sanitization.remove_crosses )
-      TIMED_CALL( remove_crosses, real_terrain );
+      TIMED_CALL( remove_crosses, m );
     if( sanitization.remove_islands )
-      TIMED_CALL( remove_islands, real_terrain );
+      TIMED_CALL( remove_islands, m );
   }
 
   // Shouldn't need to run this again, but we will anyway just to
@@ -212,18 +211,16 @@ void elevate_arctic( GeneratedMapSetup const& setup, IRand& rand,
 
 valid_or<string> generate_map_native_impl(
     GeneratedMapSetup const& setup, RootState& root,
-    RealTerrain& real_terrain, IRand& rand ) {
-  auto& m = real_terrain.map;
+    MapMatrix& m, IRand& rand ) {
   CHECK( setup.size.area() > 0, "map has zero tiles" );
 
   // Proto (off map) virtual tiles.
   generate_proto_tiles( root.zzz_terrain );
 
   // Elevation.
-  GOOD_OR_RETURN(
-      generate_land_perlin( setup, real_terrain.map ) );
+  GOOD_OR_RETURN( generate_land_perlin( setup, m ) );
 
-  generate_inland_lakes( setup, rand, real_terrain.map );
+  generate_inland_lakes( setup, rand, m );
 
   elevate_arctic( setup, rand, m );
 
@@ -232,9 +229,9 @@ valid_or<string> generate_map_native_impl(
         *setup.surface_generator.clear_corridor,
         setup.surface_generator.arctic.enabled, m );
 
-  GOOD_OR_RETURN( sanitize_land( setup, real_terrain ) );
+  GOOD_OR_RETURN( sanitize_land( setup, m ) );
 
-  place_sea_lane( real_terrain.map );
+  place_sea_lane( m );
 
   // Biomes. Note that the TerrainGenerator will handle the rng
   // seeding at each stage.
@@ -298,18 +295,17 @@ valid_or<string> generate_map_native(
   CHECK( setup.size.area() > 0, "map has zero tiles" );
 
   auto modifier =
-      [&]( RealTerrain& real_terrain ) -> valid_or<string> {
+      [&]( MapMatrix& real_terrain ) -> valid_or<string> {
     GOOD_OR_RETURN( generate_map_native_impl(
         setup, root, real_terrain, rand ) );
     return valid;
   };
 
   valid_or<string> res = valid;
-  root.zzz_terrain.modify_entire_map(
-      [&]( RealTerrain& real_terrain ) {
-        real_terrain.map = MapMatrix( setup.size );
-        res              = modifier( real_terrain );
-      } );
+  root.zzz_terrain.modify_entire_map( [&]( MapMatrix& m ) {
+    m   = MapMatrix( setup.size );
+    res = modifier( m );
+  } );
 
   int16_t const placement_seed =
       derive_placement_seed( setup.bonuses );
@@ -325,14 +321,14 @@ valid_or<string> generate_map_lua(
     TerrainState& terrain ) {
   CHECK( setup.size.area() > 0, "map has zero tiles" );
 
-  auto modifier = [&]( RealTerrain& ) {
+  auto modifier = [&]( MapMatrix& ) {
     return generate_map_lua_impl( setup, st );
   };
 
   valid_or<string> res = valid;
-  terrain.modify_entire_map( [&]( RealTerrain& real_terrain ) {
-    real_terrain.map = MapMatrix( setup.size );
-    res              = modifier( real_terrain );
+  terrain.modify_entire_map( [&]( MapMatrix& m ) {
+    m   = MapMatrix( setup.size );
+    res = modifier( m );
   } );
   return res;
 }
@@ -340,9 +336,9 @@ valid_or<string> generate_map_lua(
 valid_or<string> load_map_from_file(
     MapSource::load_from_file const& load_from_file,
     lua::state& lua, RootState& root ) {
-  auto const load_terrain = [&]( RealTerrain&& src ) {
+  auto const load_terrain = [&]( MapMatrix&& src ) {
     root.zzz_terrain.modify_entire_map(
-        [&]( RealTerrain& out ) { out = std::move( src ); } );
+        [&]( MapMatrix& out ) { out = std::move( src ); } );
   };
 
   // Load the map.
@@ -350,7 +346,7 @@ valid_or<string> load_map_from_file(
     case e_map_file_epoch::classic: {
       switch( load_from_file.type.format ) {
         case e_map_file_format::binary: {
-          RealTerrain loaded;
+          MapMatrix loaded;
           GOOD_OR_RETURN( load_classic_binary_map_file(
               load_from_file.path, loaded ) );
           load_terrain( std::move( loaded ) );
@@ -382,7 +378,7 @@ valid_or<string> load_map_from_file(
   generate_proto_tiles( root.zzz_terrain );
 
   if( load_from_file.convert_islands_to_mountains )
-    root.zzz_terrain.modify_entire_map( [&]( RealTerrain& out ) {
+    root.zzz_terrain.modify_entire_map( [&]( MapMatrix& out ) {
       convert_islands_to_mountains( out );
     } );
 
@@ -405,7 +401,7 @@ valid_or<string> load_map_from_file(
   // that tile. That said, it will look incorrect if we e.g. put
   // a cotton resource on a mountain tile just from a visual
   // standpoint.
-  if( !has_bonuses( root.zzz_terrain.real_terrain() ) &&
+  if( !has_bonuses( root.zzz_terrain.real_terrain().map ) &&
       load_from_file.bonuses.enabled ) {
     int16_t const placement_seed =
         derive_placement_seed( load_from_file.bonuses );
@@ -491,8 +487,8 @@ valid_or<string> create_game_from_exchange_key(
   // it at this location. The generated maps shouldn't have land
   // in those columns, but we should clear them anyway just to be
   // safe.
-  root.zzz_terrain.modify_entire_map( [&]( RealTerrain& out ) {
-    enforce_left_right_sea_lane( out.map );
+  root.zzz_terrain.modify_entire_map( [&]( MapMatrix& out ) {
+    enforce_left_right_sea_lane( out );
   } );
 
   // Nations/Players.

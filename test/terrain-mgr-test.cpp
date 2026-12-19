@@ -170,7 +170,7 @@ TEST_CASE( "[terrain-mgr] is_island/RealTerrain" ) {
   point tile;
 
   auto const f = [&] [[clang::noinline]] {
-    return is_island( w.terrain().real_terrain(), tile );
+    return is_island( w.terrain().real_terrain().map, tile );
   };
 
   tile = { .x = 1, .y = 0 };

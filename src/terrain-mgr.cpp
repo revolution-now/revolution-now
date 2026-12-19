@@ -70,10 +70,10 @@ int num_surrounding_land_tiles( RealTerrain const& terrain,
   return num_surrounding_land_tiles( terrain.map, tile );
 }
 
-bool is_island( RealTerrain const& terrain, point const tile ) {
-  CHECK( tile.is_inside( terrain.map.rect() ) );
-  return terrain.map[tile].surface == e_surface::land &&
-         num_surrounding_land_tiles( terrain, tile ) == 0;
+bool is_island( MapMatrix const& m, point const tile ) {
+  CHECK( tile.is_inside( m.rect() ) );
+  return m[tile].surface == e_surface::land &&
+         num_surrounding_land_tiles( m, tile ) == 0;
 }
 
 int num_surrounding_land_tiles( SSConst const& ss,

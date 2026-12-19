@@ -772,7 +772,7 @@ void drop_large_og_map( IEngine& engine ) {
   size const sz = ss.terrain.world_size_tiles();
   sav::MapFile map_file;
   CHECK_HAS_VALUE( bridge::convert_map_to_og(
-      ss.terrain.real_terrain(), map_file ) );
+      ss.terrain.real_terrain().map, map_file ) );
   string const filename =
       "/home/dsicilia/dev/revolution-now/LARGE.MP";
   CHECK_HAS_VALUE( sav::save_map_file( filename, map_file ) );

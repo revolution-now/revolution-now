@@ -23,16 +23,15 @@ struct CorridorClearingSetup;
 struct IMapUpdater;
 struct IRand;
 struct MapMatrix;
-struct RealTerrain;
 struct TerrainState;
 struct WeatherValue;
 
 /****************************************************************
 ** Public API.
 *****************************************************************/
-void remove_islands( RealTerrain& real_terrain );
+void remove_islands( MapMatrix& m );
 
-void remove_crosses( RealTerrain& real_terrain );
+void remove_crosses( MapMatrix& m );
 
 [[nodiscard]] gfx::rect compute_land_zone( gfx::size world_sz );
 

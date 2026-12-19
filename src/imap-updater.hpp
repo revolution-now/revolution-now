@@ -40,7 +40,7 @@ namespace rn {
 
 struct IMapUpdater;
 struct MapSquare;
-struct RealTerrain;
+struct MapMatrix;
 struct TerrainConnectivity;
 
 /****************************************************************
@@ -87,7 +87,7 @@ struct [[nodiscard]] MapUpdaterOptionsPopper {
 struct IMapUpdater {
   using SquareUpdateFunc =
       base::function_ref<void( MapSquare& )>;
-  using MapUpdateFunc = base::function_ref<void( RealTerrain& )>;
+  using MapUpdateFunc = base::function_ref<void( MapMatrix& )>;
   using OptionsUpdateFunc =
       base::function_ref<void( MapUpdaterOptions& )>;
   using Popper = detail::MapUpdaterOptionsPopper;

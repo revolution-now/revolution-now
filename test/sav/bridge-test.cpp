@@ -718,8 +718,8 @@ TEST_CASE( "[sav/bridge] OG to NG [MapFile]" ) {
   classic.mask.resize( ( 5 + 2 ) * ( 6 + 2 ) );
 
   rn::MapSquare expected;
-  rn::RealTerrain modern;
-  modern.map.reset( { .w = 5, .h = 6 } );
+  rn::MapMatrix modern;
+  modern.reset( { .w = 5, .h = 6 } );
 
   auto classic_at = [&]( rn::Coord coord ) -> decltype( auto ) {
     coord.x += 1;
@@ -771,7 +771,7 @@ TEST_CASE( "[sav/bridge] OG to NG [MapFile]" ) {
 
   REQUIRE( convert_map_to_ng( classic, modern ) == valid );
 
-  auto const& map = modern.map;
+  auto const& map = modern;
   REQUIRE( map.size() == gfx::size{ .w = 5, .h = 6 } );
 
   expected = MS{ .surface = rn::e_surface::water };
@@ -890,11 +890,11 @@ TEST_CASE( "[sav/bridge] NG to OG [MapFile]" ) {
   using hr3 = sav::hills_river_3bit_type;
   using MS  = rn::MapSquare;
 
-  rn::RealTerrain modern;
-  modern.map.reset( { .w = 5, .h = 6 } );
+  rn::MapMatrix modern;
+  modern.reset( { .w = 5, .h = 6 } );
 
   auto modern_at = [&]( rn::Coord coord ) -> decltype( auto ) {
-    return modern.map[coord];
+    return modern[coord];
   };
 
   modern_at( { .x = 0, .y = 0 } ) =

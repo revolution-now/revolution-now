@@ -77,7 +77,11 @@ TerrainState::TerrainState()
 }
 
 MapMatrix const& TerrainState::world_map() const {
-  return real_terrain().map;
+  return o_.real_terrain.map;
+}
+
+MapMatrix const& TerrainState::map_matrix() const {
+  return o_.real_terrain.map;
 }
 
 RealTerrain const& TerrainState::real_terrain() const {
@@ -85,8 +89,8 @@ RealTerrain const& TerrainState::real_terrain() const {
 }
 
 void TerrainState::modify_entire_map(
-    base::function_ref<void( RealTerrain& )> mutator ) {
-  mutator( o_.real_terrain );
+    base::function_ref<void( MapMatrix& )> mutator ) {
+  mutator( o_.real_terrain.map );
 }
 
 Delta TerrainState::world_size_tiles() const {
@@ -102,7 +106,7 @@ Rect TerrainState::world_rect_tiles() const {
 bool TerrainState::square_exists( point const tile ) const {
   if( tile.x < 0 || tile.y < 0 ) return false;
   return tile.is_inside(
-      rect{ .origin = {}, .size = world_map().size() } );
+      rect{ .origin = {}, .size = map_matrix().size() } );
 }
 
 base::maybe<MapSquare&> TerrainState::mutable_maybe_square_at(
@@ -231,9 +235,8 @@ void define_usertype_for( lua::state& st,
   u["initialize_player_terrain"] = &U::initialize_player_terrain;
 
   u["reset"] = []( U& o, Delta size ) {
-    o.modify_entire_map( [&]( RealTerrain& real_terrain ) {
-      real_terrain.map = MapMatrix( size );
-    } );
+    o.modify_entire_map(
+        [&]( MapMatrix& m ) { m = MapMatrix( size ); } );
   };
 }
 

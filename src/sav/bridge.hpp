@@ -21,8 +21,8 @@
 #include <string>
 
 namespace rn {
+struct MapMatrix;
 struct RootState;
-struct RealTerrain;
 }
 
 namespace sav {
@@ -46,9 +46,9 @@ ConvResult convert_to_og( rn::RootState const& in,
                           sav::ColonySAV& out, IdMap& id_map );
 
 ConvResult convert_map_to_ng( sav::MapFile const& in,
-                              rn::RealTerrain& out );
+                              rn::MapMatrix& out );
 
-ConvResult convert_map_to_og( rn::RealTerrain const& in,
+ConvResult convert_map_to_og( rn::MapMatrix const& in,
                               sav::MapFile& out );
 
 } // namespace bridge

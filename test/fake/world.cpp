@@ -266,9 +266,8 @@ MapSquare World::make_terrain( e_terrain terrain ) {
 
 void World::build_map( vector<MapSquare> tiles, W width ) {
   map_updater().modify_entire_map_no_redraw(
-      [&]( RealTerrain& real_terrain ) {
-        real_terrain.map =
-            MapMatrix( width, std::move( tiles ) );
+      [&]( MapMatrix& m ) {
+        m = MapMatrix( width, std::move( tiles ) );
       } );
   init_player_maps();
 }

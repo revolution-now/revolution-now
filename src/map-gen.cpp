@@ -89,10 +89,9 @@ using ::std::min;
 // map even though they wouldn't cause any problems. This is be-
 // cause they add noise to the map and are useless to the player.
 // Also, the OG removes islands.
-void remove_islands( RealTerrain& real_terrain ) {
-  auto& m = real_terrain.map;
+void remove_islands( MapMatrix& m ) {
   for( point const p : rect_iterator( m.rect() ) )
-    if( is_island( real_terrain, p ) )
+    if( is_island( m, p ) )
       m[p] = MapSquare{ .surface = e_surface::water };
 }
 
@@ -138,8 +137,7 @@ void remove_islands( RealTerrain& real_terrain ) {
 // apply the composite twice and then stop; if there are still
 // any crosses left, which is very rare (< 1/100000) then we will
 // just live with it.
-void remove_crosses( RealTerrain& real_terrain ) {
-  auto& m = real_terrain.map;
+void remove_crosses( MapMatrix& m ) {
   rect_iterator const tiles( m.rect().with_dec_size() );
 
   // Will return true if at least one cross was found. Note that
@@ -341,9 +339,7 @@ void generate_proto_tiles( TerrainState& terrain ) {
 
 void reset_terrain( IMapUpdater& map_updater, size const sz ) {
   map_updater.modify_entire_map_no_redraw(
-      [&]( RealTerrain& real_terrain ) {
-        real_terrain.map = MapMatrix( sz );
-      } );
+      [&]( MapMatrix& m ) { m = MapMatrix( sz ); } );
 }
 
 void add_lakes( MapMatrix& m, IRand& rand, int const target ) {

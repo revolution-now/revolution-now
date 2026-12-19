@@ -43,7 +43,7 @@ enum class e_terrain_formation;
 [[nodiscard]] bool is_island( SSConst const& ss,
                               gfx::point tile );
 
-[[nodiscard]] bool is_island( RealTerrain const& terrain,
+[[nodiscard]] bool is_island( MapMatrix const& m,
                               gfx::point tile );
 
 void on_all_tiles( SSConst const& ss,

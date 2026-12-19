@@ -37,6 +37,7 @@ struct TerrainState {
   static constexpr std::string_view refl_name = "TerrainState";
 
   MapMatrix const& world_map() const;
+  MapMatrix const& map_matrix() const;
   RealTerrain const& real_terrain() const;
 
   Delta world_size_tiles() const;
@@ -100,12 +101,13 @@ struct TerrainState {
       gfx::point tile );
   PlayerTerrain& mutable_player_terrain( e_player player );
   RealTerrain& mutable_real_terrain();
+  MapMatrix& mutable_map_matrix();
 
   // Whenever the map matrix is modified as a whole (which could
   // involve changing its dimensions) it must always be done via
   // this method so that invariants of this class will be upheld.
   void modify_entire_map(
-      base::function_ref<void( RealTerrain& )> mutator );
+      base::function_ref<void( MapMatrix& )> mutator );
 
   // This should only be called by code doing map generation.
   // Once a map is generated, the proto squares should not be

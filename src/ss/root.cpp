@@ -247,9 +247,8 @@ valid_or<string> validate_recursive( RootState const& root ) {
   return refl::validate_recursive( root, "root" );
 }
 
-valid_or<string> validate_recursive(
-    RealTerrain const& terrain ) {
-  return refl::validate_recursive( terrain, "terrain" );
+valid_or<string> validate_recursive( MapMatrix const& m ) {
+  return refl::validate_recursive( m, "terrain" );
 }
 
 valid_or<string> validate_recursive_non_terrain(

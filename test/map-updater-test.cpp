@@ -443,9 +443,7 @@ TEST_CASE(
   // Add road.
   expected_real_square      = real_square;
   expected_real_square.road = !expected_real_square.road;
-  f( [&]( auto& real_terrain ) {
-    real_terrain.map[tile].road = !real_terrain.map[tile].road;
-  } );
+  f( [&]( auto& m ) { m[tile].road = !m[tile].road; } );
   REQUIRE( real_square == expected_real_square );
   REQUIRE( frozen_square( e_player::dutch ) == unexplored{} );
   REQUIRE( frozen_square( e_player::french ) == unexplored{} );

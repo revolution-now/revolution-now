@@ -76,8 +76,8 @@ TEST_CASE( "[ss/ref] validate_full_game_state" ) {
 
   REQUIRE( f() == valid );
 
-  root.zzz_terrain.modify_entire_map( []( RealTerrain& trn ) {
-    trn.map = MapMatrix( size{ .w = 2, .h = 2 } );
+  root.zzz_terrain.modify_entire_map( []( MapMatrix& m ) {
+    m = MapMatrix( size{ .w = 2, .h = 2 } );
   } );
   REQUIRE( f() == valid );
 
@@ -113,8 +113,8 @@ TEST_CASE( "[ss/ref] validate_non_terrain_game_state" ) {
 
   REQUIRE( f() == valid );
 
-  root.zzz_terrain.modify_entire_map( []( RealTerrain& trn ) {
-    trn.map = MapMatrix( size{ .w = 2, .h = 2 } );
+  root.zzz_terrain.modify_entire_map( []( MapMatrix& m ) {
+    m = MapMatrix( size{ .w = 2, .h = 2 } );
   } );
   REQUIRE( f() == valid );
 

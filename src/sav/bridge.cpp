@@ -642,7 +642,7 @@ ConvResult tiles_to_map_squares( int og_map_size_x,
                                  int og_map_size_y,
                                  vector<sav::TILE> const& tiles,
                                  vector<sav::MASK> const& masks,
-                                 rn::RealTerrain& out ) {
+                                 rn::MapMatrix& map ) {
   CHECK_EQ( tiles.size(), masks.size() );
   int const rn_map_size_x  = og_map_size_x - 2;
   int const rn_map_size_y  = og_map_size_y - 2;
@@ -652,7 +652,6 @@ ConvResult tiles_to_map_squares( int og_map_size_x,
     return "map size too small";
   if( int( tiles.size() ) != total_og_tiles )
     return "inconsistent number of tiles";
-  auto& map = out.map;
 
   vector<rn::MapSquare> squares;
   squares.reserve( total_ng_tiles );
@@ -670,17 +669,16 @@ ConvResult tiles_to_map_squares( int og_map_size_x,
   return valid;
 }
 
-ConvResult map_squares_to_tiles( rn::RealTerrain const& in,
+ConvResult map_squares_to_tiles( rn::MapMatrix const& in,
                                  uint16_t& og_map_size_x,
                                  uint16_t& og_map_size_y,
                                  vector<sav::TILE>& tiles ) {
-  int const rn_map_size_x  = in.map.size().w;
-  int const rn_map_size_y  = in.map.size().h;
+  int const rn_map_size_x  = in.size().w;
+  int const rn_map_size_y  = in.size().h;
   og_map_size_x            = rn_map_size_x + 2;
   og_map_size_y            = rn_map_size_y + 2;
   int const total_og_tiles = og_map_size_x * og_map_size_y;
 
-  auto const& map = in.map;
   tiles.clear();
   tiles.reserve( total_og_tiles );
   static sav::TILE kOcean{ .tile = sav::terrain_5bit_type::ttt };
@@ -696,7 +694,7 @@ ConvResult map_squares_to_tiles( rn::RealTerrain const& in,
       CHECK_LT( x, og_map_size_x - 1 );
       CHECK_LT( y, og_map_size_y - 1 );
       rn::Coord coord{ .x = x - 1, .y = y - 1 };
-      rn::MapSquare const& square = map[coord];
+      rn::MapSquare const& square = in[coord];
       UNWRAP_RETURN( tile, tile_from_map_square( square ) );
       tiles.push_back( tile );
     }
@@ -705,7 +703,7 @@ ConvResult map_squares_to_tiles( rn::RealTerrain const& in,
   return valid;
 }
 
-ConvResult map_squares_to_masks( rn::RealTerrain const& in,
+ConvResult map_squares_to_masks( rn::MapMatrix const& in,
                                  int const placement_seed,
                                  uint16_t const og_map_size_x,
                                  uint16_t const og_map_size_y,
@@ -714,7 +712,6 @@ ConvResult map_squares_to_masks( rn::RealTerrain const& in,
   CHECK_GT( og_map_size_y, 0 );
   int const total_og_tiles = og_map_size_x * og_map_size_y;
 
-  auto const& map = in.map;
   masks.clear();
   masks.reserve( total_og_tiles );
   static sav::MASK kDefault;
@@ -730,7 +727,7 @@ ConvResult map_squares_to_masks( rn::RealTerrain const& in,
       CHECK_LT( x, og_map_size_x - 1 );
       CHECK_LT( y, og_map_size_y - 1 );
       rn::Coord p_ng{ .x = x - 1, .y = y - 1 };
-      rn::MapSquare const& square = map[p_ng];
+      rn::MapSquare const& square = in[p_ng];
       UNWRAP_RETURN( mask, mask_from_map_square(
                                p_ng, square, placement_seed ) );
       masks.push_back( mask );
@@ -1327,7 +1324,7 @@ ConvResult convert_to_ng( sav::ColonySAV const& in,
   rn::wrapped::TerrainState terrain_o;
   GOOD_OR_RETURN( tiles_to_map_squares(
       in.header.map_size_x, in.header.map_size_y, in.tile,
-      in.mask, terrain_o.real_terrain ) );
+      in.mask, terrain_o.real_terrain.map ) );
   GOOD_OR_RETURN( populate_player_terrain(
       in, as_const( out.players ), terrain_o ) );
   terrain_o.placement_seed = in.prime_resource_seed;
@@ -1389,10 +1386,10 @@ ConvResult convert_to_og( rn::RootState const& in,
 
   // Terrain.
   GOOD_OR_RETURN( map_squares_to_tiles(
-      in.zzz_terrain.refl().real_terrain, out.header.map_size_x,
-      out.header.map_size_y, out.tile ) );
+      in.zzz_terrain.refl().real_terrain.map,
+      out.header.map_size_x, out.header.map_size_y, out.tile ) );
   GOOD_OR_RETURN( map_squares_to_masks(
-      in.zzz_terrain.refl().real_terrain,
+      in.zzz_terrain.refl().real_terrain.map,
       in.zzz_terrain.placement_seed(), out.header.map_size_x,
       out.header.map_size_y, out.mask ) );
 
@@ -1443,7 +1440,7 @@ ConvResult convert_to_og( rn::RootState const& in,
 }
 
 ConvResult convert_map_to_ng( sav::MapFile const& in,
-                              rn::RealTerrain& out ) {
+                              rn::MapMatrix& out ) {
   ScopedTimer timer( "convert map from OG to RN" );
   GOOD_OR_RETURN( tiles_to_map_squares(
       in.map_size_x, in.map_size_y, in.tile, in.mask, out ) );
@@ -1456,7 +1453,7 @@ ConvResult convert_map_to_ng( sav::MapFile const& in,
   return valid;
 }
 
-ConvResult convert_map_to_og( rn::RealTerrain const& in,
+ConvResult convert_map_to_og( rn::MapMatrix const& in,
                               sav::MapFile& out ) {
   ScopedTimer timer( "convert map from RN to OG" );
   GOOD_OR_RETURN( map_squares_to_tiles(

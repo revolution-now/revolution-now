@@ -28,7 +28,7 @@ base::valid_or<std::string> validate_recursive(
 // This one is useful because when we generate a map or convert
 // an OG map to a NG map we end up with this.
 base::valid_or<std::string> validate_recursive(
-    RealTerrain const& terrain );
+    MapMatrix const& terrain );
 
 // Faster because it omits terrain.
 base::valid_or<std::string> validate_recursive_non_terrain(
