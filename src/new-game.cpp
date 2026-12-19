@@ -43,10 +43,8 @@ using ::base::maybe;
 using ::base::nothing;
 using ::gfx::point;
 using ::gfx::size;
-using ::refl::enum_count;
 using ::refl::enum_map;
 using ::refl::enum_values;
-using ::rv::enumerate;
 using ::rv::iota;
 
 } // namespace
