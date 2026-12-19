@@ -71,57 +71,56 @@ TEST_CASE( "[classic-sav] load_classic_binary_map_file" ) {
     input = classic_map_dir() / "AMER-NEW.MP";
   }
 
-  RealTerrain real_terrain;
-  REQUIRE( load_classic_binary_map_file( input, real_terrain ) ==
-           valid );
+  MapMatrix m;
+  REQUIRE( load_classic_binary_map_file( input, m ) == valid );
 
   coord    = { .x = 0, .y = 0 };
   expected = MapSquare{ .surface = e_surface::land,
                         .ground  = e_biome::tundra,
                         .overlay = e_land_overlay::hills };
-  REQUIRE( real_terrain.map[coord] == expected );
+  REQUIRE( m[coord] == expected );
 
   coord    = { .x = 23, .y = 19 };
   expected = MapSquare{ .surface = e_surface::land,
                         .ground  = e_biome::grassland,
                         .overlay = e_land_overlay::hills };
-  REQUIRE( real_terrain.map[coord] == expected );
+  REQUIRE( m[coord] == expected );
 
   coord    = { .x = 21, .y = 21 };
   expected = MapSquare{ .surface = e_surface::land,
                         .ground  = e_biome::prairie,
                         .overlay = e_land_overlay::forest,
                         .river   = e_river::major };
-  REQUIRE( real_terrain.map[coord] == expected );
+  REQUIRE( m[coord] == expected );
 
   coord    = { .x = 21, .y = 31 };
   expected = MapSquare{ .surface = e_surface::land,
                         .ground  = e_biome::swamp,
                         .overlay = e_land_overlay::forest };
-  REQUIRE( real_terrain.map[coord] == expected );
+  REQUIRE( m[coord] == expected );
 
   coord    = { .x = 27, .y = 20 };
   expected = MapSquare{ .surface = e_surface::land,
                         .ground  = e_biome::marsh,
                         .overlay = e_land_overlay::forest };
-  REQUIRE( real_terrain.map[coord] == expected );
+  REQUIRE( m[coord] == expected );
 
   coord    = { .x = 44, .y = 47 };
   expected = MapSquare{ .surface = e_surface::land,
                         .ground  = e_biome::marsh,
                         .river   = e_river::minor };
-  REQUIRE( real_terrain.map[coord] == expected );
+  REQUIRE( m[coord] == expected );
 
   coord    = { .x = 7, .y = 14 };
   expected = MapSquare{ .surface = e_surface::land,
                         .ground  = e_biome::desert,
                         .overlay = e_land_overlay::mountains };
-  REQUIRE( real_terrain.map[coord] == expected );
+  REQUIRE( m[coord] == expected );
 
   coord    = { .x = 10, .y = 10 };
   expected = MapSquare{ .surface = e_surface::land,
                         .ground  = e_biome::plains };
-  REQUIRE( real_terrain.map[coord] == expected );
+  REQUIRE( m[coord] == expected );
 }
 
 TEST_CASE( "[classic-sav] load_classic_binary_sav_file" ) {
@@ -151,6 +150,9 @@ TEST_CASE( "[classic-sav] load_classic_binary_sav_file" ) {
   bridge::IdMap dummy;
   CHECK_HAS_VALUE( bridge::convert_to_og( root, sav2, dummy ) );
   REQUIRE( sav2 == sav );
+}
+
+TEST_CASE( "[classic-sav] save_classic_binary_map_file" ) {
 }
 
 } // namespace

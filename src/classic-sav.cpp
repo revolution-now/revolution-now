@@ -37,23 +37,30 @@ using ::base::valid_or;
 ** Public API.
 *****************************************************************/
 valid_or<string> load_classic_binary_map_file(
-    std::string const& path, RealTerrain& real_terrain ) {
+    std::string const& path, MapMatrix& m ) {
   sav::MapFile map_file;
-  CHECK_HAS_VALUE( sav::load_map_file( path, map_file ) );
-  CHECK_HAS_VALUE(
-      bridge::convert_map_to_ng( map_file, real_terrain ) );
+  GOOD_OR_RETURN( sav::load_map_file( path, map_file ) );
+  GOOD_OR_RETURN( bridge::convert_map_to_ng( map_file, m ) );
+  return valid;
+}
+
+valid_or<string> save_classic_binary_map_file(
+    string const& path, MapMatrix const& m ) {
+  sav::MapFile map_file;
+  GOOD_OR_RETURN( bridge::convert_map_to_og( m, map_file ) );
+  GOOD_OR_RETURN( sav::save_map_file( path, map_file ) );
   return valid;
 }
 
 valid_or<string> load_classic_binary_sav_file(
     string const& path, RootState& root ) {
   sav::ColonySAV sav_file;
-  CHECK_HAS_VALUE( sav::load_sav_file( path, sav_file ) );
+  GOOD_OR_RETURN( sav::load_sav_file( path, sav_file ) );
   // We don't need to use the results of this ID map; it is only
   // if we want to convert the NG data back to OG for a round
   // trip comparison.
   bridge::IdMap const dummy;
-  CHECK_HAS_VALUE(
+  GOOD_OR_RETURN(
       bridge::convert_to_ng( sav_file, root, dummy ) );
   return valid;
 }

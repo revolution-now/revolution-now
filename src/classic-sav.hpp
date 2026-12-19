@@ -22,14 +22,17 @@ namespace rn {
 /****************************************************************
 ** Fwd. Decls.
 *****************************************************************/
-struct RealTerrain;
+struct MapMatrix;
 struct RootState;
 
 /****************************************************************
 ** Public API.
 *****************************************************************/
 base::valid_or<std::string> load_classic_binary_map_file(
-    std::string const& path, RealTerrain& real_terrain );
+    std::string const& path, MapMatrix& m );
+
+base::valid_or<std::string> save_classic_binary_map_file(
+    std::string const& path, MapMatrix const& m );
 
 base::valid_or<std::string> load_classic_binary_sav_file(
     std::string const& path, RootState& root );
