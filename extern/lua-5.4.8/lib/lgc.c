@@ -318,6 +318,7 @@ static void reallymarkobject (global_State *g, GCObject *o) {
         break;
       }
       /* else... */
+      [[fallthrough]];
     }  /* FALLTHROUGH */
     case LUA_VLCL: case LUA_VCCL: case LUA_VTABLE:
     case LUA_VTHREAD: case LUA_VPROTO: {

@@ -1439,6 +1439,7 @@ LUA_API void *lua_upvalueid (lua_State *L, int fidx, int n) {
       if (1 <= n && n <= f->nupvalues)
         return &f->upvalue[n - 1];
       /* else */
+      [[fallthrough]];
     }  /* FALLTHROUGH */
     case LUA_VLCF:
       return NULL;  /* light C functions have no upvalues */

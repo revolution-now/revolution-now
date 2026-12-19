@@ -22,6 +22,7 @@
 #ifdef COMPILER_GCC
 #  pragma GCC diagnostic push
 #  pragma GCC diagnostic ignored "-Wmissing-field-initializers"
+#  pragma GCC diagnostic ignored "-Wimplicit-fallthrough"
 #endif
 #define STB_IMAGE_IMPLEMENTATION
 #include "stb_image.h"

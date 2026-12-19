@@ -841,6 +841,7 @@ static void discharge2reg (FuncState *fs, expdesc *e, int reg) {
     }
     case VKSTR: {
       str2K(fs, e);
+      [[fallthrough]];
     }  /* FALLTHROUGH */
     case VK: {
       luaK_codek(fs, reg, e->u.info);
@@ -1621,6 +1622,7 @@ void luaK_prefix (FuncState *fs, UnOpr opr, expdesc *e, int line) {
       if (constfolding(fs, opr + LUA_OPUNM, e, &ef))
         break;
       /* else */ /* FALLTHROUGH */
+      [[fallthrough]];
     case OPR_LEN:
       codeunexpval(fs, unopr2op(opr), e, line);
       break;
@@ -1734,6 +1736,7 @@ void luaK_posfix (FuncState *fs, BinOpr opr,
       if (finishbinexpneg(fs, e1, e2, OP_ADDI, line, TM_SUB))
         break; /* coded as (r1 + -I) */
       /* ELSE */
+      [[fallthrough]];
     }  /* FALLTHROUGH */
     case OPR_DIV: case OPR_IDIV: case OPR_MOD: case OPR_POW: {
       codearith(fs, opr, e1, e2, 0, line);
@@ -1770,6 +1773,7 @@ void luaK_posfix (FuncState *fs, BinOpr opr,
       /* '(a > b)' <=> '(b < a)';  '(a >= b)' <=> '(b <= a)' */
       swapexps(e1, e2);
       opr = cast(BinOpr, (opr - OPR_GT) + OPR_LT);
+      [[fallthrough]];
     }  /* FALLTHROUGH */
     case OPR_LT: case OPR_LE: {
       codeorder(fs, opr, e1, e2);
@@ -1856,6 +1860,7 @@ void luaK_finish (FuncState *fs) {
           break;  /* no extra work */
         /* else use OP_RETURN to do the extra work */
         SET_OPCODE(*pc, OP_RETURN);
+      [[fallthrough]];
       }  /* FALLTHROUGH */
       case OP_RETURN: case OP_TAILCALL: {
         if (fs->needclose)

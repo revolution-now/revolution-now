@@ -810,6 +810,7 @@ const TValue *luaH_get (Table *t, const TValue *key) {
       if (luaV_flttointeger(fltvalue(key), &k, F2Ieq)) /* integral index? */
         return luaH_getint(t, k);  /* use specialized version */
       /* else... */
+      [[fallthrough]];
     }  /* FALLTHROUGH */
     default:
       return getgeneric(t, key, 0);
