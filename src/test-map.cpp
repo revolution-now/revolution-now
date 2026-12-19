@@ -285,7 +285,7 @@ void generate_single_map_impl(
   // Generate map.
   // ------------------------------------------------------------
   CHECK_HAS_VALUE( create_game_from_exchange_key(
-      ss, non_rendering_map_updater, rand, st, setup,
+      ss, rand, st, setup,
       ExchangeKeyGenerationMethod::user_generated{} ) );
 }
 

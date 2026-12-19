@@ -426,8 +426,7 @@ valid_or<string> load_map_from_file(
 // in the struct, since some of the earlier ones depend on the
 // later ones.
 valid_or<string> create_game_from_exchange_key(
-    SS& ss, IMapUpdater& map_updater, IRand& rand,
-    lua::state& lua, ExchangeKey const& key,
+    SS& ss, IRand& rand, lua::state& lua, ExchangeKey const& key,
     ExchangeKeyGenerationMethod const& key_generation_method ) {
   RootState& root = ss.root;
 
