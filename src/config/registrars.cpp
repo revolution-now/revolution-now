@@ -66,7 +66,7 @@
 
 namespace rds {
 
-// NOTE: Don't forget to add to the config-lua module.
+// NOTE: Don't forget to add to the lua-config module.
 INSTANTIATE_RN_CONFIG( cheat );
 INSTANTIATE_RN_CONFIG( colony );
 INSTANTIATE_RN_CONFIG( combat );
@@ -102,6 +102,6 @@ INSTANTIATE_RN_CONFIG( turn );
 INSTANTIATE_RN_CONFIG( ui );
 INSTANTIATE_RN_CONFIG( unit_type );
 INSTANTIATE_RN_CONFIG( user );
-// NOTE: Don't forget to add to the config-lua module.
+// NOTE: Don't forget to add to the lua-config module.
 
 } // namespace rds

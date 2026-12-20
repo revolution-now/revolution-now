@@ -1,5 +1,5 @@
 /****************************************************************
-**config-lua.hpp
+**lua-config.hpp
 *
 * Project: Revolution Now
 *

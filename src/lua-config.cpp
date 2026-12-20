@@ -1,5 +1,5 @@
 /****************************************************************
-**config-lua.cpp
+**lua-config.cpp
 *
 * Project: Revolution Now
 *
@@ -8,7 +8,7 @@
 * Description: Loads the config objects into a Lua state.
 *
 *****************************************************************/
-#include "config-lua.hpp"
+#include "lua-config.hpp"
 
 // config modules.
 #include "config/cheat.rds.hpp"

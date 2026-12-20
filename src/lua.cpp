@@ -11,11 +11,11 @@
 #include "lua.hpp"
 
 // Revolution Now
-#include "config-lua.hpp"
 #include "error.hpp"
 #include "expect.hpp"
 #include "iengine.hpp"
 #include "irand.hpp"
+#include "lua-config.hpp"
 
 // luapp
 #include "luapp/c-api.hpp"
