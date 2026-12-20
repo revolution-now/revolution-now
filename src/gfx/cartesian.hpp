@@ -152,6 +152,9 @@ struct size {
 
   [[nodiscard]] size abs() const;
 
+  // Swaps the w and h components.
+  [[nodiscard]] size swapped() const;
+
   [[nodiscard]] bool negative() const { return w < 0 || h < 0; }
 
   [[nodiscard]] bool fits_inside( size rhs ) const;
@@ -254,6 +257,16 @@ struct point {
   point with_x( int new_x ) const;
   point with_y( int new_y ) const;
 
+  [[nodiscard]] int dotted( point other ) const;
+
+  // Swaps the x and y components.
+  [[nodiscard]] point swapped() const;
+
+  // Sweeps left to right, then top to bottom.
+  [[nodiscard]] int rastorized_horizontal( int w ) const;
+  // Sweeps top to bottom, then left to right.
+  [[nodiscard]] int rastorized_vertical( int h ) const;
+
   // If this point is outside the rect then it will be brought
   // into the rect by traveling in precisely one straight line in
   // each direction (or possibly only one direction).
@@ -282,6 +295,8 @@ struct point {
   [[nodiscard]] point operator/( int scale ) const;
 
   [[nodiscard]] point operator/( size scale ) const;
+
+  [[nodiscard]] point operator%( int scale ) const;
 
   [[nodiscard]] point moved_left( int by = 1 ) const;
   [[nodiscard]] point moved_right( int by = 1 ) const;

@@ -12,15 +12,20 @@
 
 #include "config.hpp"
 
+// base
+#include "error.hpp"
+
 // C++ standard library
 #include <type_traits>
 
 namespace base {
 
 template<typename T>
-constexpr T cyclic_modulus( T a, T b )
+constexpr T cyclic_modulus( T const a, T const b )
 requires( std::is_signed_v<T> && std::is_integral_v<T> )
 {
+  CHECK( b != 0 );
+  if( b == -1 ) return 0;
   auto m = a % b;
   if( m < 0 ) m = ( b < 0 ) ? m - b : m + b;
   return m;

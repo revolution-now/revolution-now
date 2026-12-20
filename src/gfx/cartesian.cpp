@@ -663,6 +663,12 @@ size size::abs() const {
   return res;
 }
 
+size size::swapped() const {
+  size res = *this;
+  swap( res.w, res.h );
+  return res;
+}
+
 double size::pythagorean() const {
   return sqrt( w * w + h * h );
 }
@@ -816,24 +822,31 @@ point point::operator-( size const rhs ) const {
   return point{ .x = x - rhs.w, .y = y - rhs.h };
 }
 
-point point::operator*( int scale ) const {
+point point::operator*( int const scale ) const {
   point res = *this;
   res.x *= scale;
   res.y *= scale;
   return res;
 }
 
-point point::operator/( int scale ) const {
+point point::operator/( int const scale ) const {
   point res = *this;
   res.x /= scale;
   res.y /= scale;
   return res;
 }
 
-point point::operator/( size scale ) const {
+point point::operator/( size const scale ) const {
   point res = *this;
   res.x /= scale.w;
   res.y /= scale.h;
+  return res;
+}
+
+point point::operator%( int const scale ) const {
+  point res = *this;
+  res.x %= scale;
+  res.y %= scale;
   return res;
 }
 
@@ -968,6 +981,24 @@ point point::with_x( int const new_x ) const {
 
 point point::with_y( int const new_y ) const {
   return { .x = x, .y = new_y };
+}
+
+int point::dotted( point const other ) const {
+  return x * other.x + y * other.y;
+}
+
+point point::swapped() const {
+  auto res = *this;
+  swap( res.x, res.y );
+  return res;
+}
+
+int point::rastorized_horizontal( int const w ) const {
+  return y * w + x;
+}
+
+int point::rastorized_vertical( int const h ) const {
+  return x * h + y;
 }
 
 maybe<e_direction> point::direction_to(

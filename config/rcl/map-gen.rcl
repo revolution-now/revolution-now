@@ -450,6 +450,7 @@ bonuses {
   # to change these.
   distribution {
     prime_ground_resources {
+      weights:   { x=17, y=19 }
       cell_size: 4
       cycle:     16
       shift:     0
@@ -461,6 +462,7 @@ bonuses {
       # i.e. four tiles to the right. This causes the forest re-
       # sources to appear four tiles to the right of each ground
       # resource.
+      weights:   { x=17, y=19 }
       cell_size: 4
       cycle:     16
       shift:     -1
@@ -468,6 +470,7 @@ bonuses {
     }
 
     lost_city_rumors {
+      weights:   { x=17, y=19 }
       cell_size: 4
       cycle:     32
       shift:     8

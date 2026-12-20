@@ -53,6 +53,12 @@ TEST_CASE( "[base/math] cyclic_modulus" ) {
   REQUIRE( cyclic_modulus( -5, -3 ) == 1 );
   REQUIRE( cyclic_modulus( -6, -3 ) == 0 );
   REQUIRE( cyclic_modulus( -7, -3 ) == 2 );
+
+  REQUIRE( cyclic_modulus( -1, -1 ) == 0 );
+  REQUIRE( cyclic_modulus( -2, -1 ) == 0 );
+  REQUIRE( cyclic_modulus( -3, -1 ) == 0 );
+  REQUIRE( cyclic_modulus( numeric_limits<int>::min(), -1 ) ==
+           0 );
 }
 
 TEST_CASE( "[base/math] round_up_to_nearest_int_multiple" ) {

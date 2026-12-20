@@ -10,7 +10,14 @@
 # ===============================================================
 namespace "rng"
 
+# gfx
+include "gfx/cartesian.hpp"
+
 struct.HashedCellConfig {
+  # The weights used to compute the hash of each cell, which de-
+  # termines where the placement will be within that cell.
+  weights 'gfx::point',
+
   # Size of a cell side in tiles (OG=4).
   cell_size 'int',
 

@@ -73,6 +73,7 @@ set<point> const EXPECTED = {
 TEST_CASE( "[rand/hashed-cell] some test" ) {
   int const seed = 3;
   HashedCellConfig const conf{
+    .weights   = { .x = 17, .y = 19 },
     .cell_size = 4,
     .cycle     = 32,
     .shift     = 8,

@@ -487,6 +487,19 @@ TEST_CASE( "[gfx/cartesian] size::abs" ) {
   REQUIRE( s.abs() == size{ .w = 4, .h = 2 } );
 }
 
+TEST_CASE( "[gfx/cartesian] size::swapped" ) {
+  size s = {};
+
+  s = { .w = 4, .h = 2 };
+  REQUIRE( s.swapped() == size{ .w = 2, .h = 4 } );
+  s = { .w = 4, .h = -2 };
+  REQUIRE( s.swapped() == size{ .w = -2, .h = 4 } );
+  s = { .w = -4, .h = 2 };
+  REQUIRE( s.swapped() == size{ .w = 2, .h = -4 } );
+  s = { .w = -4, .h = -2 };
+  REQUIRE( s.swapped() == size{ .w = -2, .h = -4 } );
+}
+
 TEST_CASE( "[gfx/cartesian] size::operator*( int )" ) {
   size s{ .w = 4, .h = 2 };
   REQUIRE( s * 10 == size{ .w = 40, .h = 20 } );
@@ -657,6 +670,61 @@ TEST_CASE( "[gfx/cartesian] point::with_x/with_y" ) {
            point{ .x = 1, .y = 5 } );
 }
 
+TEST_CASE( "[gfx/cartesian] point::dotted" ) {
+  point p1, p2;
+
+  p1 = { .x = 4, .y = 2 };
+  p2 = { .x = -3, .y = 10 };
+  REQUIRE( p1.dotted( p2 ) == -12 + 20 );
+
+  p1 = { .x = 4, .y = 2 };
+  p2 = { .x = -3, .y = 0 };
+  REQUIRE( p1.dotted( p2 ) == -12 + 0 );
+
+  p1 = { .x = 0, .y = 2 };
+  p2 = { .x = -3, .y = 0 };
+  REQUIRE( p1.dotted( p2 ) == 0 + 0 );
+
+  p1 = { .x = 1, .y = 2 };
+  p2 = { .x = -3, .y = 0 };
+  REQUIRE( p1.dotted( p2 ) == -3 + 0 );
+}
+
+TEST_CASE( "[gfx/cartesian] point::swapped" ) {
+  point p = {};
+
+  p = { .x = 4, .y = 2 };
+  REQUIRE( p.swapped() == point{ .x = 2, .y = 4 } );
+  p = { .x = 4, .y = -2 };
+  REQUIRE( p.swapped() == point{ .x = -2, .y = 4 } );
+  p = { .x = -4, .y = 2 };
+  REQUIRE( p.swapped() == point{ .x = 2, .y = -4 } );
+  p = { .x = -4, .y = -2 };
+  REQUIRE( p.swapped() == point{ .x = -2, .y = -4 } );
+}
+
+TEST_CASE( "[gfx/cartesian] point::rastorized_horizontal" ) {
+  point p = {};
+
+  p = {};
+  REQUIRE( p.rastorized_horizontal( 3 ) == 0 );
+  p = { .x = 7, .y = 20 };
+  REQUIRE( p.rastorized_horizontal( 3 ) == 67 );
+  p = { .x = 7, .y = 20 };
+  REQUIRE( p.rastorized_horizontal( 0 ) == 7 );
+}
+
+TEST_CASE( "[gfx/cartesian] point::rastorized_vertical" ) {
+  point p = {};
+
+  p = {};
+  REQUIRE( p.rastorized_horizontal( 3 ) == 0 );
+  p = { .x = 7, .y = 20 };
+  REQUIRE( p.rastorized_vertical( 3 ) == 41 );
+  p = { .x = 7, .y = 20 };
+  REQUIRE( p.rastorized_vertical( 0 ) == 20 );
+}
+
 TEST_CASE( "[gfx/cartesian] point::operator+=( int )" ) {
   point p{ .x = 4, .y = 2 };
   int scale = 3;
@@ -819,6 +887,11 @@ TEST_CASE( "[gfx/cartesian] operator/( size )" ) {
   point p{ .x = 12, .y = 12 };
   size s{ .w = 2, .h = 4 };
   REQUIRE( p / s == point{ .x = 6, .y = 3 } );
+}
+
+TEST_CASE( "[gfx/cartesian] operator%( int )" ) {
+  point p{ .x = 19, .y = 15 };
+  REQUIRE( p % 5 == point{ .x = 4, .y = 0 } );
 }
 
 TEST_CASE( "[gfx/cartesian] point::point_becomes_origin" ) {
