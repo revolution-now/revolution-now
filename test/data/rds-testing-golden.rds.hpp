@@ -20,7 +20,7 @@
 #include "base/variant.hpp"
 
 // Rds helpers.
-#include "rds/config-helper.hpp"
+#include "rds/configs-helper.hpp"
 
 // C++ standard library
 #include <array>

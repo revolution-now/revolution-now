@@ -11,7 +11,7 @@
 #pragma once
 
 // config
-#include "rds/config-helper.hpp"
+#include "rds/configs-helper.hpp"
 
 // refl
 #include "refl/cdr.hpp"

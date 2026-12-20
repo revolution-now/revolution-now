@@ -1063,7 +1063,7 @@ struct CodeGenerator {
 
     if( rds_has_construct<expr::Config>( rds ) ) {
       comment( "Rds helpers." );
-      line( "#include \"rds/config-helper.hpp\"" );
+      line( "#include \"rds/configs-helper.hpp\"" );
       newline();
     }
 

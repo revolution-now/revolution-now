@@ -1,5 +1,5 @@
 /****************************************************************
-**config-helper.hpp
+**configs-helper.cpp
 *
 * Project: Revolution Now
 *
@@ -8,51 +8,51 @@
 * Description: Helper for registering/loading config data.
 *
 *****************************************************************/
-#pragma once
-
-// refl
-#include "refl/ext.hpp"
-
-// cdr
-#include "cdr/ext.hpp"
+#include "configs-helper.hpp"
 
 // base
 #include "base/error.hpp"
-#include "base/valid.hpp"
 
 // C++ standard library
-#include <functional>
 #include <unordered_map>
+
+using namespace std;
 
 namespace rds {
 
 /****************************************************************
-** Types.
+** Globals.
 *****************************************************************/
-using PopulatorErrorType = base::valid_or<std::string>;
+namespace {
 
-using PopulatorSig = PopulatorErrorType( cdr::value const& o );
+PopulatorsMap& g_config_populators() {
+  // Needs to be a static variable in a function in order to
+  // avoid global initialization ordering issues.
+  static PopulatorsMap m;
+  return m;
+}
 
-using PopulatorFunc = std::function<PopulatorSig>;
-
-using PopulatorsMap =
-    std::unordered_map<std::string, PopulatorFunc>;
+}
 
 /****************************************************************
 ** Private stuff.
 *****************************************************************/
 namespace detail {
 
-struct empty_registrar {};
-
-void register_config_erased( std::string const& name,
-                             PopulatorFunc populator );
+void register_config_erased( string const& name,
+                             PopulatorFunc populator ) {
+  CHECK( !g_config_populators().contains( name ),
+         "there are multiple config objects named `{}'.", name );
+  g_config_populators()[name] = std::move( populator );
+}
 
 } // namespace detail
 
 /****************************************************************
 ** Public API.
 *****************************************************************/
-PopulatorsMap const& config_populators();
+PopulatorsMap const& config_populators() {
+  return g_config_populators();
+}
 
 } // namespace rds
