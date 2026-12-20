@@ -67,6 +67,11 @@
 // base
 #include "base/scope-exit.hpp"
 
+// This is only for testing and is used when we want to run mul-
+// tiple map generators in parallel. This should not be turned on
+// otherwise.
+#define TESTING_THREAD_LOCAL_RNG() 0
+
 using namespace std;
 
 namespace rn {
@@ -180,8 +185,12 @@ struct Engine::Impl {
   void deinit_rand() { rand_.reset(); }
 
   IRand& rand() {
+#if TESTING_THREAD_LOCAL_RNG()
+    if( !rand_ ) init_rand();
+#else
     CHECK( rand_ != nullptr,
            "random number system has not been initialized." );
+#endif
     return *rand_;
   }
 
@@ -510,7 +519,12 @@ struct Engine::Impl {
   maybe<gl::InitResult> gl_iface_;
   unique_ptr<sfx::SfxSDL> sfx_;
   unique_ptr<rr::Textometer> textometer_;
-  unique_ptr<Rand> rand_; // unique_ptr to ensure initialization.
+  // unique_ptr on rand to ensure initialization.
+#if TESTING_THREAD_LOCAL_RNG()
+  inline static thread_local unique_ptr<Rand> rand_;
+#else
+  unique_ptr<Rand> rand_;
+#endif
 };
 
 /****************************************************************

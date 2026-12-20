@@ -56,6 +56,7 @@
 #include "refl/to-str.hpp"
 
 // base
+#include "base/env.hpp"
 #include "base/keyval.hpp"
 #include "base/logger.hpp"
 #include "base/scope-exit.hpp"
@@ -91,11 +92,22 @@ auto const& ascii_map_formatter = ascii_map_rivers_formatter;
 ** Helpers.
 *****************************************************************/
 template<typename T>
-vector<T> chunk( vector<T>& in, int const n ) {
+vector<T> chunk(
+    vector<T>& in, int const n,
+    function_ref<bool( T const& ) const> const filter =
+        []( T const& ) { return true; } ) {
   CHECK_GE( n, 0 );
   int const take = std::min( n, int( ssize( in ) ) );
-  vector<T> res( in.end() - take, in.end() );
-  in.resize( in.size() - take );
+  vector<T> res;
+  res.reserve( in.size() );
+  while( !in.empty() && ssize( res ) < take ) {
+    if( !filter( in.back() ) ) {
+      in.pop_back();
+      continue;
+    }
+    res.push_back( in.back() );
+    in.pop_back();
+  }
   return res;
 }
 
@@ -377,22 +389,23 @@ void generate_single_map_key( IEngine& engine, SS& ss,
             .temperature = temperature,
             .climate     = climate } );
 
+  UNWRAP_CHECK_T( auto const home, base::user_home_folder() );
+  auto const has_empirical =
+      [&]( ClassicGameSetupParamsCustom const& params ) -> bool {
+    string const name( mode_name( params ) );
+    fs::path const empirical_path = format(
+        "{}/dev/revolution-now/tools/auto-measure/"
+        "auto-map-gen/biomes/empirical/{}.rows.gnuplot",
+        home, name );
+    return fs::exists( empirical_path );
+  };
+  function_ref<bool( ClassicGameSetupParamsCustom const& ) const>
+      filter = has_empirical;
+
   // Take by copy for lifetime reasons.
   auto const spawn =
       [&]( ClassicGameSetupParamsCustom const params ) {
         string const name( mode_name( params ) );
-        fs::path const empirical_path = format(
-            "/home/dsicilia/dev/revolution-now/tools/"
-            "auto-measure/auto-map-gen/biomes/empirical/"
-            "{}.rows.gnuplot",
-            name );
-        if( !fs::exists( empirical_path ) ) {
-          lg.warn(
-              "skipping {} because empirical graph does not "
-              "exist for comparison.",
-              params );
-          return;
-        }
         auto const stats =
             create_biome_density_stats_collector( name );
         CHECK( stats );
@@ -414,7 +427,7 @@ void generate_single_map_key( IEngine& engine, SS& ss,
 
   int const cores = std::thread::hardware_concurrency();
   while( !configs.empty() ) {
-    auto const grp = chunk( configs, cores );
+    auto const grp = chunk( configs, cores, filter );
     vector<thread> ths;
     for( ClassicGameSetupParamsCustom const& params : grp )
       ths.emplace_back( [params, &spawn] { spawn( params ); } );
@@ -773,8 +786,9 @@ void drop_large_og_map( IEngine& engine ) {
   sav::MapFile map_file;
   CHECK_HAS_VALUE( bridge::convert_map_to_og(
       ss.terrain.real_terrain().map, map_file ) );
+  UNWRAP_CHECK_T( auto const home, base::user_home_folder() );
   string const filename =
-      "/home/dsicilia/dev/revolution-now/LARGE.MP";
+      format( "{}/dev/revolution-now/LARGE.MP", home );
   CHECK_HAS_VALUE( sav::save_map_file( filename, map_file ) );
   print_ascii_map( ss.terrain.real_terrain(),
                    ascii_map_formatter(), cout );
