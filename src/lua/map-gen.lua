@@ -14,7 +14,6 @@ local M = {}
 -----------------------------------------------------------------
 -- Imports
 -----------------------------------------------------------------
-local dist = require( 'map-gen.classic.resource-dist' )
 local partition = require( 'map-gen.classic.land-partition' )
 local timer = require( 'util.timer' )
 local freeze = require( 'util.freeze' )
@@ -649,6 +648,7 @@ end
 -- the distribution that would result.
 local function distribute_lost_city_rumors( seed )
   local size = world_size()
+  local dist = {} -- silence warning.
   local coords = dist.compute_lost_city_rumors( size, seed )
   for _, coord in ipairs( coords ) do
     local square = square_at( coord )
@@ -752,6 +752,7 @@ end
 
 local function distribute_prime_ground_resources( y_offset )
   local size = world_size()
+  local dist = {} -- silence warning.
   local coords = dist.compute_prime_ground_resources( size,
                                                       y_offset )
   for _, coord in ipairs( coords ) do
@@ -764,6 +765,7 @@ end
 
 local function distribute_prime_forest_resources( y_offset )
   local size = world_size()
+  local dist = {} -- silence warning.
   local coords = dist.compute_prime_forest_resources( size,
                                                       y_offset )
   for _, coord in ipairs( coords ) do

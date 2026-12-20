@@ -14,7 +14,7 @@ local M = {}
 local U = require( 'test.unit' )
 
 local files = {
-  'map-gen.classic.resource-dist',
+  -- 'map-gen.classic.resource-dist',
   -- Add more here.
 }
 

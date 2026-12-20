@@ -82,12 +82,27 @@ TEST_CASE( "[auto-complete] autocomplete" ) {
   string in;
   vector<string> out;
 
-  st["unit_mgr"] = st.table.create();
+  st["unit_mgr"]                             = st.table.create();
+  st["xmap_gen"]                             = st.table.create();
+  st["xmap_gen"]["classic"]                  = st.table.create();
+  st["xmap_gen"]["classic"]["resource_dist"] = st.table.create();
+  st["xmap_gen"]["classic"]["land_partition"] =
+      st.table.create();
 
   st["unit_mgr"]["create_unit_on_map"]        = [] {};
   st["unit_mgr"]["create_native_unit_on_map"] = [] {};
   st["unit_mgr"]["add_unit_to_cargo"]         = [] {};
   st["unit_mgr"]["create_unit_in_cargo"]      = [] {};
+  st["xmap_gen"]["distribute_bonuses"]        = [] {};
+  st["xmap_gen"]["generate"]                  = [] {};
+  st["xmap_gen"]["generate_land"]             = [] {};
+  st["xmap_gen"]["generate_proto_squares"]    = [] {};
+  st["xmap_gen"]["classic"]["resource_dist"]
+    ["compute_lost_city_rumors"] = [] {};
+  st["xmap_gen"]["classic"]["resource_dist"]
+    ["compute_prime_forest_resources"] = [] {};
+  st["xmap_gen"]["classic"]["resource_dist"]
+    ["compute_prime_ground_resources"] = [] {};
 
   in = "";
   REQUIRE_THAT( autocomplete( in ), Equals( empty ) );
@@ -146,23 +161,23 @@ TEST_CASE( "[auto-complete] autocomplete" ) {
   out = { "unit_mgr." };
   REQUIRE_THAT( autocomplete( in ), Equals( out ) );
 
-  in  = "map_";
-  out = { "map_gen" };
+  in  = "xmap_";
+  out = { "xmap_gen" };
   REQUIRE_THAT( autocomplete( in ), Equals( out ) );
 
-  in  = "map_gen";
-  out = { "map_gen." };
+  in  = "xmap_gen";
+  out = { "xmap_gen." };
   REQUIRE_THAT( autocomplete( in ), Equals( out ) );
 
-  in  = "map_gen.cl";
-  out = { "map_gen.classic" };
+  in  = "xmap_gen.cl";
+  out = { "xmap_gen.classic" };
   REQUIRE_THAT( autocomplete( in ), Equals( out ) );
 
-  in  = "map_gen.classic";
-  out = { "map_gen.classic." };
+  in  = "xmap_gen.classic";
+  out = { "xmap_gen.classic." };
   REQUIRE_THAT( autocomplete( in ), Equals( out ) );
 
-  in  = "map_gen.player_xxx";
+  in  = "xmap_gen.player_xxx";
   out = {};
   REQUIRE_THAT( autocomplete( in ), Equals( out ) );
 
@@ -234,12 +249,27 @@ TEST_CASE( "[auto-complete] autocomplete_iterative" ) {
   string in;
   vector<string> out;
 
-  st["unit_mgr"] = st.table.create();
+  st["unit_mgr"]                             = st.table.create();
+  st["xmap_gen"]                             = st.table.create();
+  st["xmap_gen"]["classic"]                  = st.table.create();
+  st["xmap_gen"]["classic"]["resource_dist"] = st.table.create();
+  st["xmap_gen"]["classic"]["land_partition"] =
+      st.table.create();
 
   st["unit_mgr"]["create_unit_on_map"]        = [] {};
   st["unit_mgr"]["create_native_unit_on_map"] = [] {};
   st["unit_mgr"]["add_unit_to_cargo"]         = [] {};
   st["unit_mgr"]["create_unit_in_cargo"]      = [] {};
+  st["xmap_gen"]["distribute_bonuses"]        = [] {};
+  st["xmap_gen"]["generate"]                  = [] {};
+  st["xmap_gen"]["generate_land"]             = [] {};
+  st["xmap_gen"]["generate_proto_squares"]    = [] {};
+  st["xmap_gen"]["classic"]["resource_dist"]
+    ["compute_lost_city_rumors"] = [] {};
+  st["xmap_gen"]["classic"]["resource_dist"]
+    ["compute_prime_forest_resources"] = [] {};
+  st["xmap_gen"]["classic"]["resource_dist"]
+    ["compute_prime_ground_resources"] = [] {};
 
   in = "";
   REQUIRE_THAT( ac_i( in ), Equals( empty ) );
@@ -295,25 +325,25 @@ TEST_CASE( "[auto-complete] autocomplete_iterative" ) {
   out = { "unit_mgr.create_unit_" };
   REQUIRE_THAT( ac_i( in ), Equals( out ) );
 
-  in  = "map_g";
-  out = { "map_gen." };
+  in  = "xmap_g";
+  out = { "xmap_gen." };
   REQUIRE_THAT( ac_i( in ), Contains( out ) );
 
-  in  = "map_gen.cl";
-  out = { "map_gen.classic." };
+  in  = "xmap_gen.cl";
+  out = { "xmap_gen.classic." };
   REQUIRE_THAT( ac_i( in ), Contains( out ) );
 
-  in  = "map_gen.classic.r";
-  out = { "map_gen.classic.resource_dist.compute_" };
+  in  = "xmap_gen.classic.r";
+  out = { "xmap_gen.classic.resource_dist.compute_" };
   REQUIRE_THAT( ac_i( in ), Contains( out ) );
 
-  in  = "map_gen.ge";
-  out = { "map_gen.generate" };
+  in  = "xmap_gen.ge";
+  out = { "xmap_gen.generate" };
   REQUIRE_THAT( ac_i( in ), Contains( out ) );
 
-  in  = "map_gen.generate_";
-  out = { "map_gen.generate_land",
-          "map_gen.generate_proto_squares" };
+  in  = "xmap_gen.generate_";
+  out = { "xmap_gen.generate_land",
+          "xmap_gen.generate_proto_squares" };
   REQUIRE_THAT( ac_i( in ), Contains( out ) );
 
   in  = ".";
