@@ -29,6 +29,8 @@ using ::gfx::size;
 *****************************************************************/
 size const MAP_SIZE = { .w = 56, .h = 70 };
 
+vector<point> const EXPECTED_EMPTY = {};
+
 vector<point> const EXPECTED_LOST_CITY_RUMORS = {
   // clang-format off
   {.x=10, .y=0 }, {.x=27, .y=1 }, {.x=44, .y=1 }, {.x=1,  .y=2 },
@@ -346,6 +348,14 @@ TEST_CASE( "[bonuses] compute_prime_forest_resources" ) {
   BonusDistributor const distributor( MAP_SIZE, seed );
   auto const tiles = distributor.prime_forest();
   REQUIRE( tiles == EXPECTED_PRIME_FOREST_RESOURCES );
+}
+
+TEST_CASE( "[bonuses] zero seed" ) {
+  int const seed = 0;
+  BonusDistributor const distributor( MAP_SIZE, seed );
+  REQUIRE( distributor.lcr() == EXPECTED_EMPTY );
+  REQUIRE( distributor.prime_ground() == EXPECTED_EMPTY );
+  REQUIRE( distributor.prime_forest() == EXPECTED_EMPTY );
 }
 
 TEST_CASE( "[bonuses] prime_resources_relative_offset" ) {

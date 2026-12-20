@@ -206,10 +206,14 @@ void elevate_arctic( GeneratedMapSetup const& setup, IRand& rand,
   lg.debug( "arctic density: {:.3}%", actual_density * 100 );
 }
 
-valid_or<string> generate_map_native_impl(
+valid_or<string> generate_map_native(
     GeneratedMapSetup const& setup, RootState& root,
-    MapMatrix& m, IRand& rand ) {
+    IRand& rand ) {
   CHECK( setup.size.area() > 0, "map has zero tiles" );
+
+  MapMatrix& m = root.zzz_terrain.mutable_map_matrix();
+
+  m = MapMatrix( setup.size );
 
   // Proto (off map) virtual tiles.
   generate_proto_tiles( root.zzz_terrain );
@@ -235,53 +239,29 @@ valid_or<string> generate_map_native_impl(
   TerrainGenerator terrain_gen( m, rand, setup );
   GOOD_OR_RETURN( terrain_gen.generate() );
 
-  return valid;
-}
-
-valid_or<string> generate_map_native(
-    GeneratedMapSetup const& setup, RootState& root,
-    IRand& rand ) {
-  CHECK( setup.size.area() > 0, "map has zero tiles" );
-
-  auto modifier =
-      [&]( MapMatrix& real_terrain ) -> valid_or<string> {
-    GOOD_OR_RETURN( generate_map_native_impl(
-        setup, root, real_terrain, rand ) );
-    return valid;
-  };
-
-  valid_or<string> res = valid;
-  root.zzz_terrain.modify_entire_map( [&]( MapMatrix& m ) {
-    m   = MapMatrix( setup.size );
-    res = modifier( m );
-  } );
-
   int16_t const placement_seed =
       derive_placement_seed( setup.bonuses );
   root.zzz_terrain.set_placement_seed( placement_seed );
+  place_bonuses( m, placement_seed );
 
-  // TODO: generate resources/LCRs using above placement seed.
+  // Just to be explicit.
+  root.map.depletion.counters.clear();
 
-  return res;
+  return valid;
 }
 
 valid_or<string> load_map_from_file(
     MapSource::load_from_file const& load_from_file,
     RootState& root ) {
-  auto const load_terrain = [&]( MapMatrix&& src ) {
-    root.zzz_terrain.modify_entire_map(
-        [&]( MapMatrix& out ) { out = std::move( src ); } );
-  };
+  MapMatrix& m = root.zzz_terrain.mutable_map_matrix();
 
   // Load the map.
   switch( load_from_file.type.epoch ) {
     case e_map_file_epoch::classic: {
       switch( load_from_file.type.format ) {
         case e_map_file_format::binary: {
-          MapMatrix loaded;
           GOOD_OR_RETURN( load_classic_binary_map_file(
-              load_from_file.path, loaded ) );
-          load_terrain( std::move( loaded ) );
+              load_from_file.path, m ) );
           break;
         }
         case e_map_file_format::json:
@@ -310,9 +290,7 @@ valid_or<string> load_map_from_file(
   generate_proto_tiles( root.zzz_terrain );
 
   if( load_from_file.convert_islands_to_mountains )
-    root.zzz_terrain.modify_entire_map( [&]( MapMatrix& out ) {
-      convert_islands_to_mountains( out );
-    } );
+    convert_islands_to_mountains( m );
 
   // Generate prime resources if needed.
   //
@@ -333,13 +311,13 @@ valid_or<string> load_map_from_file(
   // that tile. That said, it will look incorrect if we e.g. put
   // a cotton resource on a mountain tile just from a visual
   // standpoint.
-  if( !has_bonuses( root.zzz_terrain.real_terrain().map ) &&
-      load_from_file.bonuses.enabled ) {
+  if( !has_bonuses( m ) && load_from_file.bonuses.enabled ) {
     int16_t const placement_seed =
         derive_placement_seed( load_from_file.bonuses );
-    // auto const distribute_bonuses =
-    //     lua["map_gen"]["distribute_bonuses"];
-    // distribute_bonuses( placement_seed );
+    root.zzz_terrain.set_placement_seed( placement_seed );
+    place_bonuses( m, placement_seed );
+    // Just to be explicit.
+    root.map.depletion.counters.clear();
   }
 
   return valid;
@@ -400,7 +378,7 @@ valid_or<string> create_game_from_exchange_key(
   }
 
   size const sz = root.zzz_terrain.real_terrain().map.size();
-  auto const& m = root.zzz_terrain.real_terrain().map;
+  MapMatrix& m  = root.zzz_terrain.mutable_map_matrix();
 
   // We need to do as the OG does and clear one column of ocean
   // (sea lane) on the right and left edges of the map. This is
@@ -412,9 +390,7 @@ valid_or<string> create_game_from_exchange_key(
   // it at this location. The generated maps shouldn't have land
   // in those columns, but we should clear them anyway just to be
   // safe.
-  root.zzz_terrain.modify_entire_map( [&]( MapMatrix& out ) {
-    enforce_left_right_sea_lane( out );
-  } );
+  enforce_left_right_sea_lane( m );
 
   // Nations/Players.
   // ------------------------------------------------------------

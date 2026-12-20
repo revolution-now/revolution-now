@@ -92,6 +92,15 @@ void on_surrounding_20(
     base::function_ref<void( gfx::point, MapSquare& square )>
         fn );
 
+// 5x5 tiles in the square centered on `tile`, minus the center
+// tile itself, hence 25-1=24. NOTE: this does not include the
+// center.
+void on_surrounding_24(
+    MapMatrix const& m, gfx::point tile,
+    base::function_ref<void( gfx::point,
+                             MapSquare const& square )>
+        fn );
+
 void on_surrounding_cardinal(
     MapMatrix const& m, gfx::point tile,
     base::function_ref<void( gfx::point, MapSquare const&,

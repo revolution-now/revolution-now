@@ -104,10 +104,16 @@ struct.TerrainGeneration {
   biomes 'BiomeParameters',
 }
 
-struct.Bonuses {
+struct.BonusesDistribution {
   prime_ground_resources 'rng::HashedCellConfig',
   prime_forest_resources 'rng::HashedCellConfig',
   lost_city_rumors       'rng::HashedCellConfig',
+}
+
+struct.Bonuses {
+  distribution 'BonusesDistribution',
+  terrain 'refl::enum_map<e_terrain, base::maybe<e_natural_resource>>',
+  suppress_remote_fish 'bool',
 }
 
 struct.DwellingGeneration {

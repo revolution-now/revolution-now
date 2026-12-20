@@ -357,7 +357,8 @@ ExchangeKey create_america_game_key(
           .convert_islands_to_mountains = true,
           .bonuses =
               BonusesSetup{
-                .seed = rand.new_deterministic_seed() } },
+                .seed    = rand.new_deterministic_seed(),
+                .enabled = true } },
   };
 
   // TODO: see if we need to override any settings related to the

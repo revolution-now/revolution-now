@@ -32,7 +32,9 @@ using ::gfx::rect_iterator;
 using ::gfx::size;
 using ::rng::HashedCellConfig;
 
-auto const& conf() { return config_map_gen.bonuses; }
+auto const& conf() {
+  return config_map_gen.bonuses.distribution;
+}
 
 } // namespace
 
@@ -46,6 +48,13 @@ BonusDistributor::BonusDistributor( size const sz,
 vector<point> BonusDistributor::distribute(
     HashedCellConfig const& conf ) const {
   vector<point> res;
+  if( seed_ == 0 )
+    // The OG disables bonus placement when the seed is zero, so
+    // we should replicate that. But note that when a game is
+    // generated we never actually choose zero as a value (nor
+    // does the OG), so this is just relevant when manually cre-
+    // ating a game key.
+    return res;
   res.reserve( sz_.area() );
   rect const r{ .origin = {}, .size = sz_ };
   for( point const tile : rect_iterator( r ) )

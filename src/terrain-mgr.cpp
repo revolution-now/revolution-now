@@ -29,6 +29,7 @@ namespace {
 
 using namespace std;
 
+using ::base::function_ref;
 using ::gfx::point;
 using ::gfx::rect;
 using ::gfx::rect_iterator;
@@ -43,6 +44,17 @@ static size const kRing20[] = {
   {-2, 0},{-1, 0},       {1, 0},{2, 0},
   {-2, 1},{-1, 1},{0, 1},{1, 1},{2, 1},
           {-1, 2},{0, 2},{1, 2},
+  // clang-format on
+};
+
+// Surrounding 24 tiles, not including center.
+static size const kRing24[] = {
+  // clang-format off
+  {-2,-2},{-1,-2},{0,-2},{1,-2},{2,-2},
+  {-2,-1},{-1,-1},{0,-1},{1,-1},{2,-1},
+  {-2, 0},{-1, 0},       {1, 0},{2, 0},
+  {-2, 1},{-1, 1},{0, 1},{1, 1},{2, 1},
+  {-2, 2},{-1, 2},{0, 2},{1, 2},{2, 2},
   // clang-format on
 };
 
@@ -97,31 +109,29 @@ bool is_island( SSConst const& ss, point const tile ) {
 
 void on_all_tiles(
     SSConst const& ss,
-    base::function_ref<
-        void( gfx::point, MapSquare const& square )> const fn ) {
+    function_ref<void( point, MapSquare const& square )> const
+        fn ) {
   return on_all_tiles( ss.terrain.real_terrain().map, fn );
 }
 
-void on_all_tiles( MapMatrix const& m,
-                   base::function_ref<void(
-                       gfx::point, MapSquare const& square )>
-                       fn ) {
+void on_all_tiles(
+    MapMatrix const& m,
+    function_ref<void( point, MapSquare const& square )> fn ) {
   rect const world = m.rect();
   for( point const p : rect_iterator( world ) ) fn( p, m[p] );
 }
 
 void on_all_tiles(
     MapMatrix& m,
-    base::function_ref<void( gfx::point, MapSquare& square )>
-        fn ) {
+    function_ref<void( point, MapSquare& square )> fn ) {
   rect const world = m.rect();
   for( point const p : rect_iterator( world ) ) fn( p, m[p] );
 }
 
 void on_surrounding_20(
     MapMatrix const& m, point const tile,
-    base::function_ref<
-        void( gfx::point, MapSquare const& square )> const fn ) {
+    function_ref<void( point, MapSquare const& square )> const
+        fn ) {
   rect const r = m.rect();
   for( size const sz : kRing20 ) {
     point const p = tile + sz;
@@ -132,8 +142,7 @@ void on_surrounding_20(
 
 void on_surrounding_20(
     MapMatrix& m, point const tile,
-    base::function_ref<void( gfx::point,
-                             MapSquare& square )> const fn ) {
+    function_ref<void( point, MapSquare& square )> const fn ) {
   rect const r = m.rect();
   for( size const sz : kRing20 ) {
     point const p = tile + sz;
@@ -142,10 +151,21 @@ void on_surrounding_20(
   }
 }
 
+void on_surrounding_24(
+    MapMatrix const& m, point tile,
+    function_ref<void( point, MapSquare const& square )> fn ) {
+  rect const r = m.rect();
+  for( size const sz : kRing24 ) {
+    point const p = tile + sz;
+    if( !p.is_inside( r ) ) continue;
+    fn( p, m[p] );
+  }
+}
+
 void on_surrounding(
     MapMatrix const& m, point const tile,
-    base::function_ref<
-        void( gfx::point, MapSquare const& square )> const fn ) {
+    function_ref<void( point, MapSquare const& square )> const
+        fn ) {
   rect const r = m.rect();
   for( e_direction const d : enum_values<e_direction> ) {
     point const p = tile.moved( d );
@@ -156,8 +176,7 @@ void on_surrounding(
 
 void on_surrounding(
     MapMatrix const& m, point const tile,
-    base::function_ref<void( MapSquare const& square )> const
-        fn ) {
+    function_ref<void( MapSquare const& square )> const fn ) {
   rect const r = m.rect();
   for( e_direction const d : enum_values<e_direction> ) {
     point const p = tile.moved( d );
@@ -168,24 +187,23 @@ void on_surrounding(
 
 void on_surrounding(
     SSConst const& ss, point const tile,
-    base::function_ref<
-        void( gfx::point, MapSquare const& square )> const fn ) {
+    function_ref<void( point, MapSquare const& square )> const
+        fn ) {
   return on_surrounding( ss.terrain.real_terrain().map, tile,
                          fn );
 }
 
 void on_surrounding(
     SSConst const& ss, point const tile,
-    base::function_ref<void( MapSquare const& square )> const
-        fn ) {
+    function_ref<void( MapSquare const& square )> const fn ) {
   return on_surrounding( ss.terrain.real_terrain().map, tile,
                          fn );
 }
 
 void on_surrounding_cardinal(
     MapMatrix const& m, point const tile,
-    base::function_ref<void( gfx::point, MapSquare const&,
-                             e_cardinal_direction )> const fn ) {
+    function_ref<void( point, MapSquare const&,
+                       e_cardinal_direction )> const fn ) {
   rect const r = m.rect();
   for( auto const d : enum_values<e_cardinal_direction> ) {
     point const p = tile.moved( d );
@@ -196,8 +214,8 @@ void on_surrounding_cardinal(
 
 void on_surrounding_cardinal(
     MapMatrix& m, point const tile,
-    base::function_ref<void( gfx::point, MapSquare&,
-                             e_cardinal_direction )> const fn ) {
+    function_ref<void( point, MapSquare&,
+                       e_cardinal_direction )> const fn ) {
   rect const r = m.rect();
   for( auto const d : enum_values<e_cardinal_direction> ) {
     point const p = tile.moved( d );

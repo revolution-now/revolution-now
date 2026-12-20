@@ -59,4 +59,8 @@ void enforce_left_right_sea_lane( MapMatrix& m );
 // OG recognizes as meaning "suppress all bonuses".
 int16_t derive_placement_seed( BonusesSetup const& seed );
 
+// Note that if bonuses are disabled then the seed will be zero,
+// and no bonuses will be placed (mirrors OG behavior).
+void place_bonuses( MapMatrix& m, int seed );
+
 } // namespace rn

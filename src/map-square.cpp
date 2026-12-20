@@ -48,12 +48,12 @@ e_terrain effective_terrain( MapSquare const& square ) {
     case e_land_overlay::mountains:
       return e_terrain::mountains;
     case e_land_overlay::forest: {
-      maybe<e_terrain> forested =
+      UNWRAP_CHECK_T(
+          e_terrain const forested,
           config_terrain
               .types[from_ground_terrain( square.ground )]
-              .with_forest;
-      CHECK( forested );
-      return *forested;
+              .with_forest );
+      return forested;
     }
   }
 }

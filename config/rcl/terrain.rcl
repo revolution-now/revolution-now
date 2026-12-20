@@ -4,6 +4,7 @@ types {
     movement_cost:  1
     with_forest:    null
     cleared_forest: null
+    with_no_forest: ocean
   }
 
   # This is the one non-forestable base terrain type.
@@ -13,6 +14,7 @@ types {
     movement_cost:  2
     with_forest:    null
     cleared_forest: null
+    with_no_forest: arctic
   }
 
   # Forestable base terrain types.
@@ -22,6 +24,7 @@ types {
     movement_cost:  1
     with_forest:    scrub
     cleared_forest: null
+    with_no_forest: desert
   }
 
   grassland {
@@ -29,6 +32,7 @@ types {
     movement_cost:  1
     with_forest:    conifer
     cleared_forest: null
+    with_no_forest: grassland
   }
 
   marsh {
@@ -36,6 +40,7 @@ types {
     movement_cost:  2
     with_forest:    wetland
     cleared_forest: null
+    with_no_forest: marsh
   }
 
   plains {
@@ -43,6 +48,7 @@ types {
     movement_cost:  1
     with_forest:    mixed
     cleared_forest: null
+    with_no_forest: plains
   }
 
   prairie {
@@ -50,6 +56,7 @@ types {
     movement_cost:  1
     with_forest:    broadleaf
     cleared_forest: null
+    with_no_forest: prairie
   }
 
   savannah {
@@ -57,6 +64,7 @@ types {
     movement_cost:  1
     with_forest:    tropical
     cleared_forest: null
+    with_no_forest: savannah
   }
 
   swamp {
@@ -64,6 +72,7 @@ types {
     movement_cost:  2
     with_forest:    rain
     cleared_forest: null
+    with_no_forest: swamp
   }
 
   tundra {
@@ -71,6 +80,7 @@ types {
     movement_cost:  1
     with_forest:    boreal
     cleared_forest: null
+    with_no_forest: tundra
   }
 
   # Forest types. Each of these, when cleared, map to one of the
@@ -81,6 +91,7 @@ types {
     movement_cost:  2
     with_forest:    null
     cleared_forest: tundra
+    with_no_forest: tundra
   }
 
   broadleaf {
@@ -88,6 +99,7 @@ types {
     movement_cost:  2
     with_forest:    null
     cleared_forest: prairie
+    with_no_forest: prairie
   }
 
   conifer {
@@ -95,6 +107,7 @@ types {
     movement_cost:  2
     with_forest:    null
     cleared_forest: grassland
+    with_no_forest: grassland
   }
 
   mixed {
@@ -102,6 +115,7 @@ types {
     movement_cost:  2
     with_forest:    null
     cleared_forest: plains
+    with_no_forest: plains
   }
 
   rain {
@@ -109,6 +123,7 @@ types {
     movement_cost:  3
     with_forest:    null
     cleared_forest: swamp
+    with_no_forest: swamp
   }
 
   scrub {
@@ -116,6 +131,7 @@ types {
     movement_cost:  1
     with_forest:    null
     cleared_forest: desert
+    with_no_forest: desert
   }
 
   tropical {
@@ -123,6 +139,7 @@ types {
     movement_cost:  2
     with_forest:    null
     cleared_forest: savannah
+    with_no_forest: savannah
   }
 
   wetland {
@@ -130,6 +147,7 @@ types {
     movement_cost:  3
     with_forest:    null
     cleared_forest: marsh
+    with_no_forest: marsh
   }
 
   # Hills/Mountains.
@@ -139,6 +157,7 @@ types {
     movement_cost:  2
     with_forest:    null
     cleared_forest: null
+    with_no_forest: hills
   }
 
   mountains {
@@ -146,5 +165,6 @@ types {
     movement_cost:  3
     with_forest:    null
     cleared_forest: null
+    with_no_forest: mountains
   }
 }

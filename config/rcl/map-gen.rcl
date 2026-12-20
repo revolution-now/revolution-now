@@ -393,46 +393,86 @@ terrain_generation {
   }
 }
 
-# This configures the algorithm that places "bonuses", i.e. prime
-# resources and lost city rumors, and it is replicated from the
-# OG. It is very important that we replicate the placement of
-# these things precisely (for any given seed) so that we retain
-# interoperability with the OG save files. This is because the OG
-# does not save the locations of these things in the map data or
-# save file; instead it computes them on the fly. This is in con-
-# trast with the NG which precomputes them and stores them in the
-# map data. So this means that we can't just place them anywhere
-# and expect to be able to interconvert; the NG has to place them
-# exactly where the OG does even though the NG in theory could
-# break from that precise placement algo.
-#
-# For the aforementioned reason, you should not change these if
-# you want to be able to interconvert OG save files to NG save
-# files. Though if you don't care about that, then you are free
-# to change these.
+# This section pertains to "bonuses", i.e. prime resources and
+# lost city rumors.
 bonuses {
-  prime_ground_resources {
-    cell_size: 4
-    cycle:     16
-    shift:     0
-    extra:     true
+  terrain {
+    # Non-forested.
+    desert:    oasis
+    grassland: tobacco
+    marsh:     minerals
+    plains:    wheat
+    prairie:   cotton
+    savannah:  sugar
+    swamp:     minerals
+    tundra:    minerals
+    # Forested.
+    scrub:     oasis
+    conifer:   tree
+    wetland:   minerals
+    mixed:     beaver
+    broadleaf: deer
+    tropical:  tree
+    rain:      minerals
+    boreal:    deer
+    # Other.
+    arctic:    null
+    hills:     ore
+    mountains: silver
+    ocean:     fish
   }
 
-  prime_forest_resources {
-    # NOTE: the shift of -1 here means "shift by one cell", i.e.
-    # four tiles to the right. This causes the forest resources
-    # to appear four tiles to the right of each ground resource.
-    cell_size: 4
-    cycle:     16
-    shift:     -1
-    extra:     true
-  }
+  # Do not place fish on water tiles that are too far from land.
+  # The OG does this. Setting this to false will enable addition
+  # fish resources on water tiles farther from land, but colonies
+  # won't be able to reach them and so they will have little ef-
+  # fect on gameplay. That said, they will affect navigation in
+  # that you will no longer be able to use the presence of fish
+  # to indicate that a ship is near land.
+  suppress_remote_fish: true
 
-  lost_city_rumors {
-    cell_size: 4
-    cycle:     32
-    shift:     8
-    extra:     false
+  # This section configures the placement of bonuses, and uses an
+  # algorithm that is replicated from the OG. It is very impor-
+  # tant that we replicate the placement of these things pre-
+  # cisely (for any given seed) so that we retain interoper-
+  # ability with the OG save files. This is because the OG does
+  # not save the locations of these things in the map data or
+  # save file; instead it computes them on the fly. This is in
+  # contrast with the NG which precomputes them and stores them
+  # in the map data. So this means that we can't just place them
+  # anywhere and expect to be able to interconvert; the NG has to
+  # place them exactly where the OG does even though the NG in
+  # theory could break from that precise placement algo.
+  #
+  # For the aforementioned reason, you should not change these if
+  # you want to be able to interconvert OG save files to NG save
+  # files. Though if you don't care about that, then you are free
+  # to change these.
+  distribution {
+    prime_ground_resources {
+      cell_size: 4
+      cycle:     16
+      shift:     0
+      extra:     true
+    }
+
+    prime_forest_resources {
+      # NOTE: the shift of -1 here means "shift by one cell",
+      # i.e. four tiles to the right. This causes the forest re-
+      # sources to appear four tiles to the right of each ground
+      # resource.
+      cell_size: 4
+      cycle:     16
+      shift:     -1
+      extra:     true
+    }
+
+    lost_city_rumors {
+      cell_size: 4
+      cycle:     32
+      shift:     8
+      extra:     false
+    }
   }
 }
 

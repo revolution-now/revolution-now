@@ -489,5 +489,8 @@ TEST_CASE( "[map-gen] enforce_left_right_sea_lane" ) {
 TEST_CASE( "[map-gen] derive_placement_seed" ) {
 }
 
+TEST_CASE( "[map-gen] place_bonuses" ) {
+}
+
 } // namespace
 } // namespace rn

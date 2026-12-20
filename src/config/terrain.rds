@@ -28,6 +28,10 @@ struct.TerrainTypeInfo {
   # comes the following.
   with_forest 'base::maybe<e_terrain>',
   cleared_forest 'base::maybe<e_biome>',
+  # What is (or would be) this terrain type if it had no forest.
+  # This applies to all terrain types, even those that are not
+  # permitted to have a forest.
+  with_no_forest 'e_terrain',
 
   _features { equality, validation }
 }

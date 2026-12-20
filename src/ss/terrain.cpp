@@ -130,6 +130,10 @@ RealTerrain& TerrainState::mutable_real_terrain() {
   return o_.real_terrain;
 }
 
+MapMatrix& TerrainState::mutable_map_matrix() {
+  return o_.real_terrain.map;
+}
+
 base::maybe<MapSquare const&> TerrainState::maybe_square_at(
     point const tile ) const {
   if( !square_exists( tile ) ) return base::nothing;

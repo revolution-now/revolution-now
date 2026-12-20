@@ -11,12 +11,17 @@
 #include "map-gen.hpp"
 
 // Revolution Now
+#include "bonuses.hpp"
 #include "connectivity.hpp"
-#include "error.hpp"
 #include "game-setup.rds.hpp"
 #include "imap-updater.hpp"
 #include "irand.hpp"
+#include "map-square.hpp"
 #include "terrain-mgr.hpp"
+
+// config
+#include "config/map-gen.rds.hpp"
+#include "config/terrain.rds.hpp"
 
 // ss
 #include "ss/terrain.hpp"
@@ -71,6 +76,31 @@ using ::std::min;
   int const rows = static_cast<int>( round( std::max(
       ( map_h / 35.0 ) * clearing_level, clearing_rows_min ) ) );
   return rows;
+}
+
+// The original game checks to see if there is at least one land
+// square within *two* tiles from the water square in order to
+// allow placing a fish there. There isn't any point to going be-
+// yond a one-tile distance in the check because those are the
+// only squares that will be accessible to any colony. That be-
+// havior may have been left from a previous time when colonies
+// were able to work squares at a radius of two around them, and
+// was never changed when that radius was lowered to one). In any
+// case, we could just check that we are one square away from
+// land, but we will replicate the behavior of the original game
+// and place them two squares away, since 1) there is no harm,
+// and 2) it does make navigating by ship a bit easier since you
+// can effectively spot land from further away by noticing
+// fishes, which is a help.
+[[nodiscard]] bool can_place_fish( MapMatrix const& m,
+                                   point const p ) {
+  bool close_to_land = false;
+  on_surrounding_24( m, p,
+                     [&]( point, MapSquare const& square ) {
+                       if( square.surface == e_surface::land )
+                         close_to_land = true;
+                     } );
+  return close_to_land;
 }
 
 } // namespace
@@ -536,6 +566,65 @@ int16_t derive_placement_seed( BonusesSetup const& setup ) {
   CHECK_GE( placement_seed, 1 );
   CHECK_LE( placement_seed, 0x7fff );
   return placement_seed;
+}
+
+void place_bonuses( MapMatrix& m, int const seed ) {
+  BonusDistributor const dist( m.size(), seed );
+
+  auto const& conf = config_map_gen.bonuses;
+
+  using enum e_biome;
+  using enum e_land_overlay;
+  using enum e_natural_resource;
+  using enum e_surface;
+
+  vector<point> const lcr          = dist.lcr();
+  vector<point> const prime_ground = dist.prime_ground();
+  vector<point> const prime_forest = dist.prime_forest();
+
+  int n_lcr    = 0;
+  int n_ground = 0;
+  int n_forest = 0;
+
+  for( point const p : lcr ) {
+    MapSquare& square = m[p];
+    if( square.surface == water ) continue;
+    if( square.ground == arctic ) continue;
+    square.lost_city_rumor = true;
+    ++n_lcr;
+  }
+
+  for( point const p : prime_ground ) {
+    MapSquare& square = m[p];
+    // NOTE: we place the ground resource here even if this tile
+    // contains a forest, because the game allows the player to
+    // plow the forest to reveal the ground resource (though we
+    // place the resource corresponding to the unforested ter-
+    // rain). Actually, this pass also includes hills, mountains,
+    // and ocean.
+    e_terrain const terrain =
+        config_terrain.types[effective_terrain( square )]
+            .with_no_forest;
+    auto const resource = conf.terrain[terrain];
+    if( conf.suppress_remote_fish && resource == fish &&
+        !can_place_fish( m, p ) )
+      continue;
+    square.ground_resource = resource;
+    ++n_ground;
+  }
+
+  for( point const p : prime_forest ) {
+    MapSquare& square = m[p];
+    if( square.overlay != forest ) continue;
+    if( square.surface == water ) continue;
+    e_terrain const terrain = effective_terrain( square );
+    square.forest_resource  = conf.terrain[terrain];
+    ++n_forest;
+  }
+
+  lg.info( "placed {} lost city rumors.", n_lcr );
+  lg.info( "placed {} prime ground resources.", n_ground );
+  lg.info( "placed {} prime forest resources.", n_forest );
 }
 
 } // namespace rn
