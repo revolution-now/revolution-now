@@ -5,7 +5,7 @@
 *
 * Created by David P. Sicilia on 2026-12-20.
 *
-* Description: OG Resource distribution algorithm.
+* Description: OG resource distribution algorithm.
 *
 *****************************************************************/
 #pragma once
@@ -18,6 +18,9 @@
 
 namespace rn {
 
+/****************************************************************
+** Public API.
+*****************************************************************/
 std::vector<gfx::point> compute_lost_city_rumors( gfx::size sz,
                                                   int seed );
 

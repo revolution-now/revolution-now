@@ -327,20 +327,20 @@ vector<point> const EXPECTED_PRIME_FOREST_RESOURCES = {
 // prime resources and LCR in a given game. But for the purposes
 // of these unit tests we don't need to use the same one.
 
-TEST_CASE( "[bonuses] lost_city_rumors" ) {
+TEST_CASE( "[bonuses] compute_lost_city_rumors" ) {
   int const seed   = 3;
   auto const tiles = compute_lost_city_rumors( MAP_SIZE, seed );
   REQUIRE( tiles == EXPECTED_LOST_CITY_RUMORS );
 }
 
-TEST_CASE( "[bonuses] prime_ground_resources" ) {
+TEST_CASE( "[bonuses] compute_prime_ground_resources" ) {
   int const seed = 2;
   auto const tiles =
       compute_prime_ground_resources( MAP_SIZE, seed );
   REQUIRE( tiles == EXPECTED_PRIME_GROUND_RESOURCES );
 }
 
-TEST_CASE( "[bonuses] prime_forest_resources" ) {
+TEST_CASE( "[bonuses] compute_prime_forest_resources" ) {
   int const seed = 1;
   auto const tiles =
       compute_prime_forest_resources( MAP_SIZE, seed );

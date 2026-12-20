@@ -1,0 +1,33 @@
+# ===============================================================
+# hashed-cell.rds
+#
+# Project: Revolution Now
+#
+# Created by David P. Sicilia on 2026-12-20.
+#
+# Description: Rds definitions for the rand/hashed-cell module.
+#
+# ===============================================================
+namespace "rng"
+
+struct.HashedCellConfig {
+  # Size of a cell side in tiles (OG=4).
+  cell_size 'int',
+
+  # The hash is modded by this quantity to select the tile inside
+  # the cell. The OG puts this value at 32 for LCRs which means
+  # that half the resulting values will not be in the [0,16)
+  # range required for a placement in the 4x4 cell, and thus that
+  # cell will not have an LCR. This is why LCRs are less dense
+  # then ground/forest resources which use a value of 16, thus
+  # placing in every cell.
+  cycle 'int',
+
+  # Shift result horizontally by this number of cells. The OG
+  # uses this to shift ground resources four tiles (one cell) to
+  # the right of forest resources.
+  shift 'int',
+
+  # When true, we place two per cell instead of one.
+  extra 'bool',
+}
