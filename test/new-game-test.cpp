@@ -20,6 +20,8 @@
 
 // ss
 #include "src/ss/key.rds.hpp"
+#include "src/ss/options.rds.hpp"
+#include "src/ss/settings.rds.hpp"
 
 // refl
 #include "src/refl/to-str.hpp"
@@ -784,7 +786,75 @@ TEST_CASE( "[new-game] compute_starting_column" ) {
 }
 
 TEST_CASE( "[new-game] create_settings_state" ) {
-  world w;
+  GameSettingsSetup setup;
+  SettingsState settings, expected;
+
+  auto const f = [&] [[clang::noinline]] {
+    settings = {};
+    create_settings_state( setup, settings );
+  };
+
+  using enum e_difficulty;
+  using enum e_wagon_train_limit_mode;
+  using enum e_game_menu_option;
+
+  f();
+  expected = SettingsState{
+    .game_setup_options =
+        { .difficulty       = discoverer,
+          .customized_rules = { .enable_war_of_succession =
+                                    false,
+                                .ref_can_spawn_ships     = false,
+                                .withdraw_on_declaration = false,
+                                .deadline_for_winning = nothing,
+                                .wagon_train_limit_mode =
+                                    classic } },
+    .in_game_options =
+        { .game_menu_options = { { show_indian_moves, true },
+                                 { show_foreign_moves, true },
+                                 { fast_piece_slide, false },
+                                 { end_of_turn, false },
+                                 { autosave, true },
+                                 { combat_analysis, true },
+                                 { water_color_cycling, true },
+                                 { tutorial_hints, true },
+                                 { show_fog_of_war, false } } },
+    .cheat_options  = { .enabled = false },
+    .colony_options = { .numbers = false } };
+  REQUIRE( settings == expected );
+
+  setup.difficulty                 = governor;
+  setup.rules.ref_can_spawn_ships  = true;
+  setup.rules.deadline_for_winning = 2000;
+  settings.in_game_options.game_menu_options[combat_analysis] =
+      false;
+  settings.in_game_options.game_menu_options[show_fog_of_war] =
+      true;
+
+  f();
+  expected = SettingsState{
+    .game_setup_options =
+        { .difficulty       = governor,
+          .customized_rules = { .enable_war_of_succession =
+                                    false,
+                                .ref_can_spawn_ships     = true,
+                                .withdraw_on_declaration = false,
+                                .deadline_for_winning    = 2000,
+                                .wagon_train_limit_mode =
+                                    classic } },
+    .in_game_options =
+        { .game_menu_options = { { show_indian_moves, true },
+                                 { show_foreign_moves, true },
+                                 { fast_piece_slide, false },
+                                 { end_of_turn, false },
+                                 { autosave, true },
+                                 { combat_analysis, true },
+                                 { water_color_cycling, true },
+                                 { tutorial_hints, false },
+                                 { show_fog_of_war, false } } },
+    .cheat_options  = { .enabled = false },
+    .colony_options = { .numbers = false } };
+  REQUIRE( settings == expected );
 }
 
 } // namespace

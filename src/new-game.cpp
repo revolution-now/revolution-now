@@ -232,6 +232,8 @@ void create_settings_state( GameSettingsSetup const& setup,
   settings.game_setup_options.difficulty = setup.difficulty;
   settings.cheat_options.enabled =
       config_cheat.enable_cheat_mode_by_default;
+  settings.colony_options.numbers              = false;
+  settings.game_setup_options.customized_rules = setup.rules;
   auto const& menu_opts = config_rn.game_menu_options_defaults;
   for( auto const& [k, v] : menu_opts )
     settings.in_game_options.game_menu_options[k] = v;
