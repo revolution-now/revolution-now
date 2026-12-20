@@ -21,8 +21,14 @@ local hsplit = LU.hsplit
 -- Private Functions.
 -----------------------------------------------------------------
 local function rcl_path( stem )
-  local name = match( stem, '^config/(.*)' )
-  return name and format( 'config/rcl/%s.rcl', name )
+  local name
+  local function rcl()
+    return format( 'config/rcl/%s.rcl', name )
+  end
+  name = match( stem, '^config/(.*)$' )
+  if name then return rcl() end
+  name = match( stem, '.*/config%-(.*)$' )
+  if name then return rcl() end
 end
 
 local function files( stem )
@@ -35,7 +41,6 @@ local function files( stem )
 end
 
 local function layout_wide( stem )
-  local rcl = assert( rcl_path( stem ) )
   local F = files( stem )
   -- LuaFormatter off
   return vsplit {
@@ -48,7 +53,6 @@ local function layout_wide( stem )
 end
 
 local function layout_narrow( stem )
-  local rcl = assert( rcl_path( stem ) )
   local F = files( stem )
   -- LuaFormatter off
   return vsplit {
