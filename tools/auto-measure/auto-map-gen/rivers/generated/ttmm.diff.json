@@ -1,21 +1,21 @@
 {
   "fail": {
-    "any_per_land": 0.8954427795761419,
-    "any_forks_per_connected": 0.773600172475973,
-    "num_connected": 1.1883146818105896,
-    "turns": 1.1273052414175249,
-    "maj": 1.1526202052944354,
-    "any": 1.1596483778353817,
-    "maj_on_water": 1.1610072301171777,
-    "any_on_water": 1.1858292018255243,
-    "land": 1.295055814045743
+    "any_per_land": 0.8941032834849696,
+    "any_forks_per_connected": 0.7655048396236982,
+    "num_connected": 1.1850342408551862,
+    "turns": 1.1195073420144572,
+    "maj": 1.1483252296056186,
+    "any": 1.1546934714132702,
+    "maj_on_water": 1.1555721765145848,
+    "any_on_water": 1.182151886265883,
+    "land": 1.2914542343615756
   },
   "good": {
-    "length_avg": 0.9758765044192468,
-    "num_connected_per_shore": 0.9014326324000792,
-    "num_connected_per_land": 0.9175779676231044,
-    "turns_per_connected": 0.9486588516266834,
-    "maj_forks": 0.9141141141141141,
-    "any_forks": 0.919280442804428
+    "length_avg": 0.974396714967481,
+    "num_connected_per_shore": 0.9011414853601208,
+    "num_connected_per_land": 0.9175967752670623,
+    "turns_per_connected": 0.944704636725598,
+    "maj_forks": 0.906006006006006,
+    "any_forks": 0.9071494464944648
   }
 }
