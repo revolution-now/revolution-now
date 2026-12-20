@@ -30,8 +30,7 @@ struct SS;
 ** Public API.
 *****************************************************************/
 base::valid_or<std::string> create_game_from_exchange_key(
-    SS& ss, IRand& rand, lua::state& lua,
-    ExchangeKey const& setup,
+    SS& ss, IRand& rand, ExchangeKey const& setup,
     ExchangeKeyGenerationMethod const& key_creation_method );
 
 } // namespace rn

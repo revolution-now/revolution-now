@@ -25,11 +25,6 @@
 #include "ss/ref.hpp"
 #include "ss/terrain.hpp"
 
-// luapp
-#include "luapp/enum.hpp"
-#include "luapp/ext-refl.hpp"
-#include "luapp/register.hpp"
-
 // gfx
 #include "gfx/cartesian.hpp"
 #include "gfx/iter.hpp"
@@ -162,21 +157,5 @@ e_native_skill select_expertise_for_dwelling(
     IRand& rand, refl::enum_map<e_native_skill, int> weights ) {
   return rand.pick_from_weighted_values( weights );
 }
-
-/****************************************************************
-** Lua Bindings
-*****************************************************************/
-namespace {
-
-LUA_FN( select_expertise_for_dwelling, e_native_skill,
-        Dwelling& dwelling ) {
-  SS& ss      = st["SS"].as<SS&>();
-  IRand& rand = st["IRand"].as<IRand&>();
-  refl::enum_map<e_native_skill, int> weights =
-      dwelling_expertise_weights( ss, dwelling );
-  return select_expertise_for_dwelling( rand, weights );
-}
-
-} // namespace
 
 } // namespace rn

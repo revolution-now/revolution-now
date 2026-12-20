@@ -39,9 +39,6 @@
 // rds
 #include "rds/switch-macro.hpp"
 
-// luapp
-#include "luapp/enum.hpp"
-
 // gfx
 #include "gfx/iter.hpp"
 
@@ -241,54 +238,6 @@ valid_or<string> generate_map_native_impl(
   return valid;
 }
 
-valid_or<string> generate_map_lua_impl(
-    GeneratedMapSetup const& setup, lua::state& st ) {
-  lua::table M = st["map_gen"].as<lua::table>();
-
-  // Proto squares.
-  // ------------------------------------------------------------
-  M["generate_proto_squares"]();
-
-  // Land generation.
-  // ------------------------------------------------------------
-  lua::table options = st.table.create();
-  options["brush"]   = "mixed";
-  options["land_density"] =
-      setup.surface_generator.target_density.fraction;
-  options["remove_crosses"] =
-      ( setup.surface_generator.sanitization.remove_crosses );
-  options["min_map_height_for_arctic"] = 10;
-
-  options["arctic_tile_density"] =
-      setup.surface_generator.arctic.density.fraction;
-
-  // Assign land vs. water.
-  M["generate_land"]( options );
-  if( setup.surface_generator.arctic.enabled )
-    M["create_arctic"](
-        setup.surface_generator.arctic.density.fraction );
-  M["assign_dry_ground_types"]();
-  // We need to have already created the rivers before this.
-  M["assign_wet_ground_types"]();
-  // These need to be done before the rivers since rivers don't
-  // seem to flow on hills/mountains in the OG.
-  M["create_hills"]( options );
-  M["create_mountains"]( options );
-  M["create_rivers"]( options );
-  M["forest_cover"]( options );
-  M["distribute_bonuses"]();
-
-  // Sea lane.
-  // ------------------------------------------------------------
-  M["create_sea_lanes"]();
-
-  // Pacific Ocean.
-  // ------------------------------------------------------------
-  M["create_pacific_ocean"]();
-
-  return valid;
-}
-
 valid_or<string> generate_map_native(
     GeneratedMapSetup const& setup, RootState& root,
     IRand& rand ) {
@@ -316,26 +265,9 @@ valid_or<string> generate_map_native(
   return res;
 }
 
-valid_or<string> generate_map_lua(
-    GeneratedMapSetup const& setup, lua::state& st,
-    TerrainState& terrain ) {
-  CHECK( setup.size.area() > 0, "map has zero tiles" );
-
-  auto modifier = [&]( MapMatrix& ) {
-    return generate_map_lua_impl( setup, st );
-  };
-
-  valid_or<string> res = valid;
-  terrain.modify_entire_map( [&]( MapMatrix& m ) {
-    m   = MapMatrix( setup.size );
-    res = modifier( m );
-  } );
-  return res;
-}
-
 valid_or<string> load_map_from_file(
     MapSource::load_from_file const& load_from_file,
-    lua::state& lua, RootState& root ) {
+    RootState& root ) {
   auto const load_terrain = [&]( MapMatrix&& src ) {
     root.zzz_terrain.modify_entire_map(
         [&]( MapMatrix& out ) { out = std::move( src ); } );
@@ -405,9 +337,9 @@ valid_or<string> load_map_from_file(
       load_from_file.bonuses.enabled ) {
     int16_t const placement_seed =
         derive_placement_seed( load_from_file.bonuses );
-    auto const distribute_bonuses =
-        lua["map_gen"]["distribute_bonuses"];
-    distribute_bonuses( placement_seed );
+    // auto const distribute_bonuses =
+    //     lua["map_gen"]["distribute_bonuses"];
+    // distribute_bonuses( placement_seed );
   }
 
   return valid;
@@ -422,7 +354,7 @@ valid_or<string> load_map_from_file(
 // in the struct, since some of the earlier ones depend on the
 // later ones.
 valid_or<string> create_game_from_exchange_key(
-    SS& ss, IRand& rand, lua::state& lua, ExchangeKey const& key,
+    SS& ss, IRand& rand, ExchangeKey const& key,
     ExchangeKeyGenerationMethod const& key_generation_method ) {
   RootState& root = ss.root;
 
@@ -456,20 +388,13 @@ valid_or<string> create_game_from_exchange_key(
   SWITCH( key.map.source ) {
     CASE( load_from_file ) {
       GOOD_OR_RETURN(
-          load_map_from_file( load_from_file, lua, root ) );
+          load_map_from_file( load_from_file, root ) );
       break;
     }
     CASE( generate_native ) {
       ScopedTimer const timer( "total terrain generation time" );
       GOOD_OR_RETURN( generate_map_native( generate_native.setup,
                                            root, rand ) );
-      break;
-    }
-    CASE( generate_lua ) {
-      ScopedTimer const timer( "total terrain generation time" );
-      GOOD_OR_RETURN(
-          generate_map_lua( generate_lua.setup, lua,
-                            ss.mutable_terrain_use_with_care ) );
       break;
     }
   }
@@ -577,35 +502,11 @@ valid_or<string> create_game_from_exchange_key(
 #endif
   }
 
-#if 0
-  // Natives.
-  // ------------------------------------------------------------
-  lg.info( "create game: generating natives..." );
-  lua::table natives_options            = lua.table.create();
-  natives_options["dwelling_frequency"] = 0.14; // TODO
-  lua::table native_tribes = lua::table::create_or_get(
-      natives_options["native_tribes"] );
-  for( int i = 1; auto const& [tribe_type, tribe_setup] :
-                  setup.natives.tribes ) {
-    if( !tribe_setup.has_value() ) continue;
-    native_tribes[i++] = tribe_type;
-  }
-  natives_options["native_tribes"] = native_tribes;
-  lua["map_gen"]["create_indian_villages"]( natives_options );
-#endif
-
-#if 0
   // Create turn state.
   // ------------------------------------------------------------
   lg.info( "create game: generating turn state..." );
-  ss.turn.time_point.year = setup.settings.starting_year;
-  ss.turn.time_point.season =setup.settings.starting_season;
-
-  // Map view state.
-  // ------------------------------------------------------------
-  lg.info( "create game: generating map view state..." );
-  lua["new_game"]["create_mapview_state"]( player_options );
-#endif
+  ss.turn.time_point.year   = key.settings.starting_year;
+  ss.turn.time_point.season = key.settings.starting_season;
 
   // FIXME: temporary
   root.land_view.viewport.zoom        = 1.0;

@@ -20,7 +20,6 @@
 #include "gnuplot.hpp"
 #include "iengine.hpp"
 #include "irand.hpp"
-#include "lua.hpp"
 #include "map-stats.hpp"
 #include "map-updater.hpp"
 #include "perlin-map.hpp"
@@ -38,11 +37,6 @@
 #include "sav/binary.hpp"
 #include "sav/bridge.hpp"
 #include "sav/map-file.hpp"
-
-// luapp
-#include "luapp/ext-refl.hpp"
-#include "luapp/register.hpp"
-#include "luapp/state.hpp"
 
 // rcl
 #include "rcl/parse.hpp"
@@ -272,16 +266,6 @@ void generate_single_map_impl(
       ss, connectivity );
   IRand& rand = engine.rand();
 
-  lua::state st;
-#if 0
-  lua_init( engine, st );
-  st["ROOT"] = ss.root;
-  st["SS"]   = ss;
-  st["IMapUpdater"] =
-      static_cast<IMapUpdater&>( non_rendering_map_updater );
-  st["IRand"] = static_cast<IRand&>( rand );
-#endif
-
   // Need to reseed the engine because the previous generated map
   // may have seeded it.
   rand.reseed( rng::entropy::from_random_device() );
@@ -297,7 +281,7 @@ void generate_single_map_impl(
   // Generate map.
   // ------------------------------------------------------------
   CHECK_HAS_VALUE( create_game_from_exchange_key(
-      ss, rand, st, setup,
+      ss, rand, setup,
       ExchangeKeyGenerationMethod::user_generated{} ) );
 }
 

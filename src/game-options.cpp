@@ -23,11 +23,6 @@
 #include "ss/ref.hpp"
 #include "ss/settings.rds.hpp"
 
-// luapp
-#include "luapp/enum.hpp"
-#include "luapp/register.hpp"
-#include "luapp/state.hpp"
-
 // refl
 #include "refl/to-str.hpp"
 
@@ -165,37 +160,5 @@ bool disable_game_option( SS& ss, IMapUpdater& map_updater,
     on_option_disabled( map_updater, option );
   return old_value;
 }
-
-/****************************************************************
-** Lua
-*****************************************************************/
-namespace {
-
-LUA_FN( list_flags, lua::table ) {
-  lua::table lst = st.table.create();
-  int i          = 1;
-  for( auto const flag : refl::enum_values<e_game_menu_option> )
-    lst[i++] = base::to_str( flag );
-  return lst;
-};
-
-LUA_FN( get_flag, bool, e_game_menu_option flag ) {
-  SS& ss = st["SS"].as<SS&>();
-  return ss.settings.in_game_options.game_menu_options[flag];
-};
-
-LUA_FN( set_flag, void, e_game_menu_option option, bool value ) {
-  SS& ss = st["SS"].as<SS&>();
-  IMapUpdater& map_updater =
-      st["IMapUpdater"].as<IMapUpdater&>();
-
-  ss.settings.in_game_options.game_menu_options[option] = value;
-  if( value )
-    on_option_enabled( map_updater, option );
-  else
-    on_option_disabled( map_updater, option );
-};
-
-} // namespace
 
 } // namespace rn

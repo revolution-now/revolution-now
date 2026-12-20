@@ -28,8 +28,6 @@ local function global( name )
 end
 
 local config = global( 'config' )
-local unit_mgr = global( 'unit_mgr' )
-local native_expertise = global( 'native_expertise' )
 local map_gen = global( 'map_gen' )
 
 -----------------------------------------------------------------
@@ -431,9 +429,9 @@ end
 -- ter, LCRs, etc.). For that same reason, it is also much
 -- faster. And it works just as well because, within one turn,
 -- they will have moved around randomly anyway.
-local function create_brave_for_dwelling( dwelling )
-  local coord = ROOT.natives:coord_for_dwelling( dwelling.id )
-  unit_mgr.create_native_unit_on_map( dwelling.id, 'brave', coord )
+local function create_brave_for_dwelling( _ )
+  -- local coord = ROOT.natives:coord_for_dwelling( dwelling.id )
+  -- unit_mgr.create_native_unit_on_map( dwelling.id, 'brave', coord )
 end
 
 local function set_dwelling_population( tribe, dwelling )
@@ -451,8 +449,8 @@ local function add_dwelling( coord, tribe )
   local natives = ROOT.natives
   natives:create_or_get_tribe( tribe )
   local dwelling = natives:new_dwelling( tribe, coord )
-  dwelling.teaches =
-      native_expertise.select_expertise_for_dwelling( dwelling )
+  -- dwelling.teaches =
+  --     native_expertise.select_expertise_for_dwelling( dwelling )
   square.road = true
   -- We'll try not to build on LCRs, mountains, or hills, but oc-
   -- casionally we are forced to place a settlement there, so

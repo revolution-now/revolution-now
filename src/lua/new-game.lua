@@ -33,12 +33,8 @@ local function global( name )
 end
 
 local config = global( 'config' )
-local game_options = global( 'game_options' )
 local immigration = global( 'immigration' )
 local price_group = global( 'price_group' )
-local unit_composition = global( 'unit_composition' )
-local unit_mgr = global( 'unit_mgr' )
-local unit_type = global( 'unit_type' )
 
 -----------------------------------------------------------------
 -- Aliases.
@@ -184,6 +180,7 @@ function M.create_players( options )
   -- Sanity check.
   assert( assert_map_created(),
           'map must be generated before players are created' )
+  local player_mgr = {} -- silence warning.
   for _, o in ipairs( options.ordered_players ) do
     local player = player_mgr.add_new_player( o.nation )
     create_player_state( o.nation, player )

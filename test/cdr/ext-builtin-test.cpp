@@ -49,13 +49,13 @@ static_assert( Canonical<double> );
 converter conv;
 
 TEST_CASE( "[cdr/ext-builtin] char" ) {
-  char c = 'S';
+  char c = 'X';
 
-  REQUIRE( conv.to( c ) == "S" );
+  REQUIRE( conv.to( c ) == "X" );
   REQUIRE( conv.to( c ).holds<string>() );
-  REQUIRE( conv_from_bt<char>( conv, value{ "S" } ) == c );
+  REQUIRE( conv_from_bt<char>( conv, value{ "X" } ) == c );
   REQUIRE(
-      conv.from<char>( value{ "SS" } ) ==
+      conv.from<char>( value{ "XX" } ) ==
       conv.err(
           "expected character but found string of length 2." ) );
   REQUIRE( conv.from<char>( value{ -128 } ) == char{ -128 } );
