@@ -33,11 +33,8 @@ using ::gfx::size;
 ** PlacementConfig
 *****************************************************************/
 struct PlacementConfig {
-  // Placement seed.  Only matters mod 32 in the OG.
-  int seed = {};
-
   // Size of a cell side in tiles (OG=4).
-  int cell = {};
+  int cell_size = {};
 
   // The hash is modded by this quantity to select the tile in-
   // side the cell. The OG puts this value at 32 for LCRs which
@@ -89,17 +86,18 @@ struct PlacementConfig {
 // the resource constraints of the OG. But we want to keep the OG
 // algo so that we can retain interoperability with OG sav files.
 [[nodiscard]] bool hashed_cell_placement(
-    PlacementConfig const& conf, point const tile ) {
+    PlacementConfig const& conf, point const tile,
+    int const seed ) {
   int const x          = tile.x + 1;
   int const y          = tile.y + 1;
-  int const cell       = conf.cell;
-  int const cell_x     = x / cell;
-  int const cell_y     = y / cell;
-  int const cell_idx_x = x % cell;
-  int const cell_idx_y = y % cell;
+  int const cell_size  = conf.cell_size;
+  int const cell_x     = x / cell_size;
+  int const cell_y     = y / cell_size;
+  int const cell_idx_x = x % cell_size;
+  int const cell_idx_y = y % cell_size;
 
   int const hash = [&] {
-    int res = conf.seed + cell_x * 17 + cell_y * 19 + conf.shift;
+    int res = seed + cell_x * 17 + cell_y * 19 + conf.shift;
     // This needs to be non-negative because our modulo won't re-
     // ally work right if it is negative, and in the OG it is not
     // supposed to be negative.
@@ -108,20 +106,20 @@ struct PlacementConfig {
     return res;
   }();
 
-  int const tile_idx_1 = cell_idx_x * cell + cell_idx_y;
+  int const tile_idx_1 = cell_idx_x * cell_size + cell_idx_y;
   maybe<int> tile_idx_2;
   if( conf.extra ) tile_idx_2 = tile_idx_1 ^ 10;
 
   return tile_idx_1 == hash or tile_idx_2 == hash;
 }
 
-vector<point> distribute( size const sz,
+vector<point> distribute( size const sz, int const seed,
                           PlacementConfig const& conf ) {
   vector<point> res;
   res.reserve( sz.area() );
   rect const r{ .origin = {}, .size = sz };
   for( point const tile : rect_iterator( r ) )
-    if( hashed_cell_placement( conf, tile ) )
+    if( hashed_cell_placement( conf, tile, seed ) )
       res.push_back( tile );
   return res;
 }
@@ -129,11 +127,11 @@ vector<point> distribute( size const sz,
 vector<point> compute_prime_resources( size const sz,
                                        int const seed,
                                        int const shift ) {
-  return distribute( sz, { .seed  = seed,
-                           .cell  = 4,
-                           .cycle = 16,
-                           .shift = shift,
-                           .extra = true } );
+  return distribute( sz, seed,
+                     { .cell_size = 4,
+                       .cycle     = 16,
+                       .shift     = shift,
+                       .extra     = true } );
 }
 
 } // namespace
@@ -143,11 +141,11 @@ vector<point> compute_prime_resources( size const sz,
 *****************************************************************/
 vector<point> compute_lost_city_rumors( size const sz,
                                         int const seed ) {
-  return distribute( sz, { .seed  = seed,
-                           .cell  = 4,
-                           .cycle = 32,
-                           .shift = 8,
-                           .extra = false } );
+  return distribute( sz, seed,
+                     { .cell_size = 4,
+                       .cycle     = 32,
+                       .shift     = 8,
+                       .extra     = false } );
 }
 
 vector<point> compute_prime_forest_resources( size const sz,
