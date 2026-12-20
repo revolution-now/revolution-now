@@ -14,6 +14,9 @@ include "ss/terrain-enums.rds.hpp"
 include "ss/rds-helpers.hpp"
 include "ss/key.rds.hpp"
 
+# rand
+include "rand/hashed-cell.rds.hpp"
+
 # gfx
 include "gfx/cartesian.hpp"
 
@@ -101,6 +104,12 @@ struct.TerrainGeneration {
   biomes 'BiomeParameters',
 }
 
+struct.Bonuses {
+  prime_ground_resources 'rng::HashedCellConfig',
+  prime_forest_resources 'rng::HashedCellConfig',
+  lost_city_rumors       'rng::HashedCellConfig',
+}
+
 struct.DwellingGeneration {
   # TODO
 }
@@ -110,6 +119,7 @@ namespace "rn"
 struct.config_map_gen_t {
   default_map_size 'gfx::size',
   terrain_generation 'config::map_gen::TerrainGeneration',
+  bonuses 'config::map_gen::Bonuses',
   dwelling_generation 'config::map_gen::DwellingGeneration',
 
   _features { equality, validation }

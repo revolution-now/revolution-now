@@ -16,18 +16,33 @@
 // C++ standard library
 #include <vector>
 
+namespace rng {
+struct HashedCellConfig;
+}
+
 namespace rn {
 
 /****************************************************************
 ** Public API.
 *****************************************************************/
-std::vector<gfx::point> compute_lost_city_rumors( gfx::size sz,
-                                                  int seed );
+struct BonusDistributor {
+  // NOTE: the OG uses the same seed for the placement of all
+  // three bonuses, thus the same object should be used to do all
+  // three.
+  BonusDistributor( gfx::size sz, int seed );
 
-std::vector<gfx::point> compute_prime_forest_resources(
-    gfx::size sz, int seed );
+  using Distribution = std::vector<gfx::point>;
 
-std::vector<gfx::point> compute_prime_ground_resources(
-    gfx::size sz, int seed );
+  Distribution lcr() const;
+  Distribution prime_forest() const;
+  Distribution prime_ground() const;
+
+ private:
+  Distribution distribute(
+      rng::HashedCellConfig const& conf ) const;
+
+  gfx::size const sz_;
+  int const seed_;
+};
 
 } // namespace rn

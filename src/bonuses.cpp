@@ -10,6 +10,9 @@
 *****************************************************************/
 #include "bonuses.hpp"
 
+// config
+#include "config/map-gen.rds.hpp"
+
 // rand
 #include "rand/hashed-cell.hpp"
 
@@ -17,70 +20,50 @@
 #include "gfx/cartesian.hpp"
 #include "gfx/iter.hpp"
 
-// base
-#include "base/maybe.hpp"
-
 namespace rn {
 
 namespace {
 
 using namespace std;
 
-using ::base::maybe;
 using ::gfx::point;
 using ::gfx::rect;
 using ::gfx::rect_iterator;
 using ::gfx::size;
 using ::rng::HashedCellConfig;
 
-vector<point> distribute( size const sz, int const seed,
-                          HashedCellConfig const& conf ) {
-  vector<point> res;
-  res.reserve( sz.area() );
-  rect const r{ .origin = {}, .size = sz };
-  for( point const tile : rect_iterator( r ) )
-    if( hashed_cell_placement( conf, tile, seed ) )
-      res.push_back( tile );
-  return res;
-}
-
-vector<point> compute_prime_resources( size const sz,
-                                       int const seed,
-                                       int const shift ) {
-  return distribute( sz, seed,
-                     { .cell_size = 4,
-                       .cycle     = 16,
-                       .shift     = shift,
-                       .extra     = true } );
-}
+auto const& conf() { return config_map_gen.bonuses; }
 
 } // namespace
 
 /****************************************************************
-** Public API.
+** BonusDistributor
 *****************************************************************/
-vector<point> compute_lost_city_rumors( size const sz,
-                                        int const seed ) {
-  return distribute( sz, seed,
-                     { .cell_size = 4,
-                       .cycle     = 32,
-                       .shift     = 8,
-                       .extra     = false } );
+BonusDistributor::BonusDistributor( size const sz,
+                                    int const seed )
+  : sz_( sz ), seed_( seed ) {}
+
+vector<point> BonusDistributor::distribute(
+    HashedCellConfig const& conf ) const {
+  vector<point> res;
+  res.reserve( sz_.area() );
+  rect const r{ .origin = {}, .size = sz_ };
+  for( point const tile : rect_iterator( r ) )
+    if( hashed_cell_placement( conf, tile, seed_ ) )
+      res.push_back( tile );
+  return res;
 }
 
-vector<point> compute_prime_forest_resources( size const sz,
-                                              int const seed ) {
-  // The OG shifts the ground and forest resources relative to
-  // each other so that they don't overlap. A shift of -1 here is
-  // a shift to the right of 1 cell (4 tiles).
-  int const shift = -1;
-  return compute_prime_resources( sz, seed, shift );
+vector<point> BonusDistributor::lcr() const {
+  return distribute( conf().lost_city_rumors );
 }
 
-vector<point> compute_prime_ground_resources( size const sz,
-                                              int const seed ) {
-  int const shift = 0;
-  return compute_prime_resources( sz, seed, shift );
+vector<point> BonusDistributor::prime_forest() const {
+  return distribute( conf().prime_forest_resources );
+}
+
+vector<point> BonusDistributor::prime_ground() const {
+  return distribute( conf().prime_ground_resources );
 }
 
 } // namespace rn

@@ -328,32 +328,32 @@ vector<point> const EXPECTED_PRIME_FOREST_RESOURCES = {
 // of these unit tests we don't need to use the same one.
 
 TEST_CASE( "[bonuses] compute_lost_city_rumors" ) {
-  int const seed   = 3;
-  auto const tiles = compute_lost_city_rumors( MAP_SIZE, seed );
+  int const seed = 3;
+  BonusDistributor const distributor( MAP_SIZE, seed );
+  auto const tiles = distributor.lcr();
   REQUIRE( tiles == EXPECTED_LOST_CITY_RUMORS );
 }
 
 TEST_CASE( "[bonuses] compute_prime_ground_resources" ) {
   int const seed = 2;
-  auto const tiles =
-      compute_prime_ground_resources( MAP_SIZE, seed );
+  BonusDistributor const distributor( MAP_SIZE, seed );
+  auto const tiles = distributor.prime_ground();
   REQUIRE( tiles == EXPECTED_PRIME_GROUND_RESOURCES );
 }
 
 TEST_CASE( "[bonuses] compute_prime_forest_resources" ) {
   int const seed = 1;
-  auto const tiles =
-      compute_prime_forest_resources( MAP_SIZE, seed );
+  BonusDistributor const distributor( MAP_SIZE, seed );
+  auto const tiles = distributor.prime_forest();
   REQUIRE( tiles == EXPECTED_PRIME_FOREST_RESOURCES );
 }
 
 TEST_CASE( "[bonuses] prime_resources_relative_offset" ) {
   int const seed = 1;
+  BonusDistributor const distributor( MAP_SIZE, seed );
 
-  auto const g =
-      compute_prime_ground_resources( MAP_SIZE, seed );
-  auto const f =
-      compute_prime_forest_resources( MAP_SIZE, seed );
+  auto const g = distributor.prime_ground();
+  auto const f = distributor.prime_forest();
 
   REQUIRE( g.size() == 490 );
   REQUIRE( f.size() == 491 );
