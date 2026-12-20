@@ -32,6 +32,7 @@ struct MapMatrix;
 struct NationsSetup;
 struct OldWorldState;
 struct Player;
+struct PlayersState;
 struct SettingsState;
 struct SS;
 struct StartingUnits;
@@ -74,5 +75,7 @@ void create_revolution_state( e_difficulty difficulty,
 void create_old_world_state( SettingsState const& settings,
                              IRand& rand, Player& player,
                              OldWorldState& old_world );
+
+void init_market_prices( PlayersState& players, IRand& rand );
 
 } // namespace rn

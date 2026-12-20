@@ -18,13 +18,6 @@
 // config
 #include "config/market.rds.hpp"
 
-// luapp
-#include "luapp/as.hpp"
-#include "luapp/enum.hpp"
-#include "luapp/ext-base.hpp"
-#include "luapp/register.hpp"
-#include "luapp/state.hpp"
-
 // refl
 #include "refl/to-str.hpp"
 
@@ -188,7 +181,7 @@ void ProcessedGoodsPriceGroup::sell( e_processed_good good,
 // This function appears to reproduces the OG's numbers *exact-
 // ly*, despite the complex behaviors of the prices, and is thus
 // quite astonishing.
-PGMap ProcessedGoodsPriceGroup::equilibrium_prices() {
+PGMap ProcessedGoodsPriceGroup::equilibrium_prices() const {
   PGMap res;
   PGMap total_volumes;
   for( e_processed_good good :
@@ -288,58 +281,4 @@ int generate_random_intrinsic_volume( IRand& rand, int center,
   return rand.uniform_int( bottom, top );
 }
 
-/****************************************************************
-** Lua Bindings
-*****************************************************************/
-namespace {
-
-LUA_STARTUP( lua::state& st ) {
-  {
-    using U = ::rn::ProcessedGoodsPriceGroup;
-    auto u  = st.usertype.create<U>();
-
-    lua::table price_group =
-        lua::table::create_or_get( st["price_group"] );
-
-    lua::table constructor = lua::table::create_or_get(
-        price_group["ProcessedGoodsPriceGroup"] );
-
-    // FIXME: move this into a separate API function.
-    constructor["new_with_random_volumes"] = [&] {
-      UNWRAP_CHECK( rand, safe_as<IRand&>( st["IRand"] ) );
-      ProcessedGoodsPriceGroupConfig config =
-          default_processed_goods_price_group_config();
-      auto const& model_params =
-          config_market.processed_goods_model;
-      for( e_processed_good good :
-           refl::enum_values<e_processed_good> )
-        config.starting_intrinsic_volumes[good] =
-            generate_random_intrinsic_volume(
-                rand, model_params.random_init_center,
-                model_params.random_init_window );
-      return ProcessedGoodsPriceGroup( config );
-    };
-
-    constructor["new_with_zero_volumes"] = [] {
-      return ProcessedGoodsPriceGroup(
-          default_processed_goods_price_group_config() );
-    };
-
-    u["equilibrium_prices"] = [&]( U& group ) {
-      lua::table res  = st.table.create();
-      PGMap eq_prices = group.equilibrium_prices();
-
-      res["rum"]    = eq_prices[e_processed_good::rum];
-      res["cigars"] = eq_prices[e_processed_good::cigars];
-      res["cloth"]  = eq_prices[e_processed_good::cloth];
-      res["coats"]  = eq_prices[e_processed_good::coats];
-      return res;
-    };
-
-    u["intrinsic_volume"] = &U::intrinsic_volume;
-    u["traded_volume"]    = &U::traded_volume;
-  };
-};
-
-} // namespace
 } // namespace rn

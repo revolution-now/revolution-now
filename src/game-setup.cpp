@@ -261,6 +261,10 @@ ExchangeKey create_classic_game_key(
     if( o.control == human ) o.name = params.common.player_name;
   }
 
+  // category: market
+  // ------------------------------------------------------------
+  key.market.seed = rand.new_deterministic_seed();
+
   // category: turns
   // ------------------------------------------------------------
   key.settings.starting_year =

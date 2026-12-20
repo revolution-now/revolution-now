@@ -435,6 +435,12 @@ valid_or<string> create_game_from_exchange_key(
 #endif
   }
 
+  // Create market state.
+  // ------------------------------------------------------------
+  lg.info( "create game: generating market state..." );
+  rand.reseed( key.market.seed );
+  init_market_prices( root.players, rand );
+
   // Create turn state.
   // ------------------------------------------------------------
   lg.info( "create game: generating turn state..." );

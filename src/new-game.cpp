@@ -15,6 +15,7 @@
 #include "harbor-units.hpp"
 #include "immigration.hpp"
 #include "irand.hpp"
+#include "price-group.hpp"
 #include "unit-mgr.hpp"
 #include "unit-ownership.hpp"
 
@@ -23,6 +24,7 @@
 // customize when creating a game.
 // config
 #include "config/cheat.rds.hpp"
+#include "config/market.rds.hpp"
 #include "config/revolution.rds.hpp"
 #include "config/rn.rds.hpp"
 
@@ -30,8 +32,10 @@
 #include "ss/key.rds.hpp"
 #include "ss/land-view.rds.hpp"
 #include "ss/map-matrix.hpp"
+#include "ss/nation.hpp"
 #include "ss/old-world-state.rds.hpp"
 #include "ss/player.rds.hpp"
+#include "ss/players.rds.hpp"
 #include "ss/ref.hpp"
 #include "ss/settings.rds.hpp"
 #include "ss/units.hpp"
@@ -335,6 +339,83 @@ void create_old_world_state( SettingsState const& settings,
 
   // Tax rate.
   old_world.taxes.tax_rate = 0;
+}
+
+// This needs to be done for all players together, since all of
+// their markets should start out with the same (random) prices.
+void init_market_prices( PlayersState& players, IRand& rand ) {
+  // First non-processed goods, then processed goods.
+
+  // Initializes the same commodity for all players to the same
+  // value.
+  auto const init_commodity = [&]( e_commodity const comm ) {
+    int const min = config_market.price_behavior[comm]
+                        .price_limits.bid_price_start_min;
+    int const max = config_market.price_behavior[comm]
+                        .price_limits.bid_price_start_max;
+    CHECK_LE( min, max );
+    int const bid_price = rand.uniform_int( min, max );
+    for( auto const& [player_type, player] : players.players ) {
+      if( !player.has_value() ) continue;
+      e_nation const nation = nation_for( player_type );
+      players.old_world[nation]
+          .market.commodities[comm]
+          .bid_price = bid_price;
+    }
+  };
+
+  {
+    using enum e_commodity;
+    init_commodity( food );
+    init_commodity( sugar );
+    init_commodity( tobacco );
+    init_commodity( cotton );
+    init_commodity( furs );
+    init_commodity( lumber );
+    init_commodity( ore );
+    init_commodity( silver );
+    init_commodity( horses );
+    // Skip processed goods, those are done below.
+    init_commodity( trade_goods );
+    init_commodity( tools );
+    init_commodity( muskets );
+  }
+
+  // Now the processed goods.
+
+  // This will create a price group object which will randomly
+  // initialize the starting volumes in the correct way and allow
+  // us to get the initial prices. Then we assign those same
+  // prices to all players.
+  ProcessedGoodsPriceGroupConfig config =
+      default_processed_goods_price_group_config();
+  auto const& model_params = config_market.processed_goods_model;
+  for( e_processed_good const good :
+       enum_values<e_processed_good> )
+    config.starting_intrinsic_volumes[good] =
+        generate_random_intrinsic_volume(
+            rand, model_params.random_init_center,
+            model_params.random_init_window );
+  ProcessedGoodsPriceGroup const group( config );
+  enum_map<e_processed_good, int> const eq_ask_prices =
+      group.equilibrium_prices();
+  for( e_processed_good const good :
+       enum_values<e_processed_good> ) {
+    e_commodity const comm = to_commodity( good );
+    for( auto const& [player_type, player] : players.players ) {
+      if( !player.has_value() ) continue;
+      e_nation const nation = nation_for( player_type );
+      auto& old_world       = players.old_world[nation];
+      PlayerMarketItem& item =
+          old_world.market.commodities[comm];
+      int const spread      = config_market.price_behavior[comm]
+                                  .price_limits.bid_ask_spread;
+      item.bid_price        = eq_ask_prices[good] - spread;
+      item.intrinsic_volume = 0; // not used.
+    }
+    players.global_market_state.commodities[comm]
+        .intrinsic_volume = group.intrinsic_volume( good );
+  }
 }
 
 } // namespace rn

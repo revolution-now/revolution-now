@@ -873,5 +873,9 @@ TEST_CASE( "[new-game] create_old_world_state" ) {
   world w;
 }
 
+TEST_CASE( "[new-game] init_market_prices" ) {
+  world w;
+}
+
 } // namespace
 } // namespace rn

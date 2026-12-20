@@ -57,6 +57,10 @@ struct.NationsSetup {
   nations 'refl::enum_map<e_nation, base::maybe<NationSetup>>',
 }
 
+struct.MarketSetup {
+  seed 'rng::seed',
+}
+
 struct.TribeSetup {
   # TODO
 }
@@ -274,6 +278,7 @@ struct.GameSettingsSetup {
 struct.ExchangeKey {
   settings 'GameSettingsSetup',
   nations 'NationsSetup',
+  market 'MarketSetup',
   natives 'NativesSetup',
   map 'MapSetup',
 }

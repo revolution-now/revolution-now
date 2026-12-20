@@ -23,9 +23,6 @@
 // ss
 #include "ss/commodity.rds.hpp"
 
-// luapp
-#include "luapp/ext-userdata.hpp"
-
 namespace rn {
 
 struct IRand;
@@ -61,7 +58,8 @@ struct ProcessedGoodsPriceGroup {
   // Note that the price group model itself does not have a no-
   // tion of bid vs. ask price; it just deals with one price
   // whose interpretation is decided by the caller.
-  refl::enum_map<e_processed_good, int> equilibrium_prices();
+  refl::enum_map<e_processed_good, int> equilibrium_prices()
+      const;
 
   void evolve();
 
@@ -102,13 +100,3 @@ int generate_random_intrinsic_volume( IRand& rand, int center,
                                       int window );
 
 } // namespace rn
-
-/****************************************************************
-** Lua
-*****************************************************************/
-namespace lua {
-
-LUA_USERDATA_TRAITS( ::rn::ProcessedGoodsPriceGroup,
-                     owned_by_lua ){};
-
-} // namespace lua
