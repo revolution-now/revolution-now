@@ -12,7 +12,10 @@
 #include "new-game.hpp"
 
 // Revolution Now
+#include "harbor-units.hpp"
 #include "irand.hpp"
+#include "unit-mgr.hpp"
+#include "unit-ownership.hpp"
 
 // NOTE: config inputs should be used judiciously here; the game
 // key should specify anything that the user should be able to
@@ -24,7 +27,9 @@
 // ss
 #include "ss/key.rds.hpp"
 #include "ss/map-matrix.hpp"
+#include "ss/ref.hpp"
 #include "ss/settings.rds.hpp"
+#include "ss/units.hpp"
 
 // C++ standard library
 #include <numeric>
@@ -241,6 +246,57 @@ void create_settings_state( GameSettingsSetup const& setup,
     settings.in_game_options
         .game_menu_options[e_game_menu_option::tutorial_hints] =
         true;
+}
+
+valid_or<string> create_starting_units(
+    SS& ss, Player& player, e_nation const nation,
+    StartingUnits const& starting_units, MapMatrix const& m,
+    int const row ) {
+  auto const column = compute_starting_column( m, row );
+  if( !column.has_value() )
+    return format( "failed to find starting point for nation {}",
+                   nation );
+  point const starting_point{ .x = *column, .y = row };
+  // NOTE: in the OG, the ships are not actually created on the
+  // map; they are created on the high seas setting sail for the
+  // new world, such that on their first turn they will be on the
+  // map. So the initial ship position should simply be used to
+  // initialize the player.sailed_from field so that the ships
+  // will be placed where we want them. This is a nice way to
+  // solve the problem that we can't run the interactive methods
+  // here if we were to place units on the map directly, which
+  // might break some invariants like the unit could be placed
+  // next to land but not have discovered the new world. This
+  // prevents that because the unit won't move onto the map until
+  // the game begins. Also, we don't need the map updater here
+  // which we would need if we were placing units on the map.
+  UnitId const ship_id =
+      create_unit_in_harbor( ss, player, starting_units.ship );
+  unit_sail_to_new_world( ss, ship_id );
+  // Set the starting point so that when we land in the new world
+  // we will attempt to go to that tile. There is a slim chance
+  // (on small maps) that another nation could have moved into
+  // that tile, but that's ok, another nearby tile will be se-
+  // lected if that happens (using the same mechanism that ap-
+  // plies whenever a ship normally returns from the harbor).
+  UNWRAP_CHECK_T(
+      auto& harbor_view_state,
+      ss.units.maybe_harbor_view_state_of( ship_id ) );
+  harbor_view_state.sailed_from = starting_point;
+  UnitId const colonist_id      = create_free_unit(
+      ss.units, player, starting_units.colonist );
+  UnitId const military_id = create_free_unit(
+      ss.units, player, starting_units.military );
+  // NOTE: this will check-fail if we fail to insert the units
+  // into the cargo, but that should have been checked already in
+  // the relevant exchange key validation method.
+  UnitOwnershipChanger( ss, colonist_id )
+      .change_to_cargo( ship_id, /*starting_slot=*/0 );
+  UnitOwnershipChanger( ss, military_id )
+      .change_to_cargo( ship_id, /*starting_slot=*/0 );
+  while( advance_unit_on_high_seas( ss, player, ship_id ) !=
+         e_high_seas_result::arrived_in_new_world );
+  return valid;
 }
 
 } // namespace rn

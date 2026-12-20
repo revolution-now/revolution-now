@@ -29,7 +29,10 @@ struct GameSettingsSetup;
 struct IRand;
 struct MapMatrix;
 struct NationsSetup;
+struct Player;
 struct SettingsState;
+struct SS;
+struct StartingUnits;
 
 enum class e_difficulty;
 
@@ -51,5 +54,10 @@ base::maybe<int> compute_starting_column( MapMatrix const& m,
 
 void create_settings_state( GameSettingsSetup const& setup,
                             SettingsState& settings );
+
+base::valid_or<std::string> create_starting_units(
+    SS& ss, Player& player, e_nation nation,
+    StartingUnits const& starting_units, MapMatrix const& m,
+    int row );
 
 } // namespace rn

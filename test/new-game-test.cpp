@@ -857,5 +857,9 @@ TEST_CASE( "[new-game] create_settings_state" ) {
   REQUIRE( settings == expected );
 }
 
+TEST_CASE( "[new-game] create_starting_units" ) {
+  world w;
+}
+
 } // namespace
 } // namespace rn
