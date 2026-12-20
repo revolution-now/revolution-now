@@ -189,7 +189,7 @@ bool TerrainGenerator::coin() const {
   return uniform( 0, 1 ) == 0;
 }
 
-valid_or<string> TerrainGenerator::full() {
+valid_or<string> TerrainGenerator::generate() {
   // Elevation.
   rand_.reseed( setup_.elevation.seed );
   {
@@ -529,7 +529,17 @@ valid_or<string> TerrainGenerator::rainfall_pass_2() {
   return valid;
 }
 
-bool TerrainGenerator::ocean( point const p ) const {
+// In the OG's version, this function also served to change the
+// tile to an ocean tile in the case that there were no ocean
+// tiles diagonal to it. However due to a quirk, it later re-
+// verted that ocean tile and so we don't actually do that here.
+// But we still retain the diagonality check since it does effect
+// mountain placement. It is likely that the OG included the
+// check for diagonal water tiles so as to avoid risking the cre-
+// ation of an X formation when placing the water tile, which it
+// already sanitized against earlier in the algo.
+bool TerrainGenerator::no_diagonal_oceans(
+    point const p ) const {
   CHECK( m_.exists( p ) );
   using enum e_surface;
   auto const off_map_or_water = [&]( e_direction const d ) {
@@ -586,7 +596,7 @@ valid_or<string> TerrainGenerator::scatter_pass() {
     MapSquare& square = m_[p];
     Scratch& scratch  = scratch_[p];
     if( square.overlay == e_land_overlay::mountains ) {
-      if( ocean( p ) ) square.overlay.reset();
+      if( no_diagonal_oceans( p ) ) square.overlay.reset();
       continue;
     }
     if( square.overlay == e_land_overlay::hills ) {

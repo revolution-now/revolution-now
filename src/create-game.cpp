@@ -236,7 +236,7 @@ valid_or<string> generate_map_native_impl(
   // Biomes. Note that the TerrainGenerator will handle the rng
   // seeding at each stage.
   TerrainGenerator terrain_gen( m, rand, setup );
-  GOOD_OR_RETURN( terrain_gen.full() );
+  GOOD_OR_RETURN( terrain_gen.generate() );
 
   return valid;
 }

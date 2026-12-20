@@ -18,10 +18,16 @@
 #include "test/mocks/irand.hpp"
 
 // Revolution Now
+#include "src/rand.hpp"
 #include "src/terrain-mgr.hpp"
 
 // ss
+#include "src/ss/key.rds.hpp"
+#include "src/ss/map-matrix.hpp"
 #include "src/ss/ref.hpp"
+
+// rcl
+#include "src/rcl/golden.hpp"
 
 // Must be last.
 #include "test/catch-common.hpp" // IWYU pragma: keep
@@ -31,7 +37,41 @@ namespace {
 
 using namespace std;
 
+using ::base::valid;
 using ::gfx::point;
+using ::rcl::Golden;
+
+[[nodiscard]] rng::seed seed( string const& s ) {
+  return rng::seed::from_string( s ).value();
+};
+
+/****************************************************************
+** Data.
+*****************************************************************/
+GeneratedMapSetup const kSetup{
+  .surface_generator =
+      { .perlin_settings = { .land_form = { .scale = 12 } },
+        .arctic          = { .enabled = true } },
+  .elevation =
+      { .seed = seed( "Xaf7b22fd14e0d515286ffb3e1df9c7e3" ),
+        .parameters = { .mountain_range_seed_density.fraction =
+                            .0033333333,
+                        .mountain_range_size.fraction = 1.0 } },
+  .weather = { .temperature = { .value = 0 },
+               .climate     = { .value = 0 } },
+  .rivers =
+      RiverSetup{
+        .seed = seed( "Xac0304879ebe1280b0f9ca5e56f762fc" ),
+        .parameters = { .min_length = 4,
+                        .density    = { .value = 1.0 },
+                        .turning_frequency.probability = 0.60,
+                        .major_strength = { .value = 1.0 },
+                        .major_length   = { .value = 1.0 } } },
+  .biomes =
+      { .seed = seed( "X48d55a01aef7295a21b2aabd78d68347" ),
+        .parameters = { .temperature_noise = { .value = 1.0 },
+                        .scatter_noise = { .value = 1.0 } } },
+};
 
 /****************************************************************
 ** Fake World Setup
@@ -42,67 +82,208 @@ struct world : testing::World {
     add_player( english );
     set_default_player_type( english );
     set_default_player_as_human();
-    create_default_map();
   }
 
-  void create_default_map() {
-    static MapSquare const S = make_ocean();
-    static MapSquare const _ = make_grassland();
+  void create_12x18_map() {
+    static MapSquare const _ = make_ocean();
+    static MapSquare const x = { .surface = e_surface::land };
     // clang-format off
-    vector<MapSquare> tiles{/*
-          0 1 2 3 4 5 6 7
-      0*/ S,_,_,S,_,S,_,S, /*0
-      1*/ S,_,S,_,S,_,S,S, /*1
-      2*/ S,_,_,_,_,_,_,S, /*2
-      3*/ S,_,_,_,_,_,_,S, /*3
-      4*/ S,_,_,_,_,_,_,S, /*4
-      5*/ S,_,_,_,_,_,_,S, /*5
-      6*/ S,S,_,S,S,_,_,S, /*6
-      7*/ S,_,S,S,_,S,_,S, /*7
-          0 1 2 3 4 5 6 7
-    */};
+    vector<MapSquare> tiles{
+      _,x,_,x,_,x,x,_,x,_,_,_,
+      _,_,_,x,_,x,_,x,_,x,_,x,
+      _,_,_,x,x,_,x,_,x,_,x,_,
+      _,_,_,_,x,x,x,x,x,x,x,x,
+      _,_,_,x,x,x,_,x,x,x,_,x,
+      _,_,_,x,x,x,x,x,x,x,x,x,
+      _,_,_,_,x,x,x,x,x,x,x,x,
+      _,_,_,x,x,x,_,x,x,x,_,x,
+      _,_,_,x,_,x,_,x,x,x,x,x,
+      _,_,_,x,x,x,x,x,x,x,x,x,
+      _,_,_,_,x,x,x,x,x,x,x,x,
+      _,_,_,x,x,x,x,x,x,x,x,x,
+      _,_,_,x,x,x,x,x,x,x,x,x,
+      _,_,_,x,x,x,x,x,x,x,x,x,
+      _,_,_,x,x,x,x,x,_,_,_,_,
+      _,_,_,_,x,x,x,x,x,x,_,_,
+      _,_,_,x,x,x,x,x,x,_,_,_,
+      _,_,_,x,x,x,x,x,x,x,x,x,
+    };
     // clang-format on
-    build_map( std::move( tiles ), 8 );
+    build_map( std::move( tiles ), 12 );
+  }
+
+  void create_25x35_map() {
+    static MapSquare const _ = make_ocean();
+    static MapSquare const x = { .surface = e_surface::land };
+    // clang-format off
+    vector<MapSquare> tiles{
+      _,x,_,x,_,x,x,_,x,_,_,_,x,x,x,_,x,_,_,x,_,_,x,_,x,
+      _,_,_,x,_,x,_,x,_,x,_,x,_,x,x,x,x,x,_,x,x,x,_,x,_,
+      _,_,_,x,x,_,x,_,x,_,x,_,x,_,x,_,x,x,x,x,_,x,x,_,x,
+      _,_,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,
+      _,_,_,x,x,x,_,x,x,x,_,x,x,_,_,x,x,x,_,x,x,_,x,x,x,
+      _,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,
+      _,_,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,
+      _,_,_,x,x,x,_,x,x,x,_,x,x,_,_,x,x,x,_,x,x,x,x,x,_,
+      _,_,_,x,_,x,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,
+      _,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,
+      _,_,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,
+      _,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,
+      _,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,
+      _,_,_,x,x,x,x,x,x,x,x,x,x,_,_,_,x,_,_,_,_,_,x,x,_,
+      _,_,_,x,x,x,x,x,_,_,_,_,_,_,_,x,x,x,x,x,x,x,x,x,x,
+      _,_,_,_,x,x,x,x,x,x,_,_,_,_,_,x,x,x,x,x,x,x,x,x,x,
+      _,_,_,x,x,x,x,x,x,_,_,_,_,_,x,x,x,x,x,x,x,x,x,x,x,
+      _,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,
+      _,_,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,
+      _,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,
+      _,_,_,_,x,x,x,x,x,x,x,x,x,x,x,_,_,x,x,x,_,x,x,x,_,
+      _,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,
+      _,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,
+      _,_,_,x,x,x,x,x,x,x,x,x,x,x,_,x,x,_,x,x,x,x,x,x,_,
+      _,_,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,
+      _,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,
+      _,_,_,_,x,x,x,_,x,_,_,_,x,x,_,x,x,x,_,x,x,_,x,x,x,
+      _,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,
+      _,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,
+      _,_,_,x,x,x,x,_,_,_,_,x,x,x,x,x,_,x,x,_,x,_,x,x,x,
+      _,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,
+      _,_,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,
+      _,_,_,x,x,x,x,x,x,x,x,_,x,x,x,x,x,x,x,x,x,x,x,x,x,
+      _,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,
+      _,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,
+    };
+    // clang-format on
+    build_map( std::move( tiles ), 25 );
+  }
+
+  void create_56x70_map() {
+    static MapSquare const _ = make_ocean();
+    static MapSquare const x = { .surface = e_surface::land };
+    // clang-format off
+    vector<MapSquare> tiles{
+      _,x,_,x,_,x,x,_,x,_,_,_,x,x,x,_,x,_,_,x,_,_,x,_,x,_,x,_,_,x,_,x,_,x,x,_,x,_,_,_,x,_,x,_,x,_,_,x,_,_,x,_,x,_,x,_,
+      _,_,_,x,_,x,_,x,_,x,_,x,_,x,x,x,x,x,_,x,x,x,_,x,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,
+      _,_,_,x,x,_,x,_,x,_,x,_,x,_,x,_,x,x,x,x,_,x,x,_,x,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,
+      _,_,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,_,_,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,
+      _,_,_,x,x,x,_,x,x,x,_,x,x,_,_,x,x,x,_,x,x,_,x,x,x,_,_,_,_,_,_,x,x,x,_,x,x,x,_,x,x,x,_,x,x,x,_,x,x,_,x,x,x,_,_,_,
+      _,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,_,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,
+      _,_,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,_,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,
+      _,_,_,x,x,x,_,x,x,x,_,x,x,_,_,x,x,x,_,x,x,x,x,x,_,_,_,_,_,_,_,x,x,x,_,x,x,x,_,x,x,_,_,x,x,x,_,x,x,x,x,x,_,_,_,_,
+      _,_,_,x,_,x,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,_,_,x,_,x,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,
+      _,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,_,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,
+      _,_,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,_,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,
+      _,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,
+      _,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,
+      _,_,_,x,x,x,x,x,x,x,x,x,x,_,_,_,x,_,_,_,_,_,x,x,_,_,_,_,_,_,_,x,x,x,x,x,x,x,x,x,x,_,_,_,x,_,_,_,_,_,x,x,_,_,_,_,
+      _,_,_,x,x,x,x,x,_,_,_,_,_,_,_,x,x,x,x,x,x,x,x,x,x,_,_,_,_,_,_,x,x,x,x,x,_,_,_,_,_,_,_,x,x,x,x,x,x,x,x,x,x,_,_,_,
+      _,_,_,_,x,x,x,x,x,x,_,_,_,_,_,x,x,x,x,x,x,x,x,x,x,_,_,_,_,_,_,_,x,x,x,x,x,x,_,_,_,_,_,x,x,x,x,x,x,x,x,x,x,_,_,_,
+      _,_,_,x,x,x,x,x,x,_,_,_,_,_,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,_,_,x,x,x,x,x,x,_,_,_,_,_,x,x,x,x,x,x,x,x,x,x,x,_,_,_,
+      _,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,_,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,
+      _,_,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,_,_,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,
+      _,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,_,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,
+      _,_,_,_,x,x,x,x,x,x,x,x,x,x,x,_,_,x,x,x,_,x,x,x,_,_,_,_,_,_,_,_,x,x,x,x,x,x,x,x,x,x,x,_,_,x,x,x,_,x,x,x,_,_,_,_,
+      _,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,
+      _,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,
+      _,_,_,x,x,x,x,x,x,x,x,x,x,x,_,x,x,_,x,x,x,x,x,x,_,_,_,_,_,_,_,x,x,x,x,x,x,x,x,x,x,x,_,x,x,_,x,x,x,x,x,x,_,_,_,_,
+      _,_,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,_,_,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,
+      _,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,
+      _,_,_,_,x,x,x,_,x,_,_,_,x,x,_,x,x,x,_,x,x,_,x,x,x,_,_,_,_,_,_,_,x,x,x,_,x,_,_,_,x,x,_,x,x,x,_,x,x,_,x,x,x,_,_,_,
+      _,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,_,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,
+      _,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,
+      _,_,_,x,x,x,x,_,_,_,_,x,x,x,x,x,_,x,x,_,x,_,x,x,x,_,_,_,_,_,_,x,x,x,x,_,_,_,_,x,x,_,x,x,_,x,x,_,x,_,x,x,x,_,_,_,
+      _,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,
+      _,_,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,
+      _,_,_,x,x,x,x,x,x,x,x,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,x,_,x,x,x,x,x,x,x,x,x,x,_,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,
+      _,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,x,x,x,x,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,
+      _,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,
+      _,_,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,_,_,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,
+      _,_,_,x,x,x,_,x,x,x,_,x,x,_,_,x,x,x,_,x,x,_,x,x,x,_,_,_,_,_,_,x,x,x,_,x,x,x,_,x,x,x,_,x,x,x,_,x,x,_,x,x,x,_,_,_,
+      _,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,_,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,
+      _,_,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,_,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,
+      _,_,_,x,x,x,_,x,x,x,_,x,x,_,_,x,x,x,_,x,x,x,x,x,_,_,_,_,_,_,_,x,x,x,_,x,x,x,_,x,x,_,_,x,x,x,_,x,x,x,x,x,_,_,_,_,
+      _,_,_,x,_,x,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,_,_,x,_,x,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,
+      _,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,_,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,
+      _,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,
+      _,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,
+      _,_,_,x,x,x,x,x,x,x,x,x,x,_,_,_,x,_,_,_,_,_,x,x,_,_,_,_,_,_,_,x,x,x,x,x,x,x,x,x,x,_,_,_,x,_,_,_,_,_,x,x,_,_,_,_,
+      _,_,_,x,x,x,x,x,_,_,_,_,_,_,_,x,x,x,x,x,x,x,x,x,x,_,_,_,_,_,_,x,x,x,x,x,_,_,_,_,_,_,_,x,x,x,x,x,x,x,x,x,x,_,_,_,
+      _,_,_,_,x,x,x,x,x,x,_,_,_,_,_,x,x,x,x,x,x,x,x,x,x,_,_,_,_,_,_,_,x,x,x,x,x,x,_,_,_,_,_,x,x,x,x,x,x,x,x,x,x,_,_,_,
+      _,_,_,x,x,x,x,x,x,_,_,_,_,_,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,_,_,x,x,x,x,x,x,_,_,_,_,_,x,x,x,x,x,x,x,x,x,x,x,_,_,_,
+      _,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,_,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,
+      _,_,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,_,_,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,
+      _,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,_,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,
+      _,_,_,_,x,x,x,x,x,x,x,x,x,x,x,_,_,x,x,x,_,x,x,x,_,_,_,_,_,_,_,_,x,x,x,x,x,x,x,x,x,x,x,_,_,x,x,x,_,x,x,x,_,_,_,_,
+      _,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,
+      _,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,_,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,
+      _,_,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,_,_,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,
+      _,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,
+      _,_,_,x,x,x,x,x,x,x,x,x,x,x,_,x,x,_,x,x,x,x,x,x,_,_,_,_,_,_,_,x,x,x,x,x,x,x,x,x,x,x,_,x,x,_,x,x,x,x,x,x,_,_,_,_,
+      _,_,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,_,_,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,
+      _,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,
+      _,_,_,_,x,x,x,_,x,_,_,_,x,x,_,x,x,x,_,x,x,_,x,x,x,_,_,_,_,_,_,_,x,x,x,_,x,_,_,_,x,x,_,x,x,x,_,x,x,_,x,x,x,_,_,_,
+      _,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,_,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,
+      _,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,
+      _,_,_,x,x,x,x,_,_,_,_,x,x,x,x,x,_,x,x,_,x,_,x,x,x,_,_,_,_,_,_,x,x,x,x,_,_,_,_,x,x,_,x,x,_,x,x,_,x,_,x,x,x,_,_,_,
+      _,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,
+      _,_,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,_,_,_,_,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,
+      _,_,_,x,x,x,x,x,x,x,x,_,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,_,_,_,x,x,x,x,x,x,x,x,_,x,x,x,x,x,x,x,x,x,x,x,x,x,_,_,_,
+      _,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,x,_,x,_,x,_,x,_,x,_,x,x,_,_,x,_,x,_,x,x,_,x,_,_,_,
+      _,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,x,x,x,x,x,x,_,x,_,x,x,_,x,x,_,x,x,x,x,_,x,_,_,_,_,
+      _,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,x,_,x,_,_,x,_,x,_,x,x,_,x,x,x,_,x,_,x,_,_,_,_,_,
+      _,_,x,_,_,x,x,_,x,_,_,x,_,_,x,_,x,_,_,x,_,x,_,x,x,_,x,_,_,_,x,_,_,x,x,_,x,_,_,x,_,x,x,_,x,_,_,x,_,x,_,x,x,_,x,_,
+    };
+    // clang-format on
+    build_map( std::move( tiles ), 56 );
   }
 };
 
 /****************************************************************
 ** Test Cases
 *****************************************************************/
-TEST_CASE( "[biomes] TerrainGenerator::elevate" ) {
+TEST_CASE( "[biomes] TerrainGenerator::full (12x18)" ) {
   world w;
+  w.create_12x18_map();
+
+  Rand rand;
+  auto setup = kSetup;
+  setup.size = { .w = 12, .h = 18 };
+  TerrainGenerator tg( w.map_matrix(), rand, setup );
+
+  REQUIRE( tg.generate() == valid );
+
+  Golden const gold( w.map_matrix(), "12x18" );
+  REQUIRE( gold.is_golden() == base::valid );
 }
 
-TEST_CASE( "[biomes] TerrainGenerator::init_forest_plan" ) {
+TEST_CASE( "[biomes] TerrainGenerator::full (25x35)" ) {
   world w;
+  w.create_25x35_map();
+
+  Rand rand;
+  auto setup = kSetup;
+  setup.size = { .w = 25, .h = 35 };
+  TerrainGenerator tg( w.map_matrix(), rand, setup );
+
+  REQUIRE( tg.generate() == valid );
+
+  Golden const gold( w.map_matrix(), "25x35" );
+  REQUIRE( gold.is_golden() == base::valid );
 }
 
-TEST_CASE( "[biomes] TerrainGenerator::temperature_pass" ) {
+TEST_CASE( "[biomes] TerrainGenerator::full (56x70)" ) {
   world w;
-}
+  w.create_56x70_map();
 
-TEST_CASE( "[biomes] TerrainGenerator::rainfall_pass_1" ) {
-  world w;
-}
+  Rand rand;
+  auto setup = kSetup;
+  setup.size = { .w = 56, .h = 70 };
+  TerrainGenerator tg( w.map_matrix(), rand, setup );
 
-TEST_CASE( "[biomes] TerrainGenerator::rainfall_pass_2" ) {
-  world w;
-}
+  REQUIRE( tg.generate() == valid );
 
-TEST_CASE( "[biomes] TerrainGenerator::scatter_pass" ) {
-  world w;
-}
-
-TEST_CASE( "[biomes] TerrainGenerator::forest_pass" ) {
-  world w;
-}
-
-TEST_CASE( "[biomes] TerrainGenerator::rivers_pass" ) {
-  world w;
-}
-
-TEST_CASE( "[biomes] TerrainGenerator::arctic_tundra_pass" ) {
-  world w;
+  Golden const gold( w.map_matrix(), "56x70" );
+  REQUIRE( gold.is_golden() == base::valid );
 }
 
 } // namespace

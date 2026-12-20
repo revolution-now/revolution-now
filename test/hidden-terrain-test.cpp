@@ -49,7 +49,6 @@ namespace {
 using namespace std;
 
 using ::rcl::Golden;
-using ::testing::data_dir;
 
 /****************************************************************
 ** Fake World Setup

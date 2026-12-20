@@ -31,7 +31,7 @@ struct RiverParameters;
 struct WeatherValue;
 
 /****************************************************************
-** TerrainGenerator.
+** OGTerrainGenerator.
 *****************************************************************/
 struct TerrainGenerator {
   TerrainGenerator( MapMatrix& m, IRand& rand,
@@ -39,8 +39,9 @@ struct TerrainGenerator {
 
   using Result = base::valid_or<std::string>;
 
-  Result full();
+  Result generate();
 
+ private:
   Result elevate();
   Result grow_mountains();
 
@@ -56,17 +57,8 @@ struct TerrainGenerator {
   Result rivers_pass( RiverParameters const& params );
 
  private:
-  MapMatrix& m_;
-  IRand& rand_;
-  GeneratedMapSetup const& setup_;
-  gfx::size const sz_;
-  double const density_ = {};
-  double const scale_;
-  WeatherValue const& temperature_;
-  WeatherValue const& climate_;
-
-  [[nodiscard]] bool ocean(
-      gfx::point const p ) const; // FIXME: remove
+  [[nodiscard]] bool no_diagonal_oceans(
+      gfx::point const p ) const;
   void enable_hills( gfx::point const p );
   void enable_mountains( gfx::point const p );
   [[nodiscard]] bool ocean_adjacent( gfx::point const p ) const;
@@ -121,6 +113,16 @@ struct TerrainGenerator {
   struct Scratch {
     e_forest_plan forest_plan = e_forest_plan::populate;
   };
+
+ private:
+  MapMatrix& m_;
+  IRand& rand_;
+  GeneratedMapSetup const& setup_;
+  gfx::size const sz_;
+  double const density_ = {};
+  double const scale_;
+  WeatherValue const& temperature_;
+  WeatherValue const& climate_;
   gfx::matrix<Scratch> scratch_;
 };
 

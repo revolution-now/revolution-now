@@ -1,0 +1,7084 @@
+data: [
+  {
+    key.x: 1
+    val.surface: land
+  },
+  {
+    key.x: 3
+    val.surface: land
+  },
+  {
+    key.x: 5
+    val.surface: land
+  },
+  {
+    key.x: 6
+    val.surface: land
+  },
+  {
+    key.x: 8
+    val.surface: land
+  },
+  {
+    key.x: 12
+    val.surface: land
+  },
+  {
+    key.x: 13
+    val.surface: land
+  },
+  {
+    key.x: 14
+    val.surface: land
+  },
+  {
+    key.x: 16
+    val.surface: land
+  },
+  {
+    key.x: 19
+    val.surface: land
+  },
+  {
+    key.x: 22
+    val.surface: land
+  },
+  {
+    key.x: 24
+    val.surface: land
+  },
+  {
+    key {
+      x: 3
+      y: 1
+    }
+    val.surface: land
+  },
+  {
+    key {
+      x: 5
+      y: 1
+    }
+    val.surface: land
+  },
+  {
+    key {
+      x: 7
+      y: 1
+    }
+    val.surface: land
+  },
+  {
+    key {
+      x: 9
+      y: 1
+    }
+    val {
+      ground: tundra
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 11
+      y: 1
+    }
+    val {
+      ground: tundra
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 13
+      y: 1
+    }
+    val {
+      ground: tundra
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 14
+      y: 1
+    }
+    val.surface: land
+  },
+  {
+    key {
+      x: 15
+      y: 1
+    }
+    val.surface: land
+  },
+  {
+    key {
+      x: 16
+      y: 1
+    }
+    val {
+      ground: tundra
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 17
+      y: 1
+    }
+    val.surface: land
+  },
+  {
+    key {
+      x: 19
+      y: 1
+    }
+    val {
+      ground: tundra
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 20
+      y: 1
+    }
+    val {
+      ground: tundra
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 21
+      y: 1
+    }
+    val {
+      ground: tundra
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 23
+      y: 1
+    }
+    val {
+      ground: tundra
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 3
+      y: 2
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 4
+      y: 2
+    }
+    val {
+      ground: plains
+      overlay: mountains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 6
+      y: 2
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 8
+      y: 2
+    }
+    val {
+      ground: tundra
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 10
+      y: 2
+    }
+    val {
+      ground: tundra
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 12
+      y: 2
+    }
+    val {
+      ground: tundra
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 14
+      y: 2
+    }
+    val {
+      ground: tundra
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 16
+      y: 2
+    }
+    val {
+      ground: tundra
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 17
+      y: 2
+    }
+    val {
+      ground: tundra
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 18
+      y: 2
+    }
+    val {
+      ground: tundra
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 19
+      y: 2
+    }
+    val {
+      ground: tundra
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 21
+      y: 2
+    }
+    val {
+      ground: tundra
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 22
+      y: 2
+    }
+    val {
+      ground: plains
+      overlay: hills
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 24
+      y: 2
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 4
+      y: 3
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 5
+      y: 3
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 6
+      y: 3
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 7
+      y: 3
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 8
+      y: 3
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 9
+      y: 3
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 10
+      y: 3
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 11
+      y: 3
+    }
+    val {
+      ground: plains
+      overlay: hills
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 12
+      y: 3
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 13
+      y: 3
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 14
+      y: 3
+    }
+    val {
+      ground: plains
+      overlay: hills
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 15
+      y: 3
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 16
+      y: 3
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 17
+      y: 3
+    }
+    val {
+      ground: tundra
+      overlay: mountains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 18
+      y: 3
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 19
+      y: 3
+    }
+    val {
+      ground: tundra
+      overlay: hills
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 20
+      y: 3
+    }
+    val {
+      ground: plains
+      overlay: hills
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 21
+      y: 3
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 22
+      y: 3
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 23
+      y: 3
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 3
+      y: 4
+    }
+    val {
+      ground: tundra
+      overlay: hills
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 4
+      y: 4
+    }
+    val {
+      ground: prairie
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 5
+      y: 4
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 7
+      y: 4
+    }
+    val {
+      ground: plains
+      overlay: mountains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 8
+      y: 4
+    }
+    val {
+      ground: plains
+      overlay: hills
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 9
+      y: 4
+    }
+    val {
+      ground: plains
+      overlay: mountains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 11
+      y: 4
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 12
+      y: 4
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 13
+      y: 4
+    }
+    val.river: minor
+  },
+  {
+    key {
+      x: 15
+      y: 4
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 16
+      y: 4
+    }
+    val {
+      ground: plains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 17
+      y: 4
+    }
+    val {
+      ground: plains
+      overlay: mountains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 19
+      y: 4
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 20
+      y: 4
+    }
+    val {
+      ground: plains
+      overlay: hills
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 22
+      y: 4
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 23
+      y: 4
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 24
+      y: 4
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 3
+      y: 5
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 4
+      y: 5
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 5
+      y: 5
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 6
+      y: 5
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 7
+      y: 5
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 8
+      y: 5
+    }
+    val {
+      ground: plains
+      overlay: mountains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 9
+      y: 5
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 10
+      y: 5
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 11
+      y: 5
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 12
+      y: 5
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 13
+      y: 5
+    }
+    val {
+      ground: plains
+      overlay: forest
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 14
+      y: 5
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 15
+      y: 5
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 16
+      y: 5
+    }
+    val {
+      ground: plains
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 17
+      y: 5
+    }
+    val {
+      ground: tundra
+      overlay: mountains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 18
+      y: 5
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 19
+      y: 5
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 20
+      y: 5
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 21
+      y: 5
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 22
+      y: 5
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 23
+      y: 5
+    }
+    val {
+      ground: plains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 4
+      y: 6
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 5
+      y: 6
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 6
+      y: 6
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 7
+      y: 6
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 8
+      y: 6
+    }
+    val {
+      ground: prairie
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 9
+      y: 6
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 10
+      y: 6
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 11
+      y: 6
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 12
+      y: 6
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 13
+      y: 6
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 14
+      y: 6
+    }
+    val {
+      ground: tundra
+      overlay: hills
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 15
+      y: 6
+    }
+    val {
+      ground: plains
+      overlay: mountains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 16
+      y: 6
+    }
+    val {
+      ground: tundra
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 17
+      y: 6
+    }
+    val {
+      ground: plains
+      overlay: mountains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 18
+      y: 6
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 19
+      y: 6
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 20
+      y: 6
+    }
+    val {
+      ground: tundra
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 21
+      y: 6
+    }
+    val {
+      ground: plains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 22
+      y: 6
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 23
+      y: 6
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 24
+      y: 6
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 3
+      y: 7
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 4
+      y: 7
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 5
+      y: 7
+    }
+    val {
+      ground: prairie
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 7
+      y: 7
+    }
+    val {
+      ground: prairie
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 8
+      y: 7
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 9
+      y: 7
+    }
+    val {
+      ground: plains
+      overlay: hills
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 11
+      y: 7
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 12
+      y: 7
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 15
+      y: 7
+    }
+    val {
+      ground: prairie
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 16
+      y: 7
+    }
+    val {
+      ground: tundra
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 17
+      y: 7
+    }
+    val {
+      ground: plains
+      overlay: mountains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 19
+      y: 7
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 20
+      y: 7
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 21
+      y: 7
+    }
+    val {
+      ground: plains
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 22
+      y: 7
+    }
+    val {
+      ground: plains
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 23
+      y: 7
+    }
+    val {
+      ground: prairie
+      river: major
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 24
+      y: 7
+    }
+    val.river: minor
+  },
+  {
+    key {
+      x: 3
+      y: 8
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 5
+      y: 8
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 6
+      y: 8
+    }
+    val.river: minor
+  },
+  {
+    key {
+      x: 7
+      y: 8
+    }
+    val {
+      ground: plains
+      overlay: forest
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 8
+      y: 8
+    }
+    val {
+      ground: plains
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 9
+      y: 8
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 10
+      y: 8
+    }
+    val {
+      ground: plains
+      overlay: mountains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 11
+      y: 8
+    }
+    val {
+      ground: tundra
+      overlay: mountains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 12
+      y: 8
+    }
+    val {
+      ground: tundra
+      overlay: mountains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 13
+      y: 8
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 14
+      y: 8
+    }
+    val {
+      ground: plains
+      overlay: hills
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 15
+      y: 8
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 16
+      y: 8
+    }
+    val {
+      ground: plains
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 17
+      y: 8
+    }
+    val {
+      ground: plains
+      overlay: hills
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 18
+      y: 8
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 19
+      y: 8
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 20
+      y: 8
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 21
+      y: 8
+    }
+    val {
+      ground: tundra
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 22
+      y: 8
+    }
+    val {
+      ground: prairie
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 23
+      y: 8
+    }
+    val {
+      ground: prairie
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 24
+      y: 8
+    }
+    val {
+      ground: prairie
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 3
+      y: 9
+    }
+    val {
+      ground: desert
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 4
+      y: 9
+    }
+    val {
+      ground: prairie
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 5
+      y: 9
+    }
+    val {
+      ground: plains
+      overlay: mountains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 6
+      y: 9
+    }
+    val {
+      ground: prairie
+      overlay: hills
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 7
+      y: 9
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 8
+      y: 9
+    }
+    val {
+      ground: tundra
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 9
+      y: 9
+    }
+    val {
+      ground: plains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 10
+      y: 9
+    }
+    val {
+      ground: prairie
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 11
+      y: 9
+    }
+    val {
+      ground: prairie
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 12
+      y: 9
+    }
+    val {
+      ground: desert
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 13
+      y: 9
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 14
+      y: 9
+    }
+    val {
+      ground: prairie
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 15
+      y: 9
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 16
+      y: 9
+    }
+    val {
+      ground: plains
+      overlay: forest
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 17
+      y: 9
+    }
+    val {
+      ground: plains
+      overlay: forest
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 18
+      y: 9
+    }
+    val {
+      ground: prairie
+      river: major
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 19
+      y: 9
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 20
+      y: 9
+    }
+    val {
+      ground: prairie
+      overlay: forest
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 21
+      y: 9
+    }
+    val {
+      ground: prairie
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 22
+      y: 9
+    }
+    val {
+      ground: plains
+      overlay: hills
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 23
+      y: 9
+    }
+    val {
+      ground: prairie
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 3
+      y: 10
+    }
+    val.river: minor
+  },
+  {
+    key {
+      x: 4
+      y: 10
+    }
+    val {
+      ground: desert
+      overlay: forest
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 5
+      y: 10
+    }
+    val {
+      ground: prairie
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 6
+      y: 10
+    }
+    val {
+      ground: plains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 7
+      y: 10
+    }
+    val {
+      ground: desert
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 8
+      y: 10
+    }
+    val {
+      ground: plains
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 9
+      y: 10
+    }
+    val {
+      ground: desert
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 10
+      y: 10
+    }
+    val {
+      ground: plains
+      overlay: hills
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 11
+      y: 10
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 12
+      y: 10
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 13
+      y: 10
+    }
+    val {
+      ground: plains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 14
+      y: 10
+    }
+    val {
+      ground: prairie
+      overlay: mountains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 15
+      y: 10
+    }
+    val {
+      ground: plains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 16
+      y: 10
+    }
+    val {
+      ground: desert
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 17
+      y: 10
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 18
+      y: 10
+    }
+    val {
+      ground: plains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 19
+      y: 10
+    }
+    val {
+      ground: prairie
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 20
+      y: 10
+    }
+    val {
+      ground: grassland
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 21
+      y: 10
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 22
+      y: 10
+    }
+    val {
+      ground: marsh
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 23
+      y: 10
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 24
+      y: 10
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 3
+      y: 11
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 4
+      y: 11
+    }
+    val {
+      ground: prairie
+      overlay: forest
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 5
+      y: 11
+    }
+    val {
+      ground: plains
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 6
+      y: 11
+    }
+    val {
+      ground: desert
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 7
+      y: 11
+    }
+    val {
+      ground: plains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 8
+      y: 11
+    }
+    val {
+      ground: plains
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 9
+      y: 11
+    }
+    val {
+      ground: plains
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 10
+      y: 11
+    }
+    val {
+      ground: plains
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 11
+      y: 11
+    }
+    val {
+      ground: desert
+      overlay: forest
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 12
+      y: 11
+    }
+    val {
+      ground: plains
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 13
+      y: 11
+    }
+    val {
+      ground: prairie
+      overlay: mountains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 14
+      y: 11
+    }
+    val {
+      ground: desert
+      overlay: hills
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 15
+      y: 11
+    }
+    val {
+      ground: plains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 16
+      y: 11
+    }
+    val {
+      ground: desert
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 17
+      y: 11
+    }
+    val {
+      ground: desert
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 18
+      y: 11
+    }
+    val {
+      ground: prairie
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 19
+      y: 11
+    }
+    val {
+      ground: desert
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 20
+      y: 11
+    }
+    val {
+      ground: plains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 21
+      y: 11
+    }
+    val {
+      ground: desert
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 22
+      y: 11
+    }
+    val {
+      ground: desert
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 23
+      y: 11
+    }
+    val {
+      ground: plains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 24
+      y: 11
+    }
+    val {
+      ground: prairie
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 3
+      y: 12
+    }
+    val {
+      ground: grassland
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 4
+      y: 12
+    }
+    val {
+      ground: prairie
+      overlay: forest
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 5
+      y: 12
+    }
+    val {
+      ground: prairie
+      overlay: hills
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 6
+      y: 12
+    }
+    val {
+      ground: desert
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 7
+      y: 12
+    }
+    val {
+      ground: desert
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 8
+      y: 12
+    }
+    val {
+      ground: desert
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 9
+      y: 12
+    }
+    val {
+      ground: prairie
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 10
+      y: 12
+    }
+    val {
+      ground: prairie
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 11
+      y: 12
+    }
+    val {
+      ground: savannah
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 12
+      y: 12
+    }
+    val {
+      ground: grassland
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 13
+      y: 12
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 14
+      y: 12
+    }
+    val {
+      ground: desert
+      overlay: hills
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 15
+      y: 12
+    }
+    val {
+      ground: prairie
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 16
+      y: 12
+    }
+    val {
+      ground: prairie
+      overlay: mountains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 17
+      y: 12
+    }
+    val {
+      ground: prairie
+      overlay: mountains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 18
+      y: 12
+    }
+    val {
+      ground: grassland
+      overlay: mountains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 19
+      y: 12
+    }
+    val {
+      ground: desert
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 20
+      y: 12
+    }
+    val {
+      ground: marsh
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 21
+      y: 12
+    }
+    val {
+      ground: desert
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 22
+      y: 12
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 23
+      y: 12
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 24
+      y: 12
+    }
+    val {
+      ground: grassland
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 3
+      y: 13
+    }
+    val {
+      ground: savannah
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 4
+      y: 13
+    }
+    val {
+      ground: grassland
+      overlay: forest
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 5
+      y: 13
+    }
+    val {
+      ground: marsh
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 6
+      y: 13
+    }
+    val {
+      ground: prairie
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 7
+      y: 13
+    }
+    val {
+      ground: savannah
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 8
+      y: 13
+    }
+    val {
+      ground: prairie
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 9
+      y: 13
+    }
+    val {
+      ground: prairie
+      overlay: hills
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 10
+      y: 13
+    }
+    val {
+      ground: plains
+      overlay: mountains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 11
+      y: 13
+    }
+    val {
+      ground: prairie
+      overlay: hills
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 12
+      y: 13
+    }
+    val {
+      ground: grassland
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 16
+      y: 13
+    }
+    val {
+      ground: marsh
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 22
+      y: 13
+    }
+    val {
+      ground: savannah
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 23
+      y: 13
+    }
+    val {
+      ground: grassland
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 3
+      y: 14
+    }
+    val {
+      ground: grassland
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 4
+      y: 14
+    }
+    val {
+      ground: desert
+      overlay: forest
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 5
+      y: 14
+    }
+    val {
+      ground: grassland
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 6
+      y: 14
+    }
+    val {
+      ground: marsh
+      overlay: forest
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 7
+      y: 14
+    }
+    val {
+      ground: grassland
+      overlay: hills
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 15
+      y: 14
+    }
+    val {
+      ground: desert
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 16
+      y: 14
+    }
+    val {
+      ground: desert
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 17
+      y: 14
+    }
+    val {
+      ground: desert
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 18
+      y: 14
+    }
+    val {
+      ground: prairie
+      overlay: mountains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 19
+      y: 14
+    }
+    val {
+      ground: savannah
+      overlay: mountains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 20
+      y: 14
+    }
+    val {
+      ground: prairie
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 21
+      y: 14
+    }
+    val {
+      ground: savannah
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 22
+      y: 14
+    }
+    val {
+      ground: desert
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 23
+      y: 14
+    }
+    val {
+      ground: desert
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 24
+      y: 14
+    }
+    val {
+      ground: prairie
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 4
+      y: 15
+    }
+    val {
+      ground: savannah
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 5
+      y: 15
+    }
+    val {
+      ground: savannah
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 6
+      y: 15
+    }
+    val {
+      ground: savannah
+      river: major
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 7
+      y: 15
+    }
+    val {
+      ground: grassland
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 8
+      y: 15
+    }
+    val {
+      ground: prairie
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 9
+      y: 15
+    }
+    val {
+      ground: grassland
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 15
+      y: 15
+    }
+    val {
+      ground: grassland
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 16
+      y: 15
+    }
+    val {
+      ground: prairie
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 17
+      y: 15
+    }
+    val {
+      ground: savannah
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 18
+      y: 15
+    }
+    val {
+      ground: savannah
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 19
+      y: 15
+    }
+    val {
+      ground: marsh
+      overlay: hills
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 20
+      y: 15
+    }
+    val {
+      ground: savannah
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 21
+      y: 15
+    }
+    val {
+      ground: savannah
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 22
+      y: 15
+    }
+    val {
+      ground: marsh
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 23
+      y: 15
+    }
+    val {
+      ground: savannah
+      overlay: mountains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 24
+      y: 15
+    }
+    val {
+      ground: grassland
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 3
+      y: 16
+    }
+    val {
+      ground: desert
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 4
+      y: 16
+    }
+    val {
+      ground: swamp
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 5
+      y: 16
+    }
+    val {
+      ground: savannah
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 6
+      y: 16
+    }
+    val {
+      ground: grassland
+      overlay: forest
+      river: major
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 7
+      y: 16
+    }
+    val {
+      ground: savannah
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 8
+      y: 16
+    }
+    val {
+      ground: grassland
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 13
+      y: 16
+    }
+    val.river: minor
+  },
+  {
+    key {
+      x: 14
+      y: 16
+    }
+    val {
+      ground: savannah
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 15
+      y: 16
+    }
+    val {
+      ground: grassland
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 16
+      y: 16
+    }
+    val {
+      ground: grassland
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 17
+      y: 16
+    }
+    val {
+      ground: savannah
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 18
+      y: 16
+    }
+    val {
+      ground: savannah
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 19
+      y: 16
+    }
+    val {
+      ground: grassland
+      overlay: hills
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 20
+      y: 16
+    }
+    val {
+      ground: savannah
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 21
+      y: 16
+    }
+    val {
+      ground: savannah
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 22
+      y: 16
+    }
+    val {
+      ground: grassland
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 23
+      y: 16
+    }
+    val {
+      ground: savannah
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 24
+      y: 16
+    }
+    val {
+      ground: desert
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 3
+      y: 17
+    }
+    val {
+      ground: savannah
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 4
+      y: 17
+    }
+    val {
+      ground: savannah
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 5
+      y: 17
+    }
+    val {
+      ground: savannah
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 6
+      y: 17
+    }
+    val {
+      ground: savannah
+      overlay: forest
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 7
+      y: 17
+    }
+    val {
+      ground: swamp
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 8
+      y: 17
+    }
+    val {
+      ground: savannah
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 9
+      y: 17
+    }
+    val {
+      ground: grassland
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 10
+      y: 17
+    }
+    val {
+      ground: savannah
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 11
+      y: 17
+    }
+    val {
+      ground: savannah
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 12
+      y: 17
+    }
+    val {
+      ground: grassland
+      overlay: mountains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 13
+      y: 17
+    }
+    val {
+      ground: grassland
+      overlay: forest
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 14
+      y: 17
+    }
+    val {
+      ground: savannah
+      overlay: forest
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 15
+      y: 17
+    }
+    val {
+      ground: desert
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 16
+      y: 17
+    }
+    val {
+      ground: savannah
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 17
+      y: 17
+    }
+    val {
+      ground: savannah
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 18
+      y: 17
+    }
+    val {
+      ground: savannah
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 19
+      y: 17
+    }
+    val {
+      ground: swamp
+      overlay: hills
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 20
+      y: 17
+    }
+    val {
+      ground: savannah
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 21
+      y: 17
+    }
+    val {
+      ground: savannah
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 22
+      y: 17
+    }
+    val {
+      ground: savannah
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 23
+      y: 17
+    }
+    val {
+      ground: swamp
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 4
+      y: 18
+    }
+    val {
+      ground: savannah
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 5
+      y: 18
+    }
+    val {
+      ground: savannah
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 6
+      y: 18
+    }
+    val {
+      ground: savannah
+      overlay: forest
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 7
+      y: 18
+    }
+    val {
+      ground: savannah
+      overlay: hills
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 8
+      y: 18
+    }
+    val {
+      ground: grassland
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 9
+      y: 18
+    }
+    val {
+      ground: savannah
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 10
+      y: 18
+    }
+    val {
+      ground: grassland
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 11
+      y: 18
+    }
+    val {
+      ground: savannah
+      overlay: mountains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 12
+      y: 18
+    }
+    val {
+      ground: savannah
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 13
+      y: 18
+    }
+    val {
+      ground: savannah
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 14
+      y: 18
+    }
+    val {
+      ground: desert
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 15
+      y: 18
+    }
+    val {
+      ground: grassland
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 16
+      y: 18
+    }
+    val {
+      ground: savannah
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 17
+      y: 18
+    }
+    val {
+      ground: marsh
+      overlay: hills
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 18
+      y: 18
+    }
+    val {
+      ground: plains
+      overlay: hills
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 19
+      y: 18
+    }
+    val {
+      ground: savannah
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 20
+      y: 18
+    }
+    val {
+      ground: plains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 21
+      y: 18
+    }
+    val {
+      ground: savannah
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 22
+      y: 18
+    }
+    val {
+      ground: savannah
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 23
+      y: 18
+    }
+    val {
+      ground: prairie
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 3
+      y: 19
+    }
+    val {
+      ground: desert
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 4
+      y: 19
+    }
+    val {
+      ground: savannah
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 5
+      y: 19
+    }
+    val {
+      ground: grassland
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 6
+      y: 19
+    }
+    val {
+      ground: savannah
+      overlay: forest
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 7
+      y: 19
+    }
+    val {
+      ground: grassland
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 8
+      y: 19
+    }
+    val {
+      ground: grassland
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 9
+      y: 19
+    }
+    val {
+      ground: savannah
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 10
+      y: 19
+    }
+    val {
+      ground: desert
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 11
+      y: 19
+    }
+    val {
+      ground: grassland
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 12
+      y: 19
+    }
+    val {
+      ground: desert
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 13
+      y: 19
+    }
+    val {
+      ground: savannah
+      overlay: mountains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 14
+      y: 19
+    }
+    val {
+      ground: grassland
+      overlay: mountains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 15
+      y: 19
+    }
+    val {
+      ground: savannah
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 16
+      y: 19
+    }
+    val {
+      ground: savannah
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 17
+      y: 19
+    }
+    val {
+      ground: prairie
+      overlay: mountains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 18
+      y: 19
+    }
+    val {
+      ground: savannah
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 19
+      y: 19
+    }
+    val {
+      ground: grassland
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 20
+      y: 19
+    }
+    val {
+      ground: swamp
+      overlay: hills
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 21
+      y: 19
+    }
+    val {
+      ground: swamp
+      overlay: hills
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 22
+      y: 19
+    }
+    val {
+      ground: savannah
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 23
+      y: 19
+    }
+    val {
+      ground: savannah
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 4
+      y: 20
+    }
+    val {
+      ground: grassland
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 5
+      y: 20
+    }
+    val {
+      ground: desert
+      overlay: mountains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 6
+      y: 20
+    }
+    val {
+      ground: desert
+      overlay: mountains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 7
+      y: 20
+    }
+    val {
+      ground: savannah
+      overlay: mountains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 8
+      y: 20
+    }
+    val {
+      ground: desert
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 9
+      y: 20
+    }
+    val {
+      ground: prairie
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 10
+      y: 20
+    }
+    val {
+      ground: savannah
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 11
+      y: 20
+    }
+    val {
+      ground: savannah
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 12
+      y: 20
+    }
+    val {
+      ground: swamp
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 13
+      y: 20
+    }
+    val {
+      ground: prairie
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 14
+      y: 20
+    }
+    val {
+      ground: swamp
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 17
+      y: 20
+    }
+    val {
+      ground: savannah
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 18
+      y: 20
+    }
+    val {
+      ground: desert
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 19
+      y: 20
+    }
+    val {
+      ground: grassland
+      overlay: mountains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 21
+      y: 20
+    }
+    val {
+      ground: desert
+      overlay: mountains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 22
+      y: 20
+    }
+    val {
+      ground: savannah
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 23
+      y: 20
+    }
+    val {
+      ground: plains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 3
+      y: 21
+    }
+    val {
+      ground: savannah
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 4
+      y: 21
+    }
+    val {
+      ground: prairie
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 5
+      y: 21
+    }
+    val {
+      ground: savannah
+      overlay: hills
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 6
+      y: 21
+    }
+    val {
+      ground: desert
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 7
+      y: 21
+    }
+    val {
+      ground: savannah
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 8
+      y: 21
+    }
+    val {
+      ground: savannah
+      overlay: mountains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 9
+      y: 21
+    }
+    val {
+      ground: prairie
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 10
+      y: 21
+    }
+    val {
+      ground: grassland
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 11
+      y: 21
+    }
+    val {
+      ground: prairie
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 12
+      y: 21
+    }
+    val {
+      ground: desert
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 13
+      y: 21
+    }
+    val {
+      ground: swamp
+      overlay: mountains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 14
+      y: 21
+    }
+    val {
+      ground: grassland
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 15
+      y: 21
+    }
+    val {
+      ground: prairie
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 16
+      y: 21
+    }
+    val {
+      ground: grassland
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 17
+      y: 21
+    }
+    val {
+      ground: savannah
+      overlay: mountains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 18
+      y: 21
+    }
+    val {
+      ground: prairie
+      overlay: mountains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 19
+      y: 21
+    }
+    val {
+      ground: grassland
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 20
+      y: 21
+    }
+    val {
+      ground: savannah
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 21
+      y: 21
+    }
+    val {
+      ground: grassland
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 22
+      y: 21
+    }
+    val {
+      ground: prairie
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 23
+      y: 21
+    }
+    val {
+      ground: marsh
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 24
+      y: 21
+    }
+    val {
+      ground: savannah
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 3
+      y: 22
+    }
+    val {
+      ground: desert
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 4
+      y: 22
+    }
+    val {
+      ground: plains
+      overlay: forest
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 5
+      y: 22
+    }
+    val {
+      ground: savannah
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 6
+      y: 22
+    }
+    val {
+      ground: plains
+      overlay: mountains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 7
+      y: 22
+    }
+    val {
+      ground: desert
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 8
+      y: 22
+    }
+    val {
+      ground: grassland
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 9
+      y: 22
+    }
+    val {
+      ground: prairie
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 10
+      y: 22
+    }
+    val {
+      ground: desert
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 11
+      y: 22
+    }
+    val {
+      ground: savannah
+      overlay: mountains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 12
+      y: 22
+    }
+    val {
+      ground: desert
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 13
+      y: 22
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 14
+      y: 22
+    }
+    val {
+      ground: prairie
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 15
+      y: 22
+    }
+    val {
+      ground: prairie
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 16
+      y: 22
+    }
+    val {
+      ground: plains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 17
+      y: 22
+    }
+    val {
+      ground: grassland
+      overlay: mountains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 18
+      y: 22
+    }
+    val {
+      ground: desert
+      overlay: mountains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 19
+      y: 22
+    }
+    val {
+      ground: grassland
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 20
+      y: 22
+    }
+    val {
+      ground: grassland
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 21
+      y: 22
+    }
+    val {
+      ground: desert
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 22
+      y: 22
+    }
+    val {
+      ground: desert
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 23
+      y: 22
+    }
+    val {
+      ground: desert
+      overlay: mountains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 24
+      y: 22
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 3
+      y: 23
+    }
+    val {
+      ground: prairie
+      overlay: hills
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 4
+      y: 23
+    }
+    val {
+      ground: prairie
+      overlay: forest
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 5
+      y: 23
+    }
+    val {
+      ground: desert
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 6
+      y: 23
+    }
+    val {
+      ground: grassland
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 7
+      y: 23
+    }
+    val {
+      ground: prairie
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 8
+      y: 23
+    }
+    val {
+      ground: prairie
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 9
+      y: 23
+    }
+    val {
+      ground: plains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 10
+      y: 23
+    }
+    val {
+      ground: plains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 11
+      y: 23
+    }
+    val {
+      ground: prairie
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 12
+      y: 23
+    }
+    val {
+      ground: desert
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 13
+      y: 23
+    }
+    val {
+      ground: grassland
+      overlay: mountains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 15
+      y: 23
+    }
+    val {
+      ground: desert
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 16
+      y: 23
+    }
+    val {
+      ground: grassland
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 18
+      y: 23
+    }
+    val {
+      ground: plains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 19
+      y: 23
+    }
+    val {
+      ground: plains
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 20
+      y: 23
+    }
+    val {
+      ground: grassland
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 21
+      y: 23
+    }
+    val {
+      ground: marsh
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 22
+      y: 23
+    }
+    val {
+      ground: plains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 23
+      y: 23
+    }
+    val {
+      ground: prairie
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 3
+      y: 24
+    }
+    val.river: minor
+  },
+  {
+    key {
+      x: 4
+      y: 24
+    }
+    val {
+      ground: grassland
+      overlay: forest
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 5
+      y: 24
+    }
+    val {
+      ground: desert
+      overlay: mountains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 6
+      y: 24
+    }
+    val {
+      ground: grassland
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 7
+      y: 24
+    }
+    val {
+      ground: prairie
+      overlay: forest
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 8
+      y: 24
+    }
+    val {
+      ground: desert
+      overlay: forest
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 9
+      y: 24
+    }
+    val {
+      ground: desert
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 10
+      y: 24
+    }
+    val {
+      ground: desert
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 11
+      y: 24
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 12
+      y: 24
+    }
+    val {
+      ground: plains
+      overlay: mountains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 13
+      y: 24
+    }
+    val {
+      ground: prairie
+      overlay: mountains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 14
+      y: 24
+    }
+    val {
+      ground: desert
+      overlay: hills
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 15
+      y: 24
+    }
+    val {
+      ground: plains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 16
+      y: 24
+    }
+    val {
+      ground: grassland
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 17
+      y: 24
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 18
+      y: 24
+    }
+    val {
+      ground: prairie
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 19
+      y: 24
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 20
+      y: 24
+    }
+    val {
+      ground: prairie
+      overlay: forest
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 21
+      y: 24
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 22
+      y: 24
+    }
+    val {
+      ground: prairie
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 23
+      y: 24
+    }
+    val {
+      ground: grassland
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 3
+      y: 25
+    }
+    val {
+      ground: prairie
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 4
+      y: 25
+    }
+    val {
+      ground: desert
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 5
+      y: 25
+    }
+    val {
+      ground: prairie
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 6
+      y: 25
+    }
+    val {
+      ground: desert
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 7
+      y: 25
+    }
+    val {
+      ground: prairie
+      overlay: forest
+      river: major
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 8
+      y: 25
+    }
+    val {
+      ground: desert
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 9
+      y: 25
+    }
+    val {
+      ground: plains
+      overlay: hills
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 10
+      y: 25
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 11
+      y: 25
+    }
+    val {
+      ground: plains
+      overlay: mountains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 12
+      y: 25
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 13
+      y: 25
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 14
+      y: 25
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 15
+      y: 25
+    }
+    val {
+      ground: prairie
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 16
+      y: 25
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 17
+      y: 25
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 18
+      y: 25
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 19
+      y: 25
+    }
+    val {
+      ground: desert
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 20
+      y: 25
+    }
+    val {
+      ground: plains
+      overlay: forest
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 21
+      y: 25
+    }
+    val {
+      ground: desert
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 22
+      y: 25
+    }
+    val {
+      ground: desert
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 23
+      y: 25
+    }
+    val {
+      ground: plains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 24
+      y: 25
+    }
+    val {
+      ground: desert
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 4
+      y: 26
+    }
+    val {
+      ground: prairie
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 5
+      y: 26
+    }
+    val {
+      ground: prairie
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 6
+      y: 26
+    }
+    val {
+      ground: plains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 7
+      y: 26
+    }
+    val.river: minor
+  },
+  {
+    key {
+      x: 8
+      y: 26
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 12
+      y: 26
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 13
+      y: 26
+    }
+    val {
+      ground: prairie
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 15
+      y: 26
+    }
+    val {
+      ground: prairie
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 16
+      y: 26
+    }
+    val {
+      ground: plains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 17
+      y: 26
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 19
+      y: 26
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 20
+      y: 26
+    }
+    val {
+      ground: prairie
+      overlay: forest
+      river: major
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 21
+      y: 26
+    }
+    val.river: minor
+  },
+  {
+    key {
+      x: 22
+      y: 26
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 23
+      y: 26
+    }
+    val {
+      ground: desert
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 24
+      y: 26
+    }
+    val {
+      ground: prairie
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 3
+      y: 27
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 4
+      y: 27
+    }
+    val {
+      ground: tundra
+      overlay: hills
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 5
+      y: 27
+    }
+    val {
+      ground: tundra
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 6
+      y: 27
+    }
+    val {
+      ground: tundra
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 7
+      y: 27
+    }
+    val {
+      ground: plains
+      overlay: hills
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 8
+      y: 27
+    }
+    val {
+      ground: prairie
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 9
+      y: 27
+    }
+    val {
+      ground: prairie
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 10
+      y: 27
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 11
+      y: 27
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 12
+      y: 27
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 13
+      y: 27
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 14
+      y: 27
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 15
+      y: 27
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 16
+      y: 27
+    }
+    val {
+      ground: tundra
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 17
+      y: 27
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 18
+      y: 27
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 19
+      y: 27
+    }
+    val {
+      ground: plains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 20
+      y: 27
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 21
+      y: 27
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 22
+      y: 27
+    }
+    val {
+      ground: prairie
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 23
+      y: 27
+    }
+    val {
+      ground: prairie
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 24
+      y: 27
+    }
+    val.river: major
+  },
+  {
+    key {
+      x: 3
+      y: 28
+    }
+    val {
+      ground: plains
+      overlay: mountains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 4
+      y: 28
+    }
+    val {
+      ground: plains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 5
+      y: 28
+    }
+    val {
+      ground: plains
+      overlay: hills
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 6
+      y: 28
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 7
+      y: 28
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 8
+      y: 28
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 9
+      y: 28
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 10
+      y: 28
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 11
+      y: 28
+    }
+    val {
+      ground: plains
+      overlay: mountains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 12
+      y: 28
+    }
+    val {
+      ground: plains
+      overlay: hills
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 13
+      y: 28
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 14
+      y: 28
+    }
+    val {
+      ground: tundra
+      overlay: hills
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 15
+      y: 28
+    }
+    val {
+      ground: plains
+      overlay: mountains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 16
+      y: 28
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 17
+      y: 28
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 18
+      y: 28
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 19
+      y: 28
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 20
+      y: 28
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 21
+      y: 28
+    }
+    val {
+      ground: prairie
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 22
+      y: 28
+    }
+    val {
+      ground: plains
+      overlay: mountains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 23
+      y: 28
+    }
+    val {
+      ground: tundra
+      overlay: mountains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 24
+      y: 28
+    }
+    val {
+      ground: plains
+      overlay: forest
+      river: major
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 3
+      y: 29
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 4
+      y: 29
+    }
+    val {
+      ground: tundra
+      overlay: mountains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 5
+      y: 29
+    }
+    val {
+      ground: plains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 6
+      y: 29
+    }
+    val {
+      ground: plains
+      overlay: mountains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 7
+      y: 29
+    }
+    val.river: minor
+  },
+  {
+    key {
+      x: 11
+      y: 29
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 12
+      y: 29
+    }
+    val {
+      ground: plains
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 13
+      y: 29
+    }
+    val {
+      ground: plains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 14
+      y: 29
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 15
+      y: 29
+    }
+    val {
+      ground: plains
+      overlay: mountains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 17
+      y: 29
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 18
+      y: 29
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 19
+      y: 29
+    }
+    val.river: major
+  },
+  {
+    key {
+      x: 20
+      y: 29
+    }
+    val {
+      ground: prairie
+      overlay: forest
+      river: major
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 22
+      y: 29
+    }
+    val {
+      ground: plains
+      overlay: hills
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 23
+      y: 29
+    }
+    val {
+      ground: plains
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 24
+      y: 29
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 3
+      y: 30
+    }
+    val {
+      ground: plains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 4
+      y: 30
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 5
+      y: 30
+    }
+    val {
+      ground: tundra
+      overlay: hills
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 6
+      y: 30
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 7
+      y: 30
+    }
+    val {
+      ground: plains
+      overlay: forest
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 8
+      y: 30
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 9
+      y: 30
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 10
+      y: 30
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 11
+      y: 30
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 12
+      y: 30
+    }
+    val {
+      ground: tundra
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 13
+      y: 30
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 14
+      y: 30
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 15
+      y: 30
+    }
+    val {
+      ground: tundra
+      overlay: mountains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 16
+      y: 30
+    }
+    val {
+      ground: plains
+      overlay: hills
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 17
+      y: 30
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 18
+      y: 30
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 19
+      y: 30
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 20
+      y: 30
+    }
+    val {
+      ground: plains
+      overlay: forest
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 21
+      y: 30
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 22
+      y: 30
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 23
+      y: 30
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 24
+      y: 30
+    }
+    val {
+      ground: plains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 4
+      y: 31
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 5
+      y: 31
+    }
+    val {
+      ground: plains
+      overlay: mountains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 6
+      y: 31
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 7
+      y: 31
+    }
+    val {
+      ground: plains
+      overlay: forest
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 8
+      y: 31
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 9
+      y: 31
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 10
+      y: 31
+    }
+    val {
+      ground: tundra
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 11
+      y: 31
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 12
+      y: 31
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 13
+      y: 31
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 14
+      y: 31
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 15
+      y: 31
+    }
+    val {
+      ground: tundra
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 16
+      y: 31
+    }
+    val {
+      ground: tundra
+      overlay: mountains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 17
+      y: 31
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 18
+      y: 31
+    }
+    val {
+      ground: tundra
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 19
+      y: 31
+    }
+    val {
+      ground: tundra
+      river: major
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 20
+      y: 31
+    }
+    val {
+      ground: tundra
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 21
+      y: 31
+    }
+    val {
+      ground: tundra
+      overlay: hills
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 22
+      y: 31
+    }
+    val {
+      ground: tundra
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 23
+      y: 31
+    }
+    val {
+      ground: prairie
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 3
+      y: 32
+    }
+    val {
+      ground: tundra
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 4
+      y: 32
+    }
+    val {
+      ground: tundra
+      overlay: mountains
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 5
+      y: 32
+    }
+    val {
+      ground: tundra
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 6
+      y: 32
+    }
+    val {
+      ground: tundra
+      overlay: hills
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 7
+      y: 32
+    }
+    val {
+      ground: plains
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 8
+      y: 32
+    }
+    val {
+      ground: tundra
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 9
+      y: 32
+    }
+    val {
+      ground: tundra
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 10
+      y: 32
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 11
+      y: 32
+    }
+    val.river: minor
+  },
+  {
+    key {
+      x: 12
+      y: 32
+    }
+    val {
+      ground: tundra
+      river: major
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 13
+      y: 32
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 14
+      y: 32
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 15
+      y: 32
+    }
+    val {
+      ground: tundra
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 16
+      y: 32
+    }
+    val {
+      ground: tundra
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 17
+      y: 32
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 18
+      y: 32
+    }
+    val {
+      ground: tundra
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 19
+      y: 32
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 20
+      y: 32
+    }
+    val {
+      ground: tundra
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 21
+      y: 32
+    }
+    val {
+      ground: plains
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 22
+      y: 32
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 23
+      y: 32
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 24
+      y: 32
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 3
+      y: 33
+    }
+    val.surface: land
+  },
+  {
+    key {
+      x: 4
+      y: 33
+    }
+    val {
+      ground: tundra
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 5
+      y: 33
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 6
+      y: 33
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 7
+      y: 33
+    }
+    val {
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 8
+      y: 33
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 9
+      y: 33
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 10
+      y: 33
+    }
+    val {
+      ground: tundra
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 11
+      y: 33
+    }
+    val.surface: land
+  },
+  {
+    key {
+      x: 12
+      y: 33
+    }
+    val.surface: land
+  },
+  {
+    key {
+      x: 13
+      y: 33
+    }
+    val.surface: land
+  },
+  {
+    key {
+      x: 14
+      y: 33
+    }
+    val {
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 15
+      y: 33
+    }
+    val {
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 16
+      y: 33
+    }
+    val {
+      ground: tundra
+      overlay: forest
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 17
+      y: 33
+    }
+    val {
+      ground: tundra
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 18
+      y: 33
+    }
+    val.surface: land
+  },
+  {
+    key {
+      x: 19
+      y: 33
+    }
+    val {
+      ground: tundra
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 20
+      y: 33
+    }
+    val {
+      river: minor
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 21
+      y: 33
+    }
+    val.surface: land
+  },
+  {
+    key {
+      x: 22
+      y: 33
+    }
+    val {
+      ground: tundra
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 23
+      y: 33
+    }
+    val {
+      ground: tundra
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 24
+      y: 33
+    }
+    val {
+      ground: tundra
+      surface: land
+    }
+  },
+  {
+    key {
+      x: 3
+      y: 34
+    }
+    val.surface: land
+  },
+  {
+    key {
+      x: 4
+      y: 34
+    }
+    val.surface: land
+  },
+  {
+    key {
+      x: 5
+      y: 34
+    }
+    val.surface: land
+  },
+  {
+    key {
+      x: 6
+      y: 34
+    }
+    val.surface: land
+  },
+  {
+    key {
+      x: 7
+      y: 34
+    }
+    val.surface: land
+  },
+  {
+    key {
+      x: 8
+      y: 34
+    }
+    val.surface: land
+  },
+  {
+    key {
+      x: 9
+      y: 34
+    }
+    val.surface: land
+  },
+  {
+    key {
+      x: 10
+      y: 34
+    }
+    val.surface: land
+  },
+  {
+    key {
+      x: 11
+      y: 34
+    }
+    val.surface: land
+  },
+  {
+    key {
+      x: 12
+      y: 34
+    }
+    val.surface: land
+  },
+  {
+    key {
+      x: 13
+      y: 34
+    }
+    val.surface: land
+  },
+  {
+    key {
+      x: 14
+      y: 34
+    }
+    val.surface: land
+  },
+  {
+    key {
+      x: 15
+      y: 34
+    }
+    val.surface: land
+  },
+  {
+    key {
+      x: 16
+      y: 34
+    }
+    val.surface: land
+  },
+  {
+    key {
+      x: 17
+      y: 34
+    }
+    val.surface: land
+  },
+  {
+    key {
+      x: 18
+      y: 34
+    }
+    val.surface: land
+  },
+  {
+    key {
+      x: 19
+      y: 34
+    }
+    val.surface: land
+  },
+  {
+    key {
+      x: 20
+      y: 34
+    }
+    val.surface: land
+  },
+  {
+    key {
+      x: 21
+      y: 34
+    }
+    val.surface: land
+  },
+  {
+    key {
+      x: 22
+      y: 34
+    }
+    val.surface: land
+  },
+  {
+    key {
+      x: 23
+      y: 34
+    }
+    val.surface: land
+  },
+  {
+    key {
+      x: 24
+      y: 34
+    }
+    val.surface: land
+  },
+]
+
+has_coords: true
+
+size {
+  h: 35
+  w: 25
+}
