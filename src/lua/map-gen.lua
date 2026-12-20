@@ -32,9 +32,6 @@ local map_gen = global( 'map_gen' )
 -----------------------------------------------------------------
 -- Aliases.
 -----------------------------------------------------------------
-local min = math.min
-local max = math.max
-local ceil = math.ceil
 local format = string.format
 
 local unordered_pairs = pairs
@@ -101,29 +98,9 @@ end
 -----------------------------------------------------------------
 local function append( tbl, elem ) tbl[#tbl + 1] = elem end
 
--- Take a percent (where 1.0 is 100%) and format it like nn.n%
-local function percent( x )
-  return tostring( math.floor( x * 1000 ) / 10 ) .. '%'
-end
-
-local function round( x ) return math.floor( x + 0.5 ) end
-
 -----------------------------------------------------------------
 -- Random Numbers
 -----------------------------------------------------------------
-local function random_bool( p )
-  p = p or 0.5
-  return math.random() < p
-end
-
-local function random_choice( p, l, r )
-  if math.random() <= p then
-    return l
-  else
-    return r
-  end
-end
-
 local function random_list_elem( lst )
   return lst[math.random( 1, #lst )]
 end
@@ -137,12 +114,6 @@ local function shuffle( lst )
     lst[i - 1] = other
     lst[other_idx] = elem
   end
-end
-
-local function random_point_in_rect( rect )
-  local x = math.random( 0, rect.w - 1 ) + rect.x
-  local y = math.random( 0, rect.h - 1 ) + rect.y
-  return { x=x, y=y }
 end
 
 -----------------------------------------------------------------
@@ -190,12 +161,6 @@ local function is_on_map_edge( size, coord )
              coord.y == size.h - 1
 end
 
-local function set_land( coord )
-  local square = square_at( coord )
-  square.surface = 'land'
-  square.ground = 'grassland'
-end
-
 local function set_water( coord )
   local square = square_at( coord )
   square.surface = 'water'
@@ -211,16 +176,6 @@ local function reset_terrain( options )
   ROOT.terrain:reset( options.world_size )
   -- FIXME: needed?
   on_all( set_water )
-end
-
-local function set_square_arctic( square )
-  square.surface = 'land'
-  square.ground = 'arctic'
-end
-
-local function set_square_sea_lane( square )
-  square.surface = 'water'
-  square.sea_lane = true
 end
 
 local function is_land( square ) return square.surface == 'land' end
@@ -290,49 +245,12 @@ local function surrounding_squares_tribe_owned( tribe, coord )
   end
 end
 
-local function surrounding_squares_cardinal( square )
-  local possible = {
-    { x=square.x + 0, y=square.y - 1 }, --
-    { x=square.x - 1, y=square.y + 0 }, --
-    { x=square.x + 1, y=square.y + 0 }, --
-    { x=square.x + 0, y=square.y + 1 }, --
-  }
-  return possible
-end
-
 local function filter_on_map( coords )
   local res = {}
   for _, coord in ipairs( coords ) do
     if square_exists( coord ) then table.insert( res, coord ) end
   end
   return res
-end
-
-local function square_has_surrounding_water( center )
-  local squares = filter_on_map(
-                      surrounding_squares_3x3( center ) )
-  for _, coord in ipairs( squares ) do
-    if square_at( coord ).surface == 'water' then return true end
-  end
-  return false
-end
-
------------------------------------------------------------------
--- Map Edges
------------------------------------------------------------------
--- Will clear a frame around the edge of the map to make sure
--- that land doesn't get too close to the map edge and we still
--- have room for sea lane squares.
-local function clear_buffer_area( buffer )
-  local size = world_size()
-  on_all( function( coord )
-    local x = coord.x
-    local y = coord.y
-    if y < buffer.top or y >= size.h - buffer.bottom or x <
-        buffer.left or x >= size.w - buffer.right then
-      set_water( coord )
-    end
-  end )
 end
 
 -----------------------------------------------------------------
@@ -627,249 +545,6 @@ function M.create_indian_villages( options )
   log_dwelling_expertises( 'agrarian' )
   log_dwelling_expertises( 'civilized' )
   log_dwelling_expertises()
-end
-
------------------------------------------------------------------
--- Proto Squares.
------------------------------------------------------------------
--- This will set the four squares that represent those off of the
--- map in each of the four cardinal directions. Squares off of
--- the map are not directly visible and are not accessible in the
--- game, but it is useful to have them for rendering purposes
--- when rendering tiles at the edges of the map. Also, these
--- proto squares are returned by the square_at method so that
--- code doesn't have to filter out non-exstent squares in every
--- algorithm.
-function M.generate_proto_squares()
-  -- Arctic.
-  set_square_arctic( ROOT.terrain:proto_square( 'n' ) )
-  set_square_arctic( ROOT.terrain:proto_square( 's' ) )
-
-  -- Sea lane.
-  set_square_sea_lane( ROOT.terrain:proto_square( 'e' ) )
-  set_square_sea_lane( ROOT.terrain:proto_square( 'w' ) )
-end
-
------------------------------------------------------------------
--- Land Generation
------------------------------------------------------------------
--- For each continent that we ask the continent generator to gen-
--- erate, we need to give it an area. One way to do that would be
--- to select the area randomly. However, that then causes prob-
--- lems where continents with a seed close to the map edge get a
--- large area and then end up with a flat cutoff along one of the
--- sides, which looks unnatural. So instead we choose the conti-
--- nent area based on where the seed is. The closer the seed is
--- to a map edge along a given dimension (x or y), the less its
--- area will (statistically) extend along that dimensions.
---
--- scale will affect continent size.
---
-local function continent_stretch_for_seed( seed_square, scale )
-  local size = world_size()
-  local stretch_x = min( seed_square.x, size.w - seed_square.x )
-  local stretch_y = min( seed_square.y, size.h - seed_square.y )
-  local stretch = scale * min( stretch_x, stretch_y )
-  return { x=stretch, y=stretch }
-end
-
-local function set_land_if_needed( coord )
-  if not square_exists( coord ) then return 0 end
-  if square_at( coord ).surface == 'land' then
-    -- Bail here so that we don't clame to have added land where
-    -- it already existed, which would mess up the land density
-    -- calculations.
-    return 0
-  end
-  set_land( coord )
-  return 1
-end
-
--- A "brush" is a function that paints land on the map with a
--- given shape and returns the number of water squares that were
--- changed to land in the process.
-local brushes = {
-  single=function( _, x, y )
-    local count = 0
-    count = count + set_land_if_needed{ x=x, y=y }
-    return count
-  end,
-  cross=function( _, x, y )
-    local count = 0
-    count = count + set_land_if_needed{ x=x, y=y }
-    count = count + set_land_if_needed{ x=x - 1, y=y }
-    count = count + set_land_if_needed{ x=x + 1, y=y }
-    count = count + set_land_if_needed{ x=x, y=y - 1 }
-    count = count + set_land_if_needed{ x=x, y=y + 1 }
-    return count
-  end,
-  mixed=function( self, x, y )
-    if random_bool() then
-      return self:single( x, y )
-    else
-      return self:cross( x, y )
-    end
-  end,
-  rand=function( _, x, y )
-    local count = 0
-    local squares = surrounding_squares_cardinal{ x=x, y=y }
-    for _, coord in ipairs( squares ) do
-      if random_bool( .5 ) then
-        count = count + set_land_if_needed( coord )
-      end
-    end
-    return count
-  end,
-}
-
--- Start at the seed square and do a biased 2D random walk
--- filling in land squares.
-local function generate_continent( options, seed_square, stretch )
-  local square = seed_square
-  local area = (stretch.x * 2) * (stretch.y * 2)
-  local land_squares = 0
-  local p_horizontal = stretch.x / (stretch.x + stretch.y)
-  local p_vertical = 1 - p_horizontal
-
-  set_land( square )
-  local brush = assert( brushes[options.brush] )
-  for _ = 1, area - 1 do
-    local delta_x = random_choice( p_horizontal, 1, 0 ) *
-                        random_choice( .5, -1, 1 )
-    local delta_y = random_choice( p_vertical, 1, 0 ) *
-                        random_choice( .5, -1, 1 )
-    square = { x=square.x + delta_x, y=square.y + delta_y }
-    land_squares = land_squares +
-                       brush( brushes, square.x, square.y )
-  end
-  return land_squares
-end
-
-local function total_land_density( land_count )
-  local size = world_size()
-  local total_count = size.w * size.h
-  local density = land_count / total_count
-  assert( density <= 1.0 )
-  return density
-end
-
--- This will generate a continent with a seed in the given rec-
--- tangle. Note that the continent generated may escape the rect.
-local function generate_continent_in_rect( options, seed_rect )
-  local square = random_point_in_rect( seed_rect )
-  local scale = math.random( 12, 42 ) / 100
-  local stretch = continent_stretch_for_seed( square, scale )
-  return generate_continent( options, square, stretch )
-end
-
-local function round_buffer( target )
-  return min( max( round( target ), 1 ), 10 )
-end
-
-local function cut_land_to_target_density( options )
-  local size = world_size()
-  local land_tiles = {}
-  local num_tiles = 0
-  on_all( function( center, square )
-    num_tiles = num_tiles + 1
-    if square.surface == 'land' then
-      append( land_tiles, center )
-    end
-  end )
-  local target_num_land_tiles = ceil(
-                                    options.land_density *
-                                        num_tiles )
-  local num_to_remove = #land_tiles - target_num_land_tiles
-  if num_to_remove <= 0 then return #land_tiles end
-  shuffle( land_tiles )
-  local num_removed = 0
-  for i = 1, #land_tiles do
-    local coord = assert( land_tiles[i] )
-    assert( square_at( coord ).surface == 'land' )
-    -- Don't cut arctic tiles.
-    if coord.y == 0 or coord.y == size.h - 1 then goto skip end
-    if square_has_surrounding_water( coord ) then
-      square_at( coord ).surface = 'water'
-      num_removed = num_removed + 1
-      if num_removed >= num_to_remove then break end
-    end
-    ::skip::
-  end
-  return #land_tiles - num_removed
-end
-
-function M.generate_land( options )
-  options = block_invalid_reads( options );
-  local size = world_size()
-  -- The buffer zone will have no land in it, so it should be
-  -- relatively small. These are calculated so that for the orig-
-  -- inal game's map size they should yeild the buffer values
-  -- that the original game appears to use. These need to be
-  -- scaled by the map size otherwise for small maps the seed
-  -- square will be too small.
-  local buffer = {
-    top=round_buffer( size.h / 70 ),
-    bottom=round_buffer( size.h / 70 ),
-    left=round_buffer( 3 * size.w / 56 ),
-    right=round_buffer( 2 * size.w / 56 ),
-  }
-  -- Seeds will be chosen from this rect, which is a bit smaller
-  -- than the buffer to allow for outward growth.
-  local seed_rect = {
-    x=buffer.left * 2,
-    y=buffer.top * 2,
-    w=max( size.w - buffer.left * 2 - buffer.right * 4, 2 ),
-    h=max( size.h - buffer.top * 2 - buffer.bottom * 2, 2 ),
-  }
-  local quadrants = {
-    { -- upper left
-      x=seed_rect.x,
-      y=seed_rect.y,
-      w=seed_rect.w // 2,
-      h=seed_rect.h // 2,
-    }, { -- upper right
-      x=seed_rect.x + seed_rect.w // 2,
-      y=seed_rect.y,
-      w=seed_rect.w // 2,
-      h=seed_rect.h // 2,
-    }, { -- lower left
-      x=seed_rect.x,
-      y=seed_rect.y + seed_rect.h // 2,
-      w=seed_rect.w // 2,
-      h=seed_rect.h // 2,
-    }, { -- lower right
-      x=seed_rect.x + seed_rect.w // 2,
-      y=seed_rect.y + seed_rect.h // 2,
-      w=seed_rect.w // 2,
-      h=seed_rect.h // 2,
-    },
-  }
-  local land_squares = 0
-  for _ = 1, 1000 do
-    for _, rect in ipairs( quadrants ) do
-      land_squares = land_squares +
-                         generate_continent_in_rect( options,
-                                                     rect )
-    end
-    local density = total_land_density( land_squares )
-    local target = options.land_density
-    if density > target then break end
-  end
-  clear_buffer_area( buffer )
-
-  -- Cut down land mass until it reaches the target density.
-  land_squares = cut_land_to_target_density( options )
-  if options.remove_crosses then map_gen.remove_crosses() end
-  map_gen.remove_islands()
-
-  -- Stats.
-  do
-    local density = total_land_density( land_squares )
-    local target = options.land_density
-    log.info(
-        'land density actual/target: ' .. percent( density ) ..
-            '/' .. percent( target ) )
-  end
 end
 
 -----------------------------------------------------------------

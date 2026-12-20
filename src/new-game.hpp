@@ -27,6 +27,7 @@ namespace rn {
 *****************************************************************/
 struct GameSettingsSetup;
 struct IRand;
+struct LandViewState;
 struct MapMatrix;
 struct NationsSetup;
 struct Player;
@@ -55,9 +56,15 @@ base::maybe<int> compute_starting_column( MapMatrix const& m,
 void create_settings_state( GameSettingsSetup const& setup,
                             SettingsState& settings );
 
-base::valid_or<std::string> create_starting_units(
+// Returns the starting point for the nation's ship.
+base::expect<gfx::point> create_starting_units(
     SS& ss, Player& player, e_nation nation,
     StartingUnits const& starting_units, MapMatrix const& m,
     int row );
+
+void create_landview_state(
+    NationsSetup const& nations,
+    refl::enum_map<e_nation, gfx::point> const& starting_points,
+    LandViewState& land_view_state );
 
 } // namespace rn

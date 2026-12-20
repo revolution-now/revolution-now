@@ -26,6 +26,7 @@
 
 // ss
 #include "ss/key.rds.hpp"
+#include "ss/land-view.rds.hpp"
 #include "ss/map-matrix.hpp"
 #include "ss/ref.hpp"
 #include "ss/settings.rds.hpp"
@@ -248,7 +249,7 @@ void create_settings_state( GameSettingsSetup const& setup,
         true;
 }
 
-valid_or<string> create_starting_units(
+expect<point> create_starting_units(
     SS& ss, Player& player, e_nation const nation,
     StartingUnits const& starting_units, MapMatrix const& m,
     int const row ) {
@@ -296,7 +297,20 @@ valid_or<string> create_starting_units(
       .change_to_cargo( ship_id, /*starting_slot=*/0 );
   while( advance_unit_on_high_seas( ss, player, ship_id ) !=
          e_high_seas_result::arrived_in_new_world );
-  return valid;
+  return starting_point;
+}
+
+void create_landview_state(
+    NationsSetup const& nations,
+    enum_map<e_nation, point> const& starting_points,
+    LandViewState& land_view_state ) {
+  land_view_state.viewport.zoom = 1.0;
+  for( auto const& [nation, nation_setup] : nations.nations ) {
+    if( !nation_setup.has_value() ) continue;
+    point const start                 = starting_points[nation];
+    land_view_state.viewport.center_x = start.x * 32 + 16;
+    land_view_state.viewport.center_y = start.y * 32 + 16;
+  }
 }
 
 } // namespace rn

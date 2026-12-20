@@ -68,6 +68,7 @@ using ::gfx::point;
 using ::gfx::rect;
 using ::gfx::rect_iterator;
 using ::gfx::size;
+using ::refl::enum_map;
 using ::refl::enum_values;
 
 [[nodiscard]] bool has_bonuses( MapMatrix const& m ) {
@@ -412,6 +413,7 @@ valid_or<string> create_game_from_exchange_key(
   if( !assigned_rows.has_value() )
     return "failed to assign starting rows";
 
+  enum_map<e_nation, point> starting_points;
   for( e_nation const nation : enum_values<e_nation> ) {
     if( !key.nations.nations[nation].has_value() ) continue;
     auto const& setup          = *key.nations.nations[nation];
@@ -421,8 +423,10 @@ valid_or<string> create_game_from_exchange_key(
     player.control = setup.control;
     player.money   = setup.money.value;
     int const row  = ( *assigned_rows )[nation];
-    GOOD_OR_RETURN( create_starting_units(
-        ss, player, nation, setup.starting_units, m, row ) );
+    UNWRAP_RETURN_T(
+        starting_points[nation],
+        create_starting_units( ss, player, nation,
+                               setup.starting_units, m, row ) );
 #if 0
     create_old_world_state( player )
     create_revolution_state( ROOT.settings, player )
@@ -437,7 +441,8 @@ valid_or<string> create_game_from_exchange_key(
   ss.turn.time_point.season = key.settings.starting_season;
 
   // Land view state.
-  root.land_view.viewport.zoom = 1.0;
+  create_landview_state( key.nations, starting_points,
+                         root.land_view );
 
   return valid;
 }

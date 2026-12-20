@@ -861,5 +861,9 @@ TEST_CASE( "[new-game] create_starting_units" ) {
   world w;
 }
 
+TEST_CASE( "[new-game] create_landview_state" ) {
+  world w;
+}
+
 } // namespace
 } // namespace rn

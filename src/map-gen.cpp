@@ -358,13 +358,11 @@ void generate_proto_tiles( TerrainState& terrain ) {
     square.surface  = e_surface::water;
     square.sea_lane = true;
   };
-  {
-    using enum e_cardinal_direction;
-    set_arctic( terrain.mutable_proto_square( n ) );
-    set_arctic( terrain.mutable_proto_square( s ) );
-    set_sea_lane( terrain.mutable_proto_square( e ) );
-    set_sea_lane( terrain.mutable_proto_square( w ) );
-  }
+  using enum e_cardinal_direction;
+  set_arctic( terrain.mutable_proto_square( n ) );
+  set_arctic( terrain.mutable_proto_square( s ) );
+  set_sea_lane( terrain.mutable_proto_square( e ) );
+  set_sea_lane( terrain.mutable_proto_square( w ) );
 }
 
 void reset_terrain( IMapUpdater& map_updater, size const sz ) {

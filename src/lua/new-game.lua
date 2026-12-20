@@ -14,7 +14,6 @@ local M = {}
 -----------------------------------------------------------------
 -- Imports.
 -----------------------------------------------------------------
-local map_gen = require( 'map-gen' )
 local freeze = require( 'util.freeze' )
 
 -----------------------------------------------------------------
@@ -39,7 +38,6 @@ local price_group = global( 'price_group' )
 -----------------------------------------------------------------
 -- Aliases.
 -----------------------------------------------------------------
-local secure_options = freeze.secure_options
 local block_invalid_reads = freeze.block_invalid_reads
 
 -----------------------------------------------------------------
@@ -151,118 +149,13 @@ local function init_prices( options )
   init_processed_goods_prices( options, players )
 end
 
-local STARTING_GOLD = {
-  discoverer=1000,
-  explorer=300,
-  conquistador=0,
-  governor=0,
-  viceroy=0,
-}
-
-local function create_player_state( player_type, player )
-  player.type = player_type
-  player.nation = player_type
-  player.name = assert( config.nation.nations[player_type]
-                            .default_leader_name )
-  player.money = assert( STARTING_GOLD[ROOT.settings
-                             .game_setup_options.difficulty] )
-  create_old_world_state( player )
-  create_revolution_state( ROOT.settings, player )
-end
-
-local function assert_map_created()
-  local terrain = ROOT.terrain
-  local size = terrain:size()
-  return size.w * size.h > 0
-end
-
 function M.create_players( options )
-  -- Sanity check.
-  assert( assert_map_created(),
-          'map must be generated before players are created' )
-  local player_mgr = {} -- silence warning.
-  for _, o in ipairs( options.ordered_players ) do
-    local player = player_mgr.add_new_player( o.nation )
-    create_player_state( o.nation, player )
-    player.control = o.control
+  local player
+  for _, _ in ipairs( options.ordered_players ) do
+    create_old_world_state( player )
+    create_revolution_state( ROOT.settings, player )
   end
   init_prices( options )
-end
-
------------------------------------------------------------------
--- Turn State
------------------------------------------------------------------
-local function create_turn_state( turns_state )
-  turns_state.time_point.year = config.turn.game_start
-                                    .starting_year
-  turns_state.time_point.season =
-      config.turn.game_start.starting_season
-end
-
------------------------------------------------------------------
--- LandView/Viewport state.
------------------------------------------------------------------
-function M.create_mapview_state( options )
-  ROOT.land_view.viewport.zoom = 1.0
-  for _, o in ipairs( options.ordered_players ) do
-    if o.human then
-      local coord = assert( o.ship_pos )
-      ROOT.land_view.viewport.center_x = coord.x * 32 + 16
-      ROOT.land_view.viewport.center_y = coord.y * 32 + 16
-      break
-    end
-  end
-end
-
------------------------------------------------------------------
--- Testing
------------------------------------------------------------------
-local function add_testing_options( options )
-  options.ordered_players = {
-    { nation='english', ship_pos=nil, control='human' },
-    { nation='french', ship_pos=nil, control='inactive' },
-    { nation='spanish', ship_pos=nil, control='inactive' },
-    { nation='dutch', ship_pos=nil, control='inactive' },
-  }
-  -- options.map.type = 'america'
-  -- options.map.world_size = { w=4, h=4 }
-end
-
------------------------------------------------------------------
--- Creates a new Game
------------------------------------------------------------------
--- This should be called af the player decides the parameters of
--- the game, which should be passed in as options here. Also, the
--- save-game state should be default-constructed before calling
--- this.
-function M.create( options )
-  options = secure_options( options, M.default_options() )
-
-  add_testing_options( options )
-
-  -- Add nations table for quick access.
-  options.players = {}
-  for _, o in ipairs( options.ordered_players ) do
-    options.players[o.nation] = o
-  end
-
-  create_turn_state( ROOT.turn )
-
-  -- Do this as late as possible because it's slow and we want to
-  -- catch errors in the other parts of the process as quickly as
-  -- possible.
-  map_gen.generate( options.map )
-
-  -- Need to create the players after creating the map state so
-  -- that the map size is known.
-  M.create_players( options )
-
-  -- Needs to be done after the map is generated because we need
-  -- to know the dimensions.
-  M.create_units_state( options );
-
-  -- Map view.
-  M.create_mapview_state( options )
 end
 
 return M
