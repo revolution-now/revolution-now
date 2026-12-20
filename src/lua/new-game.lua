@@ -12,11 +12,6 @@
 local M = {}
 
 -----------------------------------------------------------------
--- Imports.
------------------------------------------------------------------
-local freeze = require( 'util.freeze' )
-
------------------------------------------------------------------
 -- Globals.
 -----------------------------------------------------------------
 -- This, together with the LSP's warnings on accessing global
@@ -32,60 +27,11 @@ local function global( name )
 end
 
 local config = global( 'config' )
-local immigration = global( 'immigration' )
 local price_group = global( 'price_group' )
-
------------------------------------------------------------------
--- Aliases.
------------------------------------------------------------------
-local block_invalid_reads = freeze.block_invalid_reads
-
------------------------------------------------------------------
--- Options
------------------------------------------------------------------
-function M.default_options()
-  return block_invalid_reads{
-    difficulty='conquistador',
-    -- This determines which nations are enabled and some proper-
-    -- ties. If initial ship position is null then the randomly
-    -- generated one will be used.
-    ordered_players={
-      { nation='english', ship_pos=nil, control='inactive' },
-      { nation='french', ship_pos=nil, control='inactive' },
-      { nation='spanish', ship_pos=nil, control='inactive' },
-      { nation='dutch', ship_pos=nil, control='inactive' },
-    },
-    map={}, -- use default map options.
-  }
-end
 
 -----------------------------------------------------------------
 -- Players State
 -----------------------------------------------------------------
-local function create_old_world_state( player )
-  local old_world = ROOT.players.old_world[player.type]
-  local settings = ROOT.settings
-  -- Immigrants state.
-  old_world.immigration.immigrants_pool[1] =
-      immigration.pick_next_unit_for_pool( player, settings )
-  old_world.immigration.immigrants_pool[2] =
-      immigration.pick_next_unit_for_pool( player, settings )
-  old_world.immigration.immigrants_pool[3] =
-      immigration.pick_next_unit_for_pool( player, settings )
-
-  -- Tax rate.
-  old_world.taxes.tax_rate = 0
-end
-
-local function create_revolution_state( settings, player )
-  -- Expeditionary force.
-  local difficulty = settings.game_setup_options.difficulty
-  local forces_conf =
-      config.revolution.ref_forces.initial_forces[difficulty]
-  local player_conf = player.revolution.expeditionary_force
-  for k, v in pairs( forces_conf ) do player_conf[k] = v end
-end
-
 local function init_non_processed_goods_prices( options, players )
   -- Initializes the same commodity for all players to the same
   -- value.
@@ -149,13 +95,6 @@ local function init_prices( options )
   init_processed_goods_prices( options, players )
 end
 
-function M.create_players( options )
-  local player
-  for _, _ in ipairs( options.ordered_players ) do
-    create_old_world_state( player )
-    create_revolution_state( ROOT.settings, player )
-  end
-  init_prices( options )
-end
+function M.create_players( options ) init_prices( options ) end
 
 return M

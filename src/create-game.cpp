@@ -427,9 +427,10 @@ valid_or<string> create_game_from_exchange_key(
         starting_points[nation],
         create_starting_units( ss, player, nation,
                                setup.starting_units, m, row ) );
+    create_revolution_state( key.settings.difficulty, player );
+    create_old_world_state( root.settings, rand, player,
+                            root.players.old_world[nation] );
 #if 0
-    create_old_world_state( player )
-    create_revolution_state( ROOT.settings, player )
     init_prices( options )
 #endif
   }

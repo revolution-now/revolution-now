@@ -13,6 +13,7 @@
 
 // Revolution Now
 #include "harbor-units.hpp"
+#include "immigration.hpp"
 #include "irand.hpp"
 #include "unit-mgr.hpp"
 #include "unit-ownership.hpp"
@@ -22,12 +23,15 @@
 // customize when creating a game.
 // config
 #include "config/cheat.rds.hpp"
+#include "config/revolution.rds.hpp"
 #include "config/rn.rds.hpp"
 
 // ss
 #include "ss/key.rds.hpp"
 #include "ss/land-view.rds.hpp"
 #include "ss/map-matrix.hpp"
+#include "ss/old-world-state.rds.hpp"
+#include "ss/player.rds.hpp"
 #include "ss/ref.hpp"
 #include "ss/settings.rds.hpp"
 #include "ss/units.hpp"
@@ -311,6 +315,26 @@ void create_landview_state(
     land_view_state.viewport.center_x = start.x * 32 + 16;
     land_view_state.viewport.center_y = start.y * 32 + 16;
   }
+}
+
+void create_revolution_state( e_difficulty const difficulty,
+                              Player& player ) {
+  // Expeditionary force.
+  player.revolution.expeditionary_force =
+      config_revolution.ref_forces.initial_forces[difficulty];
+}
+
+void create_old_world_state( SettingsState const& settings,
+                             IRand& rand, Player& player,
+                             OldWorldState& old_world ) {
+  // Immigrants state.
+  for( e_unit_type& unit_type :
+       old_world.immigration.immigrants_pool )
+    unit_type =
+        pick_next_unit_for_pool( rand, player, settings );
+
+  // Tax rate.
+  old_world.taxes.tax_rate = 0;
 }
 
 } // namespace rn

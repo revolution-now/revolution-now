@@ -30,6 +30,7 @@ struct IRand;
 struct LandViewState;
 struct MapMatrix;
 struct NationsSetup;
+struct OldWorldState;
 struct Player;
 struct SettingsState;
 struct SS;
@@ -66,5 +67,12 @@ void create_landview_state(
     NationsSetup const& nations,
     refl::enum_map<e_nation, gfx::point> const& starting_points,
     LandViewState& land_view_state );
+
+void create_revolution_state( e_difficulty difficulty,
+                              Player& player );
+
+void create_old_world_state( SettingsState const& settings,
+                             IRand& rand, Player& player,
+                             OldWorldState& old_world );
 
 } // namespace rn
