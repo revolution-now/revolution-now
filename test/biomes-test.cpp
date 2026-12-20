@@ -54,19 +54,21 @@ GeneratedMapSetup const kSetup{
         .arctic          = { .enabled = true } },
   .elevation =
       { .seed = seed( "Xaf7b22fd14e0d515286ffb3e1df9c7e3" ),
-        .parameters = { .mountain_range_seed_density.fraction =
-                            .0033333333,
-                        .mountain_range_size.fraction = 1.0 } },
+        .parameters =
+            { .mountain_range_seed_density = { .fraction =
+                                                   .0033333333 },
+              .mountain_range_size = { .fraction = 1.0 } } },
   .weather = { .temperature = { .value = 0 },
                .climate     = { .value = 0 } },
   .rivers =
       RiverSetup{
         .seed = seed( "Xac0304879ebe1280b0f9ca5e56f762fc" ),
-        .parameters = { .min_length = 4,
-                        .density    = { .value = 1.0 },
-                        .turning_frequency.probability = 0.60,
-                        .major_strength = { .value = 1.0 },
-                        .major_length   = { .value = 1.0 } } },
+        .parameters = { .min_length        = 4,
+                        .density           = { .value = 1.0 },
+                        .turning_frequency = { .probability =
+                                                   0.60 },
+                        .major_strength    = { .value = 1.0 },
+                        .major_length = { .value = 1.0 } } },
   .biomes =
       { .seed = seed( "X48d55a01aef7295a21b2aabd78d68347" ),
         .parameters = { .temperature_noise = { .value = 1.0 },
