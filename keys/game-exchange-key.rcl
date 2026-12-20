@@ -134,6 +134,10 @@ nations {
   }
 }
 
+market {
+  seed: X8b266029a159591b26531fe53839d97f
+}
+
 natives.tribes {
   apache {}
   arawak {}
