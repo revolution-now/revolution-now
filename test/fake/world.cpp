@@ -173,7 +173,6 @@ lua::state& World::lua() {
     lua::state& st     = *uninitialized_lua_;
     // FIXME: need to dedupe this logic.
     st["ROOT"]        = root();
-    st["SS"]          = ss();
     st["IMapUpdater"] = map_updater();
     st["IRand"]       = static_cast<IRand&>( rand() );
   }

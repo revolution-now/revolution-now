@@ -82,6 +82,13 @@ TEST_CASE( "[auto-complete] autocomplete" ) {
   string in;
   vector<string> out;
 
+  st["unit_mgr"] = st.table.create();
+
+  st["unit_mgr"]["create_unit_on_map"]        = [] {};
+  st["unit_mgr"]["create_native_unit_on_map"] = [] {};
+  st["unit_mgr"]["add_unit_to_cargo"]         = [] {};
+  st["unit_mgr"]["create_unit_in_cargo"]      = [] {};
+
   in = "";
   REQUIRE_THAT( autocomplete( in ), Equals( empty ) );
 
@@ -226,6 +233,13 @@ TEST_CASE( "[auto-complete] autocomplete_iterative" ) {
 
   string in;
   vector<string> out;
+
+  st["unit_mgr"] = st.table.create();
+
+  st["unit_mgr"]["create_unit_on_map"]        = [] {};
+  st["unit_mgr"]["create_native_unit_on_map"] = [] {};
+  st["unit_mgr"]["add_unit_to_cargo"]         = [] {};
+  st["unit_mgr"]["create_unit_in_cargo"]      = [] {};
 
   in = "";
   REQUIRE_THAT( ac_i( in ), Equals( empty ) );

@@ -38,13 +38,6 @@
 #include "ss/ref.hpp"
 #include "ss/units.hpp"
 
-// luapp
-#include "luapp/enum.hpp"
-#include "luapp/ext-base.hpp"
-#include "luapp/ext-refl.hpp"
-#include "luapp/register.hpp"
-#include "luapp/state.hpp"
-
 // rds
 #include "rds/switch-macro.hpp"
 
@@ -514,65 +507,5 @@ Coord coord_for_unit_multi_ownership_or_die( SSConst const& ss,
   UNWRAP_CHECK( res, coord_for_unit_multi_ownership( ss, id ) );
   return res;
 }
-
-/****************************************************************
-** Lua Bindings
-*****************************************************************/
-namespace {
-
-LUA_FN( create_unit_on_map, Unit&, e_player const player_type,
-        UnitComposition& comp, lua::table const tbl ) {
-  auto const coord =
-      point::value_from_lua( st.thread.main().cthread(), tbl );
-  LUA_CHECK( st, coord.has_value(), "{}", coord.error() );
-  SS& ss = st["SS"].as<SS&>();
-  IMapUpdater& map_updater =
-      st["IMapUpdater"].as<IMapUpdater&>();
-  maybe<Player const&> player = ss.players.players[player_type];
-  LUA_CHECK( st, player.has_value(),
-             "player for player {} does not exist.", player );
-  UnitId id = create_unit_on_map_non_interactive(
-      ss, map_updater, *player, comp, *coord );
-  lg.trace( "created a {} on square {}.",
-            unit_attr( comp.type() ).name, *coord );
-  return ss.units.unit_for( id );
-}
-
-LUA_FN( create_native_unit_on_map, NativeUnit&,
-        DwellingId dwelling_id, e_native_unit_type type,
-        Coord coord ) {
-  SS& ss = st["SS"].as<SS&>();
-
-  NativeUnitId const id = create_unit_on_map_non_interactive(
-      ss, type, coord, dwelling_id );
-  lg.trace( "created a {} on square {}.", type, coord );
-  return ss.units.unit_for( id );
-}
-
-LUA_FN( add_unit_to_cargo, void, UnitId held, UnitId holder ) {
-  SS& ss = st["SS"].as<SS&>();
-  lg.trace( "adding unit {} to cargo of unit {}.",
-            debug_string( ss.units, held ),
-            debug_string( ss.units, holder ) );
-  UnitOwnershipChanger( ss, held )
-      .change_to_cargo( holder, /*starting_slot=*/0 );
-}
-
-LUA_FN( create_unit_in_cargo, Unit&, e_player const player_type,
-        UnitComposition& comp, UnitId holder ) {
-  SS& ss                      = st["SS"].as<SS&>();
-  maybe<Player const&> player = ss.players.players[player_type];
-  LUA_CHECK( st, player.has_value(),
-             "player for player {} does not exist.", player );
-  UnitId unit_id = create_free_unit( ss.units, *player, comp );
-  lg.trace( "created unit {}.",
-            debug_string( ss.units, unit_id ),
-            debug_string( ss.units, holder ) );
-  UnitOwnershipChanger( ss, unit_id )
-      .change_to_cargo( holder, /*starting_slot=*/0 );
-  return ss.units.unit_for( unit_id );
-}
-
-} // namespace
 
 } // namespace rn

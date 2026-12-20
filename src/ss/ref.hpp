@@ -10,9 +10,6 @@
 *****************************************************************/
 #pragma once
 
-// luapp
-#include "luapp/ext-userdata.hpp"
-
 // base
 #include "base/valid.hpp"
 
@@ -145,12 +142,3 @@ void to_str( SS const& o, std::string& out, base::tag<SS> );
 void assign_src_to_dst( RootState const& src, RootState& dst );
 
 } // namespace rn
-
-/****************************************************************
-** Lua
-*****************************************************************/
-namespace lua {
-
-LUA_USERDATA_TRAITS( ::rn::SS, owned_by_cpp ){};
-
-}

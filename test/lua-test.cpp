@@ -244,13 +244,13 @@ TEST_CASE( "[lua] after initialization" ) {
         xp.error().msg,
         Contains( "attempt to modify a read-only table" ) );
 
-    xp = st.script.run_safe( "unit_mgr = 1" );
+    xp = st.script.run_safe( "time = 1" );
     REQUIRE( !xp.valid() );
     REQUIRE_THAT(
         xp.error().msg,
         Contains( "attempt to modify a read-only global" ) );
 
-    xp = st.script.run_safe( "unit_mgr.x = 1" );
+    xp = st.script.run_safe( "time.x = 1" );
     REQUIRE( !xp.valid() );
     REQUIRE_THAT(
         xp.error().msg,
@@ -290,26 +290,14 @@ TEST_CASE( "[lua] after initialization" ) {
 
   // Function binding.
   {
-    auto script = R"lua(
-      assert( type( unit_mgr.create_unit_on_map ) == 'function' )
-      local soldier_type =
-          unit_type.UnitType.create( "soldier" )
-      local soldier_comp = unit_composition
-                          .UnitComposition
-                          .create_with_type_obj( soldier_type )
-      local unit1 = unit_mgr.create_unit_on_map( "dutch",
-                                                 soldier_comp,
-                                                 { x=0, y=0 } )
-      local unit2 = unit_mgr.create_unit_on_map( "dutch",
-                                                 soldier_comp,
-                                                 { x=0, y=0 } )
-      local unit3 = unit_mgr.create_unit_on_map( "dutch",
-                                                 soldier_comp,
-                                                 { x=0, y=0 } )
-      return unit3:id()-unit1:id()
+    auto script  = R"lua(
+      assert( type( time.current_epoch_time_micros ) == 'function' )
+      return time.current_epoch_time_micros()
     )lua";
-
-    REQUIRE( W.lua().script.run_safe<int>( script ) == 2 );
+    auto const n = W.lua().script.run_safe<int64_t>( script );
+    REQUIRE( n );
+    REQUIRE( *n >= 1797742500000000 );
+    REQUIRE( *n < 9000000000000000 );
   }
 
   // Throwing.
