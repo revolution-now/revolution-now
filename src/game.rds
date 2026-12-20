@@ -11,6 +11,9 @@
 # Revolution Now
 include "maybe.hpp"
 
+# ss
+include "ss/meta.rds.hpp"
+
 namespace "rn"
 
 sumtype.StartMode {
@@ -20,5 +23,8 @@ sumtype.StartMode {
   new_customize {},
   load {
     slot 'maybe<int>',
+  },
+  restart_current {
+    strategy 'ExchangeKeyStrategy',
   },
 }

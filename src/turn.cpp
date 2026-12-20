@@ -89,6 +89,7 @@
 #include "ss/colonies.hpp"
 #include "ss/events.rds.hpp"
 #include "ss/land-view.rds.hpp"
+#include "ss/meta.rds.hpp"
 #include "ss/nation.hpp"
 #include "ss/players.hpp"
 #include "ss/ref.hpp"
@@ -571,6 +572,40 @@ wait<> menu_handler( IEngine& engine, SS& ss, TS& ts,
       if( load.slot.has_value() ) throw load;
       break;
     }
+    case e_menu_item::restart_this_game: {
+      // TODO: we may want to inject these somewhere higher up.
+      restart_this_game_interrupt restart;
+      SWITCH( ss.meta.creation_strategy ) {
+        CASE( exchange_key ) {
+          restart.strategy = exchange_key.strategy;
+          break;
+        }
+        default: {
+          co_await ts.gui.message_box(
+              "This game cannot be restarted as it is not "
+              "equipped with an exchange key." );
+          co_return;
+        }
+      }
+      YesNoConfig const config{
+        .msg =
+            "Are you sure that you want to restart this game "
+            "map from its initial seed?  You will be returned "
+            "to the very beginning of this game, as it was on "
+            "your first turn, with all initial state restored.",
+        .yes_label      = "Yes",
+        .no_label       = "No",
+        .no_comes_first = true };
+      maybe<ui::e_confirm> const answer =
+          co_await ts.gui.optional_yes_no( config );
+      if( answer != ui::e_confirm::yes ) break;
+      RclGameStorageSave const storage_save( ss );
+      bool const can_proceed =
+          co_await check_if_not_dirty_or_can_proceed(
+              engine, ss, ts, storage_save );
+      if( !can_proceed ) break;
+      throw restart;
+    }
     case e_menu_item::revolution: {
       valid_or<e_declare_rejection> const can_declare =
           can_declare_independence( ss, player );
@@ -688,6 +723,7 @@ struct TurnMenuHandler : public IMenuHandler {
         e_menu_item::exit,
         e_menu_item::save,
         e_menu_item::load,
+        e_menu_item::restart_this_game,
         e_menu_item::revolution,
         e_menu_item::harbor_view,
         e_menu_item::cheat_explore_entire_map,

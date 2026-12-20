@@ -99,6 +99,7 @@ items {
   labor_advisor.name: Labor Advisor
   load_cargo.name: Load Cargo
   load.name: Load Game
+  restart_this_game.name: Restart this Game
   move.name: Move Units
   music_next.name: Next Tune
   music_pause.name: Pause
@@ -146,6 +147,7 @@ layout {
     null
     .leaf.item: save
     .leaf.item: load
+    .leaf.item: restart_this_game
     null
     .leaf.item: next_turn
     null

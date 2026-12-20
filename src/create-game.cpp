@@ -342,7 +342,8 @@ valid_or<string> create_game_from_exchange_key(
   // MetaState state.
   // ------------------------------------------------------------
   root.meta.creation_strategy = CreationStrategy::exchange_key{
-    .key = key, .generation_method = key_generation_method };
+    .strategy = ExchangeKeyStrategy{
+      .key = key, .generation_method = key_generation_method } };
 
   // SettingsState state.
   // ------------------------------------------------------------

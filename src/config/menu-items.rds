@@ -62,6 +62,7 @@ enum.e_menu_item {
   harbor_view,
   hidden_terrain,
   load,
+  restart_this_game,
   load_cargo,
   music_next,
   music_pause,

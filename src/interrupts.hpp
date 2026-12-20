@@ -24,6 +24,7 @@
 
 namespace rn {
 
+struct ExchangeKeyStrategy;
 struct ViewModeOptions;
 
 /****************************************************************
@@ -59,6 +60,11 @@ struct game_load_interrupt : exception_base {
   // If this is populated then it will be loaded, otherwise the
   // load-game box will pop up.
   maybe<int> slot;
+};
+
+struct restart_this_game_interrupt : exception_base {
+  // Use heap_value so that we can forward declare.
+  base::heap_value<ExchangeKeyStrategy> strategy;
 };
 
 // Go back to the main menu. Used during the stages before a game

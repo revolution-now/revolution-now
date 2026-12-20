@@ -88,9 +88,9 @@ wait<> persistent_msg_box( IGui& gui, string_view const msg ) {
 }
 
 wait_bool create_from_setup(
-    SS& ss, IGui& gui, IRand& rand, ExchangeKey const& setup,
-    ExchangeKeyGenerationMethod const& key_generation_method ) {
-  auto const valid = validate_game_key( setup );
+    SS& ss, IGui& gui, IRand& rand,
+    ExchangeKeyStrategy const& strategy ) {
+  auto const valid = validate_game_key( strategy.key );
   if( !valid ) {
     co_await gui.message_box( "Failed to create game: {}",
                               valid.error() );
@@ -103,7 +103,7 @@ wait_bool create_from_setup(
   // sandbox of some kind and then running it in its own thread
   // so that we don't block the main thread.
   if( auto const ok = create_game_from_exchange_key(
-          ss, rand, setup, key_generation_method );
+          ss, rand, strategy.key, strategy.generation_method );
       !ok ) {
     lg.error( "failed to create game: {}", ok.error() );
     co_await gui.message_box( "Failed to create game: {}",
@@ -124,9 +124,12 @@ wait_bool new_game_new_world( IEngine& engine, Planes& planes,
   if( !params.has_value() ) co_return false;
   ExchangeKey const setup =
       create_default_game_key( engine.rand(), *params );
-  co_return co_await create_from_setup(
-      ss, gui, engine.rand(), setup,
-      ExchangeKeyGenerationMethod::new_game{} );
+  ExchangeKeyStrategy const strategy{
+    .key = setup,
+    .generation_method =
+        ExchangeKeyGenerationMethod::new_game{} };
+  co_return co_await create_from_setup( ss, gui, engine.rand(),
+                                        strategy );
 }
 
 wait_bool new_game_america( IEngine& engine, Planes& planes,
@@ -135,11 +138,12 @@ wait_bool new_game_america( IEngine& engine, Planes& planes,
   auto const params = co_await create_classic_game_common_params(
       engine, planes, gui );
   if( !params.has_value() ) co_return false;
-  ExchangeKey const setup =
-      create_america_game_key( engine.rand(), *params );
-  co_return co_await create_from_setup(
-      ss, gui, engine.rand(), setup,
-      ExchangeKeyGenerationMethod::america{} );
+  ExchangeKeyStrategy const strategy{
+    .key = create_america_game_key( engine.rand(), *params ),
+    .generation_method =
+        ExchangeKeyGenerationMethod::america{} };
+  co_return co_await create_from_setup( ss, gui, engine.rand(),
+                                        strategy );
 }
 
 wait_bool new_game_exchange( IEngine& engine, Planes&, SS& ss,
@@ -147,9 +151,12 @@ wait_bool new_game_exchange( IEngine& engine, Planes&, SS& ss,
                              lua::state& /*lua*/ ) {
   ExchangeKey setup;
   load_testing_game_setup( setup );
-  co_return co_await create_from_setup(
-      ss, gui, engine.rand(), setup,
-      ExchangeKeyGenerationMethod::user_generated{} );
+  ExchangeKeyStrategy const strategy{
+    .key = setup,
+    .generation_method =
+        ExchangeKeyGenerationMethod::user_generated{} };
+  co_return co_await create_from_setup( ss, gui, engine.rand(),
+                                        strategy );
 }
 
 wait_bool customize_new_world( IEngine& engine, Planes& planes,
@@ -171,8 +178,10 @@ wait_bool customize_new_world( IEngine& engine, Planes& planes,
   auto const setup = co_await create_customized_game_key(
       engine, planes, gui, *mode, method );
   if( !setup.has_value() ) co_return false;
+  ExchangeKeyStrategy const strategy{
+    .key = *setup, .generation_method = method };
   co_return co_await create_from_setup( ss, gui, engine.rand(),
-                                        *setup, method );
+                                        strategy );
 }
 
 using LoaderFunc = base::function_ref<wait_bool(
@@ -354,6 +363,17 @@ wait<> handle_mode( IEngine& engine, Planes& planes, IGui& gui,
       } );
 }
 
+wait<> handle_mode( IEngine& engine, Planes& planes, IGui& gui,
+                    StartMode::restart_current const& restart ) {
+  co_await run_game(
+      engine, planes, gui,
+      [&]( IEngine&, Planes&, SS& ss, IGui& gui, RootState&,
+           lua::state& ) -> wait_bool {
+        co_return co_await create_from_setup(
+            ss, gui, engine.rand(), restart.strategy );
+      } );
+}
+
 } // namespace
 
 /****************************************************************
@@ -372,6 +392,9 @@ wait<> run_game_with_mode( IEngine& engine, Planes& planes,
       break;
     } catch( game_load_interrupt const& load ) {
       next_mode = StartMode::load{ .slot = load.slot };
+    } catch( restart_this_game_interrupt const& restart ) {
+      next_mode = StartMode::restart_current{
+        .strategy = restart.strategy };
     }
   }
 }
