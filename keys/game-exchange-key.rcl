@@ -63,6 +63,14 @@ map.source.generate_native.setup {
     climate.value:      0
   }
 
+  biomes {
+    seed: X48d55a01aef7295a21b2aabd78d68347
+    parameters {
+      temperature_noise.value: 1.0
+      scatter_noise.value:     1.0
+    }
+  }
+
   rivers {
     seed: Xac0304879ebe1280b0f9ca5e56f762fc
     parameters {
@@ -71,14 +79,6 @@ map.source.generate_native.setup {
       turning_frequency.probability: 0.60
       major_strength.value: 1.0
       major_length.value:   1.0
-    }
-  }
-
-  biomes {
-    seed: X48d55a01aef7295a21b2aabd78d68347
-    parameters {
-      temperature_noise.value: 1.0
-      scatter_noise.value:     1.0
     }
   }
 
