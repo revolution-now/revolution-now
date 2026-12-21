@@ -27,7 +27,6 @@ local function global( name )
 end
 
 local config = global( 'config' )
-local map_gen = global( 'map_gen' )
 
 -----------------------------------------------------------------
 -- Aliases.
@@ -50,14 +49,6 @@ end
 -- The maps in the original game are 58x72, but the tiles on the
 -- edges are not visible, so effectively we have 56x70.
 local CLASSIC_WORLD_SIZE = { w=56, h=70 }
-
--- These are measured from the OG. They tend to have about aa 10%
--- spread of randomness applied to them.
-local TARGET_LAND_DENSITY = block_invalid_reads{
-  small=.18,
-  moderate=.245,
-  large=.30,
-}
 
 -----------------------------------------------------------------
 -- Options
@@ -86,11 +77,6 @@ function M.default_options()
     -- what leads to a similar result given our algorithm.
     dwelling_frequency=.14,
   }
-end
-
-local function add_target_land_density( options )
-  local avg_density = TARGET_LAND_DENSITY[options.land_mass]
-  return avg_density + avg_density * (math.random() * .2 - .1)
 end
 
 -----------------------------------------------------------------
@@ -160,25 +146,6 @@ local function is_on_map_edge( size, coord )
   return coord.x == 0 or coord.y == 0 or coord.x == size.w - 1 or
              coord.y == size.h - 1
 end
-
-local function set_water( coord )
-  local square = square_at( coord )
-  square.surface = 'water'
-  square.ground = 'arctic'
-  square.sea_lane = false
-end
-
--- This will create a new empty map set all squares to water.
-local function reset_terrain( options )
-  -- This should also initialize the pacific ocean array with all
-  -- zeros, meaning that none of the rows have any pacific ocean
-  -- tiles.
-  ROOT.terrain:reset( options.world_size )
-  -- FIXME: needed?
-  on_all( set_water )
-end
-
-local function is_land( square ) return square.surface == 'land' end
 
 local function is_coord_land( coord )
   return square_at( coord ).surface == 'land'
@@ -254,64 +221,8 @@ local function filter_on_map( coords )
 end
 
 -----------------------------------------------------------------
--- Pacific Ocean Generation.
------------------------------------------------------------------
--- This mirrors the behavior of the OG, which is that it makes
--- all water tiles on the left half of the map "pacific ocean"
--- tiles unless there is one or more land tiles to the west of
--- the tile.
-function M.create_pacific_ocean()
-  local size = world_size()
-
-  for y = 0, size.h - 1 do
-    local endpoint = 0
-    repeat
-      if is_land( square_at{ x=endpoint, y=y } ) then break end
-      endpoint = endpoint + 1
-    until endpoint == size.w // 2
-    -- All tiles to the left of this endpoint (but not including
-    -- it) will be considered as pacific ocean.
-    ROOT.terrain:set_pacific_ocean_endpoint( y, endpoint )
-  end
-end
-
------------------------------------------------------------------
 -- Natives
 -----------------------------------------------------------------
--- Generates partitions, colors the land according to them, and
--- returns the partitions.
-local function paint_native_land_partitions( partitions )
-  local size = world_size()
-  local partition_to_ground = {
-    [0]='grassland',
-    [1]='prairie',
-    [2]='savannah',
-    [3]='plains',
-    [4]='desert',
-    [5]='arctic',
-    [6]='tundra',
-    [7]='swamp',
-  }
-  for _, tbl in ipairs( partitions ) do
-    local rasterized_coord = tbl.rasterized_coord
-    local n = tbl.n
-    local coord = {
-      x=rasterized_coord % size.w,
-      y=rasterized_coord // size.w,
-    }
-    local square = assert( square_at( coord ) )
-    if not is_on_map_edge( size, coord ) and square.surface ==
-        'land' then
-      square.overlay = nil
-      square.ground_resource = nil
-      square.forest_resource = nil
-      square.lost_city_rumor = nil
-      square.river = nil
-      square.ground = assert( partition_to_ground[n] )
-    end
-  end
-end
-
 local function has_dwelling_in_surroundings( center )
   local squares = filter_on_map(
                       surrounding_squares_3x3( center ) )
@@ -557,15 +468,10 @@ function M.refresh_resources()
 end
 
 -- Note that this will not regenerate the indian dwellings.
-function M.regenerate_native_land_partitions(
-    paint_map_by_partition )
+function M.regenerate_native_land_partitions()
   local size = world_size()
   local NUM_TRIBES = 8
-  local partitions = partition.generate( size, NUM_TRIBES,
-                                         is_coord_land )
-  if paint_map_by_partition then
-    paint_native_land_partitions( partitions )
-  end
+  partition.generate( size, NUM_TRIBES, is_coord_land )
   local TS = global( 'TS' )
   TS.map_updater:redraw()
 end
@@ -577,32 +483,8 @@ end
 local function generate( options )
   options = secure_options( options, M.default_options() )
 
-  options.land_density = add_target_land_density( options )
-
   -- Once more for the computed parameters.
   options = block_invalid_reads( options )
-
-  log.info( 'generating map...' );
-
-  reset_terrain( options )
-
-  M.generate_proto_squares()
-
-  if options.type == 'land-partition' then
-    M.generate_land( options )
-    M.regenerate_native_land_partitions( true )
-    return
-  else
-    M.generate_land( options )
-    -- Assign ground types.
-    map_gen.create_arctic( config.map_gen.terrain_generation
-                               .land_form.arctic.density )
-
-    M.distribute_bonuses()
-  end
-
-  M.create_sea_lanes()
-  M.create_pacific_ocean()
 
   M.create_indian_villages( options )
 end
