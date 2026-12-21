@@ -1,16 +1,16 @@
 map.source.generate_native.setup {
-  size { w: 56, h: 70 }
+  size { w=56, h=70 }
 
   surface_generator {
     perlin_settings {
       edge_suppression {
         enabled: true
-        strength: { w: 0.90, h: 0.77 }
+        strength: { w=0.90, h=0.77 }
       }
       land_form {
         fractal {
-          lacunarity: 2
-          n_octaves: 5
+          lacunarity:  2
+          n_octaves:   5
           persistence: 0.5
         }
         scale: 12
@@ -20,10 +20,10 @@ map.source.generate_native.setup {
         density_divisor: 8.0
       }
       seed {
-        base: 1152681597
+        base:     1152681597
         offset_x: 876454408
         offset_y: 2451924743
-        flip: false
+        flip:     false
       }
     }
     lakes {
@@ -38,10 +38,10 @@ map.source.generate_native.setup {
     }
     clear_corridor {
       location: north
-      clearing_level.value: 1
+      clearing_level.value:    1
       clearing_rows_min.value: 1
-      min_map_height.value: 6
-      suppress_on_path_found:true
+      min_map_height.value:    6
+      suppress_on_path_found:  true
     }
     sanitization {
       remove_crosses: true
@@ -98,7 +98,7 @@ nations {
       starting_units {
         colonist: pioneer
         military: soldier
-        ship: caravel
+        ship:     caravel
       }
     }
     french {
@@ -108,7 +108,7 @@ nations {
       starting_units {
         colonist: hardy_pioneer
         military: soldier
-        ship: caravel
+        ship:     caravel
       }
     }
     spanish {
@@ -118,7 +118,7 @@ nations {
       starting_units {
         colonist: pioneer
         military: veteran_soldier
-        ship: caravel
+        ship:     caravel
       }
     }
     dutch {
@@ -128,7 +128,7 @@ nations {
       starting_units {
         colonist: pioneer
         military: soldier
-        ship: merchantman
+        ship:     merchantman
       }
     }
   }
@@ -152,11 +152,11 @@ natives.tribes {
 settings {
   difficulty: conquistador
   rules {
-    deadline_for_winning: 1850
+    deadline_for_winning:     1850
     enable_war_of_succession: true
-    ref_can_spawn_ships: true
-    wagon_train_limit_mode: classic
-    withdraw_on_declaration: true
+    ref_can_spawn_ships:      true
+    wagon_train_limit_mode:   classic
+    withdraw_on_declaration:  true
   }
   starting_year:   1492
   starting_season: spring
