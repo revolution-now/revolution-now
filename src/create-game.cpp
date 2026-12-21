@@ -232,6 +232,8 @@ valid_or<string> generate_map_native(
 
   place_sea_lane( m );
 
+  place_pacific_ocean( m );
+
   // Biomes. Note that the TerrainGenerator will handle the rng
   // seeding at each stage.
   TerrainGenerator terrain_gen( m, rand, setup );

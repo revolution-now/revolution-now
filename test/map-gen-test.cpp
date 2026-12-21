@@ -270,6 +270,10 @@ TEST_CASE( "[map-gen] place_sea_lane" ) {
   REQUIRE( w.map_matrix().data() == expected );
 }
 
+TEST_CASE( "[map-gen] place_pacific_ocean" ) {
+  world w;
+}
+
 TEST_CASE( "[map-gen] enforce_left_right_sea_lane" ) {
   world w;
 

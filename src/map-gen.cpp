@@ -535,6 +535,17 @@ void place_sea_lane( MapMatrix& m ) {
   enforce_left_right_sea_lane( m );
 }
 
+void place_pacific_ocean( MapMatrix& m ) {
+  size const sz = m.size();
+  for( int const y : iota( 0, sz.h ) ) {
+    for( int const x : iota( 0, sz.w / 2 ) ) {
+      MapSquare& square = m[{ .x = x, .y = y }];
+      if( square.surface == e_surface::land ) break;
+      square.pacific = true;
+    }
+  }
+}
+
 void enforce_left_right_sea_lane( MapMatrix& m ) {
   size const sz = m.size();
   CHECK_GT( sz.w, 0 );
