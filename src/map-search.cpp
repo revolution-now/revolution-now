@@ -148,6 +148,43 @@ maybe<Colony const&> find_any_close_colony(
       } );
 }
 
+maybe<FoundDwelling> find_nearest_dwelling_all_visibility(
+    NativesState const& natives, point const from ) {
+  maybe<FoundDwelling> best;
+  for( auto const& [dwelling_id, state] :
+       natives.dwellings_all() ) {
+    point const p = state.ownership.location;
+    // We only need relative distances here, so use the integral
+    // distance squared instead of pythagorean distance to avoid
+    // floating point stuff.
+    auto const dist          = ( p - from ).distance_squared();
+    e_tribe const tribe_type = state.ownership.tribe;
+    auto const set           = [&] {
+      best = FoundDwelling{ .id               = dwelling_id,
+                            .location         = p,
+                            .tribe_type       = tribe_type,
+                            .distance_squared = dist };
+    };
+    if( !best.has_value() ) {
+      set();
+      continue;
+    }
+    if( dist > best->distance_squared ) continue;
+    if( dist < best->distance_squared ) {
+      set();
+      continue;
+    }
+    // We're equal in terms of distance.
+    if( dwelling_id < best->id )
+      // We're beaten by the id. We need this because otherwise a
+      // tie would lead to a result that would be sensitive to
+      // the iteration order over the unordered_map that we're
+      // iterating over here.
+      set();
+  }
+  return best;
+}
+
 maybe<Colony const&> find_close_explored_colony(
     SSConst const& ss, e_player player, point location,
     double max_distance ) {

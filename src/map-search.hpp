@@ -10,6 +10,9 @@
 *****************************************************************/
 #pragma once
 
+// rds
+#include "map-search.rds.hpp"
+
 // Revolution Now
 #include "maybe.hpp"
 
@@ -29,6 +32,7 @@
 namespace rn {
 
 struct Colony;
+struct NativesState;
 struct SSConst;
 
 enum class e_tribe;
@@ -39,6 +43,11 @@ enum class e_tribe;
 std::vector<gfx::point> outward_spiral_pythdist_search_existing(
     SSConst const& ss, gfx::point const start,
     double max_distance );
+
+// This should only be called by code that does not need to ac-
+// count for the visibility of a player.
+maybe<FoundDwelling> find_nearest_dwelling_all_visibility(
+    NativesState const& natives, gfx::point from );
 
 // Find the closest colony within a pythagorean distance of
 // `max_distance` that satisfies the predicate. Note that this

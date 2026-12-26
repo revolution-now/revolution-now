@@ -47,9 +47,9 @@ using ::gfx::point;
 /****************************************************************
 ** Fake World Setup
 *****************************************************************/
-struct World : testing::World {
+struct world : testing::World {
   using Base = testing::World;
-  World() : Base() {
+  world() : Base() {
     add_player( e_player::dutch );
     add_player( e_player::english );
     set_default_player_type( e_player::dutch );
@@ -71,7 +71,7 @@ struct World : testing::World {
 *****************************************************************/
 TEST_CASE(
     "[map-search] outward_spiral_pythdist_search_existing" ) {
-  World W;
+  world W;
   double max_distance = 0;
 
   SECTION( "zero distance" ) {
@@ -192,7 +192,7 @@ TEST_CASE(
 }
 
 TEST_CASE( "[map-search] find_any_close_colony" ) {
-  World W;
+  world W;
   Coord start              = {};
   double max_distance      = {};
   maybe<ColonyId> expected = {};
@@ -305,7 +305,7 @@ TEST_CASE( "[map-search] find_any_close_colony" ) {
 }
 
 TEST_CASE( "[map-search] find_close_explored_colony" ) {
-  World W;
+  world W;
   maybe<Colony> expected;
 
   auto f = [&] {
@@ -490,7 +490,7 @@ TEST_CASE( "[map-search] find_close_explored_colony" ) {
 }
 
 TEST_CASE( "[map-search] close_friendly_colonies" ) {
-  World W;
+  world W;
   vector<ColonyId> expected;
 
   auto f = [&] {
@@ -529,7 +529,7 @@ TEST_CASE( "[map-search] close_friendly_colonies" ) {
 }
 
 TEST_CASE( "[map-search] find_close_encountered_tribe" ) {
-  World w;
+  world w;
   gfx::point const start = { .x = 3, .y = 3 };
   double distance        = 0;
   maybe<e_tribe> expected;
@@ -604,6 +604,11 @@ TEST_CASE( "[map-search] find_close_encountered_tribe" ) {
   distance                                  = 100;
   expected                                  = e_tribe::inca;
   REQUIRE( f() == expected );
+}
+
+TEST_CASE(
+    "[map-search] find_nearest_dwelling_all_visibility" ) {
+  world w;
 }
 
 } // namespace
