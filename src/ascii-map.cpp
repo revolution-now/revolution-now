@@ -242,10 +242,10 @@ struct AsciiMapTribeFormatter : IAsciiMapFormatter {
 
  private:
   string fg_color_for( point const p ) const {
-    if( p.y == 0 || p.y == ss_.terrain.world_size_tiles().h - 1 )
-      return base::ansi::white;
     MapSquare const& square = ss_.terrain.square_at( p );
     if( square.surface == e_surface::water ) return kOceanFg;
+    if( p.y == 0 || p.y == ss_.terrain.world_size_tiles().h - 1 )
+      return base::ansi::white;
     auto const found =
         find_nearest_dwelling_all_visibility( ss_.natives, p );
     if( !found.has_value() ) return base::ansi::white;
@@ -256,10 +256,10 @@ struct AsciiMapTribeFormatter : IAsciiMapFormatter {
   }
 
   string bg_color_for( point const p ) const {
-    if( p.y == 0 || p.y == ss_.terrain.world_size_tiles().h - 1 )
-      return base::ansi::on_white;
     MapSquare const& square = ss_.terrain.square_at( p );
     if( square.surface == e_surface::water ) return kOceanBg;
+    if( p.y == 0 || p.y == ss_.terrain.world_size_tiles().h - 1 )
+      return base::ansi::on_white;
     auto const found =
         find_nearest_dwelling_all_visibility( ss_.natives, p );
     if( !found.has_value() ) return base::ansi::on_white;
