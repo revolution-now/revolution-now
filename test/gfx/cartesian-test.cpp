@@ -454,6 +454,15 @@ TEST_CASE( "[gfx/cartesian] size::pythagorean" ) {
   REQUIRE( s.pythagorean() == 13.0 );
 }
 
+TEST_CASE( "[gfx/cartesian] size::distance_squared" ) {
+  size s = {};
+
+  s = { .w = 4, .h = -2 };
+  REQUIRE( s.distance_squared() == 20 );
+  s = { .w = 5, .h = 12 };
+  REQUIRE( s.distance_squared() == 169 );
+}
+
 TEST_CASE( "[gfx/cartesian] size::chessboard_distance" ) {
   size s = {};
 

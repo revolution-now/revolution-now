@@ -174,6 +174,11 @@ struct size {
 
   [[nodiscard]] double pythagorean() const;
 
+  // This is convenient when you want the pythagorean distance
+  // measure but are only concerned with relative distances; this
+  // removes the floating point arithmetic when it is not needed.
+  [[nodiscard]] int64_t distance_squared() const;
+
   // The minimum number of steps that a king would need on a
   // chessboard to get from one tile to another. This is relevant
   // for computing unit distances.

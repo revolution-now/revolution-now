@@ -673,6 +673,11 @@ double size::pythagorean() const {
   return sqrt( w * w + h * h );
 }
 
+int64_t size::distance_squared() const {
+  return int64_t{ w } * int64_t{ w } +
+         int64_t{ h } * int64_t{ h };
+}
+
 int size::chessboard_distance() const {
   size const normalized = abs();
   return std::max( normalized.w, normalized.h );
