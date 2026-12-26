@@ -10,6 +10,9 @@
 *****************************************************************/
 #pragma once
 
+// gfx
+#include "gfx/cartesian.hpp"
+
 // base
 #include "base/maybe.hpp"
 
@@ -22,35 +25,47 @@ namespace rn {
 ** Fwd. Decls.
 *****************************************************************/
 struct MapSquare;
-struct RealTerrain;
+struct SSConst;
 
 /****************************************************************
 ** IAsciiMapColorizer
 *****************************************************************/
 struct IAsciiMapFormatter {
+  IAsciiMapFormatter( SSConst const& ss ) : ss_( ss ) {}
+
   virtual ~IAsciiMapFormatter() = default;
 
+  virtual SSConst const& ss() const { return ss_; }
+
   struct Format {
-    std::string_view chars;
-    base::maybe<std::string_view> color_fg;
-    base::maybe<std::string_view> color_bg;
+    std::string chars;
+    base::maybe<std::string> color_fg;
+    base::maybe<std::string> color_bg;
   };
 
   [[nodiscard]] virtual Format format(
-      MapSquare const& above, MapSquare const& below ) const = 0;
+      gfx::point above, gfx::point below ) const = 0;
+
+ protected:
+  SSConst const& ss_;
 };
 
 /****************************************************************
 ** Public API.
 *****************************************************************/
-IAsciiMapFormatter const& ascii_map_biome_formatter();
+IAsciiMapFormatter const& ascii_map_biome_formatter(
+    SSConst const& ss );
 
-IAsciiMapFormatter const& ascii_map_rivers_formatter();
+IAsciiMapFormatter const& ascii_map_rivers_formatter(
+    SSConst const& ss );
 
-IAsciiMapFormatter const& ascii_map_overlay_formatter();
+IAsciiMapFormatter const& ascii_map_overlay_formatter(
+    SSConst const& ss );
 
-void print_ascii_map( RealTerrain const& terrain,
-                      IAsciiMapFormatter const& formatter,
+IAsciiMapFormatter const& ascii_map_tribe_formatter(
+    SSConst const& ss );
+
+void print_ascii_map( IAsciiMapFormatter const& formatter,
                       std::ostream& out );
 
 } // namespace rn
