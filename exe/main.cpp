@@ -42,6 +42,8 @@ extern "C" char const* SDL_GetError();
 namespace rn {
 namespace {
 
+using ::refl::enum_values;
+
 wait<> test_ui() { return make_wait<>(); }
 wait<> test_lua_ui( IEngine& engine, Planes& planes ) {
   return rn::lua_ui_test( engine, planes );
@@ -139,12 +141,17 @@ int main( int argc, char** argv ) {
 
   auto mode = e_mode::game;
   if( args.key_val_args.contains( "mode" ) ) {
-    UNWRAP_CHECK_MSG( m,
-                      refl::enum_from_string<e_mode>(
-                          args.key_val_args["mode"] ),
-                      "invalid program mode: `{}'.",
-                      args.key_val_args["mode"] );
-    mode = m;
+    auto const m = refl::enum_from_string<e_mode>(
+        args.key_val_args["mode"] );
+    if( !m.has_value() ) {
+      fmt::println( "error: invalid program mode: {}",
+                    args.key_val_args["mode"] );
+      fmt::println( "available modes:" );
+      for( e_mode const mode : enum_values<e_mode> )
+        fmt::println( "  - {}", mode );
+      return 1;
+    }
+    mode = *m;
   }
 
   linker_dont_discard_me();
