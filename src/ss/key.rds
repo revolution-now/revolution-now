@@ -66,6 +66,7 @@ struct.TribeSetup {
 }
 
 struct.NativesSetup {
+  seed 'rng::seed',
   tribes 'refl::enum_map<e_tribe, base::maybe<TribeSetup>>',
 }
 

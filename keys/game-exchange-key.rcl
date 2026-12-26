@@ -138,15 +138,18 @@ market {
   seed: X8b266029a159591b26531fe53839d97f
 }
 
-natives.tribes {
-  apache {}
-  arawak {}
-  aztec {}
-  cherokee {}
-  inca {}
-  iroquois {}
-  sioux {}
-  tupi {}
+natives {
+  seed: X0e42286d01ce7b7f290fe5be45ce42ee
+  tribes {
+    apache {}
+    arawak {}
+    aztec {}
+    cherokee {}
+    inca {}
+    iroquois {}
+    sioux {}
+    tupi {}
+  }
 }
 
 settings {

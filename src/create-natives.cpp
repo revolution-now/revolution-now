@@ -14,7 +14,11 @@
 #include "irand.hpp"
 #include "map-search.hpp"
 
+// config
+#include "config/natives.rds.hpp"
+
 // ss
+#include "ss/key.rds.hpp"
 #include "ss/map-matrix.hpp"
 #include "ss/natives.hpp"
 #include "ss/ref.hpp"
@@ -60,11 +64,19 @@ static_assert( kCellSize % 2 == 1 );
 /****************************************************************
 ** Public API.
 *****************************************************************/
-Dwelling create_dwelling( bool const is_capital ) {
+Dwelling create_dwelling( e_tribe const tribe_type,
+                          bool const is_capital ) {
   Dwelling d;
-  d.id             = 0;
-  d.is_capital     = is_capital;
-  d.population     = 1; // TODO
+  d.id         = 0;
+  d.is_capital = is_capital;
+  // NOTE: capitals and non-capitals have different max popula-
+  // tions, but the OG starts all dwellings (including capitals)
+  // off at the same standard population (this might have been
+  // due to a bug in the OG, but it is not clear whether this was
+  // intended or not). Then the capitals will slowly grow to the
+  // slightly higher max population.
+  d.population =
+      config_natives.tribes[tribe_type].max_population;
   d.growth_counter = 0;
   d.trading        = {}; // TODO
   d.relationship   = {}; // TODO
@@ -102,7 +114,8 @@ bool is_suitable_capital_tile( MapMatrix const& m,
 }
 
 enum_map<e_tribe, maybe<point>> place_capitals(
-    MapMatrix const& m, IRand& rand ) {
+    NativesSetup const& setup, MapMatrix const& m,
+    IRand& rand ) {
   enum_map<e_tribe, maybe<point>> res;
   size const sz = m.size();
   vector<point> available;
@@ -121,6 +134,7 @@ enum_map<e_tribe, maybe<point>> place_capitals(
   // terference from other tribes so that they can be placed on
   // the west side of the map with the desired probability.
   for( e_tribe const tribe_type : enum_values<e_tribe> ) {
+    if( !setup.tribes[tribe_type].has_value() ) continue;
     int const alpha = [&] {
       switch( tribe_type ) {
         case rn::e_tribe::inca:
@@ -336,7 +350,8 @@ void grow_tribes( MapMatrix& m, NativesState& natives,
           FoundDwelling const found,
           find_nearest_dwelling_all_visibility( natives, *p ) );
       add_dwelling( m, natives, found.tribe_type, *p,
-                    create_dwelling( /*is_capital=*/false ) );
+                    create_dwelling( found.tribe_type,
+                                     /*is_capital=*/false ) );
     }
 
     processed[cell] = e_processed::yes;

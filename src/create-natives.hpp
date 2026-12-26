@@ -28,18 +28,20 @@ namespace rn {
 struct IRand;
 struct MapMatrix;
 struct NativesState;
+struct NativesSetup;
+struct TribeSetup;
 
 /****************************************************************
 ** Public API.
 *****************************************************************/
-Dwelling create_dwelling( bool is_capital );
+Dwelling create_dwelling( e_tribe tribe_type, bool is_capital );
 
 void add_dwelling( MapMatrix& m, NativesState& natives,
                    e_tribe tribe_type, gfx::point location,
                    Dwelling&& dwelling );
 
 refl::enum_map<e_tribe, base::maybe<gfx::point>> place_capitals(
-    MapMatrix const& m, IRand& rand );
+    NativesSetup const& setup, MapMatrix const& m, IRand& rand );
 
 [[nodiscard]] bool is_suitable_capital_tile( MapMatrix const& m,
                                              gfx::point p );
