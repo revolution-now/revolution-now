@@ -54,11 +54,11 @@ maybe<string> extract_fn_name( string const& in ) {
 int constexpr kSurroundLines      = 2;
 int constexpr kMinLineNumberWidth = 3;
 int constexpr kFrameColumnWidth   = 4;
-auto constexpr kFileColor         = base::ansi::cyan;
-auto constexpr kCenterColor       = base::ansi::yellow;
-auto constexpr kLineColor         = base::ansi::green;
-auto constexpr kFnColor           = base::ansi::magenta;
-auto constexpr kErrColor          = base::ansi::red;
+auto const kFileColor             = base::ansi::cyan;
+auto const kCenterColor           = base::ansi::yellow;
+auto const kLineColor             = base::ansi::green;
+auto const kFnColor               = base::ansi::magenta;
+auto const kErrColor              = base::ansi::red;
 
 void print_stack_trace_impl( StackTrace const& backtrace,
                              StackTraceOptions const& options ) {
@@ -129,13 +129,11 @@ void print_stack_trace_impl( StackTrace const& backtrace,
       string const num_str =
           format( "      {}{:>{}}", center ? "> " : "  ",
                   one_based, line_num_width );
-      string_view const start_style =
-          center ? base::ansi::bold : "";
-      string_view const start_color =
+      string const start_style = center ? base::ansi::bold : "";
+      string const start_color =
           center ? ( frame_idx == 0 ? kErrColor : kCenterColor )
                  : "";
-      string_view const end_color =
-          center ? base::ansi::reset : "";
+      string const end_color = center ? base::ansi::reset : "";
       fmt::println( "{}{}{:>11}:  {}{}", start_style,
                     start_color, num_str, lines[zero_based],
                     end_color );
