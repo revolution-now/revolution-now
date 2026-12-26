@@ -433,9 +433,6 @@ valid_or<string> create_game_from_exchange_key(
     create_revolution_state( key.settings.difficulty, player );
     create_old_world_state( root.settings, rand, player,
                             root.players.old_world[nation] );
-#if 0
-    init_prices( options )
-#endif
   }
 
   // Create market state.
