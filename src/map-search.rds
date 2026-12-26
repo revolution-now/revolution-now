@@ -1,0 +1,29 @@
+# ===============================================================
+# map-search.rds
+#
+# Project: Revolution Now
+#
+# Created by David P. Sicilia on 2026-12-23.
+#
+# Description: Rds definitions for the map-search module.
+#
+# ===============================================================
+# ss
+include "ss/native-enums.rds.hpp"
+include "ss/dwelling-id.hpp"
+
+# gfx
+include "gfx/cartesian.hpp"
+
+namespace "rn"
+
+struct.FoundDwelling {
+  id 'DwellingId',
+  location 'gfx::point',
+  tribe_type 'e_tribe',
+  # The algo only needs relative distances, so the square of dis-
+  # tance is sufficient, which is nice because it doesn't require
+  # floating point stuff. If you want the pythagoean distance
+  # then take the square root of this.
+  distance_squared 'int64_t',
+}
