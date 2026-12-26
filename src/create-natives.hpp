@@ -34,7 +34,7 @@ struct NativesState;
 *****************************************************************/
 Dwelling create_dwelling( bool is_capital );
 
-void add_dwelling( MapMatrix&, NativesState& natives,
+void add_dwelling( MapMatrix& m, NativesState& natives,
                    e_tribe tribe_type, gfx::point location,
                    Dwelling&& dwelling );
 
