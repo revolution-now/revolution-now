@@ -80,7 +80,7 @@ using ::gfx::size;
 using ::refl::enum_map;
 using ::refl::enum_values;
 
-auto const& ascii_map_formatter = ascii_map_rivers_formatter;
+auto const& ascii_map_formatter = ascii_map_tribe_formatter;
 
 /****************************************************************
 ** Helpers.
@@ -726,8 +726,7 @@ void load_testing_game_setup( ExchangeKey& setup ) {
 void testing_map_gen_key( IEngine& engine, bool const reseed ) {
   SS ss;
   generate_single_map_key( engine, ss, reseed );
-  print_ascii_map( ss.terrain.real_terrain(),
-                   ascii_map_formatter(), cout );
+  print_ascii_map( ascii_map_formatter( ss ), cout );
 }
 
 void testing_map_gen_custom( IEngine& engine ) {
@@ -739,16 +738,14 @@ void testing_map_gen_custom( IEngine& engine ) {
     .climate     = e_climate::normal };
   fmt::println( "mode: {}", mode_name( params ) );
   generate_single_map_custom( engine, ss, params );
-  print_ascii_map( ss.terrain.real_terrain(),
-                   ascii_map_formatter(), cout );
+  print_ascii_map( ascii_map_formatter( ss ), cout );
 }
 
 void testing_map_gen_default( IEngine& engine ) {
   SS ss;
   fmt::println( "mode: new" );
   generate_single_map_new( engine, ss );
-  print_ascii_map( ss.terrain.real_terrain(),
-                   ascii_map_formatter(), cout );
+  print_ascii_map( ascii_map_formatter( ss ), cout );
 }
 
 void testing_map_gen_stats( IEngine& engine ) {
@@ -774,8 +771,7 @@ void drop_large_og_map( IEngine& engine ) {
   string const filename =
       format( "{}/dev/revolution-now/LARGE.MP", home );
   CHECK_HAS_VALUE( sav::save_map_file( filename, map_file ) );
-  print_ascii_map( ss.terrain.real_terrain(),
-                   ascii_map_formatter(), cout );
+  print_ascii_map( ascii_map_formatter( ss ), cout );
   fmt::println( "saved OG map file of size {} to {}.", sz,
                 filename );
 }
