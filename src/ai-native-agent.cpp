@@ -160,6 +160,12 @@ NativeUnitCommand AiNativeAgent::command_for(
         CASE( european ) { break; }
       }
     }
+    // FIXME: in the OG braves are not allowed to move onto LCR
+    // tiles. That said, they can initially spawn on an LCR tile,
+    // though even in that case they don't take ownership of that
+    // tile so the LCR does not get removed. But even so, once
+    // the brave moves off of that tile, it can't move back onto
+    // it.
     available_d.push_back( d );
   }
   if( available_d.empty() )
