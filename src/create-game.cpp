@@ -14,6 +14,7 @@
 #include "biomes.hpp"
 #include "classic-sav.hpp"
 #include "co-wait.hpp"
+#include "create-natives.hpp"
 #include "irand.hpp"
 #include "map-gen.hpp"
 #include "new-game.hpp"
@@ -450,8 +451,18 @@ valid_or<string> create_game_from_exchange_key(
   ss.turn.time_point.season = key.settings.starting_season;
 
   // Land view state.
+  // ------------------------------------------------------------
   create_landview_state( key.nations, starting_points,
                          root.land_view );
+
+  // Natives.
+  // ------------------------------------------------------------
+  auto const capitals = place_capitals( m, rand );
+  for( auto const& [tribe_type, location] : capitals )
+    if( location.has_value() )
+      add_dwelling( m, root.natives, tribe_type, *location,
+                    create_dwelling( /*is_capital=*/true ) );
+  grow_tribes( m, root.natives, rand );
 
   return valid;
 }

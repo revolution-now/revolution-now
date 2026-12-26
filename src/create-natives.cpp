@@ -1,0 +1,347 @@
+/****************************************************************
+**create-natives.cpp
+*
+* Project: Revolution Now
+*
+* Created by David P. Sicilia on 2026-12-22.
+*
+* Description: Creates tribes and their dwellings and units.
+*
+*****************************************************************/
+#include "create-natives.hpp"
+
+// Revolution Now
+#include "irand.hpp"
+#include "map-search.hpp"
+
+// ss
+#include "ss/map-matrix.hpp"
+#include "ss/natives.hpp"
+#include "ss/ref.hpp"
+
+// rand
+#include "rand/set.hpp"
+
+// gfx
+#include "gfx/iter.hpp"
+#include "gfx/matrix.hpp"
+
+// C++ standard library
+#include <ranges>
+
+namespace rv = ::std::ranges::views;
+
+namespace rn {
+
+namespace {
+
+using namespace std;
+
+using ::base::maybe;
+using ::gfx::matrix;
+using ::gfx::point;
+using ::gfx::rect;
+using ::gfx::rect_iterator;
+using ::gfx::size;
+using ::refl::enum_map;
+using ::refl::enum_values;
+using ::rng::random_set;
+using ::rv::iota;
+
+int constexpr kCellSize = 5;
+static_assert( kCellSize % 2 == 1 );
+
+[[nodiscard]] point cell_of( point const p ) {
+  return p / kCellSize;
+};
+
+} // namespace
+
+/****************************************************************
+** Public API.
+*****************************************************************/
+Dwelling create_dwelling( bool const is_capital ) {
+  Dwelling d;
+  d.id             = 0;
+  d.is_capital     = is_capital;
+  d.population     = 1; // TODO
+  d.growth_counter = 0;
+  d.trading        = {}; // TODO
+  d.relationship   = {}; // TODO
+  d.teaches        = {}; // TODO
+  d.has_taught     = false;
+  return d;
+}
+
+void add_dwelling( MapMatrix& m, NativesState& natives,
+                   e_tribe const tribe_type,
+                   point const location, Dwelling&& dwelling ) {
+  natives.create_or_get_tribe( tribe_type );
+
+  MapSquare& square      = m[location];
+  square.road            = true;
+  square.lost_city_rumor = false;
+  CHECK( square.overlay != e_land_overlay::mountains );
+  CHECK( square.overlay != e_land_overlay::hills );
+
+  natives.add_dwelling( tribe_type, location,
+                        std::move( dwelling ) );
+}
+
+bool is_suitable_capital_tile( MapMatrix const& m,
+                               point const p ) {
+  if( !m.exists( p ) ) return false;
+  if( p.y == 0 || p.y == m.size().h - 1 ) return false;
+  MapSquare const& square = m[p];
+  if( square.surface == e_surface::water ) return false;
+  if( square.overlay == e_land_overlay::mountains ) return false;
+  if( square.overlay == e_land_overlay::hills ) return false;
+  // NOTE: allowed on LCRs though will suppress them if placed
+  // there, as in the OG.
+  return true;
+}
+
+enum_map<e_tribe, maybe<point>> place_capitals(
+    MapMatrix const& m, IRand& rand ) {
+  enum_map<e_tribe, maybe<point>> res;
+  size const sz = m.size();
+  vector<point> available;
+  available.reserve( m.size().area() );
+  set<point> chosen;
+  set<point> chosen_cells;
+
+  auto const compute_westness = [&]( point const p ) {
+    int const res = sz.w - p.x;
+    CHECK_GT( res, 0 );
+    return res;
+  };
+
+  // Order of tribes is important here in that we need to place
+  // the Inca first, then Aztec, because they need to avoid in-
+  // terference from other tribes so that they can be placed on
+  // the west side of the map with the desired probability.
+  for( e_tribe const tribe_type : enum_values<e_tribe> ) {
+    int const alpha = [&] {
+      switch( tribe_type ) {
+        case rn::e_tribe::inca:
+          return 16;
+        case rn::e_tribe::aztec:
+          return 4;
+        case rn::e_tribe::apache:
+        case rn::e_tribe::arawak:
+        case rn::e_tribe::cherokee:
+        case rn::e_tribe::iroquois:
+        case rn::e_tribe::sioux:
+        case rn::e_tribe::tupi:
+          return 0;
+      }
+    }();
+
+    auto const collect_available =
+        [&]( bool const exclude_capital_cells ) {
+          available.clear();
+          for( point const p : rect_iterator( m.rect() ) ) {
+            if( chosen.contains( p ) ) continue;
+            if( !is_suitable_capital_tile( m, p ) ) continue;
+            if( exclude_capital_cells &&
+                chosen_cells.contains( cell_of( p ) ) )
+              continue;
+            available.push_back( p );
+          }
+        };
+    collect_available( true );
+    if( available.empty() )
+      // The OG initially tries to avoid placing two capitals in
+      // the same cell, but relaxes that requirement after a
+      // while, presumably to accomodate extra small land masses
+      // with crowding. We don't need a similar relaxing mecha-
+      // nism based on iterations because we are gathering all
+      // available cells up front. So we can just relax the re-
+      // quirement if the initial search didn't yield anything.
+      collect_available( false );
+    if( available.empty() )
+      // The assumption here is that if there is nothing avail-
+      // able for the current tribe then there is no point in
+      // doing the rest of the tribes, since, at this point, the
+      // availability of a cell/tile does not depend on tribe.
+      break;
+
+    int const max_westness = [&] {
+      int res = 1;
+      if( alpha == 0 )
+        // unused for unbiased sampling.
+        return res;
+      for( point const p : available )
+        res = std::max( res, compute_westness( p ) );
+      return res;
+    }();
+    CHECK_GE( max_westness, 1 );
+
+    // Rejection sampling. When we are sampling from the avail-
+    // able tiles we generally need to bias the sampling toward
+    // the west for some tribes (Inca, Aztec) to make it more
+    // likely that they appear on the west. The OG does this by
+    // imposing an eastern-most boundary for their capitals and
+    // then relaxing it as number of iterations (tries) increase.
+    // Instead of doing that approach, we just found the effec-
+    // tive distribution of final placement of those tribes over
+    // the map and just sample the available tiles directly from
+    // that distribution. For the Inca and Aztec that distribu-
+    // tion is a power law distribution; for all others it is a
+    // uniform distribution. Instead of having to construct and
+    // sample such a distribution using floating point number-
+    // s/rngs, we use integer arithmetic together with "rejection
+    // sampling". Rejection sampling means that you select x uni-
+    // formly and then reject it based on the value of the dis-
+    // tribution, and eventually the values that remain (don't
+    // get rejected) will follow the distribution. Since we are
+    // dealing with a power law, we can effectively get the value
+    // of the distribution by requiring alpha uniform draws to be
+    // less than wetness, otherwise reject.
+    auto const sample = [&] -> point {
+      while( true ) {
+        point const p      = rand.pick_one( available );
+        int const westness = compute_westness( p );
+        bool accept        = true;
+        for( int const _ : iota( 0, alpha ) ) {
+          if( rand.uniform_int( 0, max_westness - 1 ) >=
+              westness ) {
+            accept = false;
+            break;
+          }
+        }
+
+        if( accept ) return p;
+      }
+    };
+
+    auto const min_dist = [&]( point const p ) {
+      int64_t res = numeric_limits<int64_t>::max();
+      for( point const q : chosen )
+        res = std::min( res, ( p - q ).distance_squared() );
+      return res;
+    };
+
+    // Here we want a point that is far from all the existing
+    // capitals that have already been placed. So we pick 8 total
+    // samples and take the one that has the largest minimum dis-
+    // tance to all others.
+    point best = sample();
+    if( !chosen.empty() ) {
+      int64_t best_dist = min_dist( best );
+      for( int const _ : iota( 0, 7 ) ) {
+        point const p   = sample();
+        int64_t const d = min_dist( p );
+        if( d <= best_dist ) continue;
+        best      = p;
+        best_dist = d;
+      }
+    }
+
+    res[tribe_type] = best;
+    chosen.insert( best );
+    chosen_cells.insert( cell_of( best ) );
+  }
+  return res;
+}
+
+void grow_tribes( MapMatrix& m, NativesState& natives,
+                  IRand& rand ) {
+  random_set<point> frontier;
+
+  // Round up to the nearest cell.
+  size const sz_cells =
+      ( m.size() +
+        size{ .w = kCellSize - 1, .h = kCellSize - 1 } ) /
+      kCellSize;
+  rect const r_cells{ .size = sz_cells };
+
+  // This is to avoid the vector<bool> inside matrix which causes
+  // issues.
+  enum class e_processed {
+    no, // must go first.
+    yes,
+  };
+  matrix<e_processed> processed( sz_cells );
+
+  auto const expand_frontier = [&]( point const cell ) {
+    for( e_direction const d : enum_values<e_direction> ) {
+      point const moved_cell = cell.moved( d );
+      if( !moved_cell.is_inside( r_cells ) ) continue;
+      if( processed[moved_cell] == e_processed::yes ) continue;
+      frontier.insert( moved_cell );
+    }
+  };
+
+  auto const is_suitable_tile = [&]( point const p ) {
+    if( !m.exists( p ) ) return false;
+    if( p.y == 0 || p.y == m.size().h - 1 ) return false;
+    if( natives.maybe_dwelling_from_coord( p ).has_value() )
+      return false;
+    MapSquare const& square = m[p];
+    if( square.surface == e_surface::water ) return false;
+    if( square.overlay == e_land_overlay::mountains )
+      return false;
+    if( square.overlay == e_land_overlay::hills ) return false;
+    if( square.ground == e_biome::swamp ) return false;
+    if( square.ground == e_biome::desert ) return false;
+    // NOTE: allowed on LCRs though will suppress them if placed
+    // there, as in the OG.
+    return true;
+  };
+
+  auto const random_suitable_tile = [&]( point const cell ) {
+    maybe<point> p;
+    vector<point> suitable;
+    suitable.reserve( 9 );
+    point const center =
+        cell * kCellSize +
+        size{ .w = kCellSize / 2, .h = kCellSize / 2 };
+    for( e_cdirection const d : enum_values<e_cdirection> ) {
+      point const moved = center.moved( d );
+      if( !is_suitable_tile( moved ) ) continue;
+      suitable.push_back( moved );
+    }
+    if( !suitable.empty() ) p = rand.pick_one( suitable );
+    return p;
+  };
+
+  set<point> seeds;
+  for( auto const& [dwelling_id, state] :
+       natives.dwellings_all() )
+    seeds.insert( cell_of( state.ownership.location ) );
+  // Need to mark all cells as processed before we expand the
+  // frontier to avoid adding an adjacent capital into the fron-
+  // tier.
+  for( point const cell : seeds )
+    processed[cell] = e_processed::yes;
+  for( point const cell : seeds ) expand_frontier( cell );
+
+  // Order of operations here matters since we want to scale the
+  // OG's 84 by map size but avoid using floats.
+  int const max_dwellings = 84LL * m.size().area() / ( 56 * 70 );
+
+  while( !frontier.empty() &&
+         ssize( natives.dwellings_all() ) < max_dwellings ) {
+    point const cell =
+        frontier.pick( [&]( int const low, int const hi ) {
+          return rand.uniform_int( low, hi );
+        } );
+    CHECK( processed[cell] == e_processed::no );
+    frontier.erase( cell );
+
+    if( auto const p = random_suitable_tile( cell );
+        p.has_value() ) {
+      UNWRAP_CHECK_T(
+          FoundDwelling const found,
+          find_nearest_dwelling_all_visibility( natives, *p ) );
+      add_dwelling( m, natives, found.tribe_type, *p,
+                    create_dwelling( /*is_capital=*/false ) );
+    }
+
+    processed[cell] = e_processed::yes;
+    expand_frontier( cell );
+  }
+}
+
+} // namespace rn
