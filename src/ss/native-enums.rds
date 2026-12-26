@@ -10,8 +10,10 @@
 # ===============================================================
 namespace "rn"
 
-# Note: this mirrors the OG's ordering, and also seems to reflect
-# the ordering of the general might of the tribes.
+# Note: ordering here matters since it affects how and where
+# tribes are placed on the map. Also, this mirrors the OG's or-
+# dering, and also seems to reflect the ordering of the general
+# might of the tribes.
 enum.e_tribe {
   # Empires.
   inca,
