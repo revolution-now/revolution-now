@@ -403,7 +403,7 @@ void generate_single_map_key( IEngine& engine, SS& ss,
                       i * 100.0 / kNumSamples );
           SS ss;
           generate( ss, params );
-          stats->collect( ss.terrain.real_terrain().map );
+          stats->collect( ss );
         }
         stats->summarize();
         stats->write();
@@ -458,7 +458,7 @@ void generate_single_map_key( IEngine& engine, SS& ss,
                       i * 100.0 / kNumSamples );
           SS ss;
           generate( ss, params );
-          stats->collect( ss.terrain.real_terrain().map );
+          stats->collect( ss );
         }
         stats->summarize();
         stats->write();
@@ -526,7 +526,7 @@ void generate_single_map_key( IEngine& engine, SS& ss,
                         .land_form   = land_form,
                         .temperature = e_temperature::temperate,
                         .climate     = e_climate::normal } );
-        stats->collect( ss.terrain.real_terrain().map );
+        stats->collect( ss );
       }
       stats->summarize();
       stats->write();
@@ -600,7 +600,7 @@ void generate_single_map_key( IEngine& engine, SS& ss,
                       i * 100.0 / kNumSamples );
           SS ss;
           generate( ss, params );
-          stats->collect( ss.terrain.real_terrain().map );
+          stats->collect( ss );
         }
         stats->summarize();
         stats->write();
@@ -621,7 +621,58 @@ void generate_single_map_key( IEngine& engine, SS& ss,
                     i * 100.0 / kNumSamples );
         SS ss;
         generate_new( ss );
-        stats->collect( ss.terrain.real_terrain().map );
+        stats->collect( ss );
+      }
+      stats->summarize();
+      stats->write();
+    } );
+  }
+
+  for( thread& th : ths ) th.join();
+}
+
+[[maybe_unused]] void testing_map_gen_native_stats(
+    IEngine& engine ) {
+  int constexpr kNumSamples = 2000;
+
+  auto const generate =
+      [&]( SS& ss, ClassicGameSetupParamsCustom const& custom ) {
+        generate_single_map_custom( engine, ss, custom );
+      };
+
+  vector<thread> ths;
+
+  using C = e_climate;
+  using T = e_temperature;
+  using M = e_land_mass;
+  using F = e_land_form;
+
+  static auto constexpr kModes = {
+    // clang-format off
+      tuple{ M::large, F::continents, T::temperate, C::normal },
+    // clang-format on
+  };
+
+  for( auto const& tpl : kModes ) {
+    ths.emplace_back( [tpl, &generate] {
+      auto const [land_mass, land_form, temperature, climate] =
+          tpl;
+      ClassicGameSetupParamsCustom const params{
+        .land_mass   = land_mass,
+        .land_form   = land_form,
+        .temperature = temperature,
+        .climate     = climate };
+      string const name = mode_name( params );
+      auto const stats  = create_native_stats_collector( name );
+      fmt::println( "generating for {}...", name );
+      fmt::print( "\033[?25l" );
+      SCOPE_EXIT { fmt::print( "\033[?25h" ); };
+      for( int i = 0; i < kNumSamples; ++i ) {
+        fmt::print( "  #{} ({:.3}%)          \r", i + 1,
+                    i * 100.0 / kNumSamples );
+        SS ss;
+        generate( ss, params );
+        stats->collect( ss );
       }
       stats->summarize();
       stats->write();
@@ -693,7 +744,7 @@ void generate_single_map_key( IEngine& engine, SS& ss,
                     i * 100.0 / kNumSamples );
         SS ss;
         generate( ss, params );
-        stats->collect( ss.terrain.real_terrain().map );
+        stats->collect( ss );
       }
       stats->summarize();
       stats->write();
@@ -757,6 +808,7 @@ void testing_map_gen_stats( IEngine& engine ) {
   testing_map_gen_biome_density_stats( engine );
   testing_map_gen_formation_stats( engine );
   testing_map_gen_river_stats( engine );
+  testing_map_gen_native_stats( engine );
 }
 
 void drop_large_og_map( IEngine& engine ) {

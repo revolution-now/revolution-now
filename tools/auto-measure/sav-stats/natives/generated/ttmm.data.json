@@ -1,0 +1,46 @@
+{
+  "savs": 2000,
+  "tiles": 3920,
+  "settlement_count": 51.075,
+  "settlement_count_per_tribe": {
+    "apache": 6.536,
+    "arawak": 5.779,
+    "aztec": 7.3555,
+    "cherokee": 6.9215,
+    "inca": 5.827,
+    "iroquois": 7.314,
+    "sioux": 5.925,
+    "tupi": 5.417
+  },
+  "settlement_count_per_tribe_stddev": {
+    "apache": 3.812965250300612,
+    "arawak": 3.5489659057252148,
+    "aztec": 4.159822081531853,
+    "cherokee": 3.961481761916871,
+    "inca": 3.513270698366409,
+    "iroquois": 4.110158634408166,
+    "sioux": 3.6847489738108354,
+    "tupi": 3.347104868389994
+  },
+  "capital_settlement_count": 8,
+  "capital_settlement_count_per_tribe": {
+    "apache": 1,
+    "arawak": 1,
+    "aztec": 1,
+    "cherokee": 1,
+    "inca": 1,
+    "iroquois": 1,
+    "sioux": 1,
+    "tupi": 1
+  },
+  "capital_settlement_count_per_tribe_stddev": {
+    "apache": 0,
+    "arawak": 0,
+    "aztec": 0,
+    "cherokee": 0,
+    "inca": 0,
+    "iroquois": 0,
+    "sioux": 0,
+    "tupi": 0
+  }
+}

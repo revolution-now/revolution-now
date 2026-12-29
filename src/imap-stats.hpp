@@ -15,7 +15,7 @@ namespace rn {
 /****************************************************************
 ** Fwd. Decls.
 *****************************************************************/
-struct MapMatrix;
+struct SSConst;
 
 /****************************************************************
 ** IMapStatsCollector
@@ -30,12 +30,12 @@ struct MapMatrix;
 struct IMapStatsCollector {
   virtual ~IMapStatsCollector() = default;
 
-  virtual void collect( MapMatrix const& m ) = 0;
-  virtual void summarize()                   = 0;
-  virtual void write() const                 = 0;
+  virtual void collect( SSConst const& ss ) = 0;
+  virtual void summarize()                  = 0;
+  virtual void write() const                = 0;
 
-  void collect_and_summarize( MapMatrix const& m ) {
-    collect( m );
+  void collect_and_summarize( SSConst const& ss ) {
+    collect( ss );
     summarize();
   }
 };

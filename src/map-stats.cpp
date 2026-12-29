@@ -22,7 +22,10 @@
 
 // ss
 #include "ss/map-matrix.hpp"
+#include "ss/natives.hpp"
+#include "ss/ref.hpp"
 #include "ss/terrain-enums.rds.hpp"
+#include "ss/terrain.hpp"
 
 // gfx
 #include "gfx/cartesian.hpp"
@@ -85,7 +88,7 @@ struct BiomeDensityStatsCollector : IMapStatsCollector {
   BiomeDensityStatsCollector( std::string const& stem );
 
  public: // IMapStatsCollector
-  void collect( MapMatrix const& m ) override;
+  void collect( SSConst const& ss ) override;
   void summarize() override;
   void write() const override;
 
@@ -105,8 +108,9 @@ BiomeDensityStatsCollector::BiomeDensityStatsCollector(
   CHECK( !stem_.empty() );
 }
 
-void BiomeDensityStatsCollector::collect( MapMatrix const& m ) {
-  map_sz_ = m.size();
+void BiomeDensityStatsCollector::collect( SSConst const& ss ) {
+  auto const& m = ss.terrain.map_matrix();
+  map_sz_       = m.size();
   CHECK(
       map_sz_.h == 70,
       "this stats collector requires the standard map size." );
@@ -181,7 +185,8 @@ struct RiverStatsCollector : IMapStatsCollector {
     CHECK( !mode_.empty() );
   }
 
-  void collect( MapMatrix const& m ) override {
+  void collect( SSConst const& ss ) override {
+    auto const& m          = ss.terrain.map_matrix();
     __river_tile_segments_ = {};
     __segments             = {};
     __any_                 = {};
@@ -739,7 +744,7 @@ struct FormationsStatsCollector : IMapStatsCollector {
   FormationsStatsCollector( string const& mode );
 
  public: // IMapStatsCollector
-  void collect( MapMatrix const& m ) override;
+  void collect( SSConst const& ss ) override;
   void summarize() override;
   void write() const override;
 
@@ -1021,9 +1026,10 @@ void FormationsStatsCollector::find_connected(
   } );
 }
 
-void FormationsStatsCollector::collect( MapMatrix const& m ) {
-  per_map_ = {};
-  map_sz_  = m.size();
+void FormationsStatsCollector::collect( SSConst const& ss ) {
+  auto const& m = ss.terrain.map_matrix();
+  per_map_      = {};
+  map_sz_       = m.size();
   ++maps_;
 
   using enum e_terrain_formation;
@@ -2092,8 +2098,9 @@ struct LandDensityStatsCollector : IMapStatsCollector {
     CHECK( !stem_.empty() );
   }
 
-  void collect( MapMatrix const& m ) override {
-    map_sz_ = m.size();
+  void collect( SSConst const& ss ) override {
+    auto const& m = ss.terrain.map_matrix();
+    map_sz_       = m.size();
     ++maps_total_;
     on_all_tiles(
         m, [&]( point const tile, MapSquare const& square ) {
@@ -2168,6 +2175,285 @@ struct LandDensityStatsCollector : IMapStatsCollector {
 };
 
 /****************************************************************
+** NativeStatsCollector
+*****************************************************************/
+struct NativeStatsCollector : IMapStatsCollector {
+  NativeStatsCollector( string const& stem ) : stem_( stem ) {
+    CHECK( !stem_.empty() );
+  }
+
+  string generated_dir() const {
+    return "tools/auto-measure/sav-stats/natives/generated";
+  }
+
+  string generated_file_path( string const& filename ) const {
+    return format( "{}/{}", generated_dir(), filename );
+  }
+
+  string generated_json_path( string const& label ) const {
+    return generated_file_path(
+        format( "{}.{}.json", stem_, label ) );
+  }
+
+  void collect( SSConst const& ss ) override {
+    auto const& m = ss.terrain.map_matrix();
+    map_sz_       = m.size();
+    ++maps_;
+    __settlement_count_per_tribe_         = {};
+    __capital_settlement_count_per_tribe_ = {};
+
+    on_all_tiles(
+        m, [&]( point const, MapSquare const& ) { ++tiles_; } );
+
+    for( auto const& [dwelling_id, state] :
+         ss.natives.dwellings_all() ) {
+      Dwelling const& dwelling = state.dwelling;
+      point const loc          = state.ownership.location;
+      e_tribe const tribe_type = state.ownership.tribe;
+      int const x              = loc.x;
+
+      ++settlement_count_;
+      ++settlement_count_per_col_[x];
+      ++settlement_count_per_col_per_tribe_[tribe_type][x];
+      ++__settlement_count_per_tribe_[tribe_type];
+      ++settlement_count_per_tribe_[tribe_type];
+
+      if( dwelling.is_capital ) {
+        ++capital_settlement_count_;
+        ++capital_settlement_count_per_col_[x];
+        ++capital_settlement_count_per_col_per_tribe_[tribe_type]
+                                                     [x];
+        ++__capital_settlement_count_per_tribe_[tribe_type];
+        ++capital_settlement_count_per_tribe_[tribe_type];
+      }
+    }
+
+    for( e_tribe const tribe_type : enum_values<e_tribe> ) {
+      settlement_count_per_tribe_squared_[tribe_type] +=
+          __settlement_count_per_tribe_[tribe_type] *
+          __settlement_count_per_tribe_[tribe_type];
+      capital_settlement_count_per_tribe_squared_[tribe_type] +=
+          __capital_settlement_count_per_tribe_[tribe_type] *
+          __capital_settlement_count_per_tribe_[tribe_type];
+    }
+  }
+
+  void summarize() override {}
+
+  void emit_data_file() const {
+    using cdr::list;
+    using cdr::table;
+
+    double const maps                   = maps_;
+    [[maybe_unused]] double const tiles = tiles_;
+
+    auto const stddev = []( double const s1, double const s2,
+                            double const denominator ) {
+      return sqrt( s2 / denominator -
+                   pow( s1 / denominator, 2 ) );
+    };
+
+    list const DATA_KEY_ORDER = {
+      "savs",                                      //
+      "tiles",                                     //
+      "settlement_count",                          //
+      "settlement_count_per_tribe",                //
+      "settlement_count_per_tribe_stddev",         //
+      "capital_settlement_count",                  //
+      "capital_settlement_count_per_tribe",        //
+      "capital_settlement_count_per_tribe_stddev", //
+    };
+
+    table o;
+    o["__key_order"] = DATA_KEY_ORDER;
+    o["savs"]        = maps_;
+    o["tiles"]       = tiles_ / maps;
+
+    o["settlement_count"] = settlement_count_ / maps;
+    o["capital_settlement_count"] =
+        capital_settlement_count_ / maps;
+
+    for( e_tribe const tribe : enum_values<e_tribe> ) {
+      o["settlement_count_per_tribe"][base::to_str( tribe )] =
+          settlement_count_per_tribe_[tribe] / maps;
+      o["settlement_count_per_tribe_stddev"]
+       [base::to_str( tribe )] = stddev(
+           settlement_count_per_tribe_[tribe],
+           settlement_count_per_tribe_squared_[tribe], maps );
+      o["capital_settlement_count_per_tribe"]
+       [base::to_str( tribe )] =
+           capital_settlement_count_per_tribe_[tribe] / maps;
+      o["capital_settlement_count_per_tribe_stddev"]
+       [base::to_str( tribe )] = stddev(
+           capital_settlement_count_per_tribe_[tribe],
+           capital_settlement_count_per_tribe_squared_[tribe],
+           maps );
+    }
+
+    string const out_filename = generated_json_path( "data" );
+    ofstream out( out_filename );
+    CHECK( out.good(), "failed to generate file {}",
+           out_filename );
+    out << rcl::emit_json(
+        o,
+        rcl::JsonEmitOptions{ .key_order_tag = "__key_order" } );
+  }
+
+  void write() const override {
+    emit_data_file();
+
+    {
+      GnuPlotSettings const settings{
+        .title   = format( "Settlement Distribution by Column "
+                           "(generated) ({}) [{}]",
+                           stem_, maps_ ),
+        .x_label = "X",
+        .y_label = "Fraction per Column",
+        .x_range = "1:56",
+        .y_range = "0:.1",
+      };
+      CsvData csv_data{ .header = { "x", "total" }, .rows = {} };
+      for( int x = 0; x < 56; ++x ) {
+        vector<string> row{ /*x=*/to_string( x + 1 ) };
+        {
+          double const fraction =
+              lookup( settlement_count_per_col_, x )
+                  .value_or( 0 ) /
+              double( settlement_count_ );
+          row.push_back( to_string( fraction ) );
+        }
+        csv_data.rows.push_back( std::move( row ) );
+      }
+      generate_gnuplot(
+          generated_dir(),
+          format( "{}.settlement.distribution.all.cols.gnuplot",
+                  stem_ ),
+          settings, csv_data );
+    }
+
+    {
+      GnuPlotSettings const settings{
+        .title = format( "Settlement Distribution by Tribe and "
+                         "Column (generated) ({}) [{}]",
+                         stem_, maps_ ),
+        .x_label = "X",
+        .y_label = "Fraction per Column",
+        .x_range = "1:56",
+        .y_range = "0:.02",
+      };
+      CsvData csv_data{ .header = { "x" }, .rows = {} };
+      for( e_tribe const tribe : enum_values<e_tribe> )
+        csv_data.header.push_back( base::to_str( tribe ) );
+      for( int x = 0; x < 56; ++x ) {
+        vector<string> row{ /*x=*/to_string( x + 1 ) };
+        for( e_tribe const tribe : enum_values<e_tribe> ) {
+          double const fraction =
+              lookup( settlement_count_per_col_per_tribe_[tribe],
+                      x )
+                  .value_or( 0 ) /
+              double( settlement_count_ );
+          row.push_back( to_string( fraction ) );
+        }
+        csv_data.rows.push_back( std::move( row ) );
+      }
+      generate_gnuplot(
+          generated_dir(),
+          format(
+              "{}.settlement.distribution.tribes.cols.gnuplot",
+              stem_ ),
+          settings, csv_data );
+    }
+
+    {
+      GnuPlotSettings const settings{
+        .title   = format( "Capital Settlement Distribution by "
+                           "Column (generated) ({}) [{}]",
+                           stem_, maps_ ),
+        .x_label = "X",
+        .y_label = "Fraction per Column",
+        .x_range = "1:56",
+        .y_range = "0:.1",
+      };
+      CsvData csv_data{ .header = { "x", "total" }, .rows = {} };
+      for( int x = 0; x < 56; ++x ) {
+        vector<string> row{ /*x=*/to_string( x + 1 ) };
+        {
+          double const fraction =
+              lookup( capital_settlement_count_per_col_, x )
+                  .value_or( 0 ) /
+              double( capital_settlement_count_ );
+          row.push_back( to_string( fraction ) );
+        }
+        csv_data.rows.push_back( std::move( row ) );
+      }
+      generate_gnuplot(
+          generated_dir(),
+          format( "{}.capital.distribution.all.cols.gnuplot",
+                  stem_ ),
+          settings, csv_data );
+    }
+
+    {
+      GnuPlotSettings const settings{
+        .title =
+            format( "Capital Settlement Distribution by Tribe "
+                    "and Column (generated) ({}) [{}]",
+                    stem_, maps_ ),
+        .x_label = "X",
+        .y_label = "Fraction per Column",
+        .x_range = "1:56",
+        .y_range = "0:.02",
+      };
+      CsvData csv_data{ .header = { "x" }, .rows = {} };
+      for( e_tribe const tribe : enum_values<e_tribe> )
+        csv_data.header.push_back( base::to_str( tribe ) );
+      for( int x = 0; x < 56; ++x ) {
+        vector<string> row{ /*x=*/to_string( x + 1 ) };
+        for( e_tribe const tribe : enum_values<e_tribe> ) {
+          double const fraction =
+              lookup( capital_settlement_count_per_col_per_tribe_
+                          [tribe],
+                      x )
+                  .value_or( 0 ) /
+              double( capital_settlement_count_ );
+          row.push_back( to_string( fraction ) );
+        }
+        csv_data.rows.push_back( std::move( row ) );
+      }
+      generate_gnuplot(
+          generated_dir(),
+          format( "{}.capital.distribution.tribes.cols.gnuplot",
+                  stem_ ),
+          settings, csv_data );
+    }
+  }
+
+ private:
+  string stem_;
+  size map_sz_ = {};
+  int maps_    = 0;
+  int tiles_   = 0;
+
+  int settlement_count_         = 0;
+  int capital_settlement_count_ = 0;
+
+  template<typename T>
+  using TM = enum_map<e_tribe, T>;
+
+  TM<int> __settlement_count_per_tribe_;
+  TM<int> settlement_count_per_tribe_;
+  TM<int> settlement_count_per_tribe_squared_;
+  TM<int> __capital_settlement_count_per_tribe_;
+  TM<int> capital_settlement_count_per_tribe_;
+  TM<int> capital_settlement_count_per_tribe_squared_;
+
+  map<int, int> settlement_count_per_col_;
+  TM<map<int, int>> settlement_count_per_col_per_tribe_;
+  map<int, int> capital_settlement_count_per_col_;
+  TM<map<int, int>> capital_settlement_count_per_col_per_tribe_;
+};
+
+/****************************************************************
 ** LakeFrequencyStatsCollector
 *****************************************************************/
 struct LakeFrequencyStatsCollector : IMapStatsCollector {
@@ -2176,7 +2462,8 @@ struct LakeFrequencyStatsCollector : IMapStatsCollector {
     CHECK( !mode_.empty() );
   }
 
-  void collect( MapMatrix const& m ) override {
+  void collect( SSConst const& ss ) override {
+    auto const& m = ss.terrain.map_matrix();
     CHECK( map_sz_ == size{} or map_sz_ == m.size() );
     map_sz_ = m.size();
     ++total_maps_;
@@ -2283,6 +2570,11 @@ create_land_density_stats_collector( string const& stem ) {
 unique_ptr<IMapStatsCollector>
 create_lake_frequency_stats_collector( string const& mode ) {
   return make_unique<LakeFrequencyStatsCollector>( mode );
+}
+
+unique_ptr<IMapStatsCollector> create_native_stats_collector(
+    string const& mode ) {
+  return make_unique<NativeStatsCollector>( mode );
 }
 
 } // namespace rn
