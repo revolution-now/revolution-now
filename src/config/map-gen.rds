@@ -117,6 +117,7 @@ struct.Bonuses {
 }
 
 struct.DwellingGeneration {
+  capital_buffer 'refl::enum_map<e_cardinal_direction, DoublePercent>',
   # TODO
 }
 

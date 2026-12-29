@@ -15,6 +15,7 @@
 #include "map-search.hpp"
 
 // config
+#include "config/map-gen.rds.hpp"
 #include "config/natives.rds.hpp"
 
 // ss
@@ -54,6 +55,10 @@ using ::rv::iota;
 
 int constexpr kCellSize = 5;
 static_assert( kCellSize % 2 == 1 );
+
+// The OG starts cells at (0,0) which for us corresponds to
+// (-1,1) if we want the same alignment.
+size const kCellOffset{ .w = -1, .h = -1 };
 
 [[nodiscard]] point cell_of( point const p ) {
   return p / kCellSize;
@@ -98,12 +103,30 @@ void add_dwelling( MapMatrix& m, NativesState& natives,
 
   natives.add_dwelling( tribe_type, location,
                         std::move( dwelling ) );
+
+static rect eligible_capital_area( size const sz ) {
+  using enum e_cardinal_direction;
+  auto const rounded = []( DoublePercent const dp,
+                           int const dim ) {
+    return clamp( static_cast<int>( round( dim * dp.fraction ) ),
+                  0, dim / 2 );
+  };
+  auto const& buffer =
+      config_map_gen.dwelling_generation.capital_buffer;
+  rect r;
+  r.origin.x = 0000 + rounded( buffer[w], sz.w );
+  r.origin.y = 0000 + rounded( buffer[n], sz.h );
+  r.size.w   = sz.w - rounded( buffer[e], sz.w );
+  r.size.h   = sz.h - rounded( buffer[s], sz.h );
+  return r.normalized();
 }
 
 bool is_suitable_capital_tile( MapMatrix const& m,
                                point const p ) {
   if( !m.exists( p ) ) return false;
   if( p.y == 0 || p.y == m.size().h - 1 ) return false;
+  rect const eligible = eligible_capital_area( m.size() );
+  if( !p.is_inside( eligible ) ) return false;
   MapSquare const& square = m[p];
   if( square.surface == e_surface::water ) return false;
   if( square.overlay == e_land_overlay::mountains ) return false;

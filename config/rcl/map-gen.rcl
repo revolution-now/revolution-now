@@ -480,5 +480,14 @@ bonuses {
 }
 
 dwelling_generation {
-  # TODO
+  # Percentage of map edges from which native capitals are ex-
+  # cluded. Capitals are used to seed the location of each tribe,
+  # so increasing these buffer values tends to push them toward
+  # the center of the map.
+  capital_buffer {
+    e.fraction: 0.125
+    w.fraction: 0.125
+    n.fraction: 0.157
+    s.fraction: 0.157
+  }
 }
