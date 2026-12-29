@@ -61,7 +61,11 @@ static_assert( kCellSize % 2 == 1 );
 size const kCellOffset{ .w = -1, .h = -1 };
 
 [[nodiscard]] point cell_of( point const p ) {
-  return p / kCellSize;
+  point const og = p - kCellOffset;
+  // The division below won't work right if coords are negative.
+  CHECK_GE( og.x, 0 );
+  CHECK_GE( og.y, 0 );
+  return og / kCellSize;
 };
 
 } // namespace
@@ -288,7 +292,7 @@ void grow_tribes( MapMatrix& m, NativesState& natives,
 
   // Round up to the nearest cell.
   size const sz_cells =
-      ( m.size() +
+      ( m.size() - kCellOffset +
         size{ .w = kCellSize - 1, .h = kCellSize - 1 } ) /
       kCellSize;
   rect const r_cells{ .size = sz_cells };
@@ -333,7 +337,8 @@ void grow_tribes( MapMatrix& m, NativesState& natives,
     suitable.reserve( 9 );
     point const center =
         cell * kCellSize +
-        size{ .w = kCellSize / 2, .h = kCellSize / 2 };
+        size{ .w = kCellSize / 2, .h = kCellSize / 2 } +
+        kCellOffset;
     for( e_cdirection const d : enum_values<e_cdirection> ) {
       point const moved = center.moved( d );
       if( !is_suitable_tile( moved ) ) continue;
