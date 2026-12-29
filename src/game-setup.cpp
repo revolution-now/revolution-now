@@ -235,6 +235,7 @@ ExchangeKey create_classic_game_key(
 
   // category: natives
   // ------------------------------------------------------------
+  key.natives.seed = rand.new_deterministic_seed();
   for( e_tribe const tribe_type : enum_values<e_tribe> ) {
     auto& tribe_setup = key.natives.tribes[tribe_type].emplace();
     // TODO
