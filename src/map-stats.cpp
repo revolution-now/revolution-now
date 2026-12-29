@@ -135,9 +135,9 @@ void BiomeDensityStatsCollector::write() const {
   for( auto const gt : kGroundTypes )
     csv_data.header.push_back( base::to_str( gt ) );
   fs::path const kGeneratedDir =
-      "tools/auto-measure/auto-map-gen/biomes/generated";
+      "tools/auto-measure/sav-stats/biomes/generated";
   fs::path const kEmpiricalDir =
-      "tools/auto-measure/auto-map-gen/biomes/empirical";
+      "tools/auto-measure/sav-stats/biomes/empirical";
   for( int y = 0; y < map_sz_.h; ++y ) {
     vector<string> row{ /*y=*/to_string( y + 1 ) };
     for( auto const gt : kGroundTypes ) {
@@ -516,7 +516,7 @@ struct RiverStatsCollector : IMapStatsCollector {
     o["water_islands"]             = water_islands;
     o["any_islands"]               = any_islands;
     string const out_filename      = format(
-        "tools/auto-measure/auto-map-gen/rivers/generated/"
+        "tools/auto-measure/sav-stats/rivers/generated/"
         "{}.data.json",
         mode_ );
     ofstream out( out_filename );
@@ -524,7 +524,7 @@ struct RiverStatsCollector : IMapStatsCollector {
     out << rcl::emit_json( o );
 
     string const in_filename = format(
-        "tools/auto-measure/auto-map-gen/rivers/empirical/"
+        "tools/auto-measure/sav-stats/rivers/empirical/"
         "{}.data.json",
         mode_ );
     UNWRAP_CHECK_T( rcl::doc const& empirical_doc,
@@ -568,7 +568,7 @@ struct RiverStatsCollector : IMapStatsCollector {
       fail["__key_order"]            = kDiffColumns;
       good["__key_order"]            = kDiffColumns;
       string const diff_out_filename = format(
-          "tools/auto-measure/auto-map-gen/rivers/generated/"
+          "tools/auto-measure/sav-stats/rivers/generated/"
           "{}.diff.json",
           mode_ );
       ofstream diff_out( diff_out_filename );
@@ -584,7 +584,7 @@ struct RiverStatsCollector : IMapStatsCollector {
   }
 
   fs::path const kGeneratedDir =
-      "tools/auto-measure/auto-map-gen/rivers/generated";
+      "tools/auto-measure/sav-stats/rivers/generated";
 
   void write_per_row_plot() const {
     GnuPlotSettings const settings{
@@ -761,7 +761,7 @@ struct FormationsStatsCollector : IMapStatsCollector {
                                               point const p );
 
   string generated_dir() const {
-    return "tools/auto-measure/auto-map-gen/overlays/generated";
+    return "tools/auto-measure/sav-stats/overlays/generated";
   }
 
   string generated_file_path( string const& filename ) const {
@@ -2114,7 +2114,7 @@ struct LandDensityStatsCollector : IMapStatsCollector {
 
   void write() const override {
     fs::path const kGeneratedDir =
-        "tools/auto-measure/auto-map-gen/land-density/generated";
+        "tools/auto-measure/sav-stats/land-density/generated";
     GnuPlotSettings const settings{
       .title =
           format( "Spatial Land Density (generated) ({}) [{}]",
@@ -2236,7 +2236,7 @@ struct LakeFrequencyStatsCollector : IMapStatsCollector {
     o["metric"] = metric;
 
     string const out_filename = format(
-        "tools/auto-measure/auto-map-gen/lakes/generated/"
+        "tools/auto-measure/sav-stats/lakes/generated/"
         "{}.lakes.json",
         mode_ );
     ofstream out( out_filename );

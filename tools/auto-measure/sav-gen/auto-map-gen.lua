@@ -51,7 +51,7 @@ logger.level = logger.levels.INFO
 
 local HOME = assert( getenv( 'HOME' ) )
 local GAMEGEN = format(
-                    '%s/dev/revolution-now/tools/auto-measure/auto-map-gen/gamegen',
+                    '%s/dev/revolution-now/tools/auto-measure/sav-gen/gamegen',
                     HOME )
 local COLONIZE = format(
                      '%s/games/colonization/data/MPS/COLONIZE',

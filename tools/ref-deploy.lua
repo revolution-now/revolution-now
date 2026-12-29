@@ -237,7 +237,7 @@ end
 
 local function create_test_cases()
   local lines = read_file_lines(
-                    'auto-measure/ref-selection/results.txt' )
+                    'auto-measure/auto-play/ref-selection/results.txt' )
   local tests = {}
   for _, line in ipairs( lines ) do
     local test = parse_test_case( line )

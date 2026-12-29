@@ -111,8 +111,8 @@ e_unit_type from_ref_land_type( e_ref_land_type const type ) {
 }
 
 // NOTE: see the ref-deploy.lua script for how these numbers were
-// verified and then see the ref-selection auto-measure module
-// for how the data was collected.
+// verified and then see the ref-selection auto-play module for
+// how the data was collected.
 int colony_strength_metric( SSConst const& ss,
                             Colony const& colony ) {
   int metric = 1;

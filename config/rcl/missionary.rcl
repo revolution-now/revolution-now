@@ -40,7 +40,7 @@ type {
   #   vert will be produced.
 
   # TODO: The convert_on_attack probabilities need to be remea-
-  # sured using the auto-measurer, since they seem too high.
+  # sured using the auto-play, since they seem too high.
 
   jesuit {
     strength: 2.0

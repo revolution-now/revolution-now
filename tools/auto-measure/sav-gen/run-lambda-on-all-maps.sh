@@ -7,7 +7,7 @@ lambda="$1"
 
 tools=~/dev/revolution-now/tools
 config=bbmm
-gamegen=~/dev/revolution-now/tools/auto-measure/auto-map-gen/gamegen/config/$config
+gamegen=~/dev/revolution-now/tools/auto-measure/sav-gen/gamegen/config/$config
 
 for f in $(find "$gamegen" -name "COLONY*.*"); do
   echo "------------------------------------------------------"

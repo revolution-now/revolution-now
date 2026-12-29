@@ -7,7 +7,7 @@ limit="$1"
 [[ -n "$limit" ]]
 
 config="$2"
-gamegen=$tools/auto-measure/auto-map-gen/gamegen/config/$config
+gamegen=$tools/auto-measure/sav-gen/gamegen/config/$config
 [[ -n "$gamegen" ]]
 [[ -d "$gamegen" ]]
 echo config=$config

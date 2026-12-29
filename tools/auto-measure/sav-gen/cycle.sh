@@ -7,7 +7,7 @@ set -eo pipefail
 
 tools=~/dev/revolution-now/tools
 
-lambda=$tools/auto-measure/auto-map-gen/map-analysis/land-form.lua
+lambda=$tools/auto-measure/sav-stats/map-analysis/land-form.lua
 
 cd "$(dirname "$0")"
 

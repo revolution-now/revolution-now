@@ -378,8 +378,8 @@ void generate_single_map_key( IEngine& engine, SS& ss,
       [&]( ClassicGameSetupParamsCustom const& params ) -> bool {
     string const name( mode_name( params ) );
     fs::path const empirical_path = format(
-        "{}/dev/revolution-now/tools/auto-measure/"
-        "auto-map-gen/biomes/empirical/{}.rows.gnuplot",
+        "{}/dev/revolution-now/tools/auto-measure/sav-stats/"
+        "biomes/empirical/{}.rows.gnuplot",
         home, name );
     return fs::exists( empirical_path );
   };
