@@ -25,7 +25,6 @@ sumtype.ExchangeKeyGenerationMethod {
   user_generated {},
   new_game {},
   america {},
-  map_gen {},
   customize_game_classic {
     params 'ClassicGameSetupParamsCustom',
   },
