@@ -6,18 +6,18 @@ local M = {}
 -----------------------------------------------------------------
 -- Imports.
 -----------------------------------------------------------------
-local list = require'moon.list'
-local file = require'moon.file'
-local logger = require'moon.logger'
+local str = require( 'moon.str' )
+local file = require( 'moon.file' )
+local logger = require( 'moon.logger' )
 
 -----------------------------------------------------------------
 -- Aliases.
 -----------------------------------------------------------------
-local split_trim = list.split_trim
-local read_file_lines = file.read_file_lines
-local insert = table.insert
-local trace = logger.trace
-local info = logger.info
+local split_trim = assert( str.split_trim )
+local read_file_lines = assert( file.read_file_lines )
+local insert = assert( table.insert )
+local trace = assert( logger.trace )
+local info = assert( logger.info )
 
 -----------------------------------------------------------------
 -- Raw parsing (no semantics).
