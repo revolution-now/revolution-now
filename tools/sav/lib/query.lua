@@ -231,6 +231,29 @@ OG_TERRAIN_TYPES['swW'] = assert( OG_TERRAIN_TYPES['swF'] )
 
 OG_TERRAIN_TYPES = harden( OG_TERRAIN_TYPES )
 
+-- Ordering matters here.
+M.TRIBE_NAMES = {
+  'inca', --
+  'aztec', --
+  'arawak', --
+  'iroquois', --
+  'cherokee', --
+  'apache', --
+  'sioux', --
+  'tupi', --
+}
+
+local NATION_ID_TO_TRIBE = {
+  ['Inca']='inca',
+  ['Aztec']='aztec',
+  ['Arawak']='arawak',
+  ['Iroquois']='iroquois',
+  ['Cherokee']='cherokee',
+  ['Apache']='apache',
+  ['Sioux']='sioux',
+  ['Tupi']='tupi',
+}
+
 -----------------------------------------------------------------
 -- Utilities.
 -----------------------------------------------------------------
@@ -390,10 +413,6 @@ end
 
 function M.coord_for_colony( colony ) return unpack_xy( colony ) end
 
-function M.coord_for_dwelling( dwelling )
-  return unpack_xy( dwelling )
-end
-
 function M.set_colony_fortification( colony, fortification )
   local jvalues = {
     none='0', --
@@ -421,6 +440,28 @@ end
 function M.on_tiles_around_colony( colony, fn )
   local tiles = M.tiles_around_colony( colony )
   for _, tile in ipairs( tiles ) do fn( tile ) end
+end
+
+-----------------------------------------------------------------
+-- DWELLING
+-----------------------------------------------------------------
+function M.coord_for_dwelling( dwelling )
+  return unpack_xy( dwelling )
+end
+
+function M.is_dwelling_capital( dwelling )
+  local capital = dwelling.BLCS.capital
+  assert( type( capital ) == 'boolean' )
+  return capital
+end
+
+-----------------------------------------------------------------
+-- TRIBE
+-----------------------------------------------------------------
+function M.tribe_name_for_nation_id( nation_id )
+  assert( nation_id )
+  return assert( NATION_ID_TO_TRIBE[nation_id],
+                 'no tribe for nation id ' .. nation_id )
 end
 
 -----------------------------------------------------------------

@@ -120,6 +120,11 @@ collect() {
 # run overlays tbmm
 # run overlays new
 
+# natives.
+# run natives bbmm
+# run natives mmmm
+# run natives ttmm
+
 wait
 
 for lambda in "${!ran_lambdas[@]}"; do
