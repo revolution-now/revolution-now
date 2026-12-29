@@ -266,11 +266,50 @@ enum_map<e_tribe, maybe<point>> place_capitals(
     // Here we want a point that is far from all the existing
     // capitals that have already been placed. So we pick 8 total
     // samples and take the one that has the largest minimum dis-
-    // tance to all others.
+    // tance to all others. The number 8 was chosen to best re-
+    // produce OG behavior.
+    //
+    // NOTE: The Arawak is an interesting case. First, the OG
+    // tends to bias the placement the Inca and Aztec toward the
+    // west half of the map statistically speaking, probably to
+    // make them more difficult to encounter, since they are more
+    // advanced. However, it does not explicitly bias the place-
+    // ment of any other tribe. Therefore, one would expect all
+    // the other tribes to have similar statistical placement
+    // properties. However, this is not the case. In particular,
+    // the Arawak have a strong bias to the right (east) side of
+    // the map, almost as strong as the Inca are biased to the
+    // left side. The reason for this is because the Arawak tribe
+    // comes just after the Inca/Aztec in the tribe enum, and
+    // tribes are placed in order. This, coupled with the OG's
+    // attempt to maximize distance between capitals, means that
+    // when the Arawak capital is placed, the map contains pre-
+    // cisely two other tribe capitals, namely the Inca and
+    // Aztec, and they tend to be positioned on the left side.
+    // Therefore that creates a strong bias that pushes the
+    // Arawak to the right side. It seems unlikely that this was
+    // intentional on the part of the OG, but it is a very no-
+    // ticeable effect. And, due to the different temperaments of
+    // the tribes, it therefore has an effect on gameplay and so
+    // we will replicate it. Actually, since we similarly try to
+    // maximize distance between capitals and because we place
+    // them in the same order as the OG, we large inherit that
+    // same bias for the Arawak. However, to make it fit just a
+    // bit better with the OG, we increase the number of trials
+    // for placement of its capital just to nudge the curve a bit
+    // more eastward. Once again, it should be emphasized that
+    // this Arawak-specific tweak is actually not really neces-
+    // sary; we would still get the strong eastward bias for them
+    // because our algo is structured similarly overall, but this
+    // just helps it to match just a bit better.
+    int const samples =
+        ( tribe_type == e_tribe::arawak ) ? 24 : 8;
+    CHECK_GE( samples, 1 );
+
     point best = sample();
     if( !chosen.empty() ) {
       int64_t best_dist = min_dist( best );
-      for( int const _ : iota( 0, 7 ) ) {
+      for( int const _ : iota( 0, samples - 1 ) ) {
         point const p   = sample();
         int64_t const d = min_dist( p );
         if( d <= best_dist ) continue;
