@@ -649,7 +649,9 @@ void generate_single_map_key( IEngine& engine, SS& ss,
 
   static auto constexpr kModes = {
     // clang-format off
-      tuple{ M::large, F::continents, T::temperate, C::normal },
+    tuple{ M::small,    F::archipelago, T::temperate, C::normal },
+    tuple{ M::moderate, F::normal,      T::temperate, C::normal },
+    tuple{ M::large,    F::continents,  T::temperate, C::normal },
     // clang-format on
   };
 
