@@ -460,11 +460,11 @@ valid_or<string> create_game_from_exchange_key(
       place_capitals( key.natives, as_const( m ), rand );
   for( auto const& [tribe_type, location] : capitals ) {
     if( !location.has_value() ) continue;
-    add_dwelling(
-        m, root.natives, tribe_type, *location,
-        create_dwelling( tribe_type, /*is_capital=*/true ) );
+    add_dwelling( m, root.natives, rand, tribe_type,
+                  /*is_capital=*/true, *location );
   }
   grow_tribes( m, root.natives, rand );
+  create_initial_braves( ss );
 
   return valid;
 }

@@ -32,6 +32,9 @@ namespace rn {
 
 namespace {
 
+using ::gfx::point;
+using ::refl::enum_values;
+
 [[nodiscard]] int apply_outdoor_bonus(
     int const in, bool const is_expert,
     config::production::OutdoorJobBonus const& bonus ) {
@@ -51,15 +54,16 @@ namespace {
   }
 }
 
-int bordering_land_tiles( TerrainState const& terrain_state,
-                          Coord where ) {
-  DCHECK( terrain_state.square_at( where ).surface ==
-          e_surface::water );
+[[nodiscard]] int bordering_land_tiles( MapMatrix const& m,
+                                        Coord where ) {
+  CHECK( m[where].surface == e_surface::water );
   int n = 0;
-  for( e_direction d : refl::enum_values<e_direction> )
-    if( terrain_state.total_square_at( where.moved( d ) )
-            .surface == e_surface::land )
-      ++n;
+  for( e_direction const d : enum_values<e_direction> ) {
+    point const moved = where.moved( d );
+    if( !m.exists( moved ) ) continue;
+    if( m[moved].surface != e_surface::land ) continue;
+    ++n;
+  }
   return n;
 }
 
@@ -379,7 +383,7 @@ maybe<e_outdoor_commons_secondary_job> choose_secondary_job(
 }
 
 int production_on_square(
-    e_outdoor_job job, TerrainState const& terrain_state,
+    e_outdoor_job job, MapMatrix const& m,
     refl::enum_map<e_founding_father, bool> const& fathers,
     e_unit_type type, Coord where ) {
   auto const& conf =
@@ -392,7 +396,7 @@ int production_on_square(
           ? ( outdoor_job_for_expertise( *activity ) == job )
           : false;
 
-  MapSquare const& square = terrain_state.square_at( where );
+  MapSquare const& square = m[where];
   e_terrain const terrain = effective_terrain( square );
 
   // If the base production is zero then that is taken to mean
@@ -495,7 +499,7 @@ int production_on_square(
     res = apply_outdoor_bonus( res, is_expert, conf.plow_bonus );
 
   if( square.surface == e_surface::water &&
-      bordering_land_tiles( terrain_state, where ) >=
+      bordering_land_tiles( m, where ) >=
           config_production.outdoor_production
               .num_land_tiles_for_coast )
     res =

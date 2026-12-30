@@ -60,10 +60,6 @@ struct world : testing::World {
 /****************************************************************
 ** Test Cases
 *****************************************************************/
-TEST_CASE( "[create-natives] create_dwelling" ) {
-  world w;
-}
-
 TEST_CASE( "[create-natives] add_dwelling" ) {
   world w;
 }
@@ -77,6 +73,10 @@ TEST_CASE( "[create-natives] is_suitable_capital_tile" ) {
 }
 
 TEST_CASE( "[create-natives] grow_tribes" ) {
+  world w;
+}
+
+TEST_CASE( "[create-natives] create_initial_braves" ) {
   world w;
 }
 

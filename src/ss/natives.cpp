@@ -371,18 +371,6 @@ void define_usertype_for( lua::state& st,
   auto u  = st.usertype.create<U>();
 
   u["last_dwelling_id"] = &U::last_dwelling_id;
-  u["dwelling_exists"]  = &U::dwelling_exists;
-  u["dwelling_for_id"]  = [&]( U& o,
-                               DwellingId id ) -> Dwelling& {
-    LUA_CHECK( st, o.dwelling_exists( id ),
-               "dwelling {} does not exist.", id );
-    return o.dwelling_for( id );
-  };
-  u["tribe_for_dwelling"] = []( U& o, DwellingId id ) {
-    return o.ownership_for( id ).tribe;
-  };
-  u["create_or_get_tribe"] = &U::create_or_get_tribe;
-  u["mark_land_owned"]     = &U::mark_land_owned;
 };
 
 } // namespace rn

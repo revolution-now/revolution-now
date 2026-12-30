@@ -29,10 +29,10 @@ namespace rn {
 
 struct MapSquare;
 struct Player;
-struct TerrainState;
+struct MapMatrix;
 
 int production_on_square(
-    e_outdoor_job job, TerrainState const& terrain_state,
+    e_outdoor_job job, MapMatrix const& m,
     refl::enum_map<e_founding_father, bool> const& fathers,
     e_unit_type unit_type, Coord where );
 

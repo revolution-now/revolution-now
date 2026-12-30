@@ -29,16 +29,14 @@ struct IRand;
 struct MapMatrix;
 struct NativesState;
 struct NativesSetup;
-struct TribeSetup;
+struct SS;
 
 /****************************************************************
 ** Public API.
 *****************************************************************/
-Dwelling create_dwelling( e_tribe tribe_type, bool is_capital );
-
-void add_dwelling( MapMatrix& m, NativesState& natives,
-                   e_tribe tribe_type, gfx::point location,
-                   Dwelling&& dwelling );
+DwellingId add_dwelling( MapMatrix& m, NativesState& natives,
+                         IRand& rand, e_tribe tribe_type,
+                         bool is_capital, gfx::point location );
 
 refl::enum_map<e_tribe, base::maybe<gfx::point>> place_capitals(
     NativesSetup const& setup, MapMatrix const& m, IRand& rand );
@@ -48,5 +46,7 @@ refl::enum_map<e_tribe, base::maybe<gfx::point>> place_capitals(
 
 void grow_tribes( MapMatrix& m, NativesState& natives_state,
                   IRand& rand );
+
+void create_initial_braves( SS& ss );
 
 } // namespace rn

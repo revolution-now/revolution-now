@@ -616,7 +616,7 @@ TEST_CASE( "[terrain-mgr] on_surrounding_20( non-const )" ) {
   REQUIRE( visited == expected );
 }
 
-TEST_CASE( "[terrain-mgr] on_surrounding_24( non-const )" ) {
+TEST_CASE( "[terrain-mgr] on_surrounding_24( const )" ) {
   world w;
   vector<point> visited, expected;
   visited.reserve( 8 );
@@ -660,6 +660,66 @@ TEST_CASE( "[terrain-mgr] on_surrounding_24( non-const )" ) {
         BASE_CHECK( w.terrain().square_at( p ) == square );
         visited.push_back( p );
       } );
+  REQUIRE( visited == expected );
+}
+
+TEST_CASE( "[terrain-mgr] on_surrounding_36( const )" ) {
+  world w;
+  vector<point> visited, expected;
+  visited.reserve( 8 );
+  point center;
+
+  MapMatrix m = w.map_matrix();
+
+  center = { .x = 3, .y = 3 };
+  // clang-format off
+  expected = {
+                            {.x=2,.y=0},{.x=3,.y=0},{.x=4,.y=0},
+                {.x=1,.y=1},{.x=2,.y=1},{.x=3,.y=1},{.x=4,.y=1},{.x=5,.y=1},
+    {.x=0,.y=2},{.x=1,.y=2},{.x=2,.y=2},{.x=3,.y=2},{.x=4,.y=2},{.x=5,.y=2},{.x=6,.y=2},
+    {.x=0,.y=3},{.x=1,.y=3},{.x=2,.y=3},            {.x=4,.y=3},{.x=5,.y=3},{.x=6,.y=3},
+    {.x=0,.y=4},{.x=1,.y=4},{.x=2,.y=4},{.x=3,.y=4},{.x=4,.y=4},{.x=5,.y=4},{.x=6,.y=4},
+                {.x=1,.y=5},{.x=2,.y=5},{.x=3,.y=5},{.x=4,.y=5},{.x=5,.y=5},
+                            {.x=2,.y=6},{.x=3,.y=6},{.x=4,.y=6},
+  };
+  // clang-format on
+
+  visited.clear();
+  on_surrounding_36(
+      m, center, [&]( point const p, MapSquare const& square ) {
+        BASE_CHECK( w.terrain().square_at( p ) == square );
+        visited.push_back( p );
+      } );
+  REQUIRE( visited == expected );
+  visited.clear();
+  on_surrounding_36( m, center, [&]( point const p ) {
+    visited.push_back( p );
+  } );
+  REQUIRE( visited == expected );
+
+  center = { .x = 1, .y = 2 };
+  // clang-format off
+  expected = {
+                            {.x=0,.y=0},{.x=1,.y=0},{.x=2,.y=0},{.x=3,.y=0},
+                            {.x=0,.y=1},{.x=1,.y=1},{.x=2,.y=1},{.x=3,.y=1},{.x=4,.y=1},
+                            {.x=0,.y=2},            {.x=2,.y=2},{.x=3,.y=2},{.x=4,.y=2},
+                            {.x=0,.y=3},{.x=1,.y=3},{.x=2,.y=3},{.x=3,.y=3},{.x=4,.y=3},
+                            {.x=0,.y=4},{.x=1,.y=4},{.x=2,.y=4},{.x=3,.y=4},
+                            {.x=0,.y=5},{.x=1,.y=5},{.x=2,.y=5},
+  };
+  // clang-format on
+
+  visited.clear();
+  on_surrounding_36(
+      m, center, [&]( point const p, MapSquare const& square ) {
+        BASE_CHECK( w.terrain().square_at( p ) == square );
+        visited.push_back( p );
+      } );
+  REQUIRE( visited == expected );
+  visited.clear();
+  on_surrounding_36( m, center, [&]( point const p ) {
+    visited.push_back( p );
+  } );
   REQUIRE( visited == expected );
 }
 

@@ -142,7 +142,7 @@ TEST_CASE( "[production] production_on_square/cotton" ) {
   SECTION( "petty_criminal" ) {
     auto f = [&] {
       return production_on_square(
-          job, W.terrain(), W.default_player().fathers.has,
+          job, W.map_matrix(), W.default_player().fathers.has,
           e_unit_type::petty_criminal, P );
     };
 
@@ -182,7 +182,7 @@ TEST_CASE( "[production] production_on_square/cotton" ) {
   SECTION( "free_colonist" ) {
     auto f = [&] {
       return production_on_square(
-          job, W.terrain(), W.default_player().fathers.has,
+          job, W.map_matrix(), W.default_player().fathers.has,
           e_unit_type::free_colonist, P );
     };
 
@@ -222,7 +222,7 @@ TEST_CASE( "[production] production_on_square/cotton" ) {
   SECTION( "native_convert" ) {
     auto f = [&] {
       return production_on_square(
-          job, W.terrain(), W.default_player().fathers.has,
+          job, W.map_matrix(), W.default_player().fathers.has,
           e_unit_type::native_convert, P );
     };
 
@@ -262,7 +262,7 @@ TEST_CASE( "[production] production_on_square/cotton" ) {
   SECTION( "expert" ) {
     auto f = [&] {
       return production_on_square(
-          job, W.terrain(), W.default_player().fathers.has,
+          job, W.map_matrix(), W.default_player().fathers.has,
           e_unit_type::expert_cotton_planter, P );
     };
 
@@ -312,7 +312,7 @@ TEST_CASE( "[production] production_on_square/silver" ) {
   SECTION( "petty_criminal" ) {
     auto f = [&] {
       return production_on_square(
-          job, W.terrain(), W.default_player().fathers.has,
+          job, W.map_matrix(), W.default_player().fathers.has,
           e_unit_type::petty_criminal, P );
     };
 
@@ -345,7 +345,7 @@ TEST_CASE( "[production] production_on_square/silver" ) {
   SECTION( "free_colonist" ) {
     auto f = [&] {
       return production_on_square(
-          job, W.terrain(), W.default_player().fathers.has,
+          job, W.map_matrix(), W.default_player().fathers.has,
           e_unit_type::free_colonist, P );
     };
 
@@ -378,7 +378,7 @@ TEST_CASE( "[production] production_on_square/silver" ) {
   SECTION( "native_convert" ) {
     auto f = [&] {
       return production_on_square(
-          job, W.terrain(), W.default_player().fathers.has,
+          job, W.map_matrix(), W.default_player().fathers.has,
           e_unit_type::native_convert, P );
     };
 
@@ -411,7 +411,7 @@ TEST_CASE( "[production] production_on_square/silver" ) {
   SECTION( "expert" ) {
     auto f = [&] {
       return production_on_square(
-          job, W.terrain(), W.default_player().fathers.has,
+          job, W.map_matrix(), W.default_player().fathers.has,
           e_unit_type::expert_silver_miner, P );
     };
 
@@ -457,7 +457,7 @@ TEST_CASE( "[production] production_on_square/food" ) {
   SECTION( "petty_criminal" ) {
     auto f = [&] {
       return production_on_square(
-          job, W.terrain(), W.default_player().fathers.has,
+          job, W.map_matrix(), W.default_player().fathers.has,
           e_unit_type::petty_criminal, P );
     };
 
@@ -515,7 +515,7 @@ TEST_CASE( "[production] production_on_square/food" ) {
   SECTION( "free_colonist" ) {
     auto f = [&] {
       return production_on_square(
-          job, W.terrain(), W.default_player().fathers.has,
+          job, W.map_matrix(), W.default_player().fathers.has,
           e_unit_type::free_colonist, P );
     };
 
@@ -573,7 +573,7 @@ TEST_CASE( "[production] production_on_square/food" ) {
   SECTION( "native_convert" ) {
     auto f = [&] {
       return production_on_square(
-          job, W.terrain(), W.default_player().fathers.has,
+          job, W.map_matrix(), W.default_player().fathers.has,
           e_unit_type::native_convert, P );
     };
 
@@ -631,7 +631,7 @@ TEST_CASE( "[production] production_on_square/food" ) {
   SECTION( "expert" ) {
     auto f = [&] {
       return production_on_square(
-          job, W.terrain(), W.default_player().fathers.has,
+          job, W.map_matrix(), W.default_player().fathers.has,
           e_unit_type::expert_farmer, P );
     };
 
@@ -699,7 +699,7 @@ TEST_CASE( "[production] production_on_square/sugar" ) {
   SECTION( "petty_criminal" ) {
     auto f = [&] {
       return production_on_square(
-          job, W.terrain(), W.default_player().fathers.has,
+          job, W.map_matrix(), W.default_player().fathers.has,
           e_unit_type::petty_criminal, P );
     };
 
@@ -753,7 +753,7 @@ TEST_CASE( "[production] production_on_square/sugar" ) {
   SECTION( "free_colonist" ) {
     auto f = [&] {
       return production_on_square(
-          job, W.terrain(), W.default_player().fathers.has,
+          job, W.map_matrix(), W.default_player().fathers.has,
           e_unit_type::free_colonist, P );
     };
 
@@ -807,7 +807,7 @@ TEST_CASE( "[production] production_on_square/sugar" ) {
   SECTION( "native_convert" ) {
     auto f = [&] {
       return production_on_square(
-          job, W.terrain(), W.default_player().fathers.has,
+          job, W.map_matrix(), W.default_player().fathers.has,
           e_unit_type::native_convert, P );
     };
 
@@ -861,7 +861,7 @@ TEST_CASE( "[production] production_on_square/sugar" ) {
   SECTION( "expert" ) {
     auto f = [&] {
       return production_on_square(
-          job, W.terrain(), W.default_player().fathers.has,
+          job, W.map_matrix(), W.default_player().fathers.has,
           e_unit_type::expert_sugar_planter, P );
     };
 
@@ -925,7 +925,7 @@ TEST_CASE( "[production] production_on_square/tobacco" ) {
   SECTION( "petty_criminal" ) {
     auto f = [&] {
       return production_on_square(
-          job, W.terrain(), W.default_player().fathers.has,
+          job, W.map_matrix(), W.default_player().fathers.has,
           e_unit_type::petty_criminal, P );
     };
 
@@ -979,7 +979,7 @@ TEST_CASE( "[production] production_on_square/tobacco" ) {
   SECTION( "free_colonist" ) {
     auto f = [&] {
       return production_on_square(
-          job, W.terrain(), W.default_player().fathers.has,
+          job, W.map_matrix(), W.default_player().fathers.has,
           e_unit_type::free_colonist, P );
     };
 
@@ -1033,7 +1033,7 @@ TEST_CASE( "[production] production_on_square/tobacco" ) {
   SECTION( "native_convert" ) {
     auto f = [&] {
       return production_on_square(
-          job, W.terrain(), W.default_player().fathers.has,
+          job, W.map_matrix(), W.default_player().fathers.has,
           e_unit_type::native_convert, P );
     };
 
@@ -1087,7 +1087,7 @@ TEST_CASE( "[production] production_on_square/tobacco" ) {
   SECTION( "expert" ) {
     auto f = [&] {
       return production_on_square(
-          job, W.terrain(), W.default_player().fathers.has,
+          job, W.map_matrix(), W.default_player().fathers.has,
           e_unit_type::expert_tobacco_planter, P );
     };
 
@@ -1151,7 +1151,7 @@ TEST_CASE( "[production] production_on_square/furs" ) {
   SECTION( "petty_criminal" ) {
     auto f = [&] {
       return production_on_square(
-          job, W.terrain(), W.default_player().fathers.has,
+          job, W.map_matrix(), W.default_player().fathers.has,
           e_unit_type::petty_criminal, P );
     };
 
@@ -1194,7 +1194,7 @@ TEST_CASE( "[production] production_on_square/furs" ) {
   SECTION( "indentured_servant" ) {
     auto f = [&] {
       return production_on_square(
-          job, W.terrain(), W.default_player().fathers.has,
+          job, W.map_matrix(), W.default_player().fathers.has,
           e_unit_type::indentured_servant, P );
     };
 
@@ -1237,7 +1237,7 @@ TEST_CASE( "[production] production_on_square/furs" ) {
   SECTION( "native_convert" ) {
     auto f = [&] {
       return production_on_square(
-          job, W.terrain(), W.default_player().fathers.has,
+          job, W.map_matrix(), W.default_player().fathers.has,
           e_unit_type::native_convert, P );
     };
 
@@ -1280,7 +1280,7 @@ TEST_CASE( "[production] production_on_square/furs" ) {
   SECTION( "expert" ) {
     auto f = [&] {
       return production_on_square(
-          job, W.terrain(), W.default_player().fathers.has,
+          job, W.map_matrix(), W.default_player().fathers.has,
           e_unit_type::expert_fur_trapper, P );
     };
 
@@ -1333,7 +1333,7 @@ TEST_CASE( "[production] production_on_square/lumber" ) {
   SECTION( "petty_criminal" ) {
     auto f = [&] {
       return production_on_square(
-          job, W.terrain(), W.default_player().fathers.has,
+          job, W.map_matrix(), W.default_player().fathers.has,
           e_unit_type::petty_criminal, P );
     };
 
@@ -1376,7 +1376,7 @@ TEST_CASE( "[production] production_on_square/lumber" ) {
   SECTION( "free_colonist" ) {
     auto f = [&] {
       return production_on_square(
-          job, W.terrain(), W.default_player().fathers.has,
+          job, W.map_matrix(), W.default_player().fathers.has,
           e_unit_type::free_colonist, P );
     };
 
@@ -1419,7 +1419,7 @@ TEST_CASE( "[production] production_on_square/lumber" ) {
   SECTION( "native_convert" ) {
     auto f = [&] {
       return production_on_square(
-          job, W.terrain(), W.default_player().fathers.has,
+          job, W.map_matrix(), W.default_player().fathers.has,
           e_unit_type::native_convert, P );
     };
 
@@ -1462,7 +1462,7 @@ TEST_CASE( "[production] production_on_square/lumber" ) {
   SECTION( "expert" ) {
     auto f = [&] {
       return production_on_square(
-          job, W.terrain(), W.default_player().fathers.has,
+          job, W.map_matrix(), W.default_player().fathers.has,
           e_unit_type::expert_lumberjack, P );
     };
 
@@ -1517,7 +1517,7 @@ TEST_CASE( "[production] production_on_square/ore" ) {
   SECTION( "petty_criminal" ) {
     auto f = [&] {
       return production_on_square(
-          job, W.terrain(), W.default_player().fathers.has,
+          job, W.map_matrix(), W.default_player().fathers.has,
           e_unit_type::petty_criminal, P );
     };
 
@@ -1560,7 +1560,7 @@ TEST_CASE( "[production] production_on_square/ore" ) {
   SECTION( "free_colonist" ) {
     auto f = [&] {
       return production_on_square(
-          job, W.terrain(), W.default_player().fathers.has,
+          job, W.map_matrix(), W.default_player().fathers.has,
           e_unit_type::free_colonist, P );
     };
 
@@ -1603,7 +1603,7 @@ TEST_CASE( "[production] production_on_square/ore" ) {
   SECTION( "native_convert" ) {
     auto f = [&] {
       return production_on_square(
-          job, W.terrain(), W.default_player().fathers.has,
+          job, W.map_matrix(), W.default_player().fathers.has,
           e_unit_type::native_convert, P );
     };
 
@@ -1646,7 +1646,7 @@ TEST_CASE( "[production] production_on_square/ore" ) {
   SECTION( "expert" ) {
     auto f = [&] {
       return production_on_square(
-          job, W.terrain(), W.default_player().fathers.has,
+          job, W.map_matrix(), W.default_player().fathers.has,
           e_unit_type::expert_ore_miner, P );
     };
 
@@ -1702,7 +1702,7 @@ TEST_CASE( "[production] production_on_square/fish" ) {
     SECTION( "petty_criminal" ) {
       auto f = [&] {
         return production_on_square(
-            job, W.terrain(), W.default_player().fathers.has,
+            job, W.map_matrix(), W.default_player().fathers.has,
             e_unit_type::petty_criminal, P );
       };
 
@@ -1738,7 +1738,7 @@ TEST_CASE( "[production] production_on_square/fish" ) {
     SECTION( "free_colonist" ) {
       auto f = [&] {
         return production_on_square(
-            job, W.terrain(), W.default_player().fathers.has,
+            job, W.map_matrix(), W.default_player().fathers.has,
             e_unit_type::free_colonist, P );
       };
 
@@ -1774,7 +1774,7 @@ TEST_CASE( "[production] production_on_square/fish" ) {
     SECTION( "native_convert" ) {
       auto f = [&] {
         return production_on_square(
-            job, W.terrain(), W.default_player().fathers.has,
+            job, W.map_matrix(), W.default_player().fathers.has,
             e_unit_type::native_convert, P );
       };
 
@@ -1810,7 +1810,7 @@ TEST_CASE( "[production] production_on_square/fish" ) {
     SECTION( "expert" ) {
       auto f = [&] {
         return production_on_square(
-            job, W.terrain(), W.default_player().fathers.has,
+            job, W.map_matrix(), W.default_player().fathers.has,
             e_unit_type::expert_fisherman, P );
       };
 
@@ -1852,7 +1852,7 @@ TEST_CASE( "[production] production_on_square/fish" ) {
     SECTION( "petty_criminal" ) {
       auto f = [&] {
         return production_on_square(
-            job, W.terrain(), W.default_player().fathers.has,
+            job, W.map_matrix(), W.default_player().fathers.has,
             e_unit_type::petty_criminal, P );
       };
 
@@ -1888,7 +1888,7 @@ TEST_CASE( "[production] production_on_square/fish" ) {
     SECTION( "free_colonist" ) {
       auto f = [&] {
         return production_on_square(
-            job, W.terrain(), W.default_player().fathers.has,
+            job, W.map_matrix(), W.default_player().fathers.has,
             e_unit_type::free_colonist, P );
       };
 
@@ -1924,7 +1924,7 @@ TEST_CASE( "[production] production_on_square/fish" ) {
     SECTION( "native_convert" ) {
       auto f = [&] {
         return production_on_square(
-            job, W.terrain(), W.default_player().fathers.has,
+            job, W.map_matrix(), W.default_player().fathers.has,
             e_unit_type::native_convert, P );
       };
 
@@ -1960,7 +1960,7 @@ TEST_CASE( "[production] production_on_square/fish" ) {
     SECTION( "expert" ) {
       auto f = [&] {
         return production_on_square(
-            job, W.terrain(), W.default_player().fathers.has,
+            job, W.map_matrix(), W.default_player().fathers.has,
             e_unit_type::expert_fisherman, P );
       };
 
@@ -2459,7 +2459,7 @@ TEST_CASE(
 
   auto f = [&] {
     return production_on_square(
-        e_outdoor_job::silver, W.terrain(),
+        e_outdoor_job::silver, W.map_matrix(),
         W.default_player().fathers.has, unit_type, P );
   };
 
@@ -2493,7 +2493,7 @@ TEST_CASE( "[production] fur trappers with hudson" ) {
 
   auto f = [&] {
     return production_on_square(
-        e_outdoor_job::furs, W.terrain(),
+        e_outdoor_job::furs, W.map_matrix(),
         W.default_player().fathers.has, unit_type, P );
   };
 
@@ -2553,7 +2553,7 @@ TEST_CASE( "[production] arctic food production" ) {
   SECTION( "outside colony, not plowed" ) {
     auto f = [&] {
       return production_on_square(
-          food, w.terrain(), w.default_player().fathers.has,
+          food, w.map_matrix(), w.default_player().fathers.has,
           expert_farmer, P );
     };
 
@@ -2575,7 +2575,7 @@ TEST_CASE( "[production] arctic food production" ) {
   SECTION( "outside colony, plowed" ) {
     auto f = [&] {
       return production_on_square(
-          food, w.terrain(), w.default_player().fathers.has,
+          food, w.map_matrix(), w.default_player().fathers.has,
           expert_farmer, P );
     };
 

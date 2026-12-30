@@ -39,7 +39,7 @@ void linker_dont_discard_module_native_expertise() {}
 namespace {
 
 void add_outdoor_weights_for_square(
-    SSConst const& ss, Coord square,
+    MapMatrix const& m, Coord square,
     refl::enum_map<e_native_skill, int>& out, int& total_squares,
     int& num_forest_squares ) {
   refl::enum_map<e_native_skill, int> res;
@@ -54,17 +54,16 @@ void add_outdoor_weights_for_square(
     // Compute land production as if by a free_colonist belonging
     // to a player that has no founding fathers.
     out[*skill] += production_on_square(
-        job, ss.terrain,
+        job, m,
         /*fathers=*/{}, e_unit_type::free_colonist, square );
   }
   ++total_squares;
-  if( ss.terrain.square_at( square ).overlay ==
-      e_land_overlay::forest )
+  if( m[square].overlay == e_land_overlay::forest )
     ++num_forest_squares;
 }
 
 void add_outdoor_weights_around_square(
-    SSConst const& ss, Coord start,
+    MapMatrix const& m, Coord start,
     refl::enum_map<e_native_skill, int>& out, int& total_squares,
     int& num_forest_squares ) {
   //    x x x
@@ -80,9 +79,9 @@ void add_outdoor_weights_around_square(
     Delta const delta = coord - start;
     // Remove corners.
     if( abs( delta.w ) + abs( delta.h ) >= 4 ) continue;
-    if( ss.terrain.square_exists( coord ) )
+    if( m.exists( coord ) )
       add_outdoor_weights_for_square(
-          ss, coord, out, total_squares, num_forest_squares );
+          m, coord, out, total_squares, num_forest_squares );
     ++count;
   }
   CHECK( count == 21 );
@@ -94,17 +93,18 @@ void add_outdoor_weights_around_square(
 ** Public API
 *****************************************************************/
 refl::enum_map<e_native_skill, int> dwelling_expertise_weights(
-    SSConst const& ss, Dwelling const& dwelling ) {
+    MapMatrix const& m, NativesState const& natives,
+    Dwelling const& dwelling ) {
   refl::enum_map<e_native_skill, int> weights;
   int num_forest_squares = 0;
   int total_squares      = 0;
-  Coord const location   = ss.natives.coord_for( dwelling.id );
+  Coord const location   = natives.coord_for( dwelling.id );
   add_outdoor_weights_around_square(
-      ss, location, weights, total_squares, num_forest_squares );
+      m, location, weights, total_squares, num_forest_squares );
   CHECK_GT( total_squares, 0 );
   double const forest_fraction =
       double( num_forest_squares ) / total_squares;
-  e_tribe const tribe = ss.natives.tribe_for( dwelling.id ).type;
+  e_tribe const tribe = natives.tribe_for( dwelling.id ).type;
   e_native_level const level =
       config_natives.tribes[tribe].level;
 

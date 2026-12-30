@@ -48,7 +48,7 @@ static size const kRing20[] = {
 };
 
 // Surrounding 24 tiles, not including center.
-static size const kRing24[] = {
+static size const kBox24[] = {
   // clang-format off
   {-2,-2},{-1,-2},{0,-2},{1,-2},{2,-2},
   {-2,-1},{-1,-1},{0,-1},{1,-1},{2,-1},
@@ -57,6 +57,20 @@ static size const kRing24[] = {
   {-2, 2},{-1, 2},{0, 2},{1, 2},{2, 2},
   // clang-format on
 };
+
+// Surrounding 36 tiles, not including center.
+static size const kRing36[] = {
+  // clang-format off
+                  {-1,-3},{0,-3},{1,-3},
+          {-2,-2},{-1,-2},{0,-2},{1,-2},{2,-2},
+  {-3,-1},{-2,-1},{-1,-1},{0,-1},{1,-1},{2,-1},{3,-1},
+  {-3, 0},{-2, 0},{-1, 0},       {1, 0},{2, 0},{3, 0},
+  {-3, 1},{-2, 1},{-1, 1},{0, 1},{1, 1},{2, 1},{3, 1},
+          {-2, 2},{-1, 2},{0, 2},{1, 2},{2, 2},
+                  {-1, 3},{0, 3},{1, 3},
+  // clang-format on
+};
+static_assert( sizeof( kRing36 ) == 36 * sizeof( size ) );
 
 } // namespace
 
@@ -155,10 +169,32 @@ void on_surrounding_24(
     MapMatrix const& m, point tile,
     function_ref<void( point, MapSquare const& square )> fn ) {
   rect const r = m.rect();
-  for( size const sz : kRing24 ) {
+  for( size const sz : kBox24 ) {
     point const p = tile + sz;
     if( !p.is_inside( r ) ) continue;
     fn( p, m[p] );
+  }
+}
+
+void on_surrounding_36(
+    MapMatrix const& m, point tile,
+    function_ref<void( point, MapSquare const& square )> fn ) {
+  rect const r = m.rect();
+  for( size const sz : kRing36 ) {
+    point const p = tile + sz;
+    if( !p.is_inside( r ) ) continue;
+    fn( p, m[p] );
+  }
+}
+
+void on_surrounding_36(
+    MapMatrix const& m, point tile,
+    function_ref<void( point const p )> fn ) {
+  rect const r = m.rect();
+  for( size const sz : kRing36 ) {
+    point const p = tile + sz;
+    if( !p.is_inside( r ) ) continue;
+    fn( p );
   }
 }
 
@@ -198,6 +234,17 @@ void on_surrounding(
     function_ref<void( MapSquare const& square )> const fn ) {
   return on_surrounding( ss.terrain.real_terrain().map, tile,
                          fn );
+}
+
+void on_surrounding(
+    MapMatrix const& m, point const tile,
+    function_ref<void( point const tile )> const fn ) {
+  rect const r = m.rect();
+  for( e_direction const d : enum_values<e_direction> ) {
+    point const p = tile.moved( d );
+    if( !p.is_inside( r ) ) continue;
+    fn( p );
+  }
 }
 
 void on_surrounding_cardinal(

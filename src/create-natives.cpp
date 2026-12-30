@@ -13,6 +13,9 @@
 // Revolution Now
 #include "irand.hpp"
 #include "map-search.hpp"
+#include "native-expertise.hpp"
+#include "terrain-mgr.hpp"
+#include "unit-mgr.hpp"
 
 // config
 #include "config/map-gen.rds.hpp"
@@ -32,6 +35,7 @@
 #include "gfx/matrix.hpp"
 
 // C++ standard library
+#include <functional>
 #include <ranges>
 
 namespace rv = ::std::ranges::views;
@@ -73,30 +77,10 @@ size const kCellOffset{ .w = -1, .h = -1 };
 /****************************************************************
 ** Public API.
 *****************************************************************/
-Dwelling create_dwelling( e_tribe const tribe_type,
-                          bool const is_capital ) {
-  Dwelling d;
-  d.id         = 0;
-  d.is_capital = is_capital;
-  // NOTE: capitals and non-capitals have different max popula-
-  // tions, but the OG starts all dwellings (including capitals)
-  // off at the same standard population (this might have been
-  // due to a bug in the OG, but it is not clear whether this was
-  // intended or not). Then the capitals will slowly grow to the
-  // slightly higher max population.
-  d.population =
-      config_natives.tribes[tribe_type].max_population;
-  d.growth_counter = 0;
-  d.trading        = {}; // TODO
-  d.relationship   = {}; // TODO
-  d.teaches        = {}; // TODO
-  d.has_taught     = false;
-  return d;
-}
-
-void add_dwelling( MapMatrix& m, NativesState& natives,
-                   e_tribe const tribe_type,
-                   point const location, Dwelling&& dwelling ) {
+DwellingId add_dwelling( MapMatrix& m, NativesState& natives,
+                         IRand& rand, e_tribe const tribe_type,
+                         bool const is_capital,
+                         point const location ) {
   natives.create_or_get_tribe( tribe_type );
 
   MapSquare& square      = m[location];
@@ -105,8 +89,65 @@ void add_dwelling( MapMatrix& m, NativesState& natives,
   CHECK( square.overlay != e_land_overlay::mountains );
   CHECK( square.overlay != e_land_overlay::hills );
 
-  natives.add_dwelling( tribe_type, location,
-                        std::move( dwelling ) );
+  // NOTE: this returns an empty (unregistered) dwelling object,
+  // so it should only be used when adding the dwelling; there-
+  // after, the real dwelling object should be retrieved and
+  // used.
+  auto const create_dwelling = [&] -> Dwelling {
+    Dwelling d;
+    d.id         = 0;
+    d.is_capital = is_capital;
+    // NOTE: capitals and non-capitals have different max popula-
+    // tions, but the OG starts all dwellings (including capi-
+    // tals) off at the same standard population (this might have
+    // been due to a bug in the OG, but it is not clear whether
+    // this was intended or not). Then the capitals will slowly
+    // grow to the slightly higher max population.
+    d.population =
+        config_natives.tribes[tribe_type].max_population;
+    d.growth_counter = 0;
+    d.trading        = {}; // TODO
+    d.relationship   = {}; // TODO
+    d.teaches        = {}; // TODO
+    d.has_taught     = false;
+    return d;
+  };
+
+  DwellingId const dwelling_id = natives.add_dwelling(
+      tribe_type, location, create_dwelling() );
+  Dwelling& dwelling = natives.dwelling_for( dwelling_id );
+
+  // Mark the land around the dwelling as owned by this one. If
+  // it's already owned by another dwelling that's ok, we'll just
+  // overwrite it.
+  auto const mark_owned = [&]( point const tile ) {
+    natives.mark_land_owned( dwelling_id, tile );
+  };
+  mark_owned( location );
+  auto const level = config_natives.tribes[tribe_type].level;
+  auto const radius =
+      config_natives.dwelling_types[level].radius;
+  switch( radius ) {
+    case e_dwelling_radius::small:
+      on_surrounding( m, location, [&]( point const p ) {
+        mark_owned( p );
+      } );
+      break;
+    case e_dwelling_radius::large:
+      on_surrounding_36( m, location,
+                         [&]( point const p, MapSquare const& ) {
+                           mark_owned( p );
+                         } );
+      break;
+  }
+
+  dwelling.teaches = select_expertise_for_dwelling(
+      rand, dwelling_expertise_weights( as_const( m ),
+                                        as_const( natives ),
+                                        as_const( dwelling ) ) );
+
+  return dwelling_id;
+}
 
 static rect eligible_capital_area( size const sz ) {
   using enum e_cardinal_direction;
@@ -416,13 +457,31 @@ void grow_tribes( MapMatrix& m, NativesState& natives,
       UNWRAP_CHECK_T(
           FoundDwelling const found,
           find_nearest_dwelling_all_visibility( natives, *p ) );
-      add_dwelling( m, natives, found.tribe_type, *p,
-                    create_dwelling( found.tribe_type,
-                                     /*is_capital=*/false ) );
+      add_dwelling( m, natives, rand, found.tribe_type,
+                    /*is_capital=*/false, *p );
     }
 
     processed[cell] = e_processed::yes;
     expand_frontier( cell );
+  }
+}
+
+void create_initial_braves( SS& ss ) {
+  // Avoid iterating over the unordered map so that we get deter-
+  // ministic behavior. The end result is the same in a sense,
+  // namely one brave over each dwelling, but they might be cre-
+  // ated in a different order which would add some
+  // non-determinism. We want to avoid this because the exchange
+  // key should determine the game that gets created.
+  auto const& unordered_dwellings = ss.natives.dwellings_all();
+  auto dwelling_ids = unordered_dwellings |
+                      std::ranges::views::keys |
+                      std::ranges::to<vector<DwellingId>>();
+  ranges::sort( dwelling_ids );
+  for( DwellingId const dwelling_id : dwelling_ids ) {
+    point const p = ss.natives.coord_for( dwelling_id );
+    create_unit_on_map_non_interactive(
+        ss, e_native_unit_type::brave, p, dwelling_id );
   }
 }
 

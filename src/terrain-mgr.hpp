@@ -79,6 +79,9 @@ void on_surrounding(
     MapMatrix const& m, gfx::point tile,
     base::function_ref<void( MapSquare const& square )> fn );
 
+void on_surrounding( MapMatrix const& m, gfx::point tile,
+                     base::function_ref<void( gfx::point )> fn );
+
 // NOTE: this does not include the center.
 void on_surrounding_20(
     MapMatrix const& m, gfx::point tile,
@@ -100,6 +103,18 @@ void on_surrounding_24(
     base::function_ref<void( gfx::point,
                              MapSquare const& square )>
         fn );
+
+// A ring of 36 tiles surrounding the given tile. NOTE: this does
+// not include the center.
+void on_surrounding_36(
+    MapMatrix const& m, gfx::point tile,
+    base::function_ref<void( gfx::point,
+                             MapSquare const& square )>
+        fn );
+
+void on_surrounding_36(
+    MapMatrix const& m, gfx::point tile,
+    base::function_ref<void( gfx::point )> fn );
 
 void on_surrounding_cardinal(
     MapMatrix const& m, gfx::point tile,

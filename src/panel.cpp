@@ -369,10 +369,18 @@ PanelLayout panel_layout( SSConst const& ss,
       config_text.special_chars.currency,
       old_world_state( ss, player.type ).taxes.tax_rate ) );
 
-  // FIXME: in the OG land tiles have ownership, and this is
-  // only displayed when we own the land. Otherwise it will
-  // display which tribe owns the land... perhaps we need to
-  // replicate this.  Until then we can't display it...
+  // FIXME: in the OG land tiles have ownership, and this is only
+  // displayed when we own the land. Otherwise it will display
+  // which tribe owns the land... perhaps we need to replicate
+  // this. Until then we can't display it...
+  //
+  // Actually it's kind of strange -- it seems that land owner-
+  // ship around dwellings gets reset (as it is shown on the
+  // panel) each turn, even if one of our units touches the tile.
+  //
+  // NOTE: in any case, note that this is not the same as the na-
+  // tive land ownership that shows in the colony view that
+  // blocks working on the land.
   if constexpr( false ) {
     if( player.new_world_name )
       text_row( format( "{}", *player.new_world_name ) );

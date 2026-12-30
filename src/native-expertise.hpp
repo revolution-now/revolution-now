@@ -23,7 +23,8 @@ namespace rn {
 
 struct Dwelling;
 struct IRand;
-struct SSConst;
+struct MapMatrix;
+struct NativesState;
 
 // Looks at all of the production values (outdoor and some in-
 // door) on all square in the vicinity of the dwelling and re-
@@ -32,7 +33,8 @@ struct SSConst;
 // always contain at least one item with a non-zero weight, and
 // all weights will be >= 0.
 refl::enum_map<e_native_skill, int> dwelling_expertise_weights(
-    SSConst const& ss, Dwelling const& dwelling );
+    MapMatrix const& m, NativesState const& natives,
+    Dwelling const& dwelling );
 
 // Randomly selects an expertise according to the weights.
 e_native_skill select_expertise_for_dwelling(

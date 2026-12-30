@@ -111,7 +111,8 @@ TEST_CASE( "[native-expertise] dwelling_expertise_weights" ) {
   Dwelling* dwelling = nullptr;
 
   auto f = [&] {
-    return dwelling_expertise_weights( W.ss(), *dwelling );
+    return dwelling_expertise_weights( W.map_matrix(),
+                                       W.natives(), *dwelling );
   };
 
   SECTION( "semi-nomadic" ) {
