@@ -106,9 +106,9 @@ DwellingId add_dwelling( MapMatrix& m, NativesState& natives,
     d.population =
         config_natives.tribes[tribe_type].max_population;
     d.growth_counter = 0;
+    d.teaches        = {}; // Done further below.
     d.trading        = {}; // TODO
     d.relationship   = {}; // TODO
-    d.teaches        = {}; // TODO
     d.has_taught     = false;
     return d;
   };
