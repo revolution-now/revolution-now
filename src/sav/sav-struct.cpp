@@ -3758,9 +3758,9 @@ cdr::result<Mission> from_canonical(
 *****************************************************************/
 void to_str( TribeFlags const& o, std::string& out, base::tag<TribeFlags> ) {
   out += "TribeFlags{";
-  out += "unknown01="; base::to_str( bits<5>{ o.unknown01 }, out ); out += ',';
+  out += "unused01="; base::to_str( bits<5>{ o.unused01 }, out ); out += ',';
   out += "joined_ref="; base::to_str( o.joined_ref, out ); out += ',';
-  out += "unknown02="; base::to_str( bits<1>{ o.unknown02 }, out ); out += ',';
+  out += "human_destroyed_village="; base::to_str( o.human_destroyed_village, out ); out += ',';
   out += "extinct="; base::to_str( o.extinct, out );
   out += '}';
 }
@@ -3769,9 +3769,9 @@ void to_str( TribeFlags const& o, std::string& out, base::tag<TribeFlags> ) {
 bool read_binary( base::IBinaryIO& b, TribeFlags& o ) {
   uint8_t bits = 0;
   if( !b.read_bytes<1>( bits ) ) return false;
-  o.unknown01 = (bits & 0b11111); bits >>= 5;
+  o.unused01 = (bits & 0b11111); bits >>= 5;
   o.joined_ref = (bits & 0b1); bits >>= 1;
-  o.unknown02 = (bits & 0b1); bits >>= 1;
+  o.human_destroyed_village = (bits & 0b1); bits >>= 1;
   o.extinct = (bits & 0b1); bits >>= 1;
   return true;
 }
@@ -3779,9 +3779,9 @@ bool read_binary( base::IBinaryIO& b, TribeFlags& o ) {
 bool write_binary( base::IBinaryIO& b, TribeFlags const& o ) {
   uint8_t bits = 0;
   bits |= (o.extinct & 0b1); bits <<= 1;
-  bits |= (o.unknown02 & 0b1); bits <<= 1;
+  bits |= (o.human_destroyed_village & 0b1); bits <<= 1;
   bits |= (o.joined_ref & 0b1); bits <<= 5;
-  bits |= (o.unknown01 & 0b11111); bits <<= 0;
+  bits |= (o.unused01 & 0b11111); bits <<= 0;
   return b.write_bytes<1>( bits );
 }
 
@@ -3789,14 +3789,14 @@ cdr::value to_canonical( cdr::converter& conv,
                          TribeFlags const& o,
                          cdr::tag_t<TribeFlags> ) {
   cdr::table tbl;
-  conv.to_field( tbl, "unknown01", bits<5>{ o.unknown01 } );
+  conv.to_field( tbl, "unused01", bits<5>{ o.unused01 } );
   conv.to_field( tbl, "joined_ref", o.joined_ref );
-  conv.to_field( tbl, "unknown02", bits<1>{ o.unknown02 } );
+  conv.to_field( tbl, "human_destroyed_village", o.human_destroyed_village );
   conv.to_field( tbl, "extinct", o.extinct );
   tbl["__key_order"] = cdr::list{
-    "unknown01",
+    "unused01",
     "joined_ref",
-    "unknown02",
+    "human_destroyed_village",
     "extinct",
   };
   return tbl;
@@ -3809,9 +3809,9 @@ cdr::result<TribeFlags> from_canonical(
   UNWRAP_RETURN( tbl, conv.ensure_type<cdr::table>( v ) );
   TribeFlags res = {};
   std::set<std::string> used_keys;
-  CONV_FROM_BITSTRING_FIELD( "unknown01", unknown01, 5 );
+  CONV_FROM_BITSTRING_FIELD( "unused01", unused01, 5 );
   CONV_FROM_FIELD( "joined_ref", joined_ref );
-  CONV_FROM_BITSTRING_FIELD( "unknown02", unknown02, 1 );
+  CONV_FROM_FIELD( "human_destroyed_village", human_destroyed_village );
   CONV_FROM_FIELD( "extinct", extinct );
   GOOD_OR_RETURN( conv.end_field_tracking( tbl, used_keys ) );
   return res;
@@ -3822,9 +3822,14 @@ cdr::result<TribeFlags> from_canonical(
 *****************************************************************/
 void to_str( RelationByNations2 const& o, std::string& out, base::tag<RelationByNations2> ) {
   out += "RelationByNations2{";
-  out += "attitudeq="; base::to_str( o.attitudeq, out ); out += ',';
-  out += "status="; base::to_str( o.status, out ); out += ',';
-  out += "unused="; base::to_str( o.unused, out );
+  out += "zero01="; base::to_str( o.zero01, out ); out += ',';
+  out += "suppress_raid_cooling="; base::to_str( o.suppress_raid_cooling, out ); out += ',';
+  out += "attack_confirmed="; base::to_str( o.attack_confirmed, out ); out += ',';
+  out += "zero04="; base::to_str( o.zero04, out ); out += ',';
+  out += "zero05="; base::to_str( o.zero05, out ); out += ',';
+  out += "contact="; base::to_str( o.contact, out ); out += ',';
+  out += "peace="; base::to_str( o.peace, out ); out += ',';
+  out += "zero08="; base::to_str( o.zero08, out );
   out += '}';
 }
 
@@ -3832,17 +3837,27 @@ void to_str( RelationByNations2 const& o, std::string& out, base::tag<RelationBy
 bool read_binary( base::IBinaryIO& b, RelationByNations2& o ) {
   uint8_t bits = 0;
   if( !b.read_bytes<1>( bits ) ) return false;
-  o.attitudeq = (bits & 0b1111); bits >>= 4;
-  o.status = static_cast<relation_3bit_type>( bits & 0b111 ); bits >>= 3;
-  o.unused = (bits & 0b1); bits >>= 1;
+  o.zero01 = (bits & 0b1); bits >>= 1;
+  o.suppress_raid_cooling = (bits & 0b1); bits >>= 1;
+  o.attack_confirmed = (bits & 0b1); bits >>= 1;
+  o.zero04 = (bits & 0b1); bits >>= 1;
+  o.zero05 = (bits & 0b1); bits >>= 1;
+  o.contact = (bits & 0b1); bits >>= 1;
+  o.peace = (bits & 0b1); bits >>= 1;
+  o.zero08 = (bits & 0b1); bits >>= 1;
   return true;
 }
 
 bool write_binary( base::IBinaryIO& b, RelationByNations2 const& o ) {
   uint8_t bits = 0;
-  bits |= (o.unused & 0b1); bits <<= 3;
-  bits |= (static_cast<uint8_t>( o.status ) & 0b111); bits <<= 4;
-  bits |= (o.attitudeq & 0b1111); bits <<= 0;
+  bits |= (o.zero08 & 0b1); bits <<= 1;
+  bits |= (o.peace & 0b1); bits <<= 1;
+  bits |= (o.contact & 0b1); bits <<= 1;
+  bits |= (o.zero05 & 0b1); bits <<= 1;
+  bits |= (o.zero04 & 0b1); bits <<= 1;
+  bits |= (o.attack_confirmed & 0b1); bits <<= 1;
+  bits |= (o.suppress_raid_cooling & 0b1); bits <<= 1;
+  bits |= (o.zero01 & 0b1); bits <<= 0;
   return b.write_bytes<1>( bits );
 }
 
@@ -3850,13 +3865,23 @@ cdr::value to_canonical( cdr::converter& conv,
                          RelationByNations2 const& o,
                          cdr::tag_t<RelationByNations2> ) {
   cdr::table tbl;
-  conv.to_field( tbl, "attitude?", o.attitudeq );
-  conv.to_field( tbl, "status", o.status );
-  conv.to_field( tbl, "unused", o.unused );
+  conv.to_field( tbl, "zero01", o.zero01 );
+  conv.to_field( tbl, "suppress_raid_cooling", o.suppress_raid_cooling );
+  conv.to_field( tbl, "attack_confirmed", o.attack_confirmed );
+  conv.to_field( tbl, "zero04", o.zero04 );
+  conv.to_field( tbl, "zero05", o.zero05 );
+  conv.to_field( tbl, "contact", o.contact );
+  conv.to_field( tbl, "peace", o.peace );
+  conv.to_field( tbl, "zero08", o.zero08 );
   tbl["__key_order"] = cdr::list{
-    "attitude?",
-    "status",
-    "unused",
+    "zero01",
+    "suppress_raid_cooling",
+    "attack_confirmed",
+    "zero04",
+    "zero05",
+    "contact",
+    "peace",
+    "zero08",
   };
   return tbl;
 }
@@ -3868,9 +3893,14 @@ cdr::result<RelationByNations2> from_canonical(
   UNWRAP_RETURN( tbl, conv.ensure_type<cdr::table>( v ) );
   RelationByNations2 res = {};
   std::set<std::string> used_keys;
-  CONV_FROM_FIELD( "attitude?", attitudeq );
-  CONV_FROM_FIELD( "status", status );
-  CONV_FROM_FIELD( "unused", unused );
+  CONV_FROM_FIELD( "zero01", zero01 );
+  CONV_FROM_FIELD( "suppress_raid_cooling", suppress_raid_cooling );
+  CONV_FROM_FIELD( "attack_confirmed", attack_confirmed );
+  CONV_FROM_FIELD( "zero04", zero04 );
+  CONV_FROM_FIELD( "zero05", zero05 );
+  CONV_FROM_FIELD( "contact", contact );
+  CONV_FROM_FIELD( "peace", peace );
+  CONV_FROM_FIELD( "zero08", zero08 );
   GOOD_OR_RETURN( conv.end_field_tracking( tbl, used_keys ) );
   return res;
 }
@@ -6516,24 +6546,160 @@ cdr::result<DWELLING> from_canonical(
 }
 
 /****************************************************************
+** GoodsDrift
+*****************************************************************/
+void to_str( GoodsDrift const& o, std::string& out, base::tag<GoodsDrift> ) {
+  out += "GoodsDrift{";
+  out += "food="; base::to_str( o.food, out ); out += ',';
+  out += "sugar="; base::to_str( o.sugar, out ); out += ',';
+  out += "tobacco="; base::to_str( o.tobacco, out ); out += ',';
+  out += "cotton="; base::to_str( o.cotton, out ); out += ',';
+  out += "furs="; base::to_str( o.furs, out ); out += ',';
+  out += "lumber="; base::to_str( o.lumber, out ); out += ',';
+  out += "ore="; base::to_str( o.ore, out ); out += ',';
+  out += "silver="; base::to_str( o.silver, out ); out += ',';
+  out += "horses="; base::to_str( o.horses, out ); out += ',';
+  out += "rum="; base::to_str( o.rum, out ); out += ',';
+  out += "cigars="; base::to_str( o.cigars, out ); out += ',';
+  out += "cloth="; base::to_str( o.cloth, out ); out += ',';
+  out += "coats="; base::to_str( o.coats, out ); out += ',';
+  out += "trade_goods="; base::to_str( o.trade_goods, out ); out += ',';
+  out += "tools="; base::to_str( o.tools, out ); out += ',';
+  out += "muskets="; base::to_str( o.muskets, out );
+  out += '}';
+}
+
+// Binary conversion.
+bool read_binary( base::IBinaryIO& b, GoodsDrift& o ) {
+  return true
+    && read_binary( b, o.food )
+    && read_binary( b, o.sugar )
+    && read_binary( b, o.tobacco )
+    && read_binary( b, o.cotton )
+    && read_binary( b, o.furs )
+    && read_binary( b, o.lumber )
+    && read_binary( b, o.ore )
+    && read_binary( b, o.silver )
+    && read_binary( b, o.horses )
+    && read_binary( b, o.rum )
+    && read_binary( b, o.cigars )
+    && read_binary( b, o.cloth )
+    && read_binary( b, o.coats )
+    && read_binary( b, o.trade_goods )
+    && read_binary( b, o.tools )
+    && read_binary( b, o.muskets )
+    ;
+}
+
+bool write_binary( base::IBinaryIO& b, GoodsDrift const& o ) {
+  return true
+    && write_binary( b, o.food )
+    && write_binary( b, o.sugar )
+    && write_binary( b, o.tobacco )
+    && write_binary( b, o.cotton )
+    && write_binary( b, o.furs )
+    && write_binary( b, o.lumber )
+    && write_binary( b, o.ore )
+    && write_binary( b, o.silver )
+    && write_binary( b, o.horses )
+    && write_binary( b, o.rum )
+    && write_binary( b, o.cigars )
+    && write_binary( b, o.cloth )
+    && write_binary( b, o.coats )
+    && write_binary( b, o.trade_goods )
+    && write_binary( b, o.tools )
+    && write_binary( b, o.muskets )
+    ;
+}
+
+cdr::value to_canonical( cdr::converter& conv,
+                         GoodsDrift const& o,
+                         cdr::tag_t<GoodsDrift> ) {
+  cdr::table tbl;
+  conv.to_field( tbl, "food", o.food );
+  conv.to_field( tbl, "sugar", o.sugar );
+  conv.to_field( tbl, "tobacco", o.tobacco );
+  conv.to_field( tbl, "cotton", o.cotton );
+  conv.to_field( tbl, "furs", o.furs );
+  conv.to_field( tbl, "lumber", o.lumber );
+  conv.to_field( tbl, "ore", o.ore );
+  conv.to_field( tbl, "silver", o.silver );
+  conv.to_field( tbl, "horses", o.horses );
+  conv.to_field( tbl, "rum", o.rum );
+  conv.to_field( tbl, "cigars", o.cigars );
+  conv.to_field( tbl, "cloth", o.cloth );
+  conv.to_field( tbl, "coats", o.coats );
+  conv.to_field( tbl, "trade_goods", o.trade_goods );
+  conv.to_field( tbl, "tools", o.tools );
+  conv.to_field( tbl, "muskets", o.muskets );
+  tbl["__key_order"] = cdr::list{
+    "food",
+    "sugar",
+    "tobacco",
+    "cotton",
+    "furs",
+    "lumber",
+    "ore",
+    "silver",
+    "horses",
+    "rum",
+    "cigars",
+    "cloth",
+    "coats",
+    "trade_goods",
+    "tools",
+    "muskets",
+  };
+  return tbl;
+}
+
+cdr::result<GoodsDrift> from_canonical(
+                         cdr::converter& conv,
+                         cdr::value const& v,
+                         cdr::tag_t<GoodsDrift> ) {
+  UNWRAP_RETURN( tbl, conv.ensure_type<cdr::table>( v ) );
+  GoodsDrift res = {};
+  std::set<std::string> used_keys;
+  CONV_FROM_FIELD( "food", food );
+  CONV_FROM_FIELD( "sugar", sugar );
+  CONV_FROM_FIELD( "tobacco", tobacco );
+  CONV_FROM_FIELD( "cotton", cotton );
+  CONV_FROM_FIELD( "furs", furs );
+  CONV_FROM_FIELD( "lumber", lumber );
+  CONV_FROM_FIELD( "ore", ore );
+  CONV_FROM_FIELD( "silver", silver );
+  CONV_FROM_FIELD( "horses", horses );
+  CONV_FROM_FIELD( "rum", rum );
+  CONV_FROM_FIELD( "cigars", cigars );
+  CONV_FROM_FIELD( "cloth", cloth );
+  CONV_FROM_FIELD( "coats", coats );
+  CONV_FROM_FIELD( "trade_goods", trade_goods );
+  CONV_FROM_FIELD( "tools", tools );
+  CONV_FROM_FIELD( "muskets", muskets );
+  GOOD_OR_RETURN( conv.end_field_tracking( tbl, used_keys ) );
+  return res;
+}
+
+/****************************************************************
 ** TRIBE
 *****************************************************************/
 void to_str( TRIBE const& o, std::string& out, base::tag<TRIBE> ) {
   out += "TRIBE{";
-  out += "capitol_x_y="; base::to_str( o.capitol_x_y, out ); out += ',';
+  out += "capital_x_y="; base::to_str( o.capital_x_y, out ); out += ',';
   out += "tech="; base::to_str( o.tech, out ); out += ',';
   out += "tribe_flags="; base::to_str( o.tribe_flags, out ); out += ',';
-  out += "unknown31b="; base::to_str( o.unknown31b, out ); out += ',';
+  out += "unused31a="; base::to_str( o.unused31a, out ); out += ',';
+  out += "land_purchases="; base::to_str( o.land_purchases, out ); out += ',';
+  out += "unused31b="; base::to_str( o.unused31b, out ); out += ',';
   out += "muskets="; base::to_str( o.muskets, out ); out += ',';
   out += "horse_herds="; base::to_str( o.horse_herds, out ); out += ',';
-  out += "unknown31c="; base::to_str( o.unknown31c, out ); out += ',';
+  out += "unused31c="; base::to_str( o.unused31c, out ); out += ',';
   out += "horse_breeding="; base::to_str( o.horse_breeding, out ); out += ',';
   out += "silver_base="; base::to_str( o.silver_base, out ); out += ',';
-  out += "stock="; base::to_str( o.stock, out ); out += ',';
+  out += "goods_drift="; base::to_str( o.goods_drift, out ); out += ',';
   out += "mood="; base::to_str( o.mood, out ); out += ',';
   out += "calm="; base::to_str( o.calm, out ); out += ',';
   out += "relation_by_nations="; base::to_str( o.relation_by_nations, out ); out += ',';
-  out += "unknown33="; base::to_str( o.unknown33, out ); out += ',';
   out += "alarm_by_player="; base::to_str( o.alarm_by_player, out );
   out += '}';
 }
@@ -6541,40 +6707,42 @@ void to_str( TRIBE const& o, std::string& out, base::tag<TRIBE> ) {
 // Binary conversion.
 bool read_binary( base::IBinaryIO& b, TRIBE& o ) {
   return true
-    && read_binary( b, o.capitol_x_y )
+    && read_binary( b, o.capital_x_y )
     && read_binary( b, o.tech )
     && read_binary( b, o.tribe_flags )
-    && read_binary( b, o.unknown31b )
+    && read_binary( b, o.unused31a )
+    && read_binary( b, o.land_purchases )
+    && read_binary( b, o.unused31b )
     && read_binary( b, o.muskets )
     && read_binary( b, o.horse_herds )
-    && read_binary( b, o.unknown31c )
+    && read_binary( b, o.unused31c )
     && read_binary( b, o.horse_breeding )
     && read_binary( b, o.silver_base )
-    && read_binary( b, o.stock )
+    && read_binary( b, o.goods_drift )
     && read_binary( b, o.mood )
     && read_binary( b, o.calm )
     && read_binary( b, o.relation_by_nations )
-    && read_binary( b, o.unknown33 )
     && read_binary( b, o.alarm_by_player )
     ;
 }
 
 bool write_binary( base::IBinaryIO& b, TRIBE const& o ) {
   return true
-    && write_binary( b, o.capitol_x_y )
+    && write_binary( b, o.capital_x_y )
     && write_binary( b, o.tech )
     && write_binary( b, o.tribe_flags )
-    && write_binary( b, o.unknown31b )
+    && write_binary( b, o.unused31a )
+    && write_binary( b, o.land_purchases )
+    && write_binary( b, o.unused31b )
     && write_binary( b, o.muskets )
     && write_binary( b, o.horse_herds )
-    && write_binary( b, o.unknown31c )
+    && write_binary( b, o.unused31c )
     && write_binary( b, o.horse_breeding )
     && write_binary( b, o.silver_base )
-    && write_binary( b, o.stock )
+    && write_binary( b, o.goods_drift )
     && write_binary( b, o.mood )
     && write_binary( b, o.calm )
     && write_binary( b, o.relation_by_nations )
-    && write_binary( b, o.unknown33 )
     && write_binary( b, o.alarm_by_player )
     ;
 }
@@ -6583,36 +6751,38 @@ cdr::value to_canonical( cdr::converter& conv,
                          TRIBE const& o,
                          cdr::tag_t<TRIBE> ) {
   cdr::table tbl;
-  conv.to_field( tbl, "capitol (x, y)", o.capitol_x_y );
+  conv.to_field( tbl, "capital (x, y)", o.capital_x_y );
   conv.to_field( tbl, "tech", o.tech );
   conv.to_field( tbl, "tribe_flags", o.tribe_flags );
-  conv.to_field( tbl, "unknown31b", o.unknown31b );
+  conv.to_field( tbl, "unused31a", o.unused31a );
+  conv.to_field( tbl, "land_purchases", o.land_purchases );
+  conv.to_field( tbl, "unused31b", o.unused31b );
   conv.to_field( tbl, "muskets", o.muskets );
   conv.to_field( tbl, "horse_herds", o.horse_herds );
-  conv.to_field( tbl, "unknown31c", o.unknown31c );
+  conv.to_field( tbl, "unused31c", o.unused31c );
   conv.to_field( tbl, "horse_breeding", o.horse_breeding );
   conv.to_field( tbl, "silver_base", o.silver_base );
-  conv.to_field( tbl, "stock", o.stock );
+  conv.to_field( tbl, "goods_drift", o.goods_drift );
   conv.to_field( tbl, "mood", o.mood );
   conv.to_field( tbl, "calm", o.calm );
   conv.to_field( tbl, "relation_by_nations", o.relation_by_nations );
-  conv.to_field( tbl, "unknown33", o.unknown33 );
   conv.to_field( tbl, "alarm_by_player", o.alarm_by_player );
   tbl["__key_order"] = cdr::list{
-    "capitol (x, y)",
+    "capital (x, y)",
     "tech",
     "tribe_flags",
-    "unknown31b",
+    "unused31a",
+    "land_purchases",
+    "unused31b",
     "muskets",
     "horse_herds",
-    "unknown31c",
+    "unused31c",
     "horse_breeding",
     "silver_base",
-    "stock",
+    "goods_drift",
     "mood",
     "calm",
     "relation_by_nations",
-    "unknown33",
     "alarm_by_player",
   };
   return tbl;
@@ -6625,20 +6795,21 @@ cdr::result<TRIBE> from_canonical(
   UNWRAP_RETURN( tbl, conv.ensure_type<cdr::table>( v ) );
   TRIBE res = {};
   std::set<std::string> used_keys;
-  CONV_FROM_FIELD( "capitol (x, y)", capitol_x_y );
+  CONV_FROM_FIELD( "capital (x, y)", capital_x_y );
   CONV_FROM_FIELD( "tech", tech );
   CONV_FROM_FIELD( "tribe_flags", tribe_flags );
-  CONV_FROM_FIELD( "unknown31b", unknown31b );
+  CONV_FROM_FIELD( "unused31a", unused31a );
+  CONV_FROM_FIELD( "land_purchases", land_purchases );
+  CONV_FROM_FIELD( "unused31b", unused31b );
   CONV_FROM_FIELD( "muskets", muskets );
   CONV_FROM_FIELD( "horse_herds", horse_herds );
-  CONV_FROM_FIELD( "unknown31c", unknown31c );
+  CONV_FROM_FIELD( "unused31c", unused31c );
   CONV_FROM_FIELD( "horse_breeding", horse_breeding );
   CONV_FROM_FIELD( "silver_base", silver_base );
-  CONV_FROM_FIELD( "stock", stock );
+  CONV_FROM_FIELD( "goods_drift", goods_drift );
   CONV_FROM_FIELD( "mood", mood );
   CONV_FROM_FIELD( "calm", calm );
   CONV_FROM_FIELD( "relation_by_nations", relation_by_nations );
-  CONV_FROM_FIELD( "unknown33", unknown33 );
   CONV_FROM_FIELD( "alarm_by_player", alarm_by_player );
   GOOD_OR_RETURN( conv.end_field_tracking( tbl, used_keys ) );
   return res;

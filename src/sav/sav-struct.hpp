@@ -1632,9 +1632,9 @@ cdr::result<Mission> from_canonical(
 ** TribeFlags
 *****************************************************************/
 struct TribeFlags {
-  uint8_t unknown01 : 5 = {};
+  uint8_t unused01 : 5 = {};
   bool joined_ref : 1 = {};
-  uint8_t unknown02 : 1 = {};
+  bool human_destroyed_village : 1 = {};
   bool extinct : 1 = {};
 
   bool operator==( TribeFlags const& ) const = default;
@@ -1662,9 +1662,14 @@ cdr::result<TribeFlags> from_canonical(
 ** RelationByNations2
 *****************************************************************/
 struct RelationByNations2 {
-  uint8_t attitudeq : 4 = {};
-  relation_3bit_type status : 3 = {};
-  bool unused : 1 = {};
+  bool zero01 : 1 = {};
+  bool suppress_raid_cooling : 1 = {};
+  bool attack_confirmed : 1 = {};
+  bool zero04 : 1 = {};
+  bool zero05 : 1 = {};
+  bool contact : 1 = {};
+  bool peace : 1 = {};
+  bool zero08 : 1 = {};
 
   bool operator==( RelationByNations2 const& ) const = default;
 };
@@ -2653,23 +2658,66 @@ cdr::result<DWELLING> from_canonical(
                          cdr::tag_t<DWELLING> );
 
 /****************************************************************
+** GoodsDrift
+*****************************************************************/
+struct GoodsDrift {
+  int16_t food = {};
+  int16_t sugar = {};
+  int16_t tobacco = {};
+  int16_t cotton = {};
+  int16_t furs = {};
+  int16_t lumber = {};
+  int16_t ore = {};
+  int16_t silver = {};
+  int16_t horses = {};
+  int16_t rum = {};
+  int16_t cigars = {};
+  int16_t cloth = {};
+  int16_t coats = {};
+  int16_t trade_goods = {};
+  int16_t tools = {};
+  int16_t muskets = {};
+
+  bool operator==( GoodsDrift const& ) const = default;
+};
+
+// String conversion.
+void to_str( GoodsDrift const& o, std::string& out, base::tag<GoodsDrift> );
+
+// Binary conversion.
+bool read_binary( base::IBinaryIO& b, GoodsDrift& o );
+
+bool write_binary( base::IBinaryIO& b, GoodsDrift const& o );
+
+// Cdr conversions.
+cdr::value to_canonical( cdr::converter& conv,
+                         GoodsDrift const& o,
+                         cdr::tag_t<GoodsDrift> );
+
+cdr::result<GoodsDrift> from_canonical(
+                         cdr::converter& conv,
+                         cdr::value const& v,
+                         cdr::tag_t<GoodsDrift> );
+
+/****************************************************************
 ** TRIBE
 *****************************************************************/
 struct TRIBE {
-  std::array<uint8_t, 2> capitol_x_y = {};
+  std::array<uint8_t, 2> capital_x_y = {};
   tech_type tech = {};
   TribeFlags tribe_flags = {};
-  bytes<3> unknown31b = {};
+  bytes<1> unused31a = {};
+  uint8_t land_purchases = {};
+  bytes<1> unused31b = {};
   int8_t muskets = {};
   int8_t horse_herds = {};
-  bytes<1> unknown31c = {};
+  bytes<1> unused31c = {};
   int16_t horse_breeding = {};
   int16_t silver_base = {};
-  Stock stock = {};
+  GoodsDrift goods_drift = {};
   std::array<int16_t, 4> mood = {};
   std::array<int8_t, 4> calm = {};
-  std::array<RelationByNations2, 4> relation_by_nations = {};
-  bytes<8> unknown33 = {};
+  std::array<RelationByNations2, 12> relation_by_nations = {};
   std::array<int16_t, 4> alarm_by_player = {};
 
   bool operator==( TRIBE const& ) const = default;

@@ -1477,44 +1477,47 @@
         "struct":
         {
             "__key_order": [
-                "capitol (x, y)",
+                "capital (x, y)",
                 "tech",
                 "tribe_flags",
-                "unknown31b",
+                "unused31a",
+                "land_purchases",
+                "unused31b",
                 "muskets",
                 "horse_herds",
-                "unknown31c",
+                "unused31c",
                 "horse_breeding",
                 "silver_base",
-                "stock",
+                "goods_drift",
                 "mood",
                 "calm",
                 "relation_by_nations",
-                "unknown33",
                 "alarm_by_player"
             ],
-            "capitol (x, y)": {"size": 1, "type": "uint", "cols": 2, "no_indent": true},
-            "tech": {"size": 1, "type": "tech_type"},
+            "capital (x, y)": {"size": 1, "type": "uint", "cols": 2, "no_indent": true, "__hint": "Initial capital coordinates on generated maps. They persist after the capital falls. Preset maps may leave the default (1, 1)."},
+            "tech": {"size": 1, "type": "tech_type", "__hint": "Tribal development level (0-3). Determines settlement names and affects land prices and trade."},
             "tribe_flags":
             {
                 "bit_struct":
                 {
-                    "__key_order": ["unknown01", "joined_ref", "unknown02", "extinct"],
-                    "unknown01": {"size": 5},
-                    "joined_ref": {"size": 1, "type": "bit_bool", "__hint": "The tribe has joined forces with the REF."},
-                    "unknown02": {"size": 1},
-                    "extinct": {"size": 1, "type": "bit_bool"}
+                    "__key_order": ["unused01", "joined_ref", "human_destroyed_village", "extinct"],
+                    "unused01": {"size": 5, "__hint": "Low five bits of the flags byte. OpenCol ignores them."},
+                    "joined_ref": {"size": 1, "type": "bit_bool", "__hint": "The tribe sided with the Royal Expeditionary Force after the declaration of independence and burned the rebel missions in its villages."},
+                    "human_destroyed_village": {"size": 1, "type": "bit_bool", "__hint": "A human player destroyed one of the tribe's villages. After independence the tribe can join the Royal Expeditionary Force even at zero alarm."},
+                    "extinct": {"size": 1, "type": "bit_bool", "__hint": "Set when the tribe loses its last village. The game skips its turn."}
                 }
             },
-            "unknown31b": {"size": 3},
-            "muskets": {"size": 1, "type": "int", "__hint": "not including muskets equipped by braves"},
-            "horse_herds": {"size": 1, "type": "int"},
-            "unknown31c": {"size": 1},
-            "horse_breeding": {"size": 2, "type": "int"},
-            "silver_base": {"size": 2, "type": "int"},
-            "stock":
+            "unused31a": {"size": 1, "__hint": "Initialized to zero. OpenCol never reads this byte."},
+            "land_purchases": {"size": 1, "type": "uint", "__hint": "Counts land purchases from this tribe by human and computer players. Higher counts increase the asking price for land."},
+            "unused31b": {"size": 1, "__hint": "Initialized to zero. OpenCol never reads this byte."},
+            "muskets": {"size": 1, "type": "int", "__hint": "Reserve used to arm braves. Equipping a brave may consume one musket, depending on difficulty."},
+            "horse_herds": {"size": 1, "type": "int", "__hint": "Each herd adds one horse per tribal turn, up to twice the tribal population plus 50. When two tribes meet, both take the larger herd count."},
+            "unused31c": {"size": 1, "__hint": "Reserved byte between the herd count and the horse supply. OpenCol never reads it."},
+            "horse_breeding": {"size": 2, "type": "int", "__hint": "Horses available to mount braves. Mounting an existing brave costs 25 horses. Creating a mounted brave costs 50."},
+            "silver_base": {"size": 2, "type": "int", "__hint": "At map generation, each village adds the tribal level for every mountain within two tiles. Advanced and Civilized tribes use the average per village as a base for silver supply."},
+            "goods_drift":
             {
-                "__hint": "stock of each good used for trading (gifting and stealing not included). can be negative.",
+                "__hint": "Trade balances used to adjust prices. Sales to the tribe add the quantity traded and purchases subtract it. Balances move toward zero by the tribal level plus one per tribal turn.",
                 "struct":
                 {
                     "__key_order": [
@@ -1553,21 +1556,35 @@
                     "muskets": {"size": 2, "type": "int"}
                 }
             },
-            "mood": {"size": 2, "type": "int", "cols": 4},
-            "calm": {"size": 1, "type": "int", "cols": 4},
+            "mood": {"size": 2, "type": "int", "cols": 4, "__hint": "England, France, Spain, Netherlands. Resets to 0 before the tribes move. A value of 1 suppresses gifts. A value of 2 blocks demands, attacks and raids."},
+            "calm": {"size": 1, "type": "int", "cols": 4, "__hint": "England, France, Spain, Netherlands. Missions and natural cooling add points. Nearby threats subtract points. Every 8 points above zero lowers alarm by 1. Every 8 below zero raises it by 1 before modifiers."},
             "relation_by_nations":
             {
-                "count": 4,
+                "__hint": "One treaty byte per nation. Slots 0-3 are England, France, Spain and the Netherlands. Slots 4-11 follow TRIBE order and are normally zero.",
+                "count": 12,
                 "bit_struct":
                 {
-                    "__key_order": ["attitude?", "status", "unused"],
-                    "attitude?": {"size": 4, "type": "uint"},
-                    "status": {"size": 3, "type": "relation_3bit_type"},
-                    "unused": {"size": 1, "type": "bit_bool"}
+                    "__key_order": [
+                        "zero01",
+                        "suppress_raid_cooling",
+                        "attack_confirmed",
+                        "zero04",
+                        "zero05",
+                        "contact",
+                        "peace",
+                        "zero08"
+                    ],
+                    "zero01": {"size": 1, "type": "bit_bool", "__hint": "Normally clear for tribes. OpenCol sets this bit only in European nation records."},
+                    "suppress_raid_cooling": {"size": 1, "type": "bit_bool", "__hint": "Blocks the usual drop in alarm after certain raids. Clears when a reduction leaves alarm below 75."},
+                    "attack_confirmed": {"size": 1, "type": "bit_bool", "__hint": "Skips the confirmation prompt for further attacks on this tribe. A reduction in tribal alarm clears the flag."},
+                    "zero04": {"size": 1, "type": "bit_bool", "__hint": "Normally clear for tribes. European nations can set this bit after a privateer attack."},
+                    "zero05": {"size": 1, "type": "bit_bool", "__hint": "Normally clear for tribes. In European diplomacy, this marks a war declared by the King. Talks can clear the flag after 16 turns."},
+                    "contact": {"size": 1, "type": "bit_bool", "__hint": "The tribe has met this nation. Contact without peace means war."},
+                    "peace": {"size": 1, "type": "bit_bool", "__hint": "The tribe is at peace with this nation."},
+                    "zero08": {"size": 1, "type": "bit_bool", "__hint": "Normally clear for tribes. In European diplomacy, a privateer attack sets this flag for the victim, who can demand that the attacker recall their privateers. Recalling them clears the flag."}
                 }
             },
-            "unknown33": {"size": 8},
-            "alarm_by_player": {"size": 2, "type": "int", "cols": 4, "no_indent": true}
+            "alarm_by_player": {"size": 2, "type": "int", "cols": 4, "no_indent": true, "__hint": "Tribal alarm toward England, France, Spain and the Netherlands, in that order (0-100). Each village also tracks its own grievances."}
         }
     },
     "STUFF":

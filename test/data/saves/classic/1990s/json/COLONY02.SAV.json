@@ -23799,24 +23799,26 @@
   ],
   "TRIBE": [
     {
-      "capitol (x, y)": [
+      "capital (x, y)": [
         11,
         42
       ],
       "tech": "Civilized",
       "tribe_flags": {
-        "unknown01": "00000",
+        "unused01": "00000",
         "joined_ref": false,
-        "unknown02": "0",
+        "human_destroyed_village": false,
         "extinct": false
       },
-      "unknown31b": "00 00 00",
+      "unused31a": "00",
+      "land_purchases": 0,
+      "unused31b": "00",
       "muskets": 0,
       "horse_herds": 31,
-      "unknown31c": "00",
+      "unused31c": "00",
       "horse_breeding": 68,
       "silver_base": 84,
-      "stock": {
+      "goods_drift": {
         "food": 0,
         "sugar": 0,
         "tobacco": 0,
@@ -23848,27 +23850,126 @@
       ],
       "relation_by_nations": [
         {
-          "attitude?": 0,
-          "status": "peace",
-          "unused": false
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": true,
+          "peace": true,
+          "zero08": false
         },
         {
-          "attitude?": 0,
-          "status": "self/vanished/not met",
-          "unused": false
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
         },
         {
-          "attitude?": 0,
-          "status": "self/vanished/not met",
-          "unused": false
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
         },
         {
-          "attitude?": 0,
-          "status": "peace",
-          "unused": false
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": true,
+          "peace": true,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
         }
       ],
-      "unknown33": "00 00 00 00 00 00 00 00",
       "alarm_by_player": [
         0,
         0,
@@ -23877,24 +23978,26 @@
       ]
     },
     {
-      "capitol (x, y)": [
+      "capital (x, y)": [
         32,
         35
       ],
       "tech": "Advanced",
       "tribe_flags": {
-        "unknown01": "00000",
+        "unused01": "00000",
         "joined_ref": false,
-        "unknown02": "0",
+        "human_destroyed_village": false,
         "extinct": false
       },
-      "unknown31b": "00 05 00",
+      "unused31a": "00",
+      "land_purchases": 5,
+      "unused31b": "00",
       "muskets": 0,
       "horse_herds": 47,
-      "unknown31c": "00",
+      "unused31c": "00",
       "horse_breeding": 300,
       "silver_base": 108,
-      "stock": {
+      "goods_drift": {
         "food": 4119,
         "sugar": 0,
         "tobacco": 0,
@@ -23926,27 +24029,126 @@
       ],
       "relation_by_nations": [
         {
-          "attitude?": 0,
-          "status": "peace",
-          "unused": false
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": true,
+          "peace": true,
+          "zero08": false
         },
         {
-          "attitude?": 0,
-          "status": "peace",
-          "unused": false
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": true,
+          "peace": true,
+          "zero08": false
         },
         {
-          "attitude?": 0,
-          "status": "peace",
-          "unused": false
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": true,
+          "peace": true,
+          "zero08": false
         },
         {
-          "attitude?": 0,
-          "status": "peace",
-          "unused": false
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": true,
+          "peace": true,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
         }
       ],
-      "unknown33": "00 00 00 00 00 00 00 00",
       "alarm_by_player": [
         0,
         0,
@@ -23955,24 +24157,26 @@
       ]
     },
     {
-      "capitol (x, y)": [
+      "capital (x, y)": [
         46,
         56
       ],
       "tech": "Agrarian",
       "tribe_flags": {
-        "unknown01": "00000",
+        "unused01": "00000",
         "joined_ref": false,
-        "unknown02": "0",
+        "human_destroyed_village": false,
         "extinct": false
       },
-      "unknown31b": "00 01 00",
+      "unused31a": "00",
+      "land_purchases": 1,
+      "unused31b": "00",
       "muskets": 0,
       "horse_herds": 2,
-      "unknown31c": "00",
+      "unused31c": "00",
       "horse_breeding": 0,
       "silver_base": 39,
-      "stock": {
+      "goods_drift": {
         "food": 0,
         "sugar": 0,
         "tobacco": 0,
@@ -24004,27 +24208,126 @@
       ],
       "relation_by_nations": [
         {
-          "attitude?": 0,
-          "status": "peace",
-          "unused": false
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": true,
+          "peace": true,
+          "zero08": false
         },
         {
-          "attitude?": 0,
-          "status": "self/vanished/not met",
-          "unused": false
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
         },
         {
-          "attitude?": 0,
-          "status": "self/vanished/not met",
-          "unused": false
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
         },
         {
-          "attitude?": 0,
-          "status": "peace",
-          "unused": false
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": true,
+          "peace": true,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
         }
       ],
-      "unknown33": "00 00 00 00 00 00 00 00",
       "alarm_by_player": [
         0,
         0,
@@ -24033,24 +24336,26 @@
       ]
     },
     {
-      "capitol (x, y)": [
+      "capital (x, y)": [
         45,
         16
       ],
       "tech": "Agrarian",
       "tribe_flags": {
-        "unknown01": "00000",
+        "unused01": "00000",
         "joined_ref": false,
-        "unknown02": "1",
+        "human_destroyed_village": true,
         "extinct": false
       },
-      "unknown31b": "00 08 00",
+      "unused31a": "00",
+      "land_purchases": 8,
+      "unused31b": "00",
       "muskets": 0,
       "horse_herds": 9,
-      "unknown31c": "00",
+      "unused31c": "00",
       "horse_breeding": 0,
       "silver_base": 37,
-      "stock": {
+      "goods_drift": {
         "food": 0,
         "sugar": 0,
         "tobacco": 0,
@@ -24082,27 +24387,126 @@
       ],
       "relation_by_nations": [
         {
-          "attitude?": 0,
-          "status": "peace",
-          "unused": false
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": true,
+          "peace": true,
+          "zero08": false
         },
         {
-          "attitude?": 0,
-          "status": "peace",
-          "unused": false
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": true,
+          "peace": true,
+          "zero08": false
         },
         {
-          "attitude?": 0,
-          "status": "peace",
-          "unused": false
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": true,
+          "peace": true,
+          "zero08": false
         },
         {
-          "attitude?": 0,
-          "status": "peace",
-          "unused": false
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": true,
+          "peace": true,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
         }
       ],
-      "unknown33": "00 00 00 00 00 00 00 00",
       "alarm_by_player": [
         0,
         0,
@@ -24111,24 +24515,26 @@
       ]
     },
     {
-      "capitol (x, y)": [
+      "capital (x, y)": [
         13,
         21
       ],
       "tech": "Agrarian",
       "tribe_flags": {
-        "unknown01": "00000",
+        "unused01": "00000",
         "joined_ref": false,
-        "unknown02": "0",
+        "human_destroyed_village": false,
         "extinct": false
       },
-      "unknown31b": "00 00 00",
+      "unused31a": "00",
+      "land_purchases": 0,
+      "unused31b": "00",
       "muskets": 0,
       "horse_herds": 0,
-      "unknown31c": "00",
+      "unused31c": "00",
       "horse_breeding": 0,
       "silver_base": 1,
-      "stock": {
+      "goods_drift": {
         "food": 0,
         "sugar": 0,
         "tobacco": 0,
@@ -24160,27 +24566,126 @@
       ],
       "relation_by_nations": [
         {
-          "attitude?": 0,
-          "status": "self/vanished/not met",
-          "unused": false
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
         },
         {
-          "attitude?": 0,
-          "status": "self/vanished/not met",
-          "unused": false
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
         },
         {
-          "attitude?": 0,
-          "status": "self/vanished/not met",
-          "unused": false
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
         },
         {
-          "attitude?": 0,
-          "status": "peace",
-          "unused": false
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": true,
+          "peace": true,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
         }
       ],
-      "unknown33": "00 00 00 00 00 00 00 00",
       "alarm_by_player": [
         0,
         0,
@@ -24189,24 +24694,26 @@
       ]
     },
     {
-      "capitol (x, y)": [
+      "capital (x, y)": [
         43,
         44
       ],
       "tech": "Semi-Nomadic",
       "tribe_flags": {
-        "unknown01": "00000",
+        "unused01": "00000",
         "joined_ref": false,
-        "unknown02": "0",
+        "human_destroyed_village": false,
         "extinct": true
       },
-      "unknown31b": "00 01 00",
+      "unused31a": "00",
+      "land_purchases": 1,
+      "unused31b": "00",
       "muskets": 0,
       "horse_herds": 0,
-      "unknown31c": "00",
+      "unused31c": "00",
       "horse_breeding": 0,
       "silver_base": 0,
-      "stock": {
+      "goods_drift": {
         "food": 0,
         "sugar": 0,
         "tobacco": 0,
@@ -24238,27 +24745,126 @@
       ],
       "relation_by_nations": [
         {
-          "attitude?": 0,
-          "status": "self/vanished/not met",
-          "unused": false
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
         },
         {
-          "attitude?": 0,
-          "status": "self/vanished/not met",
-          "unused": false
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
         },
         {
-          "attitude?": 6,
-          "status": "peace",
-          "unused": false
+          "zero01": false,
+          "suppress_raid_cooling": true,
+          "attack_confirmed": true,
+          "zero04": false,
+          "zero05": false,
+          "contact": true,
+          "peace": true,
+          "zero08": false
         },
         {
-          "attitude?": 0,
-          "status": "self/vanished/not met",
-          "unused": false
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
         }
       ],
-      "unknown33": "00 00 00 00 00 00 00 00",
       "alarm_by_player": [
         0,
         0,
@@ -24267,24 +24873,26 @@
       ]
     },
     {
-      "capitol (x, y)": [
+      "capital (x, y)": [
         26,
         23
       ],
       "tech": "Semi-Nomadic",
       "tribe_flags": {
-        "unknown01": "00000",
+        "unused01": "00000",
         "joined_ref": false,
-        "unknown02": "1",
+        "human_destroyed_village": true,
         "extinct": false
       },
-      "unknown31b": "00 01 00",
+      "unused31a": "00",
+      "land_purchases": 1,
+      "unused31b": "00",
       "muskets": 0,
       "horse_herds": 40,
-      "unknown31c": "00",
+      "unused31c": "00",
       "horse_breeding": 0,
       "silver_base": 0,
-      "stock": {
+      "goods_drift": {
         "food": 0,
         "sugar": 0,
         "tobacco": 0,
@@ -24316,27 +24924,126 @@
       ],
       "relation_by_nations": [
         {
-          "attitude?": 0,
-          "status": "peace",
-          "unused": false
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": true,
+          "peace": true,
+          "zero08": false
         },
         {
-          "attitude?": 0,
-          "status": "peace",
-          "unused": false
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": true,
+          "peace": true,
+          "zero08": false
         },
         {
-          "attitude?": 0,
-          "status": "peace",
-          "unused": false
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": true,
+          "peace": true,
+          "zero08": false
         },
         {
-          "attitude?": 4,
-          "status": "peace",
-          "unused": false
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": true,
+          "zero04": false,
+          "zero05": false,
+          "contact": true,
+          "peace": true,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
         }
       ],
-      "unknown33": "00 00 00 00 00 00 00 00",
       "alarm_by_player": [
         0,
         0,
@@ -24345,24 +25052,26 @@
       ]
     },
     {
-      "capitol (x, y)": [
+      "capital (x, y)": [
         28,
         51
       ],
       "tech": "Semi-Nomadic",
       "tribe_flags": {
-        "unknown01": "00000",
+        "unused01": "00000",
         "joined_ref": false,
-        "unknown02": "0",
+        "human_destroyed_village": false,
         "extinct": false
       },
-      "unknown31b": "00 00 00",
+      "unused31a": "00",
+      "land_purchases": 0,
+      "unused31b": "00",
       "muskets": 0,
       "horse_herds": 3,
-      "unknown31c": "00",
+      "unused31c": "00",
       "horse_breeding": 0,
       "silver_base": 0,
-      "stock": {
+      "goods_drift": {
         "food": 0,
         "sugar": 0,
         "tobacco": 0,
@@ -24394,27 +25103,126 @@
       ],
       "relation_by_nations": [
         {
-          "attitude?": 0,
-          "status": "peace",
-          "unused": false
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": true,
+          "peace": true,
+          "zero08": false
         },
         {
-          "attitude?": 0,
-          "status": "self/vanished/not met",
-          "unused": false
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
         },
         {
-          "attitude?": 0,
-          "status": "self/vanished/not met",
-          "unused": false
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
         },
         {
-          "attitude?": 0,
-          "status": "peace",
-          "unused": false
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": true,
+          "peace": true,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
+        },
+        {
+          "zero01": false,
+          "suppress_raid_cooling": false,
+          "attack_confirmed": false,
+          "zero04": false,
+          "zero05": false,
+          "contact": false,
+          "peace": false,
+          "zero08": false
         }
       ],
-      "unknown33": "00 00 00 00 00 00 00 00",
       "alarm_by_player": [
         0,
         0,
