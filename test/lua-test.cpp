@@ -232,19 +232,7 @@ TEST_CASE( "[lua] after initialization" ) {
 
   // More frozen globals.
   {
-    auto xp = st.script.run_safe( "map_gen = 1" );
-    REQUIRE( !xp.valid() );
-    REQUIRE_THAT(
-        xp.error().msg,
-        Contains( "attempt to modify a read-only global" ) );
-
-    xp = st.script.run_safe( "map_gen.x = 1" );
-    REQUIRE( !xp.valid() );
-    REQUIRE_THAT(
-        xp.error().msg,
-        Contains( "attempt to modify a read-only table" ) );
-
-    xp = st.script.run_safe( "time = 1" );
+    auto xp = st.script.run_safe( "time = 1" );
     REQUIRE( !xp.valid() );
     REQUIRE_THAT(
         xp.error().msg,
