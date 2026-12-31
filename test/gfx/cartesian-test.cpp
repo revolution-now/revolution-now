@@ -1173,13 +1173,12 @@ TEST_CASE( "[gfx/cartesian] point::cdirection_to" ) {
   REQUIRE( p.cdirection_to( { .x = 1, .y = 4 } ) == nothing );
 }
 
-TEST_CASE(
-    "[gfx/cartesian] point::concentric_square_distance" ) {
+TEST_CASE( "[gfx/cartesian] point::chessboard_distance_to" ) {
   point const src{ .x = 3, .y = 4 };
   point other;
 
   auto const f = [&] {
-    return src.concentric_square_distance( other );
+    return src.chessboard_distance_to( other );
   };
 
   other = src;

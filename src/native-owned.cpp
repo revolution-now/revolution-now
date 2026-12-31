@@ -163,7 +163,7 @@ maybe<LandPrice> price_for_native_owned_land(
   // the OG price falloff with distance.
   CHECK( dwelling_square != coord ); // checked above.
   int const rect_level =
-      dwelling_square.concentric_square_distance( coord ) - 1;
+      dwelling_square.chessboard_distance_to( coord ) - 1;
   CHECK_GE( rect_level, 0 );
   price *= pow( conf.distance_exponential, rect_level );
 

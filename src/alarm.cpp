@@ -162,7 +162,7 @@ void increase_tribal_alarm_from_land_grab(
       ss.natives.dwelling_for( dwelling_id );
   int const rect_distance =
       std::max( ss.natives.coord_for( dwelling.id )
-                        .concentric_square_distance( tile ) -
+                        .chessboard_distance_to( tile ) -
                     1,
                 0 );
   delta *= pow( conf.distance_factor, rect_distance );

@@ -326,9 +326,10 @@ struct point {
   base::maybe<e_direction> direction_to( point dest ) const;
   base::maybe<e_cdirection> cdirection_to( point dest ) const;
 
-  // How many concentric squares around this square do we have to
-  // draw before we arrive at a square that includes `other`.
-  [[nodiscard]] int concentric_square_distance(
+  // The minimum number of steps that a king would need on a
+  // chessboard to get from one tile to another. This is relevant
+  // for computing unit distances.
+  [[nodiscard]] int chessboard_distance_to(
       point other ) const;
 
   // This will be a lexical ordering (y, then x) so that we can

@@ -1022,22 +1022,8 @@ maybe<e_cdirection> point::cdirection_to(
   return nothing;
 }
 
-int point::concentric_square_distance(
-    point const other ) const {
-  // If *this is the 0 below, then the result will be:
-  //
-  //       . . .
-  //   3 3 3 3 3 3 3
-  //   3 2 2 2 2 2 3
-  //  .3 2 1 1 1 2 3 .
-  //  .3 2 1 0 1 2 3 .
-  //  .3 2 1 1 1 2 3 .
-  //   3 2 2 2 2 2 3
-  //   3 3 3 3 3 3 3
-  //       . . .
-  //
-  size const delta = ( *this - other ).abs();
-  return std::max( delta.w, delta.h );
+int point::chessboard_distance_to( point const other ) const {
+  return ( *this - other ).chessboard_distance();
 }
 
 lua::lua_expect<point> point::value_from_lua(
