@@ -54,6 +54,12 @@
             "Advanced": "02",
             "Civilized": "03"
         },
+        "tribe_mood_type":
+        {
+            "none": "00 00",
+            "no_gifts": "01 00",
+            "no_demands_or_attacks": "02 00"
+        },
         "__hint_terrain_5bit_type": "..W values are deprecated regular forests, same as ..F. See supplemental-info.md for details",
         "terrain_5bit_type":
         {
@@ -1556,7 +1562,7 @@
                     "muskets": {"size": 2, "type": "int"}
                 }
             },
-            "mood": {"size": 2, "type": "int", "cols": 4, "__hint": "England, France, Spain, Netherlands. Resets to 0 before the tribes move. A value of 1 suppresses gifts. A value of 2 blocks demands, attacks and raids."},
+            "mood": {"size": 2, "type": "tribe_mood_type", "cols": 4, "__hint": "England, France, Spain, Netherlands. Resets to default (0) before the tribes move. The no_gifts state (1) suppresses gifts. The no_demands_or_attacks state (2) blocks demands, attacks and raids."},
             "calm": {"size": 1, "type": "int", "cols": 4, "__hint": "England, France, Spain, Netherlands. Missions and natural cooling add points. Nearby threats subtract points. Every 8 points above zero lowers alarm by 1. Every 8 below zero raises it by 1 before modifiers."},
             "relation_by_nations":
             {

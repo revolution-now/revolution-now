@@ -1523,6 +1523,45 @@ cdr::result<trade_route_type> from_canonical(
 }
 
 /****************************************************************
+** tribe_mood_type
+*****************************************************************/
+void to_str( tribe_mood_type const& o, std::string& out, base::tag<tribe_mood_type> ) {
+  switch( o ) {
+    case tribe_mood_type::none: out += "none"; return;
+    case tribe_mood_type::no_gifts: out += "no_gifts"; return;
+    case tribe_mood_type::no_demands_or_attacks: out += "no_demands_or_attacks"; return;
+  }
+  out += "<unrecognized>";
+}
+
+cdr::value to_canonical( cdr::converter&,
+                         tribe_mood_type const& o,
+                         cdr::tag_t<tribe_mood_type> ) {
+  switch( o ) {
+    case tribe_mood_type::none: return "none";
+    case tribe_mood_type::no_gifts: return "no_gifts";
+    case tribe_mood_type::no_demands_or_attacks: return "no_demands_or_attacks";
+  }
+  return cdr::null;
+}
+
+cdr::result<tribe_mood_type> from_canonical(
+                         cdr::converter& conv,
+                         cdr::value const& v,
+                         cdr::tag_t<tribe_mood_type> ) {
+  UNWRAP_RETURN( str, conv.ensure_type<std::string>( v ) );
+  static std::map<std::string, tribe_mood_type> const m{
+    { "none", tribe_mood_type::none },
+    { "no_gifts", tribe_mood_type::no_gifts },
+    { "no_demands_or_attacks", tribe_mood_type::no_demands_or_attacks },
+  };
+  if( auto it = m.find( str ); it != m.end() )
+    return it->second;
+  else
+    return BAD_ENUM_STR_VALUE( "tribe_mood_type", str );
+}
+
+/****************************************************************
 ** unit_type
 *****************************************************************/
 void to_str( unit_type const& o, std::string& out, base::tag<unit_type> ) {

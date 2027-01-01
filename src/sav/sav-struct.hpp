@@ -754,6 +754,28 @@ cdr::result<trade_route_type> from_canonical(
                          cdr::tag_t<trade_route_type> );
 
 /****************************************************************
+** tribe_mood_type
+*****************************************************************/
+enum class tribe_mood_type : uint16_t {
+  none                  = 0x0000,
+  no_gifts              = 0x0001,
+  no_demands_or_attacks = 0x0002,
+};
+
+// String conversion.
+void to_str( tribe_mood_type const& o, std::string& out, base::tag<tribe_mood_type> );
+
+// Cdr conversions.
+cdr::value to_canonical( cdr::converter& conv,
+                         tribe_mood_type const& o,
+                         cdr::tag_t<tribe_mood_type> );
+
+cdr::result<tribe_mood_type> from_canonical(
+                         cdr::converter& conv,
+                         cdr::value const& v,
+                         cdr::tag_t<tribe_mood_type> );
+
+/****************************************************************
 ** unit_type
 *****************************************************************/
 enum class unit_type : uint8_t {
@@ -2715,7 +2737,7 @@ struct TRIBE {
   int16_t horse_breeding = {};
   int16_t silver_base = {};
   GoodsDrift goods_drift = {};
-  std::array<int16_t, 4> mood = {};
+  std::array<tribe_mood_type, 4> mood = {};
   std::array<int8_t, 4> calm = {};
   std::array<RelationByNations2, 12> relation_by_nations = {};
   std::array<int16_t, 4> alarm_by_player = {};

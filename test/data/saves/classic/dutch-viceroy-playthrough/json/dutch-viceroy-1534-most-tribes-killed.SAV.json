@@ -7803,10 +7803,10 @@
         "muskets": 0
       },
       "mood": [
-        0,
-        0,
-        0,
-        0
+        "none",
+        "none",
+        "none",
+        "none"
       ],
       "calm": [
         0,
@@ -7982,10 +7982,10 @@
         "muskets": 0
       },
       "mood": [
-        1,
-        0,
-        0,
-        0
+        "no_gifts",
+        "none",
+        "none",
+        "none"
       ],
       "calm": [
         0,
@@ -8161,10 +8161,10 @@
         "muskets": 0
       },
       "mood": [
-        2,
-        0,
-        0,
-        0
+        "no_demands_or_attacks",
+        "none",
+        "none",
+        "none"
       ],
       "calm": [
         6,
@@ -8340,10 +8340,10 @@
         "muskets": 0
       },
       "mood": [
-        0,
-        0,
-        0,
-        0
+        "none",
+        "none",
+        "none",
+        "none"
       ],
       "calm": [
         1,
@@ -8519,10 +8519,10 @@
         "muskets": 0
       },
       "mood": [
-        0,
-        0,
-        0,
-        0
+        "none",
+        "none",
+        "none",
+        "none"
       ],
       "calm": [
         0,
@@ -8698,10 +8698,10 @@
         "muskets": 0
       },
       "mood": [
-        0,
-        0,
-        0,
-        0
+        "none",
+        "none",
+        "none",
+        "none"
       ],
       "calm": [
         0,
@@ -8877,10 +8877,10 @@
         "muskets": 0
       },
       "mood": [
-        0,
-        0,
-        0,
-        0
+        "none",
+        "none",
+        "none",
+        "none"
       ],
       "calm": [
         0,
@@ -9056,10 +9056,10 @@
         "muskets": 0
       },
       "mood": [
-        0,
-        0,
-        0,
-        0
+        "none",
+        "none",
+        "none",
+        "none"
       ],
       "calm": [
         0,
