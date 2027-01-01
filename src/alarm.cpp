@@ -35,14 +35,12 @@ namespace rn {
 
 namespace {
 
-// FIXME: the max should go to 100 as in the OG, not 99.
-
-[[nodiscard]] int clamp_alarm( int alarm ) {
-  return clamp( alarm, 0, 99 );
+[[nodiscard]] int clamp_tribal_alarm( int alarm ) {
+  return clamp( alarm, 0, 100 );
 }
 
-[[nodiscard]] int clamp_round_alarm( double alarm ) {
-  return clamp_alarm( lround( floor( alarm ) ) );
+[[nodiscard]] int clamp_round_tribal_alarm( double alarm ) {
+  return clamp_tribal_alarm( lround( floor( alarm ) ) );
 }
 
 [[nodiscard]] double scale_alarm_delta_for_pocahontas(
@@ -65,61 +63,21 @@ void increase_tribal_alarm_from_dwelling(
   increase_tribal_alarm( player, delta, tribal_alarm );
 }
 
-constexpr int minimum_alarm_for_named_level(
-    e_alarm_category category ) {
-  // If this changes then the kChunk would have to be recomputed.
-  static_assert( refl::enum_count<e_alarm_category> == 6 );
-  int constexpr kChunk = 17;
-  return static_cast<int>( category ) * kChunk;
-}
-
 } // namespace
 
 /****************************************************************
 ** Public API
 *****************************************************************/
-// TODO: this may not be a relevant quantity in the OG.
-int effective_dwelling_alarm( SSConst const& ss,
-                              Dwelling const& dwelling,
-                              e_player player ) {
-  Tribe const& tribe = ss.natives.tribe_for( dwelling.id );
-  if( !tribe.relationship[player].encountered ) return 0;
-  int const tribal_alarm =
-      tribe.relationship[player].tribal_alarm;
-  CHECK_GE( tribal_alarm, 0 );
-  CHECK_LT( tribal_alarm, 100 );
-  int const dwelling_only_alarm =
-      dwelling.relationship[player].dwelling_only_alarm;
-  CHECK_GE( dwelling_only_alarm, 0 );
-  CHECK_LT( dwelling_only_alarm, 100 );
-  // The alarm A is given by:
-  //
-  //   A = 1-(1-x)*(1-y) then rescaled to be [0,100).
-  //
-  // This formula guarantees that:
-  //
-  //   A >= x  and  A >= y
-  //
-  // so i.e. the effective alarm is always at least as large as
-  // the individual dwelling-only alarm and tribal alarm.
-  //
-  int const effective_alarm = lround(
-      ( 1.0 - ( 1.0 - tribal_alarm / 100.0 ) *
-                  ( 1.0 - dwelling_only_alarm / 100.0 ) ) *
-      100.0 );
-  return clamp_alarm( effective_alarm );
-}
-
 void increase_tribal_alarm( Player const& player, double delta,
                             int& tribal_alarm ) {
   if( player.fathers.has[e_founding_father::pocahontas] )
     delta = scale_alarm_delta_for_pocahontas( delta );
-  tribal_alarm = clamp_round_alarm( tribal_alarm + delta );
+  tribal_alarm =
+      clamp_round_tribal_alarm( tribal_alarm + delta );
 }
 
 e_enter_dwelling_reaction reaction_for_dwelling(
-    SSConst const& ss, Player const& player, Tribe const& tribe,
-    Dwelling const& dwelling ) {
+    Player const& player, Tribe const& tribe ) {
   if( !tribe.relationship[player.type].encountered )
     // Not yet made contact.
     return e_enter_dwelling_reaction::wave_happily;
@@ -127,16 +85,15 @@ e_enter_dwelling_reaction reaction_for_dwelling(
       tribe.relationship[player.type];
   if( relationship.at_war )
     return e_enter_dwelling_reaction::scalps_and_war_drums;
-  int const effective_alarm =
-      effective_dwelling_alarm( ss, dwelling, player.type );
-  CHECK_GE( effective_alarm, 0 );
-  CHECK_LT( effective_alarm, 100 );
+  int const alarm = relationship.tribal_alarm;
+  CHECK_GE( alarm, 0 );
+  CHECK_LE( alarm, 100 );
   // The below assumes there are five elements in the enum; if
   // that ever changes then the calculation must be redone.
   static_assert( refl::enum_count<e_enter_dwelling_reaction> ==
                  5 );
   // 100/20 == 5
-  int const category = effective_alarm / 20;
+  int const category = alarm / 20;
   return static_cast<e_enter_dwelling_reaction>( category );
 }
 
@@ -213,14 +170,10 @@ int max_tribal_alarm_after_burning_capital() {
 }
 
 e_alarm_category tribe_alarm_category( int tribal_alarm ) {
-  auto begin_it =
-      std::begin( refl::enum_values<e_alarm_category> );
-  auto end_it = std::end( refl::enum_values<e_alarm_category> );
-  while( end_it-- != begin_it )
-    if( tribal_alarm >=
-        minimum_alarm_for_named_level( *end_it ) )
-      return *end_it;
-  SHOULD_NOT_BE_HERE;
+  if( tribal_alarm < 25 ) return e_alarm_category::content;
+  if( tribal_alarm < 50 ) return e_alarm_category::uneasy;
+  if( tribal_alarm < 75 ) return e_alarm_category::restless;
+  return e_alarm_category::angry;
 }
 
 } // namespace rn

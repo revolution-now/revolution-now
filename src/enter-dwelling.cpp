@@ -310,10 +310,9 @@ EnterNativeDwellingOptions enter_native_dwelling_options(
   Tribe const& tribe = ss.natives.tribe_for( dwelling.id );
   return EnterNativeDwellingOptions{
     .dwelling_id = dwelling.id,
-    .reaction =
-        reaction_for_dwelling( ss, player, tribe, dwelling ),
-    .options = options_for_unit( ss, player, tribe, dwelling,
-                                 unit_type ) };
+    .reaction    = reaction_for_dwelling( player, tribe ),
+    .options     = options_for_unit( ss, player, tribe, dwelling,
+                                     unit_type ) };
 }
 
 wait<e_enter_dwelling_option> present_dwelling_entry_options(
@@ -376,8 +375,7 @@ LiveAmongTheNatives compute_live_among_the_natives(
     return LiveAmongTheNatives::native_convert{};
   if( !dwelling.is_capital && dwelling.has_taught )
     return LiveAmongTheNatives::already_taught{};
-  int const alarm = effective_dwelling_alarm(
-      ss, dwelling, unit.player_type() );
+  int const alarm = relationship.tribal_alarm;
   if( alarm >
           config_natives.alarm.max_dwelling_alarm_for_teaching ||
       relationship.at_war )
@@ -530,13 +528,15 @@ static ChiefAction compute_speak_with_chief_action(
       unit.type() );
   auto& conf = config_natives.speak_with_chief[type];
 
+  Tribe const& tribe       = ss.natives.tribe_for( dwelling.id );
+  e_tribe const tribe_type = tribe.type;
   // First determine if we should eliminate the scout ("target
   // practice"); note that this can happen even if the scout has
   // already spoken to the chief.
   IntRange const& elimiplayer_range =
       conf.alarm_range_for_target_practice;
-  int const alarm = effective_dwelling_alarm(
-      ss, dwelling, unit.player_type() );
+  int const alarm =
+      tribe.relationship[unit.player_type()].tribal_alarm;
   // Should have been validated during config loading.
   CHECK_GE( elimiplayer_range.max, elimiplayer_range.min );
   // Note that if max and min are equal, which they can be, then
@@ -569,10 +569,9 @@ static ChiefAction compute_speak_with_chief_action(
     case e_speak_with_chief_result::none:
       return ChiefAction::none{};
     case e_speak_with_chief_result::gift_money: {
-      e_tribe const tribe =
-          ss.natives.tribe_for( dwelling.id ).type;
       IntRange const& gift_range =
-          conf.gift_range[config_natives.tribes[tribe].level];
+          conf.gift_range[config_natives.tribes[tribe_type]
+                              .level];
       int const quantity =
           rand.uniform_int( gift_range.min, gift_range.max );
       return ChiefAction::gift_money{ .quantity = quantity };

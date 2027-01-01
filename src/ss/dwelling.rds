@@ -33,6 +33,11 @@ struct.DwellingTradingState {
 
 # Describes the relationship of a single dwelling with a player.
 struct.DwellingRelationship {
+  # This is dwelling-level alarm and is independent of tribal
+  # alarm, though tribal alarm can influence dwelling alarm.
+  # There doesn't appear to be any limit on its value, though in
+  # the OG it is a 16 bit signed int.
+  #
   # According to the manual there is both tribe-level anger and
   # dwelling-level anger (alarm). According to the manual:
   # "Overall tribal anger is affected by direct action you take
@@ -40,15 +45,7 @@ struct.DwellingRelationship {
   # fected not by direct action, but by indirect pressures such
   # as your proximity to that settlement, the size of your
   # colony, the presence of weapons, and so on."
-  #
-  # This number is in [0, 99], with 99 being most alarmed. The
-  # effective alarm of a dwelling must take into account both
-  # this number and the tribal level anger.
-  #
-  # TODO: The manual seems to mention that there is an alarm
-  # level called "happy" that is superior to "content"; in that
-  # case, we might want to start this off as non-zero.
-  dwelling_only_alarm 'int',
+  alarm 'int',
 
   # This is so that the player can't keep meeting with the chief
   # and receiving gifts. After having met with the chief once,

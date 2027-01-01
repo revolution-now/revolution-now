@@ -10,22 +10,25 @@
 # ===============================================================
 namespace "rn"
 
-# These go in order of happiest to not.
-enum.e_enter_dwelling_reaction {
-  wave_happily,
-  wave_happily_with_scalps,
-  frowning_archers,
-  wary_warriors,
-  scalps_and_war_drums,
+# Tribal alarm bands.
+enum.e_alarm_category {
+  content,  # [ 0, 24]
+  uneasy,   # [25, 49]
+  restless, # [50, 74]
+  angry,    # [75,100]
 }
 
-# These are the categories that the OG's strategy guide says that
-# alarm can be categorized by.
-enum.e_alarm_category {
-  happy,
-  content,
-  restless,
-  uneasy,
-  wary,
-  angry,
+# Village greetings by tribal alarm. NOTE: If dwelling anger is
+# at least 128 then that overrides both of the "wave_happily*"
+# reactions below.
+enum.e_enter_dwelling_reaction {
+  wave_happily,             # category: content, except Arawaks.
+  wave_happily_with_scalps, # category: content, Arawaks only.
+
+  frowning_archers,         # category: uneasy, or content when
+                            #           village alarm >= 128.
+
+  wary_warriors,            # category: restless
+
+  scalps_and_war_drums,     # category: angry
 }

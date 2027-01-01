@@ -115,9 +115,8 @@ TEST_CASE( "[enter-dwelling] enter_native_dwelling_options" ) {
         W.ss(), W.default_player(), unit_type, dwelling );
   };
 
-  dwelling.relationship[W.default_player_type()]
-      .dwelling_only_alarm = 50;
-  expected.dwelling_id     = dwelling.id;
+  tribe.relationship[W.default_player_type()].tribal_alarm = 50;
+  expected.dwelling_id = dwelling.id;
 
   // Free colonist, no contact.
   relationship.encountered = false;
@@ -447,22 +446,19 @@ TEST_CASE( "[enter-dwelling] compute_live_among_the_natives" ) {
   // unhappy (tribal).
   expected                  = LiveAmongTheNatives::unhappy{};
   relationship.tribal_alarm = 99;
-  dwelling.relationship[W.default_player_type()]
-      .dwelling_only_alarm = 0;
-  comp                     = e_unit_type::free_colonist;
+  tribe.relationship[W.default_player_type()].tribal_alarm = 0;
+  comp = e_unit_type::free_colonist;
   REQUIRE( f() == expected );
 
   // unhappy (dwelling).
   expected                  = LiveAmongTheNatives::unhappy{};
   relationship.tribal_alarm = 0;
-  dwelling.relationship[W.default_player_type()]
-      .dwelling_only_alarm = 99;
-  comp                     = e_unit_type::free_colonist;
+  tribe.relationship[W.default_player_type()].tribal_alarm = 99;
+  comp = e_unit_type::free_colonist;
   REQUIRE( f() == expected );
 
-  relationship.tribal_alarm = 0;
-  dwelling.relationship[W.default_player_type()]
-      .dwelling_only_alarm = 0;
+  relationship.tribal_alarm                                = 0;
+  tribe.relationship[W.default_player_type()].tribal_alarm = 0;
 
   // already_taught.
   dwelling.has_taught = true;
@@ -616,43 +612,43 @@ TEST_CASE( "[enter-dwelling] compute_speak_with_chief" ) {
   };
 
   // Target practice certain.
-  p_unit                           = &scout_petty;
-  relationship.dwelling_only_alarm = 99;
+  p_unit             = &scout_petty;
+  relationship.alarm = 99;
   W.rand().EXPECT__bernoulli( 1.0 ).returns( true );
   expected.action = ChiefAction::target_practice{};
   REQUIRE( f() == expected );
 
   // Target practice certain.
-  p_unit                           = &scout_petty;
-  relationship.dwelling_only_alarm = 80;
+  p_unit             = &scout_petty;
+  relationship.alarm = 80;
   W.rand().EXPECT__bernoulli( 1.0 ).returns( true );
   expected.action = ChiefAction::target_practice{};
   REQUIRE( f() == expected );
 
   // Target practice almost certain.
-  p_unit                           = &scout_petty;
-  relationship.dwelling_only_alarm = 77;
+  p_unit             = &scout_petty;
+  relationship.alarm = 77;
   W.rand().EXPECT__bernoulli( .95 ).returns( true );
   expected.action = ChiefAction::target_practice{};
   REQUIRE( f() == expected );
 
   // Target practice sometimes
-  p_unit                           = &scout_petty;
-  relationship.dwelling_only_alarm = 50;
+  p_unit             = &scout_petty;
+  relationship.alarm = 50;
   W.rand().EXPECT__bernoulli( .50 ).returns( true );
   expected.action = ChiefAction::target_practice{};
   REQUIRE( f() == expected );
 
   // Target practice sometimes
-  p_unit                           = &scout_seasoned;
-  relationship.dwelling_only_alarm = 55;
+  p_unit             = &scout_seasoned;
+  relationship.alarm = 55;
   W.rand().EXPECT__bernoulli( .50 ).returns( true );
   expected.action = ChiefAction::target_practice{};
   REQUIRE( f() == expected );
 
   // Target practice almost never.
-  p_unit                           = &scout_petty;
-  relationship.dwelling_only_alarm = 23;
+  p_unit             = &scout_petty;
+  relationship.alarm = 23;
   W.rand().EXPECT__bernoulli( .05 ).returns( true );
   expected.action = ChiefAction::target_practice{};
   REQUIRE( f() == expected );
@@ -660,21 +656,21 @@ TEST_CASE( "[enter-dwelling] compute_speak_with_chief" ) {
   relationship.has_spoken_with_chief = true;
 
   // Target practice never.
-  p_unit                           = &scout_petty;
-  relationship.dwelling_only_alarm = 20;
+  p_unit             = &scout_petty;
+  relationship.alarm = 20;
   W.rand().EXPECT__bernoulli( 0.0 ).returns( false );
   expected.action = ChiefAction::none{};
   REQUIRE( f() == expected );
 
   // Target practice never.
-  p_unit                           = &scout_petty;
-  relationship.dwelling_only_alarm = 0;
+  p_unit             = &scout_petty;
+  relationship.alarm = 0;
   W.rand().EXPECT__bernoulli( 0.0 ).returns( false );
   expected.action = ChiefAction::none{};
   REQUIRE( f() == expected );
 
   relationship.has_spoken_with_chief = false;
-  relationship.dwelling_only_alarm   = 0;
+  relationship.alarm                 = 0;
 
   // outcome: none.
   p_unit = &scout_petty;

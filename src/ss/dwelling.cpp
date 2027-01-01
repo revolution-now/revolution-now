@@ -32,9 +32,11 @@ using ::base::valid_or;
 ** DwellingRelationship
 *****************************************************************/
 valid_or<string> DwellingRelationship::validate() const {
-  REFL_VALIDATE(
-      dwelling_only_alarm >= 0 && dwelling_only_alarm <= 99,
-      "dwelling_only_alarm must be in [0, 99]." );
+  static auto constexpr kAlarmMax =
+      numeric_limits<int16_t>::max();
+  REFL_VALIDATE( alarm >= 0 && alarm <= kAlarmMax,
+                 "dwelling_only_alarm must be in [0, {}].",
+                 kAlarmMax );
   return valid;
 }
 

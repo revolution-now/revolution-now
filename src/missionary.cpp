@@ -11,7 +11,6 @@
 #include "missionary.hpp"
 
 // Revolution Now
-#include "alarm.hpp"
 #include "colony-buildings.hpp"
 #include "colony-mgr.hpp"
 #include "irand.hpp"
@@ -84,9 +83,7 @@ maybe<double> probability_dwelling_produces_convert_on_attack(
 
 bool should_burn_mission_on_attack(
     IRand& rand, int tribal_alarm_after_attack ) {
-  e_alarm_category const category =
-      tribe_alarm_category( tribal_alarm_after_attack );
-  if( category < e_alarm_category::angry ) return false;
+  if( tribal_alarm_after_attack < 85 ) return false;
   return rand.bernoulli(
       config_missionary.burn_mission.probability );
 }

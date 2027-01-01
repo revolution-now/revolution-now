@@ -31,14 +31,6 @@ struct SSConst;
 struct Tribe;
 struct TribeRelationship;
 
-// Combines the dwelling-level and tribal alarm to produce an ef-
-// fective alarm for a particular dwelling. This is used when a
-// single dwelling needs to decide how to act/react to the
-// player.
-int effective_dwelling_alarm( SSConst const& ss,
-                              Dwelling const& dwelling,
-                              e_player player );
-
 // This is the method that all other code should call in order to
 // increase tribal alarm, since it ensures that modifiers get ap-
 // plied in a standard way.
@@ -52,8 +44,7 @@ void increase_tribal_alarm( Player const& player, double delta,
 // just used to improve dialog messages when visiting a native
 // dwelling.
 e_enter_dwelling_reaction reaction_for_dwelling(
-    SSConst const& ss, Player const& player, Tribe const& tribe,
-    Dwelling const& dwelling );
+    Player const& player, Tribe const& tribe );
 
 // Called when the player steals land from the natives by any
 // means.

@@ -66,72 +66,21 @@ struct World : testing::World {
 /****************************************************************
 ** Test Cases
 *****************************************************************/
-TEST_CASE( "[alarm] effective_dwelling_alarm" ) {
-  World W;
-  Dwelling& dwelling =
-      W.add_dwelling( { .x = 1, .y = 1 }, e_tribe::arawak );
-  Tribe& tribe = W.natives().tribe_for( e_tribe::arawak );
-  e_player const player = e_player::english;
-
-  auto f = [&] {
-    return effective_dwelling_alarm( W.ss(), dwelling, player );
-  };
-
-  // No contact.
-  dwelling.relationship[player].dwelling_only_alarm = 30;
-  REQUIRE( f() == 0 );
-
-  // Has contact with no tribal alarm.
-  tribe.relationship[player].encountered = true;
-  REQUIRE( f() == 30 );
-
-  // Has contact with tribal alarm.
-  tribe.relationship[player].tribal_alarm = 40;
-  REQUIRE( f() == 58 );
-
-  // Has contact with tribal alarm but no dwelling alarm.
-  tribe.relationship[player].tribal_alarm           = 40;
-  dwelling.relationship[player].dwelling_only_alarm = 0;
-  REQUIRE( f() == 40 );
-
-  // Rounding.
-  tribe.relationship[player].tribal_alarm           = 33;
-  dwelling.relationship[player].dwelling_only_alarm = 34;
-  REQUIRE( f() == 56 );
-
-  // Both zero.
-  tribe.relationship[player].tribal_alarm           = 0;
-  dwelling.relationship[player].dwelling_only_alarm = 0;
-  REQUIRE( f() == 0 );
-
-  // One max.
-  tribe.relationship[player].tribal_alarm           = 99;
-  dwelling.relationship[player].dwelling_only_alarm = 0;
-  REQUIRE( f() == 99 );
-
-  // Both max.
-  tribe.relationship[player].tribal_alarm           = 99;
-  dwelling.relationship[player].dwelling_only_alarm = 99;
-  REQUIRE( f() == 99 );
-}
-
 TEST_CASE( "[alarm] reaction_for_dwelling" ) {
   World W;
-  Dwelling& dwelling =
-      W.add_dwelling( { .x = 1, .y = 1 }, e_tribe::arawak );
+  W.add_dwelling( { .x = 1, .y = 1 }, e_tribe::arawak );
   Tribe& tribe = W.natives().tribe_for( e_tribe::arawak );
   e_player const player = e_player::english;
 
   auto f = [&] {
-    return reaction_for_dwelling( W.ss(), W.default_player(),
-                                  tribe, dwelling );
+    return reaction_for_dwelling( W.default_player(), tribe );
   };
 
   // No contact no alarm.
   REQUIRE( f() == e_enter_dwelling_reaction::wave_happily );
 
-  // No contact with dwelling alarm.
-  dwelling.relationship[player].dwelling_only_alarm = 30;
+  // No contact with tribal alarm.
+  tribe.relationship[player].tribal_alarm = 30;
   REQUIRE( f() == e_enter_dwelling_reaction::wave_happily );
 
   // Has contact with no tribal alarm.
@@ -149,36 +98,30 @@ TEST_CASE( "[alarm] reaction_for_dwelling" ) {
   tribe.relationship[player].tribal_alarm = 40;
   REQUIRE( f() == e_enter_dwelling_reaction::frowning_archers );
 
-  // Has contact with tribal alarm but no dwelling alarm.
-  tribe.relationship[player].tribal_alarm           = 40;
-  dwelling.relationship[player].dwelling_only_alarm = 0;
+  // Has contact with tribal alarm but no tribe alarm.
+  tribe.relationship[player].tribal_alarm = 40;
   REQUIRE( f() == e_enter_dwelling_reaction::frowning_archers );
 
   // Rounding.
-  tribe.relationship[player].tribal_alarm           = 33;
-  dwelling.relationship[player].dwelling_only_alarm = 34;
+  tribe.relationship[player].tribal_alarm = 33;
   REQUIRE( f() == e_enter_dwelling_reaction::frowning_archers );
 
   // Both zero.
-  tribe.relationship[player].tribal_alarm           = 0;
-  dwelling.relationship[player].dwelling_only_alarm = 0;
+  tribe.relationship[player].tribal_alarm = 0;
   REQUIRE( f() == e_enter_dwelling_reaction::wave_happily );
 
   // One max.
-  tribe.relationship[player].tribal_alarm           = 99;
-  dwelling.relationship[player].dwelling_only_alarm = 0;
+  tribe.relationship[player].tribal_alarm = 99;
   REQUIRE( f() ==
            e_enter_dwelling_reaction::scalps_and_war_drums );
 
   // Both max.
-  tribe.relationship[player].tribal_alarm           = 99;
-  dwelling.relationship[player].dwelling_only_alarm = 99;
+  tribe.relationship[player].tribal_alarm = 99;
   REQUIRE( f() ==
            e_enter_dwelling_reaction::scalps_and_war_drums );
 
   // Both max.
-  tribe.relationship[player].tribal_alarm           = 50;
-  dwelling.relationship[player].dwelling_only_alarm = 50;
+  tribe.relationship[player].tribal_alarm = 50;
   REQUIRE( f() == e_enter_dwelling_reaction::wary_warriors );
 }
 
