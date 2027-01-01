@@ -68,61 +68,54 @@ struct World : testing::World {
 *****************************************************************/
 TEST_CASE( "[alarm] reaction_for_dwelling" ) {
   World W;
-  W.add_dwelling( { .x = 1, .y = 1 }, e_tribe::arawak );
-  Tribe& tribe = W.natives().tribe_for( e_tribe::arawak );
-  e_player const player = e_player::english;
-
-  auto f = [&] {
-    return reaction_for_dwelling( W.default_player(), tribe );
+  e_tribe type = e_tribe::tupi;
+  SECTION( "Arawak" ) { type = e_tribe::arawak; }
+  SECTION( "Tupi" ) { type = e_tribe::tupi; }
+  Dwelling& dwelling =
+      W.add_dwelling( { .x = 1, .y = 1 }, type );
+  Tribe& tribe          = W.natives().tribe_for( type );
+  e_player const player = W.default_player_type();
+  TribeRelationship& relationship = tribe.relationship[player];
+  using e                         = e_enter_dwelling_reaction;
+  auto f                          = [&] {
+    return reaction_for_dwelling( W.default_player(), tribe,
+                                  dwelling );
   };
 
-  // No contact no alarm.
-  REQUIRE( f() == e_enter_dwelling_reaction::wave_happily );
+  // Contact and war do not change the greeting.
+  relationship.encountered  = false;
+  relationship.tribal_alarm = 30;
+  REQUIRE( f() == e::frowning_archers );
+  relationship.encountered = true;
+  REQUIRE( f() == e::frowning_archers );
+  relationship.at_war = true;
+  REQUIRE( f() == e::frowning_archers );
+  relationship.at_war = false;
 
-  // No contact with tribal alarm.
-  tribe.relationship[player].tribal_alarm = 30;
-  REQUIRE( f() == e_enter_dwelling_reaction::wave_happily );
+  auto const check_band =
+      [&] [[clang::noinline]] (
+          int const low, int const high,
+          e_enter_dwelling_reaction const expected ) {
+        BASE_CHECK( low < high );
+        for( int alarm = low; alarm <= high; ++alarm ) {
+          CAPTURE( alarm );
+          relationship.tribal_alarm = alarm;
+          REQUIRE( f() == expected );
+        }
+      };
+  auto const friendly = type == e_tribe::arawak
+                            ? e::wave_happily_with_scalps
+                            : e::wave_happily;
+  dwelling.relationship[player].alarm = 127;
+  check_band( 0, 24, friendly );
+  check_band( 25, 49, e::frowning_archers );
+  check_band( 50, 74, e::wary_warriors );
+  check_band( 75, 100, e::scalps_and_war_drums );
 
-  // Has contact with no tribal alarm.
-  tribe.relationship[player].encountered = true;
-  REQUIRE( f() ==
-           e_enter_dwelling_reaction::wave_happily_with_scalps );
-
-  // At war.
-  tribe.relationship[player].at_war = true;
-  REQUIRE( f() ==
-           e_enter_dwelling_reaction::scalps_and_war_drums );
-  tribe.relationship[player].at_war = false;
-
-  // Has contact with tribal alarm.
-  tribe.relationship[player].tribal_alarm = 40;
-  REQUIRE( f() == e_enter_dwelling_reaction::frowning_archers );
-
-  // Has contact with tribal alarm but no tribe alarm.
-  tribe.relationship[player].tribal_alarm = 40;
-  REQUIRE( f() == e_enter_dwelling_reaction::frowning_archers );
-
-  // Rounding.
-  tribe.relationship[player].tribal_alarm = 33;
-  REQUIRE( f() == e_enter_dwelling_reaction::frowning_archers );
-
-  // Both zero.
-  tribe.relationship[player].tribal_alarm = 0;
-  REQUIRE( f() == e_enter_dwelling_reaction::wave_happily );
-
-  // One max.
-  tribe.relationship[player].tribal_alarm = 99;
-  REQUIRE( f() ==
-           e_enter_dwelling_reaction::scalps_and_war_drums );
-
-  // Both max.
-  tribe.relationship[player].tribal_alarm = 99;
-  REQUIRE( f() ==
-           e_enter_dwelling_reaction::scalps_and_war_drums );
-
-  // Both max.
-  tribe.relationship[player].tribal_alarm = 50;
-  REQUIRE( f() == e_enter_dwelling_reaction::wary_warriors );
+  dwelling.relationship[player].alarm = 128;
+  check_band( 0, 49, e::frowning_archers );
+  check_band( 50, 74, e::wary_warriors );
+  check_band( 75, 100, e::scalps_and_war_drums );
 }
 
 TEST_CASE( "[alarm] increase_tribal_alarm_from_land_grab" ) {
@@ -208,7 +201,7 @@ TEST_CASE( "[alarm] increase_tribal_alarm_from_land_grab" ) {
     tile = { .x = 1, .y = 2 };
     f();
     expected = 22;
-    REQUIRE( relationship.tribal_alarm == 99 );
+    REQUIRE( relationship.tribal_alarm == 100 );
     so_far += expected;
   }
 
@@ -279,7 +272,7 @@ TEST_CASE( "[alarm] increase_tribal_alarm_from_land_grab" ) {
     f();
     f();
     expected = 14;
-    REQUIRE( relationship.tribal_alarm == 99 );
+    REQUIRE( relationship.tribal_alarm == 100 );
     so_far += expected;
   }
 
@@ -337,7 +330,7 @@ TEST_CASE(
 
     relationship.tribal_alarm = 95;
     f();
-    REQUIRE( relationship.tribal_alarm == 99 );
+    REQUIRE( relationship.tribal_alarm == 100 );
   }
 
   SECTION( "capital" ) {
@@ -350,7 +343,7 @@ TEST_CASE(
 
     relationship.tribal_alarm = 95;
     f();
-    REQUIRE( relationship.tribal_alarm == 99 );
+    REQUIRE( relationship.tribal_alarm == 100 );
   }
 
   SECTION( "pocahontas" ) {
@@ -364,7 +357,7 @@ TEST_CASE(
 
     relationship.tribal_alarm = 95;
     f();
-    REQUIRE( relationship.tribal_alarm == 99 );
+    REQUIRE( relationship.tribal_alarm == 100 );
   }
 }
 
@@ -393,7 +386,7 @@ TEST_CASE(
 
     relationship.tribal_alarm = 95;
     f();
-    REQUIRE( relationship.tribal_alarm == 99 );
+    REQUIRE( relationship.tribal_alarm == 100 );
   }
 
   SECTION( "capital" ) {
@@ -406,7 +399,7 @@ TEST_CASE(
 
     relationship.tribal_alarm = 95;
     f();
-    REQUIRE( relationship.tribal_alarm == 99 );
+    REQUIRE( relationship.tribal_alarm == 100 );
   }
 
   SECTION( "pocahontas" ) {
@@ -420,7 +413,7 @@ TEST_CASE(
 
     relationship.tribal_alarm = 95;
     f();
-    REQUIRE( relationship.tribal_alarm == 99 );
+    REQUIRE( relationship.tribal_alarm == 100 );
   }
 }
 
@@ -489,21 +482,21 @@ TEST_CASE( "[alarm] increase_tribal_alarm" ) {
 
   delta = 80;
   f();
-  REQUIRE( tribal_alarm == 99 );
+  REQUIRE( tribal_alarm == 100 );
 
   delta = 1;
   f();
-  REQUIRE( tribal_alarm == 99 );
+  REQUIRE( tribal_alarm == 100 );
 
   player.fathers.has[e_founding_father::pocahontas] = true;
   delta                                             = -10;
   f();
-  REQUIRE( tribal_alarm == 89 );
+  REQUIRE( tribal_alarm == 90 );
 
   player.fathers.has[e_founding_father::pocahontas] = false;
   delta                                             = -10;
   f();
-  REQUIRE( tribal_alarm == 79 );
+  REQUIRE( tribal_alarm == 80 );
 
   delta = -100;
   f();
@@ -545,7 +538,7 @@ TEST_CASE(
   };
 
   f();
-  REQUIRE( tribal_alarm == 99 );
+  REQUIRE( tribal_alarm == 100 );
 
   tribal_alarm                                      = 0;
   player.fathers.has[e_founding_father::pocahontas] = true;
@@ -554,10 +547,10 @@ TEST_CASE(
 
   player.fathers.has[e_founding_father::pocahontas] = false;
   f();
-  REQUIRE( tribal_alarm == 99 );
+  REQUIRE( tribal_alarm == 100 );
 
   f();
-  REQUIRE( tribal_alarm == 99 );
+  REQUIRE( tribal_alarm == 100 );
 }
 
 } // namespace

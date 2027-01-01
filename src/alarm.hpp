@@ -37,14 +37,11 @@ struct TribeRelationship;
 void increase_tribal_alarm( Player const& player, double delta,
                             int& tribal_alarm );
 
-// Determines how a dwelling is described to react to the player
-// upon entering the native dwelling. It is based on the effec-
-// tive alarm as well as whether the tribe is at war with the
-// player. This doesn't really have any effect on gameplay, it is
-// just used to improve dialog messages when visiting a native
-// dwelling.
+// Tribal alarm determines the greeting even at war. Dwelling
+// alarm can override a friendly greeting.
 e_enter_dwelling_reaction reaction_for_dwelling(
-    Player const& player, Tribe const& tribe );
+    Player const& player, Tribe const& tribe,
+    Dwelling const& dwelling );
 
 // Called when the player steals land from the natives by any
 // means.

@@ -726,7 +726,7 @@ TEST_CASE(
   REQUIRE( W.units().all().size() == 1 );
   REQUIRE( W.aztec()
                .relationship[W.default_player_type()]
-               .tribal_alarm == 99 );
+               .tribal_alarm == 100 );
 }
 
 TEST_CASE( "[lcr] run_lcr, holy shrines" ) {

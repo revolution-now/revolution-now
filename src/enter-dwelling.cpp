@@ -310,9 +310,9 @@ EnterNativeDwellingOptions enter_native_dwelling_options(
   Tribe const& tribe = ss.natives.tribe_for( dwelling.id );
   return EnterNativeDwellingOptions{
     .dwelling_id = dwelling.id,
-    .reaction    = reaction_for_dwelling( player, tribe ),
-    .options     = options_for_unit( ss, player, tribe, dwelling,
-                                     unit_type ) };
+    .reaction = reaction_for_dwelling( player, tribe, dwelling ),
+    .options  = options_for_unit( ss, player, tribe, dwelling,
+                                  unit_type ) };
 }
 
 wait<e_enter_dwelling_option> present_dwelling_entry_options(

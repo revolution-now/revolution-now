@@ -77,24 +77,26 @@ void increase_tribal_alarm( Player const& player, double delta,
 }
 
 e_enter_dwelling_reaction reaction_for_dwelling(
-    Player const& player, Tribe const& tribe ) {
-  if( !tribe.relationship[player.type].encountered )
-    // Not yet made contact.
-    return e_enter_dwelling_reaction::wave_happily;
-  TribeRelationship const& relationship =
-      tribe.relationship[player.type];
-  if( relationship.at_war )
-    return e_enter_dwelling_reaction::scalps_and_war_drums;
-  int const alarm = relationship.tribal_alarm;
+    Player const& player, Tribe const& tribe,
+    Dwelling const& dwelling ) {
+  using e         = e_enter_dwelling_reaction;
+  int const alarm = tribe.relationship[player.type].tribal_alarm;
   CHECK_GE( alarm, 0 );
   CHECK_LE( alarm, 100 );
-  // The below assumes there are five elements in the enum; if
-  // that ever changes then the calculation must be redone.
-  static_assert( refl::enum_count<e_enter_dwelling_reaction> ==
-                 5 );
-  // 100/20 == 5
-  int const category = alarm / 20;
-  return static_cast<e_enter_dwelling_reaction>( category );
+  switch( tribe_alarm_category( alarm ) ) {
+    case e_alarm_category::content:
+      if( dwelling.relationship[player.type].alarm >= 128 )
+        return e::frowning_archers;
+      if( tribe.type == e_tribe::arawak )
+        return e::wave_happily_with_scalps;
+      return e::wave_happily;
+    case e_alarm_category::uneasy:
+      return e::frowning_archers;
+    case e_alarm_category::restless:
+      return e::wary_warriors;
+    case e_alarm_category::angry:
+      return e::scalps_and_war_drums;
+  }
 }
 
 void increase_tribal_alarm_from_land_grab(

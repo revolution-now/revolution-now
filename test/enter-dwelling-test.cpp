@@ -115,24 +115,21 @@ TEST_CASE( "[enter-dwelling] enter_native_dwelling_options" ) {
         W.ss(), W.default_player(), unit_type, dwelling );
   };
 
-  tribe.relationship[W.default_player_type()].tribal_alarm = 50;
-  expected.dwelling_id = dwelling.id;
+  // Contact and war affect only the available options.
+  relationship.tribal_alarm = 50;
+  expected.dwelling_id      = dwelling.id;
+  expected.reaction = e_enter_dwelling_reaction::wary_warriors;
 
   // Free colonist, no contact.
   relationship.encountered = false;
   unit_type                = e_unit_type::free_colonist;
-  expected.reaction = e_enter_dwelling_reaction::wave_happily;
-  expected.options  = {
-    e_enter_dwelling_option::cancel,
-  };
+  expected.options         = { e_enter_dwelling_option::cancel };
   REQUIRE( f() == expected );
 
   // Free colonist, with contact, no war.
   relationship.encountered = true;
   relationship.at_war      = false;
   unit_type                = e_unit_type::free_colonist;
-  expected.reaction =
-      e_enter_dwelling_reaction::frowning_archers;
   expected.options = {
     e_enter_dwelling_option::live_among_the_natives,
     e_enter_dwelling_option::cancel,
@@ -142,8 +139,6 @@ TEST_CASE( "[enter-dwelling] enter_native_dwelling_options" ) {
   // Free colonist, with contact, with war.
   unit_type           = e_unit_type::free_colonist;
   relationship.at_war = true;
-  expected.reaction =
-      e_enter_dwelling_reaction::scalps_and_war_drums;
   expected.options = {
     e_enter_dwelling_option::cancel,
   };
@@ -153,8 +148,6 @@ TEST_CASE( "[enter-dwelling] enter_native_dwelling_options" ) {
   relationship.encountered = true;
   relationship.at_war      = false;
   unit_type                = e_unit_type::petty_criminal;
-  expected.reaction =
-      e_enter_dwelling_reaction::frowning_archers;
   expected.options = {
     e_enter_dwelling_option::live_among_the_natives,
     e_enter_dwelling_option::cancel,
@@ -164,8 +157,6 @@ TEST_CASE( "[enter-dwelling] enter_native_dwelling_options" ) {
   // Petty Criminal, with contact, with war.
   unit_type           = e_unit_type::petty_criminal;
   relationship.at_war = true;
-  expected.reaction =
-      e_enter_dwelling_reaction::scalps_and_war_drums;
   expected.options = {
     e_enter_dwelling_option::cancel,
   };
@@ -175,8 +166,6 @@ TEST_CASE( "[enter-dwelling] enter_native_dwelling_options" ) {
   relationship.encountered = true;
   relationship.at_war      = false;
   unit_type                = e_unit_type::expert_farmer;
-  expected.reaction =
-      e_enter_dwelling_reaction::frowning_archers;
   expected.options = {
     e_enter_dwelling_option::live_among_the_natives,
     e_enter_dwelling_option::cancel,
@@ -186,8 +175,6 @@ TEST_CASE( "[enter-dwelling] enter_native_dwelling_options" ) {
   // Expert Farmer, with contact, with war.
   unit_type           = e_unit_type::expert_farmer;
   relationship.at_war = true;
-  expected.reaction =
-      e_enter_dwelling_reaction::scalps_and_war_drums;
   expected.options = {
     e_enter_dwelling_option::cancel,
   };
@@ -196,8 +183,6 @@ TEST_CASE( "[enter-dwelling] enter_native_dwelling_options" ) {
   // Scout, with contact, no war.
   relationship.at_war = false;
   unit_type           = e_unit_type::scout;
-  expected.reaction =
-      e_enter_dwelling_reaction::frowning_archers;
   expected.options = {
     e_enter_dwelling_option::speak_with_chief,
     e_enter_dwelling_option::attack_village,
@@ -209,8 +194,6 @@ TEST_CASE( "[enter-dwelling] enter_native_dwelling_options" ) {
   // Seasoned scout, with contact, with war.
   relationship.at_war = true;
   unit_type           = e_unit_type::seasoned_scout;
-  expected.reaction =
-      e_enter_dwelling_reaction::scalps_and_war_drums;
   expected.options = {
     e_enter_dwelling_option::speak_with_chief,
     e_enter_dwelling_option::attack_village,
@@ -221,8 +204,6 @@ TEST_CASE( "[enter-dwelling] enter_native_dwelling_options" ) {
   // Military, with contact, no war.
   relationship.at_war = false;
   unit_type           = e_unit_type::dragoon;
-  expected.reaction =
-      e_enter_dwelling_reaction::frowning_archers;
   expected.options = {
     e_enter_dwelling_option::attack_village,
     // e_enter_dwelling_option::demand_tribute,
@@ -233,8 +214,6 @@ TEST_CASE( "[enter-dwelling] enter_native_dwelling_options" ) {
   // Military, with contact, with war.
   relationship.at_war = true;
   unit_type           = e_unit_type::artillery;
-  expected.reaction =
-      e_enter_dwelling_reaction::scalps_and_war_drums;
   expected.options = {
     e_enter_dwelling_option::attack_village,
     e_enter_dwelling_option::cancel,
@@ -248,8 +227,6 @@ TEST_CASE( "[enter-dwelling] enter_native_dwelling_options" ) {
   // poses of this test.
   UnitOwnershipChanger( W.ss(), missionary.id() )
       .change_to_dwelling( dwelling.id );
-  expected.reaction =
-      e_enter_dwelling_reaction::frowning_archers;
   expected.options = {
     // e_enter_dwelling_option::incite_indians,
     e_enter_dwelling_option::cancel,
@@ -261,8 +238,6 @@ TEST_CASE( "[enter-dwelling] enter_native_dwelling_options" ) {
   unit_type           = e_unit_type::missionary;
   UnitOwnershipChanger( W.ss(), missionary.id() )
       .change_to_free();
-  expected.reaction =
-      e_enter_dwelling_reaction::frowning_archers;
   expected.options = {
     e_enter_dwelling_option::establish_mission,
     // e_enter_dwelling_option::incite_indians,
@@ -277,8 +252,6 @@ TEST_CASE( "[enter-dwelling] enter_native_dwelling_options" ) {
       .change_to_free();
   UnitOwnershipChanger( W.ss(), foreign_missionary.id() )
       .change_to_dwelling( dwelling.id );
-  expected.reaction =
-      e_enter_dwelling_reaction::frowning_archers;
   expected.options = {
     // e_enter_dwelling_option::denounce_foreign_mission,
     // e_enter_dwelling_option::incite_indians,
@@ -293,8 +266,6 @@ TEST_CASE( "[enter-dwelling] enter_native_dwelling_options" ) {
   unit_type           = e_unit_type::missionary;
   UnitOwnershipChanger( W.ss(), missionary.id() )
       .change_to_free();
-  expected.reaction =
-      e_enter_dwelling_reaction::scalps_and_war_drums;
   expected.options = {
     e_enter_dwelling_option::cancel,
   };
@@ -303,8 +274,6 @@ TEST_CASE( "[enter-dwelling] enter_native_dwelling_options" ) {
   // Trade, with contact, no war.
   relationship.at_war = false;
   unit_type           = e_unit_type::wagon_train;
-  expected.reaction =
-      e_enter_dwelling_reaction::frowning_archers;
   expected.options = {
     e_enter_dwelling_option::trade,
     e_enter_dwelling_option::cancel,
@@ -314,8 +283,6 @@ TEST_CASE( "[enter-dwelling] enter_native_dwelling_options" ) {
   // Trade, with contact, with war.
   relationship.at_war = true;
   unit_type           = e_unit_type::merchantman;
-  expected.reaction =
-      e_enter_dwelling_reaction::scalps_and_war_drums;
   expected.options = {
     e_enter_dwelling_option::trade,
     e_enter_dwelling_option::cancel,
@@ -325,8 +292,6 @@ TEST_CASE( "[enter-dwelling] enter_native_dwelling_options" ) {
   // No category, with contact, no war.
   relationship.at_war = false;
   unit_type           = e_unit_type::treasure;
-  expected.reaction =
-      e_enter_dwelling_reaction::frowning_archers;
   expected.options = {
     e_enter_dwelling_option::cancel,
   };
@@ -443,22 +408,19 @@ TEST_CASE( "[enter-dwelling] compute_live_among_the_natives" ) {
   comp     = e_unit_type::native_convert;
   REQUIRE( f() == expected );
 
-  // unhappy (tribal).
+  // High tribal alarm prevents teaching.
+  comp                      = e_unit_type::free_colonist;
   expected                  = LiveAmongTheNatives::unhappy{};
-  relationship.tribal_alarm = 99;
-  tribe.relationship[W.default_player_type()].tribal_alarm = 0;
-  comp = e_unit_type::free_colonist;
+  relationship.tribal_alarm = 100;
   REQUIRE( f() == expected );
 
-  // unhappy (dwelling).
-  expected                  = LiveAmongTheNatives::unhappy{};
-  relationship.tribal_alarm = 0;
-  tribe.relationship[W.default_player_type()].tribal_alarm = 99;
-  comp = e_unit_type::free_colonist;
+  // High dwelling alarm alone does not prevent teaching.
+  relationship.tribal_alarm                            = 0;
+  dwelling.relationship[W.default_player_type()].alarm = 256;
+  expected = LiveAmongTheNatives::promoted{
+    .to = e_unit_type::expert_ore_miner };
   REQUIRE( f() == expected );
-
-  relationship.tribal_alarm                                = 0;
-  tribe.relationship[W.default_player_type()].tribal_alarm = 0;
+  dwelling.relationship[W.default_player_type()].alarm = 0;
 
   // already_taught.
   dwelling.has_taught = true;
@@ -566,9 +528,11 @@ TEST_CASE( "[enter-dwelling] compute_speak_with_chief" ) {
   expected_tiles.reserve( 15 * 15 ); // should be enough.
   Dwelling& dwelling_tupi =
       W.add_dwelling( { .x = 4, .y = 4 }, e_tribe::tupi );
-  W.add_tribe( e_tribe::tupi )
-      .relationship[W.default_player_type()]
-      .encountered = true;
+  TribeRelationship& tribal_relationship =
+      W.add_tribe( e_tribe::tupi )
+          .relationship[W.default_player_type()];
+  tribal_relationship.encountered = true;
+  int& tribal_alarm = tribal_relationship.tribal_alarm;
   DwellingRelationship& relationship =
       dwelling_tupi.relationship[W.default_player_type()];
   Unit& scout_petty = W.add_unit_on_map(
@@ -612,43 +576,43 @@ TEST_CASE( "[enter-dwelling] compute_speak_with_chief" ) {
   };
 
   // Target practice certain.
-  p_unit             = &scout_petty;
-  relationship.alarm = 99;
+  p_unit       = &scout_petty;
+  tribal_alarm = 99;
   W.rand().EXPECT__bernoulli( 1.0 ).returns( true );
   expected.action = ChiefAction::target_practice{};
   REQUIRE( f() == expected );
 
   // Target practice certain.
-  p_unit             = &scout_petty;
-  relationship.alarm = 80;
+  p_unit       = &scout_petty;
+  tribal_alarm = 80;
   W.rand().EXPECT__bernoulli( 1.0 ).returns( true );
   expected.action = ChiefAction::target_practice{};
   REQUIRE( f() == expected );
 
   // Target practice almost certain.
-  p_unit             = &scout_petty;
-  relationship.alarm = 77;
+  p_unit       = &scout_petty;
+  tribal_alarm = 77;
   W.rand().EXPECT__bernoulli( .95 ).returns( true );
   expected.action = ChiefAction::target_practice{};
   REQUIRE( f() == expected );
 
   // Target practice sometimes
-  p_unit             = &scout_petty;
-  relationship.alarm = 50;
+  p_unit       = &scout_petty;
+  tribal_alarm = 50;
   W.rand().EXPECT__bernoulli( .50 ).returns( true );
   expected.action = ChiefAction::target_practice{};
   REQUIRE( f() == expected );
 
   // Target practice sometimes
-  p_unit             = &scout_seasoned;
-  relationship.alarm = 55;
+  p_unit       = &scout_seasoned;
+  tribal_alarm = 55;
   W.rand().EXPECT__bernoulli( .50 ).returns( true );
   expected.action = ChiefAction::target_practice{};
   REQUIRE( f() == expected );
 
   // Target practice almost never.
-  p_unit             = &scout_petty;
-  relationship.alarm = 23;
+  p_unit       = &scout_petty;
+  tribal_alarm = 23;
   W.rand().EXPECT__bernoulli( .05 ).returns( true );
   expected.action = ChiefAction::target_practice{};
   REQUIRE( f() == expected );
@@ -656,15 +620,16 @@ TEST_CASE( "[enter-dwelling] compute_speak_with_chief" ) {
   relationship.has_spoken_with_chief = true;
 
   // Target practice never.
-  p_unit             = &scout_petty;
-  relationship.alarm = 20;
+  p_unit       = &scout_petty;
+  tribal_alarm = 20;
   W.rand().EXPECT__bernoulli( 0.0 ).returns( false );
   expected.action = ChiefAction::none{};
   REQUIRE( f() == expected );
 
-  // Target practice never.
+  // High dwelling alarm alone does not endanger the scout.
+  relationship.alarm = 256;
   p_unit             = &scout_petty;
-  relationship.alarm = 0;
+  tribal_alarm       = 0;
   W.rand().EXPECT__bernoulli( 0.0 ).returns( false );
   expected.action = ChiefAction::none{};
   REQUIRE( f() == expected );
