@@ -26,8 +26,8 @@ namespace {} // namespace
 ** TribeRelationship
 *****************************************************************/
 base::valid_or<string> TribeRelationship::validate() const {
-  REFL_VALIDATE( tribal_alarm >= 0 && tribal_alarm <= 99,
-                 "tribal_alarm must be in [0, 99]." );
+  REFL_VALIDATE( tribal_alarm >= 0 && tribal_alarm <= 100,
+                 "tribal_alarm must be in [0, 100]." );
   return base::valid;
 }
 

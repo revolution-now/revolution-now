@@ -502,30 +502,22 @@ TEST_CASE( "[alarm] max_tribal_alarm_after_burning_capital" ) {
 }
 
 TEST_CASE( "[alarm] tribe_alarm_category" ) {
-  REQUIRE( tribe_alarm_category( 99 ) ==
+  REQUIRE( tribe_alarm_category( 100 ) ==
            e_alarm_category::angry );
-  REQUIRE( tribe_alarm_category( 85 ) ==
+  REQUIRE( tribe_alarm_category( 75 ) ==
            e_alarm_category::angry );
-  REQUIRE( tribe_alarm_category( 84 ) ==
-           e_alarm_category::wary );
-  REQUIRE( tribe_alarm_category( 68 ) ==
-           e_alarm_category::wary );
-  REQUIRE( tribe_alarm_category( 67 ) ==
-           e_alarm_category::uneasy );
-  REQUIRE( tribe_alarm_category( 51 ) ==
-           e_alarm_category::uneasy );
+  REQUIRE( tribe_alarm_category( 74 ) ==
+           e_alarm_category::restless );
   REQUIRE( tribe_alarm_category( 50 ) ==
            e_alarm_category::restless );
-  REQUIRE( tribe_alarm_category( 34 ) ==
-           e_alarm_category::restless );
-  REQUIRE( tribe_alarm_category( 33 ) ==
+  REQUIRE( tribe_alarm_category( 49 ) ==
+           e_alarm_category::uneasy );
+  REQUIRE( tribe_alarm_category( 25 ) ==
+           e_alarm_category::uneasy );
+  REQUIRE( tribe_alarm_category( 24 ) ==
            e_alarm_category::content );
-  REQUIRE( tribe_alarm_category( 17 ) ==
-           e_alarm_category::content );
-  REQUIRE( tribe_alarm_category( 16 ) ==
-           e_alarm_category::happy );
   REQUIRE( tribe_alarm_category( 0 ) ==
-           e_alarm_category::happy );
+           e_alarm_category::content );
 }
 
 TEST_CASE( "[alarm] increase_tribal_alarm" ) {

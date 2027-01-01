@@ -18,6 +18,16 @@ include "refl/enum-map.hpp"
 
 namespace "rn"
 
+# This is a flag that can change how the tribe reacts to a nation
+# within a single turn. For example, if the tribe attacks a na-
+# tion then it would set no_gifts so that it doesn't give a gift
+# in the same turn.
+enum.e_tribe_mood_modifier {
+  none,
+  no_gifts,
+  no_demands_or_attacks,
+}
+
 # Describes a tribe's relationship with a European player.
 # TODO: Having this alone implies that the relationship is sym-
 # metrical; the OG appears to have relationship data going in
@@ -30,17 +40,20 @@ struct.TribeRelationship {
 
   at_war 'bool',
 
-  # According to the manual there is both tribe-level anger and
-  # dwelling-level anger (alarm). According to the manual:
-  # "Overall tribal anger is affected by direct action you take
-  # against the Indians. Alarm in individual settlements is af-
-  # fected not by direct action, but by indirect pressures such
-  # as your proximity to that settlement, the size of your
-  # colony, the presence of weapons, and so on."
-  #
-  # This number is in [0, 99], with 99 being most alarmed. That
-  # said, each tribe is configured to have a minimum tribal
-  # alarm which this number will not go below.
+  # This gets reset at the start of the turn and can shift for
+  # the duration of the tribe's turn in order to affect behavior
+  # toward the player that turn.
+  mood 'e_tribe_mood_modifier',
+
+  # This value can be added to or subtracted from based on var-
+  # ious events (including by a missionary). Every 8 points above
+  # zero lowers alarm by 1. Every 8 below zero raises it by 1.
+  calm 'int',
+
+  # There is both tribe-level alarm and dwelling-level alarm.
+  # This number is in [0, 100], with 100 being most alarmed. That
+  # said, each tribe is configured to have a minimum tribal alarm
+  # which this number will not go below.
   #
   # The effective alarm of a dwelling must take into account both
   # this number and the dwelling-level alarm.
@@ -50,18 +63,22 @@ struct.TribeRelationship {
   # case, we might want to start this off as non-zero.
   tribal_alarm 'int',
 
-  # This keeps track of the number of squares that the player has
-  # acquired from this tribe via payment. It is used to have that
-  # price increase the more squares are purchased. Note that this
-  # does not increase if the player takes the land without pay-
-  # ing.
-  land_squares_paid_for 'int',
-
   # When a european unit attacks a native unit the OG appears to
   # present a confirmation box but only the first time; subse-
   # quent attacks will just be made with prompting. This flag
   # keeps track of that.
   player_has_attacked_tribe 'bool',
+
+  # When a colonial nation destroys one of the tribe's villages
+  # then this will be recorded. During the war of independence it
+  # will make it more likely the tribe joins forces with the REF.
+  village_burned 'bool',
+
+  # When this is set, a raid doesn't reduce alarm as it normally
+  # would. This field appears to be set when one nation hires an-
+  # other to attack a tribe (set on the hired nation) and also
+  # for some AI attack planning.
+  suppress_raid_cooling 'bool',
 
   _features { equality, validation }
 }
@@ -76,15 +93,32 @@ struct.Tribe {
   horse_herds 'int',
   horse_breeding 'int',
 
-  # Stock of each good used for trading. Only increased when
-  # goods are sold to the tribe (as opposed to gifted). Muskets
-  # and horses in this stock do not contribute to those needed to
-  # arm or mount braves; these are for trading only. It also de-
-  # creases by a certain amount per turn.
-  stock 'refl::enum_map<e_commodity, int>',
+  # This keeps track of the number of squares that european
+  # players have acquired from this tribe via payment. It is used
+  # to have that price increase the more squares are purchased.
+  # Note that this does not increase if the player takes the land
+  # without paying. One counter is shared for all nations.
+  land_purchases 'int',
+
+  # Trade balances used to adjust prices. Sales to the tribe add
+  # the quantity traded and purchases subtract it. Not changed
+  # when things are gifted to the tribe, only traded (bought/-
+  # sold). Note that muskets and horses in this stock do not con-
+  # tribute to those needed to arm or mount braves; these are for
+  # trading only. It also decreases by a certain amount per turn
+  # that depends on the tribe's level.
+  trade_drift 'refl::enum_map<e_commodity, int>',
 
   # Describes a tribe's relationship with a European player. If a
   # the initial encounter has not yet happened then it will as-
   # sume its default value.
   relationship 'refl::enum_map<e_player, TribeRelationship>',
+
+  # This tribe has joined forces with the REF.
+  joined_ref 'bool',
+
+  # During map generation, each village adds the tribal level for
+  # every mountain within two tiles. Inca and Aztec then use this
+  # as a base for silver supply.
+  silver_base 'int',
 }

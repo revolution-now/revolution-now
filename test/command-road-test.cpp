@@ -112,7 +112,7 @@ TEST_CASE( "[command-road] native-owned land" ) {
     REQUIRE( confirm() == false );
     REQUIRE( relationship.tribal_alarm == 0 );
     REQUIRE_FALSE( pioneer.mv_pts_exhausted() );
-    REQUIRE( relationship.land_squares_paid_for == 0 );
+    REQUIRE( tribe.land_purchases == 0 );
     REQUIRE( is_land_native_owned( W.ss(), W.default_player(),
                                    tile ) );
     REQUIRE( pioneer.orders() == unit_orders::none{} );
@@ -126,7 +126,7 @@ TEST_CASE( "[command-road] native-owned land" ) {
     REQUIRE( confirm() == true );
     REQUIRE( relationship.tribal_alarm == 10 );
     REQUIRE_FALSE( pioneer.mv_pts_exhausted() );
-    REQUIRE( relationship.land_squares_paid_for == 0 );
+    REQUIRE( tribe.land_purchases == 0 );
     REQUIRE_FALSE(
         is_land_native_owned( W.ss(), W.default_player(), tile )
             .has_value() );

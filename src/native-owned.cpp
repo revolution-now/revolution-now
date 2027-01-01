@@ -126,7 +126,7 @@ maybe<LandPrice> price_for_native_owned_land(
                   conf.max_colonies_for_increase ) /
         2 ) *
           conf.increment_per_two_colonies +
-      relationship.land_squares_paid_for *
+      tribe_obj.land_purchases *
           conf.increment_per_paid_land_square +
       static_cast<int>( level ) *
           conf.increment_per_tribe_level +
@@ -266,7 +266,7 @@ wait_bool prompt_player_for_taking_native_land(
       // When paying the natives for the land it won't increase
       // tribal alarm, but it will increase this counter which
       // will cause the subsequent price to go up.
-      ++relationship.land_squares_paid_for;
+      ++tribe.land_purchases;
       ss.natives.mark_land_unowned( tile );
       co_return true;
     case e_native_land_grab_result::take:

@@ -314,12 +314,12 @@ TEST_CASE( "[native-owned] price_for_native_owned_land" ) {
     so_far += 32.5 * 3;
 
     // Paid already = 1.
-    ++relationship.land_squares_paid_for;
+    ++tribe.land_purchases;
     expected = LandPrice{ .owner = e_tribe::tupi,
                           .price = int( so_far + 32.5 * 1 ) };
     REQUIRE( f() == expected );
     // Paid already = 3.
-    relationship.land_squares_paid_for += 2;
+    tribe.land_purchases += 2;
     expected = LandPrice{ .owner = e_tribe::tupi,
                           .price = int( so_far + 32.5 * 3 ) };
     REQUIRE( f() == expected );
@@ -494,12 +494,12 @@ TEST_CASE( "[native-owned] price_for_native_owned_land" ) {
     so_far += 32.5 * 3;
 
     // Paid already = 1.
-    ++relationship.land_squares_paid_for;
+    ++tribe.land_purchases;
     expected = LandPrice{ .owner = e_tribe::iroquois,
                           .price = int( so_far + 32.5 * 1 ) };
     REQUIRE( f() == expected );
     // Paid already = 3.
-    relationship.land_squares_paid_for += 2;
+    tribe.land_purchases += 2;
     expected = LandPrice{ .owner = e_tribe::iroquois,
                           .price = int( so_far + 32.5 * 3 ) };
     REQUIRE( f() == expected );
@@ -677,12 +677,12 @@ TEST_CASE( "[native-owned] price_for_native_owned_land" ) {
     so_far += 32.5 * 3;
 
     // Paid already = 1.
-    ++relationship.land_squares_paid_for;
+    ++tribe.land_purchases;
     expected = LandPrice{ .owner = e_tribe::aztec,
                           .price = int( so_far + 32.5 * 1 ) };
     REQUIRE( f() == expected );
     // Paid already = 3.
-    relationship.land_squares_paid_for += 2;
+    tribe.land_purchases += 2;
     expected = LandPrice{ .owner = e_tribe::aztec,
                           .price = int( so_far + 32.5 * 3 ) };
     REQUIRE( f() == expected );
@@ -859,12 +859,12 @@ TEST_CASE( "[native-owned] price_for_native_owned_land" ) {
     so_far += 32.5 * 3;
 
     // Paid already = 1.
-    ++relationship.land_squares_paid_for;
+    ++tribe.land_purchases;
     expected = LandPrice{ .owner = e_tribe::inca,
                           .price = int( so_far + 32.5 * 1 ) };
     REQUIRE( f() == expected );
     // Paid already = 3.
-    relationship.land_squares_paid_for += 2;
+    tribe.land_purchases += 2;
     expected = LandPrice{ .owner = e_tribe::inca,
                           .price = int( so_far + 32.5 * 3 ) };
     REQUIRE( f() == expected );
@@ -975,7 +975,7 @@ TEST_CASE(
     relationship.at_war = true;
     REQUIRE( f() == true );
     REQUIRE( player.money == 1000 );
-    REQUIRE( relationship.land_squares_paid_for == 0 );
+    REQUIRE( tribe.land_purchases == 0 );
     REQUIRE_FALSE(
         is_land_native_owned( W.ss(), W.default_player(), tile )
             .has_value() );
@@ -989,7 +989,7 @@ TEST_CASE(
         e_native_land_grab_result::cancel );
     REQUIRE( f() == false );
     REQUIRE( player.money == 1000 );
-    REQUIRE( relationship.land_squares_paid_for == 0 );
+    REQUIRE( tribe.land_purchases == 0 );
     REQUIRE( is_land_native_owned( W.ss(), W.default_player(),
                                    tile ) );
     REQUIRE( relationship.tribal_alarm == 0 );
@@ -1014,7 +1014,7 @@ TEST_CASE(
         .returns( e_native_land_grab_result::cancel );
     REQUIRE( f() == false );
     REQUIRE( player.money == 1000 );
-    REQUIRE( relationship.land_squares_paid_for == 0 );
+    REQUIRE( tribe.land_purchases == 0 );
     REQUIRE( is_land_native_owned( W.ss(), W.default_player(),
                                    tile ) );
     REQUIRE( relationship.tribal_alarm == 0 );
@@ -1040,7 +1040,7 @@ TEST_CASE(
         .returns( e_native_land_grab_result::take );
     REQUIRE( f() == true );
     REQUIRE( player.money == 0 );
-    REQUIRE( relationship.land_squares_paid_for == 0 );
+    REQUIRE( tribe.land_purchases == 0 );
     REQUIRE_FALSE( is_land_native_owned(
         W.ss(), W.default_player(), tile ) );
     REQUIRE( relationship.tribal_alarm == 10 );
@@ -1050,7 +1050,7 @@ TEST_CASE(
         e_native_land_grab_result::take );
     REQUIRE( f() == true );
     REQUIRE( player.money == 0 );
-    REQUIRE( relationship.land_squares_paid_for == 0 );
+    REQUIRE( tribe.land_purchases == 0 );
     REQUIRE_FALSE(
         is_land_native_owned( W.ss(), W.default_player(), tile )
             .has_value() );
@@ -1078,7 +1078,7 @@ TEST_CASE(
         .returns( e_native_land_grab_result::pay );
     REQUIRE( f() == true );
     REQUIRE( player.money == 1 );
-    REQUIRE( relationship.land_squares_paid_for == 1 );
+    REQUIRE( tribe.land_purchases == 1 );
     REQUIRE_FALSE( is_land_native_owned(
         W.ss(), W.default_player(), tile ) );
     REQUIRE( relationship.tribal_alarm == 0 );
@@ -1090,7 +1090,7 @@ TEST_CASE(
         e_native_land_grab_result::pay );
     REQUIRE( f() == true );
     REQUIRE( player.money == 1 );
-    REQUIRE( relationship.land_squares_paid_for == 2 );
+    REQUIRE( tribe.land_purchases == 2 );
     REQUIRE_FALSE( is_land_native_owned(
         W.ss(), W.default_player(), tile ) );
     REQUIRE( relationship.tribal_alarm == 0 );
@@ -1103,7 +1103,7 @@ TEST_CASE(
         e_native_land_grab_result::cancel );
     REQUIRE( f() == false );
     REQUIRE( player.money == 1000 );
-    REQUIRE( relationship.land_squares_paid_for == 0 );
+    REQUIRE( tribe.land_purchases == 0 );
     REQUIRE( is_land_native_owned( W.ss(), W.default_player(),
                                    tile ) );
     REQUIRE( relationship.tribal_alarm == 0 );
@@ -1116,7 +1116,7 @@ TEST_CASE(
         e_native_land_grab_result::cancel );
     REQUIRE( f() == false );
     REQUIRE( player.money == 1000 );
-    REQUIRE( relationship.land_squares_paid_for == 0 );
+    REQUIRE( tribe.land_purchases == 0 );
     REQUIRE( is_land_native_owned( W.ss(), W.default_player(),
                                    tile ) );
     REQUIRE( relationship.tribal_alarm == 0 );
@@ -1129,7 +1129,7 @@ TEST_CASE(
         e_native_land_grab_result::cancel );
     REQUIRE( f() == false );
     REQUIRE( player.money == 1000 );
-    REQUIRE( relationship.land_squares_paid_for == 0 );
+    REQUIRE( tribe.land_purchases == 0 );
     REQUIRE( is_land_native_owned( W.ss(), W.default_player(),
                                    tile ) );
     REQUIRE( relationship.tribal_alarm == 0 );
