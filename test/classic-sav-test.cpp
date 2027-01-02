@@ -27,6 +27,10 @@
 
 // base
 #include "src/base/binary-data.hpp"
+#include "src/base/scope-exit.hpp"
+
+// C++ standard library
+#include <chrono>
 
 // Must be last.
 #include "test/catch-common.hpp" // IWYU pragma: keep
@@ -153,6 +157,47 @@ TEST_CASE( "[classic-sav] load_classic_binary_sav_file" ) {
 }
 
 TEST_CASE( "[classic-sav] save_classic_binary_map_file" ) {
+  MapMatrix map;
+  fs::path const input = classic_map_dir() / "AMER2.MP";
+  REQUIRE( load_classic_binary_map_file( input, map ) == valid );
+
+  // Edit a plains tile so the saved map differs from the input.
+  Coord const tile{ .x = 10, .y = 10 };
+  map[tile].overlay = e_land_overlay::forest;
+  map[tile].river   = e_river::minor;
+
+  auto const stamp =
+      chrono::steady_clock::now().time_since_epoch().count();
+  fs::path const dir =
+      fs::temp_directory_path() /
+      ( "rn-classic-map-" + std::to_string( stamp ) );
+  REQUIRE( fs::create_directory( dir ) );
+  fs::path const output = dir / "edited.MP";
+  SCOPE_EXIT {
+    error_code ec;
+    fs::remove( output, ec );
+    fs::remove( dir, ec );
+  };
+
+  // A missing parent directory should produce a write error.
+  REQUIRE_FALSE( save_classic_binary_map_file(
+                     dir / "missing" / "edited.MP", map ) ==
+                 valid );
+
+  REQUIRE( save_classic_binary_map_file( output, map ) ==
+           valid );
+
+  // The writer can change the forest encoding, so compare the
+  // decoded terrain instead of the file bytes.
+  MapMatrix reloaded;
+  REQUIRE( load_classic_binary_map_file( output, reloaded ) ==
+           valid );
+  REQUIRE( reloaded == map );
+
+  // The classic format cannot encode a minor river on mountains.
+  map[tile].overlay = e_land_overlay::mountains;
+  REQUIRE_FALSE( save_classic_binary_map_file( output, map ) ==
+                 valid );
 }
 
 } // namespace
