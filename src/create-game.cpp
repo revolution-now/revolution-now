@@ -25,8 +25,9 @@
 // NOTE: config inputs should be used judiciously here; the game
 // key should specify anything that the user should be able to
 // customize when creating a game.
+
 // config
-// TODO
+// TBD
 
 // ss
 #include "ss/nation.hpp"
@@ -138,7 +139,9 @@ valid_or<string> sanitize_land( GeneratedMapSetup const& setup,
 
   // FIXME: it is possible that we might still end up with is-
   // lands here, and so we should probably do a pass later to put
-  // mountains on them.
+  // mountains on them to prevent founding colonies on them,
+  // since there is a flaw in the game rules where if the player
+  // has a colony on an island it cannot be attacked.
   return valid;
 }
 
