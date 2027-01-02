@@ -96,11 +96,11 @@ using ::std::min;
 [[nodiscard]] bool can_place_fish( MapMatrix const& m,
                                    point const p ) {
   bool close_to_land = false;
-  on_surrounding_24( m, p,
-                     [&]( point, MapSquare const& square ) {
-                       if( square.surface == e_surface::land )
-                         close_to_land = true;
-                     } );
+  on_surrounding_24(
+      m, p, [&]( point const, MapSquare const& square ) {
+        if( square.surface == e_surface::land )
+          close_to_land = true;
+      } );
   return close_to_land;
 }
 
