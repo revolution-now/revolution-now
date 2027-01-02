@@ -496,53 +496,63 @@ expect<sav::TILE, string> tile_from_map_square(
   if( square.surface == rn::e_surface::water ) {
     res.tile = square.sea_lane ? sav::terrain_5bit_type::tnt
                                : sav::terrain_5bit_type::ttt;
-    return res;
+  } else {
+    switch( square.ground ) {
+      case rn::e_biome::arctic:
+        res.tile = sav::terrain_5bit_type::arc;
+        break;
+      case rn::e_biome::desert:
+        res.tile =
+            ( square.overlay == rn::e_land_overlay::forest )
+                ? sav::terrain_5bit_type::def
+                : sav::terrain_5bit_type::de;
+        break;
+      case rn::e_biome::grassland:
+        res.tile =
+            ( square.overlay == rn::e_land_overlay::forest )
+                ? sav::terrain_5bit_type::grf
+                : sav::terrain_5bit_type::gr;
+        break;
+      case rn::e_biome::marsh:
+        res.tile =
+            ( square.overlay == rn::e_land_overlay::forest )
+                ? sav::terrain_5bit_type::mrf
+                : sav::terrain_5bit_type::mr;
+        break;
+      case rn::e_biome::plains:
+        res.tile =
+            ( square.overlay == rn::e_land_overlay::forest )
+                ? sav::terrain_5bit_type::plf
+                : sav::terrain_5bit_type::pl;
+        break;
+      case rn::e_biome::prairie:
+        res.tile =
+            ( square.overlay == rn::e_land_overlay::forest )
+                ? sav::terrain_5bit_type::prf
+                : sav::terrain_5bit_type::pr;
+        break;
+      case rn::e_biome::savannah:
+        res.tile =
+            ( square.overlay == rn::e_land_overlay::forest )
+                ? sav::terrain_5bit_type::saf
+                : sav::terrain_5bit_type::sa;
+        break;
+      case rn::e_biome::swamp:
+        res.tile =
+            ( square.overlay == rn::e_land_overlay::forest )
+                ? sav::terrain_5bit_type::swf
+                : sav::terrain_5bit_type::sw;
+        break;
+      case rn::e_biome::tundra:
+        res.tile =
+            ( square.overlay == rn::e_land_overlay::forest )
+                ? sav::terrain_5bit_type::tuf
+                : sav::terrain_5bit_type::tu;
+        break;
+    }
   }
-  switch( square.ground ) {
-    case rn::e_biome::arctic:
-      res.tile = sav::terrain_5bit_type::arc;
-      break;
-    case rn::e_biome::desert:
-      res.tile = ( square.overlay == rn::e_land_overlay::forest )
-                     ? sav::terrain_5bit_type::def
-                     : sav::terrain_5bit_type::de;
-      break;
-    case rn::e_biome::grassland:
-      res.tile = ( square.overlay == rn::e_land_overlay::forest )
-                     ? sav::terrain_5bit_type::grf
-                     : sav::terrain_5bit_type::gr;
-      break;
-    case rn::e_biome::marsh:
-      res.tile = ( square.overlay == rn::e_land_overlay::forest )
-                     ? sav::terrain_5bit_type::mrf
-                     : sav::terrain_5bit_type::mr;
-      break;
-    case rn::e_biome::plains:
-      res.tile = ( square.overlay == rn::e_land_overlay::forest )
-                     ? sav::terrain_5bit_type::plf
-                     : sav::terrain_5bit_type::pl;
-      break;
-    case rn::e_biome::prairie:
-      res.tile = ( square.overlay == rn::e_land_overlay::forest )
-                     ? sav::terrain_5bit_type::prf
-                     : sav::terrain_5bit_type::pr;
-      break;
-    case rn::e_biome::savannah:
-      res.tile = ( square.overlay == rn::e_land_overlay::forest )
-                     ? sav::terrain_5bit_type::saf
-                     : sav::terrain_5bit_type::sa;
-      break;
-    case rn::e_biome::swamp:
-      res.tile = ( square.overlay == rn::e_land_overlay::forest )
-                     ? sav::terrain_5bit_type::swf
-                     : sav::terrain_5bit_type::sw;
-      break;
-    case rn::e_biome::tundra:
-      res.tile = ( square.overlay == rn::e_land_overlay::forest )
-                     ? sav::terrain_5bit_type::tuf
-                     : sav::terrain_5bit_type::tu;
-      break;
-  }
+
+  // River mouths use the same river bits on water as on land.
   bool const has_hills =
       ( square.overlay == rn::e_land_overlay::hills );
   bool const has_mountains =

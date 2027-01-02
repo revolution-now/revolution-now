@@ -982,6 +982,14 @@ TEST_CASE( "[sav/bridge] NG to OG [MapFile]" ) {
   modern_at( { .x = 3, .y = 4 } ) =
       MS{ .surface = rn::e_surface::water, .pacific = true };
 
+  modern_at( { .x = 0, .y = 5 } ) =
+      MS{ .surface = rn::e_surface::water,
+          .river   = rn::e_river::minor };
+  modern_at( { .x = 1, .y = 5 } ) =
+      MS{ .surface  = rn::e_surface::water,
+          .river    = rn::e_river::major,
+          .sea_lane = true };
+
   sav::TILE expected;
   sav::MASK mexpected;
   sav::MapFile classic;
@@ -1089,9 +1097,10 @@ TEST_CASE( "[sav/bridge] NG to OG [MapFile]" ) {
 
   expected = sav::TILE{ .tile = t5t::ttt };
   REQUIRE( tile[0 + ( 6 * 7 )] == expected );
-  expected = sav::TILE{ .tile = t5t::ttt };
+  expected = sav::TILE{ .tile = t5t::ttt, .hill_river = hr3::t };
   REQUIRE( tile[1 + ( 6 * 7 )] == expected );
-  expected = sav::TILE{ .tile = t5t::ttt };
+  expected =
+      sav::TILE{ .tile = t5t::tnt, .hill_river = hr3::tt };
   REQUIRE( tile[2 + ( 6 * 7 )] == expected );
   expected = sav::TILE{ .tile = t5t::ttt };
   REQUIRE( tile[3 + ( 6 * 7 )] == expected );
