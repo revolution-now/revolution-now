@@ -907,8 +907,8 @@ TEST_CASE( "[map-gen] place_bonuses" ) {
   }
 
   // Candidate coordinates from the reference distributions in
-  // bonuses-test.cpp. Vary terrain without moving the
-  // candidates.
+  // bonuses-test.cpp. Vary terrain without moving the candi-
+  // dates.
   SECTION( "rumors skip water and arctic land" ) {
     MapMatrix m( { .w = 28, .h = 4 }, grass );
     m[0][10] = sea;
