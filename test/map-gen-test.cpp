@@ -183,7 +183,8 @@ TEST_CASE( "[map-gen] remove_crosses" ) {
 }
 
 TEST_CASE( "[map-gen] compute_land_zone" ) {
-  auto check = []( int width, int left, int right ) {
+  auto check = []( int const width, int const left,
+                   int const right ) {
     CAPTURE( width );
     gfx::rect const zone =
         compute_land_zone( { .w = width, .h = 17 } );
