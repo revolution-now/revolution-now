@@ -21,6 +21,7 @@
 
 // ss
 #include "src/ss/colonies.hpp"
+#include "src/ss/dwelling.rds.hpp"
 #include "src/ss/fog-square.rds.hpp"
 #include "src/ss/ref.hpp"
 #include "src/ss/tribe.rds.hpp"
@@ -609,6 +610,49 @@ TEST_CASE( "[map-search] find_close_encountered_tribe" ) {
 TEST_CASE(
     "[map-search] find_nearest_dwelling_all_visibility" ) {
   world w;
+  auto const find =
+      [&] [[clang::noinline]] ( point const from ) {
+        return find_nearest_dwelling_all_visibility( w.natives(),
+                                                     from );
+      };
+
+  point const origin{ .x = 0, .y = 0 };
+  REQUIRE( find( origin ) == nothing );
+
+  // No exploration or contact is required.
+  point const east{ .x = 3, .y = 0 };
+  DwellingId const first =
+      w.add_dwelling( east, e_tribe::inca ).id;
+  FoundDwelling expected{ .id               = first,
+                          .location         = east,
+                          .tribe_type       = e_tribe::inca,
+                          .distance_squared = 9 };
+  REQUIRE( find( origin ) == expected );
+
+  // Equidistant dwellings are ordered by increasing ID.
+  point const south{ .x = 0, .y = 3 };
+  DwellingId const second =
+      w.add_dwelling( south, e_tribe::tupi ).id;
+  REQUIRE( first < second );
+  REQUIRE( find( origin ) == expected );
+
+  // The diagonal is closer by Euclidean distance despite
+  // requiring more cardinal steps.
+  point const diagonal{ .x = 2, .y = 2 };
+  DwellingId const third =
+      w.add_dwelling( diagonal, e_tribe::aztec ).id;
+  expected = FoundDwelling{ .id               = third,
+                            .location         = diagonal,
+                            .tribe_type       = e_tribe::aztec,
+                            .distance_squared = 8 };
+  REQUIRE( find( origin ) == expected );
+
+  // Include the starting square itself.
+  expected = FoundDwelling{ .id               = second,
+                            .location         = south,
+                            .tribe_type       = e_tribe::tupi,
+                            .distance_squared = 0 };
+  REQUIRE( find( south ) == expected );
 }
 
 } // namespace
