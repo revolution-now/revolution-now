@@ -73,9 +73,10 @@ using ::std::min;
   if( map_h < setup.min_map_height.value ) return 0;
   double const clearing_level    = setup.clearing_level.value;
   double const clearing_rows_min = setup.clearing_rows_min.value;
-  int const rows = static_cast<int>( round( std::max(
-      ( map_h / 35.0 ) * clearing_level, clearing_rows_min ) ) );
-  return rows;
+  double const rows = max( ( map_h / 35.0 ) * clearing_level,
+                           clearing_rows_min );
+  return static_cast<int>(
+      round( min( rows, double( map_h ) ) ) );
 }
 
 // The original game checks to see if there is at least one land
@@ -155,118 +156,25 @@ void remove_islands( MapMatrix& m ) {
 // of them and they don't really look good even in the NG; they
 // appear noisy on the map and still look a bit confusing.
 //
-// It is not trivial to remove them however, because the removal
-// of one cross in a way that maintains total number of land
-// tiles as a constant can introduce a new cross in the process.
-// Multiple passes of such an algorithm them just cause the
-// crosses to move around as almost as in a Game of Life. So here
-// we employ two algorithms: the first one preserves land tile
-// count after each cross removal and the second does not. We
-// prefer the first algorithm and only apply the second if
-// needed. Actually, even this can leave some crosses, and so we
-// apply the composite twice and then stop; if there are still
-// any crosses left, which is very rare (< 1/100000) then we will
-// just live with it.
+// Process rows from top to bottom, keeping the upper row fixed.
+// Swapping the bottom pair of a cross makes both columns match
+// vertically. Neither pair can then participate in another cross
+// with the upper row. Any new cross below is handled on the next
+// row, so one pass suffices and each tile moves at most once.
 void remove_crosses( MapMatrix& m ) {
-  rect_iterator const tiles( m.rect().with_dec_size() );
-
-  // Will return true if at least one cross was found. Note that
-  // the cross(es) in question may have been removed and so may
-  // no longer exist; but the fact that we found one means that
-  // we should probably do another pass, which we signal by re-
-  // turning true even if the cross was removed.
-  auto const on_all_tiles =
-      [&] [[nodiscard]] ( auto const& fn ) {
-        bool found_cross = false;
-        for( point const p : tiles )
-          found_cross = fn( p ) || found_cross;
-        return found_cross;
-      };
-
-  auto const corners = [&]( point const p ) {
-    struct Corners {
-      MapSquare& nw;
-      MapSquare& ne;
-      MapSquare& sw;
-      MapSquare& se;
-    };
-    return Corners{
-      .nw = m[p],
-      .ne = m[p.moved_right()],
-      .sw = m[p.moved_down()],
-      .se = m[p.moved_right().moved_down()],
-    };
-  };
-
-  // A cross is corrected by swapping two of its tiles that way
-  // it doesn't change overall land density. When a swap happens
-  // we end up with all the land on the left/right, or on the
-  // top/bottom depending on which are swapped. We alternate be-
-  // tween those two for visual balance.
-  bool vertical = false;
-
-  auto const method_swap = [&] [[nodiscard]] ( point const p ) {
-    auto&& [nw, ne, sw, se] = corners( p );
-    bool const is_cross     = nw == se && ne == sw && nw != ne;
-    if( !is_cross ) return false;
-    if( vertical )
-      swap( nw, sw );
-    else
-      swap( nw, ne );
-    vertical = !vertical;
-    return true;
-  };
-
-  auto const method_add = [&] [[nodiscard]] ( point const p ) {
-    auto&& [nw, ne, sw, se] = corners( p );
-    bool const is_cross     = nw == se && ne == sw && nw != ne;
-    if( !is_cross ) return false;
-    nw = ne;
-    return true;
-  };
-
-  auto const method_check = [&] [[nodiscard]] ( point const p ) {
-    auto&& [nw, ne, sw, se] = corners( p );
-    bool const is_cross     = nw == se && ne == sw && nw != ne;
-    if( !is_cross ) return false;
-    return true;
-  };
-
-  auto const remove = [&] {
-    // The "swap" approach will often create a new cross during
-    // the process of eliminating one. Thus, if there are still
-    // crosses remaining after the "swap" method is applied then
-    // we'll try the "add" method which seems less likely to
-    // create new crosses, at the expense of slightly changing
-    // the overall land density on each cross (but even there,
-    // statistically different crosses should randomly raise or
-    // lower it, so overall the density shouldn't change much).
-    if( !on_all_tiles( method_swap ) ) return false;
-    if( !on_all_tiles( method_add ) ) return false;
-    return true;
-  };
-
-  auto const has_crosses = [&] {
-    return on_all_tiles( method_check );
-  };
-
-  // Even after one pass, some crosses could be left because when
-  // we fix one cross we may be creating another. An additional
-  // pass seems to improve things, but there may still be crosses
-  // left after this (not clear if it is possible to get rid of
-  // them all with this algo).
-  // iter();
-  if( !remove() ) return;
-  if( !remove() ) return;
-  if( !remove() ) return;
-  if( !remove() ) return;
-
-  if( has_crosses() ) lg.warn( "crosses remaining on map." );
-  // Although we try our best to eliminate crosses, it may not be
-  // possible to eliminate them all for every possible map using
-  // the finite number of iterations above. In any case, the game
-  // does support crosses, so it is fine to leave the few that
-  // are remaining here.
+  size const sz = m.size();
+  for( int y = 1; y < sz.h; ++y ) {
+    auto const above = m[y - 1];
+    auto row         = m[y];
+    for( int x = 1; x < sz.w; ++x ) {
+      auto const nw = above[x - 1].surface;
+      auto const ne = above[x].surface;
+      if( nw == ne ) continue;
+      if( row[x - 1].surface != ne || row[x].surface != nw )
+        continue;
+      swap( row[x - 1], row[x] );
+    }
+  }
 }
 
 // Outside of the land zone there will be no land tiles allowed
@@ -284,6 +192,10 @@ void remove_crosses( MapMatrix& m ) {
 // down for smaller map sizes, since e.g. for a 16x16 map a
 // buffer of 3 on the right side is a bit too big.
 [[nodiscard]] rect compute_land_zone( size const world_sz ) {
+  // On a single column the two ocean margins overlap.
+  if( world_sz.w < 2 )
+    return rect{ .size = { .w = 0, .h = world_sz.h } };
+
   auto const round_buffer = []( double const target ) {
     return min( max( lround( target ), 1L ), 10L );
   };
@@ -321,6 +233,8 @@ double place_arctic( MapMatrix& m, IRand& rand,
 
   int const w = m.size().w;
 
+  if( m.size().h == 0 ) return 0.0;
+
   int placed = 0;
   int total  = 0;
 
@@ -337,12 +251,14 @@ double place_arctic( MapMatrix& m, IRand& rand,
       // nents into the arctic rows. Otherwise there would be
       // artificial-looking discontinuities.
       m[v[i]].surface = e_surface::land;
-    placed += n;
+    // Include land that already extended into this row.
+    for( point const p : v )
+      if( m[p].surface == e_surface::land ) ++placed;
     total += w;
   };
 
   place_row( 0 );
-  place_row( m.size().h - 1 );
+  if( m.size().h > 1 ) place_row( m.size().h - 1 );
 
   return double( placed ) / total;
 }
@@ -396,6 +312,8 @@ void add_lakes( MapMatrix& m, IRand& rand, int const target ) {
         break;
       }
       case land: {
+        // Water on either side edge always has ocean access.
+        if( p.x == 0 || p.x == m.size().w - 1 ) break;
         bool has_water_adjacent = false;
         on_surrounding( m, p,
                         [&]( point const, MapSquare const& s2 ) {
@@ -408,8 +326,8 @@ void add_lakes( MapMatrix& m, IRand& rand, int const target ) {
     }
   } );
 
+  if( target <= have || shore.empty() || inland.empty() ) return;
   int const need = target - have;
-  if( need <= 0 ) return;
 
   rand.shuffle( shore );
   rand.shuffle( inland );
@@ -422,6 +340,12 @@ void create_ocean_corridor( CorridorClearingSetup const& setup,
                             bool const arctic_enabled,
                             MapMatrix& m ) {
   size const sz = m.size();
+
+  // Leave both polar rows intact when arctic is enabled.
+  int const margin = arctic_enabled ? 1 : 0;
+  int const rows   = min( compute_corridor_rows( setup, sz.h ),
+                          sz.h - 2 * margin );
+  if( rows <= 0 ) return;
 
   if( setup.suppress_on_path_found ) {
     // Check if there is already a connection from the left edge
@@ -445,35 +369,10 @@ void create_ocean_corridor( CorridorClearingSetup const& setup,
   // right edge either because there aren't any already or be-
   // cause we want to force it to always happen.
 
-  int const rows = compute_corridor_rows( setup, sz.h );
-
-  auto const [y_first, y_last] = [&] {
-    int y1 = {};
-    int y2 = {};
-    switch( setup.location ) {
-      case e_corridor_location::north:
-        y1 = 0;
-        y2 = rows;
-        if( arctic_enabled ) {
-          ++y1;
-          ++y2;
-        }
-        break;
-      case e_corridor_location::south:
-        y1 = sz.h - rows;
-        y2 = sz.h - 1;
-        if( arctic_enabled ) {
-          --y1;
-          --y2;
-        }
-        break;
-    }
-    CHECK_GE( y2, y1 );
-    return pair{ y1, y2 };
-  }();
-
-  CHECK_LE( y_first, y_last );
-  for( int y = y_first; y <= y_last; ++y )
+  int const first = setup.location == e_corridor_location::north
+                        ? margin
+                        : sz.h - margin - rows;
+  for( int y = first; y < first + rows; ++y )
     for( int const x : iota( 0, sz.w ) )
       m[point{ .x = x, .y = y }] =
           MapSquare{ .surface = e_surface::water };
@@ -550,10 +449,13 @@ void enforce_left_right_sea_lane( MapMatrix& m ) {
   size const sz = m.size();
   CHECK_GT( sz.w, 0 );
   for( int y = 0; y < sz.h; ++y ) {
-    point const l{ .x = 0, .y = y };
-    point const r{ .x = sz.w - 1, .y = y };
-    m[l] = m[r] = MapSquare{ .surface  = e_surface::water,
-                             .sea_lane = true };
+    for( int const x : { 0, sz.w - 1 } ) {
+      // This also runs after rivers, bonuses and the Pacific
+      // have been placed. Preserve them on existing water.
+      MapSquare& square = m[y][x];
+      if( square.surface == e_surface::land ) square = {};
+      square.sea_lane = true;
+    }
   }
 }
 
